@@ -329,3 +329,27 @@ The remaining open slots run serially in `scripts/continue_omy_expansion_2026112
 - cylinder grasp 04 and release 03: alternative carry pitch.
 
 Slots that do not pass stay empty and are reported. Results are recorded below when the run ends.
+
+### Continuation result (`continuation_20261129_001`, exit 0)
+
+**82 / 90 slots accepted. All 82 pass the independent delivery audit.** By tier: strict 77, near-full 5% 5 (`box_full_occlusion_02`/`_04`, `cylinder_full_occlusion_01`/`_03`/`_05`). No slot uses the 10% tier. Splits: train 50, validation 16, test 16. Cohort issues: none.
+
+| scenario | accepted | open |
+|---|---|---|
+| partial_occlusion | 18/18 | — |
+| relative_motion | 18/18 | — |
+| release_retreat | 18/18 | — |
+| grasp_transport | 17/18 | cylinder 04 |
+| full_occlusion | 11/18 | banana 00–05, cylinder 00 |
+
+- **Box full 00/03:** both passed strict on the first attempt with the clear hold. The 270-frame export was the only fault.
+- **Cylinder full:** 5 of 6 passed. Slot 00 ([0.2, 0.5] s) produced 5, 16 and 5 hidden frames at 5%. The secant step overshot and attempt 2 repeated attempt 0's cycle. It stays open.
+- **Banana full:** 0 of 6. With amplitude 0.20 / rise 0.16, the minimum visible fraction was 6.8–21.9%, worse than the camera-2 qualification (2.9% at amplitude 0.09). The 10% tier failed on duration for slots 02/05 (0.27 and 0.17 s against [1, 2] s).
+  - Orchestrator fault: when nothing reached 5%, no parameter changed, so attempts 1–2 repeated attempt 0 (12 identical captures). They are kept as recorded.
+- **Banana relative:** force scale 2.0 passed all 6 on the first attempt (17–33 mm motion).
+- **Box relative 03:** passed at scale 0.8. Scale 0.9 failed `amodal_visibility`.
+- **Cylinder release 03:** passed with carry pitch −15°.
+- **Cylinder grasp 04:** carry pitch −18 / −30 / −5° all failed the physical behavior check, as did −25 / −10° earlier. It stays open.
+- **Media fix:** `full_batch_001/box_full_occlusion_02`/`_04` had no review/overlay videos, because their strict validator failed before encoding. They were encoded afterwards with the same scripts (`video_amendment.log`, `overlay_amendment.log`). The two delivery reports written before encoding were moved to `delivery_audits_superseded/`, not deleted. Re-audit passed.
+
+Not yet done: `finalize_omy_expansion.py` refuses fewer than 90 slots by design. Packaging 82 needs an explicit decision.
