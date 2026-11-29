@@ -1,0 +1,207 @@
+{
+  "groups": [
+    {
+      "seed": 42,
+      "initialization": "oracle",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 2.3411792045069677,
+      "all9_cad_only_mm": 3.274194257234812,
+      "all9_cad_only_768_mm": 6.546205952169153,
+      "all9_gap_closed": -3.5069227290256477,
+      "easy7_geometry_mm": 1.0246997790303343,
+      "easy7_cad_only_mm": 0.9826403657442219,
+      "easy7_cad_only_768_mm": 1.0270764241810628,
+      "easy7_gap_closed": 1.0565068545907057,
+      "cylinder_A_04_geometry_mm": 1.4450151936509588,
+      "cylinder_A_04_cad_only_mm": 4.7030570232708815,
+      "cylinder_A_04_cad_only_768_mm": 5.163969639367249,
+      "cylinder_A_04_gap_closed": -0.14146921377928895,
+      "cylinder_C_04_geometry_mm": 12.452699193699411,
+      "cylinder_C_04_cad_only_mm": 17.886208731632873,
+      "cylinder_C_04_cad_only_768_mm": 46.56234896088768,
+      "cylinder_C_04_gap_closed": -5.277646064492099,
+      "cylinder_C_04_final_cad_only_768_mm": 197.53536581993103,
+      "lost_cad_only_768": 1,
+      "lost_cad_only": 0,
+      "lost_geometry": 0
+    },
+    {
+      "seed": 42,
+      "initialization": "registered",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 1.9780952006310197,
+      "all9_cad_only_mm": 6.011800921514758,
+      "all9_cad_only_768_mm": 6.743462271661921,
+      "all9_gap_closed": -0.18138689353542237,
+      "easy7_geometry_mm": 1.01583828658682,
+      "easy7_cad_only_mm": 0.9856740794430718,
+      "easy7_cad_only_768_mm": 1.0262713940778696,
+      "easy7_gap_closed": 1.3458770668604116,
+      "cylinder_A_04_geometry_mm": 1.414083411272179,
+      "cylinder_A_04_cad_only_mm": 4.822569821569601,
+      "cylinder_A_04_cad_only_768_mm": 6.863892513374062,
+      "cylinder_A_04_gap_closed": -0.5988941853009577,
+      "cylinder_C_04_geometry_mm": 9.277905388299256,
+      "cylinder_C_04_cad_only_mm": 42.38391991596171,
+      "cylinder_C_04_cad_only_768_mm": 46.643368173038134,
+      "cylinder_C_04_gap_closed": -0.12866085869434227,
+      "cylinder_C_04_final_cad_only_768_mm": 197.1064805984497,
+      "lost_cad_only_768": 1,
+      "lost_cad_only": 1,
+      "lost_geometry": 0
+    },
+    {
+      "seed": 43,
+      "initialization": "oracle",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 2.6589653452577107,
+      "all9_cad_only_mm": 2.84695760749962,
+      "all9_cad_only_768_mm": 2.716203156162566,
+      "all9_gap_closed": 0.6955310275951584,
+      "easy7_geometry_mm": 1.0218376359562182,
+      "easy7_cad_only_mm": 0.9889196241010593,
+      "easy7_cad_only_768_mm": 1.0187265352277906,
+      "easy7_gap_closed": 0.9054894098065023,
+      "cylinder_A_04_geometry_mm": 1.2734551696305525,
+      "cylinder_A_04_cad_only_mm": 10.0746091584788,
+      "cylinder_A_04_cad_only_768_mm": 9.553800605405042,
+      "cylinder_A_04_gap_closed": 0.05917503019872885,
+      "cylinder_C_04_geometry_mm": 15.504369485995312,
+      "cylinder_C_04_cad_only_mm": 8.625571940310365,
+      "cylinder_C_04_cad_only_768_mm": 7.760942053463518,
+      "cylinder_C_04_gap_closed": -0.125694917041021,
+      "cylinder_C_04_final_cad_only_768_mm": 0.47527230344712734,
+      "lost_cad_only_768": 0,
+      "lost_cad_only": 0,
+      "lost_geometry": 0
+    },
+    {
+      "seed": 43,
+      "initialization": "registered",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 2.704331617804494,
+      "all9_cad_only_mm": 2.850157555783022,
+      "all9_cad_only_768_mm": 7.122191013138125,
+      "all9_gap_closed": -29.29542930822184,
+      "easy7_geometry_mm": 1.0245912009031226,
+      "easy7_cad_only_mm": 0.98500080070657,
+      "easy7_cad_only_768_mm": 1.0158910154870828,
+      "easy7_gap_closed": 0.7802450752493966,
+      "cylinder_A_04_geometry_mm": 1.244517240992837,
+      "cylinder_A_04_cad_only_mm": 10.168210669663232,
+      "cylinder_A_04_cad_only_768_mm": 9.530178292300825,
+      "cylinder_A_04_gap_closed": 0.0714986885713164,
+      "cylinder_C_04_geometry_mm": 15.922328912925748,
+      "cylinder_C_04_cad_only_mm": 8.588201727437976,
+      "cylinder_C_04_cad_only_768_mm": 47.45830371753272,
+      "cylinder_C_04_gap_closed": 5.299894725988394,
+      "cylinder_C_04_final_cad_only_768_mm": 198.88092577457428,
+      "lost_cad_only_768": 1,
+      "lost_cad_only": 0,
+      "lost_geometry": 0
+    },
+    {
+      "seed": 44,
+      "initialization": "oracle",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 2.0050972927253343,
+      "all9_cad_only_mm": 6.685044139278135,
+      "all9_cad_only_768_mm": 7.194694800977916,
+      "all9_gap_closed": -0.10890095088904365,
+      "easy7_geometry_mm": 1.0019791956930904,
+      "easy7_cad_only_mm": 1.0346085501960258,
+      "easy7_cad_only_768_mm": 1.0130879967185455,
+      "easy7_gap_closed": 0.6595457925943389,
+      "cylinder_A_04_geometry_mm": 1.6265966974307926,
+      "cylinder_A_04_cad_only_mm": 4.990607957213447,
+      "cylinder_A_04_cad_only_768_mm": 9.528541513942729,
+      "cylinder_A_04_gap_closed": -1.348965032008387,
+      "cylinder_C_04_geometry_mm": 9.405424567245584,
+      "cylinder_C_04_cad_only_mm": 47.93252944491759,
+      "cylinder_C_04_cad_only_768_mm": 48.132095717828705,
+      "cylinder_C_04_gap_closed": -0.005179892793521898,
+      "cylinder_C_04_final_cad_only_768_mm": 198.57051968574524,
+      "lost_cad_only_768": 1,
+      "lost_cad_only": 1,
+      "lost_geometry": 0
+    },
+    {
+      "seed": 44,
+      "initialization": "registered",
+      "cad_only_rerun_max_abs_diff_m": 0.0,
+      "all9_geometry_mm": 1.9909859728283854,
+      "all9_cad_only_mm": 7.170095857711633,
+      "all9_cad_only_768_mm": 6.709791231162363,
+      "all9_gap_closed": 0.08887716939406982,
+      "easy7_geometry_mm": 1.0085135731186292,
+      "easy7_cad_only_mm": 1.0371345420113176,
+      "easy7_cad_only_768_mm": 1.0140851242163724,
+      "easy7_gap_closed": 0.8053332464518106,
+      "cylinder_A_04_geometry_mm": 1.6186497415071082,
+      "cylinder_A_04_cad_only_mm": 9.932876645176277,
+      "cylinder_A_04_cad_only_768_mm": 5.139561934556392,
+      "cylinder_A_04_gap_closed": 0.5765195930008283,
+      "cylinder_C_04_geometry_mm": 9.240629002117958,
+      "cylinder_C_04_cad_only_mm": 47.33804428014919,
+      "cylinder_C_04_cad_only_768_mm": 48.14996327639027,
+      "cylinder_C_04_gap_closed": -0.021311655667865435,
+      "cylinder_C_04_final_cad_only_768_mm": 199.65167343616486,
+      "lost_cad_only_768": 1,
+      "lost_cad_only": 1,
+      "lost_geometry": 0
+    }
+  ],
+  "training": {
+    "42": {
+      "cad_only_768": {
+        "best_val_mm": 3.641884926916977,
+        "train_seconds": 186.82289411395323,
+        "peak_cuda_mib": 193.4052734375
+      },
+      "cad_only": {
+        "best_val_mm": 3.596271032654528,
+        "train_seconds": 198.83369923299324,
+        "peak_cuda_mib": 193.3193359375
+      },
+      "geometry": {
+        "best_val_mm": 3.5187576787359234,
+        "train_seconds": 168.56415165701765,
+        "peak_cuda_mib": 193.3193359375
+      }
+    },
+    "43": {
+      "cad_only_768": {
+        "best_val_mm": 3.641398051738053,
+        "train_seconds": 184.13328729895875,
+        "peak_cuda_mib": 193.4052734375
+      },
+      "cad_only": {
+        "best_val_mm": 3.6486004548396713,
+        "train_seconds": 168.4896431709858,
+        "peak_cuda_mib": 193.3193359375
+      },
+      "geometry": {
+        "best_val_mm": 3.6124856601893964,
+        "train_seconds": 166.67882703601208,
+        "peak_cuda_mib": 193.3193359375
+      }
+    },
+    "44": {
+      "cad_only_768": {
+        "best_val_mm": 3.685954376610939,
+        "train_seconds": 179.911761532916,
+        "peak_cuda_mib": 193.4052734375
+      },
+      "cad_only": {
+        "best_val_mm": 3.694705974415849,
+        "train_seconds": 169.13012718997925,
+        "peak_cuda_mib": 193.3193359375
+      },
+      "geometry": {
+        "best_val_mm": 3.6076696089831297,
+        "train_seconds": 165.84394855100254,
+        "peak_cuda_mib": 193.3193359375
+      }
+    }
+  }
+}

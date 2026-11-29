@@ -155,7 +155,7 @@ cylinder_A_04 그림에서 visual-ft와 cad-only는 가림 구간(2.3–6s)에 �
 
 ## 미완료 / 하지 않은 것
 
-- cad-only-768 점 수 대조: 선택 항목, 이번 9회와 섞지 않기 위해 실행하지 않음.
+- cad-only-768 점 수 대조: 선택 항목, 이번 9회와 섞지 않기 위해 실행하지 않음. *(2026-11-29: 별도 단계로 실행. [OMY_CAD_POINT_COUNT_RESULTS.md](OMY_CAD_POINT_COUNT_RESULTS.md), 점 수는 원인 아님.)*
 - robot-state mismatch(다른 시점·다른 시퀀스의 로봇 상태) 대조, 용량 대조: 범위 밖.
 - 대칭 선언 또는 회전 모호성을 반영한 지표: 평가 지표를 바꾸지 않는다는 규칙에 따라 보충 분석으로만 보고했다.
 

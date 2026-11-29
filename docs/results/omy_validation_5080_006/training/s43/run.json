@@ -1,0 +1,21 @@
+{
+  "train": "outputs/omy_training_5080_003/motion-train",
+  "val": "outputs/omy_training_5080_003/motion-validation",
+  "output": "outputs/omy_validation_5080_006/training/temporal-cad-only-768-s43",
+  "mode": "cad-only-768",
+  "cad_dataset": "/home/a09/mj-projects/omy-tracking-dataset/outputs/omy_pilot/dataset",
+  "device": "cuda",
+  "epochs": 20,
+  "warmup_epochs": 0,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "head_lr": 1e-05,
+  "seed": 43,
+  "resume": null,
+  "tensorboard": true,
+  "source_commit": "68ca0569490aef5ee2dadf36a8dee75c0a34a87b",
+  "source_dirty_diff_sha256": null,
+  "source_untracked": [
+    "scripts/summarize_cad_point_count.py"
+  ]
+}

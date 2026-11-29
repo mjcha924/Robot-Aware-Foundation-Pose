@@ -1,0 +1,23 @@
+{
+  "written_before_any_006_training_or_rollout": true,
+  "date": "2026-11-29",
+  "question": "Is the cylinder_A_04 gain of geometry over cad-only explained by the input point count (768 vs 256)?",
+  "model": {
+    "mode": "cad-only-768",
+    "definition": "Same RobotEncoder (128/32 regions), fusion and heads as cad-only and geometry. Input = 768 object-CAD rows only (no robot rows). CAD rows are pose-invariant (mesh frame / diameter, face normals, 5 zero channels), exactly the cad-only row format.",
+    "cad_sampling": "trimesh.sample.sample_surface(mesh, 768) under np.random.seed(0), global RNG state restored; the same procedure that gives the existing 256 rows (verified: 256-point resample must equal the cached CAD rows bit-for-bit, else abort)",
+    "unchanged": "training cache (visual tokens, hypotheses, targets), loss points (cached 256 CAD points), robot rows ignored as in cad-only, RNG seeding"
+  },
+  "training": {"cache": "outputs/omy_training_5080_003/motion-{train,validation}", "seeds": [42, 43, 44],
+    "settings": {"epochs": 20, "batch_size": 4, "warmup_epochs": 0, "lr": 0.0001, "head_lr": 1e-05}, "checkpoint": "best.pt by validation one-step error, as in 004",
+    "output": "training/temporal-cad-only-768-s{seed}"},
+  "evaluation": {
+    "oracle": "oracle-first-frame, outputs/omy_comparison_5080_001/initial-oracle, iterations 2, 4096 eval points seed 2026; compared with 004 geometry and cad-only of the same seed",
+    "registered": "external init outputs/omy_validation_5080_005/initial-registered-v2 (segmentation oracle, no pose oracle); compared with 005 registered geometry and cad-only",
+    "parity": "rerun 004 cad-only s42/s43/s44 under the new code (oracle init); per-sequence mean error must match 004 exactly, else the comparison is invalid"
+  },
+  "primary_readout": "cylinder_A_04 mean error (oracle init), gap closed = (cad_only - cad_only_768) / (cad_only - geometry), seed-matched",
+  "interpretation_rule": "Point count explains the gain if gap closed >= 0.8 in seed mean and >= 0.5 in every seed. Point count does not explain the gain if gap closed <= 0.2 in seed mean. Otherwise: partial / inconclusive. Registered-init results are reported alongside and do not change the rule.",
+  "also_reported": "all9, easy7, cylinder_C_04 (mean, final, lost >50 mm), val one-step error, training time and peak VRAM as measured, supplementary rotation error (not primary)",
+  "not_in_this_stage": "random-robot-point and state-shuffled training controls (to be discussed after this result)"
+}
