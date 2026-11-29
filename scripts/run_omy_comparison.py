@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def aggregate(output, labels, sequences):
+def aggregate(output, labels, sequences, rows_meta=None):
+    meta = {Path(r['path']).name: r for r in (rows_meta or [])}
     metrics = ('mean_error_m', 'final_error_m', 'failure_fraction_10pct_diameter', 'mean_tracking_seconds')
     results, references = {}, {}
     visual_protocol = None
@@ -37,10 +38,17 @@ def aggregate(output, labels, sequences):
             if sequence in references and references[sequence] != identity:
                 raise ValueError('incomparable rollout inputs: '+sequence)
             references[sequence] = identity
-            row['scenario'] = sequence.rsplit('_', 2)[-2]
+            info = meta.get(sequence, {})
+            row['scenario'] = info.get('scenario', sequence.rsplit('_', 2)[-2])
+            row['object_name'] = info.get('object')
+            row['data_split'] = info.get('split')
             rows.append(row)
         groups = {'all': rows}
         groups.update({s: [r for r in rows if r['scenario']==s] for s in ('A','B','C')})
+        if meta:
+            for key in ('scenario', 'object_name', 'data_split'):
+                for value in sorted({r[key] for r in rows if r[key]}):
+                    groups[f'{key}={value}'] = [r for r in rows if r[key]==value]
         results[label] = {name: dict(sequence_count=len(group),
             **{key: sum(r[key] for r in group)/len(group) for key in metrics})
             for name, group in groups.items() if group}
@@ -65,12 +73,15 @@ def main():
     p.add_argument('--initial-poses', type=Path, required=True, help='<sequence>.npy for all 9 validation sequences')
     p.add_argument('--initialization', choices=['external','oracle-first-frame'], required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--methods', nargs='+', choices=['hold','kinematic','visual','kinematic-refine'],
+    p.add_argument('--methods', nargs='*', choices=['hold','kinematic','visual','kinematic-refine'],
                    default=['hold','kinematic','visual','kinematic-refine'])
     p.add_argument('--checkpoint', action='append', default=[], metavar='LABEL=PATH',
                    help='Repeat for trained visual/geometry/motion models')
     p.add_argument('--iterations', type=int, default=2)
     p.add_argument('--effector-link', default='link6')
+    p.add_argument('--manifest', type=Path, default=ROOT/'configs/omy_pilot_manifest_20261124.json',
+                   help='Dataset manifest with sequences{path,split,frames,parent_group} (default: pilot snapshot)')
+    p.add_argument('--splits', nargs='+', default=['validation'], help='Splits to evaluate (default: validation)')
     p.add_argument('--execute', action='store_true')
     p.add_argument('--summarize-only', action='store_true', help='Aggregate completed outputs without rerunning')
     a = p.parse_args()
@@ -86,11 +97,12 @@ def main():
         models.append((label, 'learned', Path(path)))
     labels = [m[0] for m in models]
     if len(labels) != len(set(labels)): p.error('duplicate method/checkpoint labels')
-    snapshot = json.loads((ROOT/'configs/omy_pilot_manifest_20261124.json').read_text())
-    rows = [r for r in snapshot['sequences'].values() if r['split']=='validation']
+    snapshot = json.loads(a.manifest.read_text())
+    rows = [r for r in snapshot['sequences'].values() if r['split'] in a.splits]
+    if not rows: p.error('no sequences in the requested splits')
     names = [Path(r['path']).name for r in rows]
     if a.summarize_only:
-        aggregate(a.output, labels, names); print(a.output/'comparison.md'); return
+        aggregate(a.output, labels, names, rows); print(a.output/'comparison.md'); return
     commands = []
     for label, method, checkpoint in models:
         for row in rows:
@@ -121,7 +133,7 @@ def main():
     a.output.mkdir(parents=True, exist_ok=False)
     (a.output/'plan.json').write_text(json.dumps(dict(commands=commands, labels=labels, sequences=names), indent=2))
     for command in commands: subprocess.run(command, cwd=ROOT, check=True)
-    aggregate(a.output, labels, names)
+    aggregate(a.output, labels, names, rows)
     print(a.output/'comparison.md')
 
 

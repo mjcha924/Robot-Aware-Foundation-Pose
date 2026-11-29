@@ -12,13 +12,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--manifest', type=Path, default=ROOT/'configs/omy_pilot_manifest_20261124.json')
+    p.add_argument('--splits', nargs='+', default=['validation'])
     p.add_argument('--oracle-first-frame', action='store_true', required=True,
                    help='Explicitly use frame-0 GT for a tracking-only diagnostic')
     a = p.parse_args()
     import numpy as np
     from robot_conditioned_pose.omy_sequence import open_sequence
-    manifest = json.loads((ROOT/'configs/omy_pilot_manifest_20261124.json').read_text())
-    sequences = [a.dataset/r['path'] for r in manifest['sequences'].values() if r['split']=='validation']
+    manifest = json.loads(a.manifest.read_text())
+    sequences = [a.dataset/r['path'] for r in manifest['sequences'].values() if r['split'] in a.splits]
     # Validate all paths before creating a partial output directory.
     for path in sequences:
         if not (path/'manifest.json').is_file(): raise FileNotFoundError(path)

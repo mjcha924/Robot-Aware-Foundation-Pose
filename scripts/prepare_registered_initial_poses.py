@@ -21,14 +21,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--manifest', type=Path, default=ROOT/'configs/omy_pilot_manifest_20261124.json')
+    p.add_argument('--splits', nargs='+', default=['validation'])
     p.add_argument('--iterations', type=int, default=5, help='Upstream register refinement iterations (upstream default 5)')
     a = p.parse_args()
     import numpy as np
     import torch
     import trimesh
     from PIL import Image
-    manifest = json.loads((ROOT/'configs/omy_pilot_manifest_20261124.json').read_text())
-    sequences = [a.dataset/r['path'] for r in manifest['sequences'].values() if r['split'] == 'validation']
+    manifest = json.loads(a.manifest.read_text())
+    sequences = [a.dataset/r['path'] for r in manifest['sequences'].values() if r['split'] in a.splits]
     for path in sequences:
         if not (path/'manifest.json').is_file(): raise FileNotFoundError(path)
     a.output.mkdir(parents=True, exist_ok=False)
