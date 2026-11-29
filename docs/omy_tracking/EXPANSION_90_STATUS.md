@@ -296,3 +296,36 @@ Cylinder grasp slot 04 lost its grasp during carry: relative translation drift 0
 ## Mid-generation measured checkpoint
 
 `cost_snapshot_002.json` records 73 measured capture attempts and 72 completed pipeline attempts: 1.322 capture hours (a subset of pipeline time), 2.474 pipeline hours, and 15.52 GB allocated within the main output root after hard-link deduplication. This includes rejected attempts and excludes active/incomplete work and separate diagnostic roots; it is not a final cost or completion estimate. The earlier two-hour estimate was insufficient. At this checkpoint 46 source slots pass acceptance and independent delivery checks. The first three asymmetric grasp variants passed, while additional grasp, release, relative-motion and full-occlusion corrective work remains. The final bundle audit now explicitly checks 16-bit grayscale PNG depth encoding in addition to decoding and value limits.
+
+## Continuation after the Codex session stopped (2026-11-29, Claude Code)
+
+State when taken over: no GPU job running; the cohort audit counted 65/90. The last Codex queue ended with three failed retries (box full-occlusion 00/03, cylinder full-duration recovery, cylinder grasp 04).
+
+Two code faults explained most of those retries; neither was a dataset property:
+
+- `run_omy_expansion_full_batch.py` looked for camera qualification under `root.parent`. Under `full_duration_recovery_001/<attempt>/` that path does not exist, so every cylinder recovery attempt stopped at `unqualified_camera` without capturing. It now uses the cohort output root.
+- Exporting from raw frame 270 put 30 `noncontact_preroll` frames into task-A samples. The unchanged task-A phase check requires `noncontact_sweep` only, so every 270-start retry failed `task_behavior`. Instead, the renderer now has `--occlusion-hold-frames` (default 0, original behavior). It holds the robot at the clear pose for N frames inside the sweep phase, and the export stays at frame 300. The phase check is not changed.
+
+### Amendment: near-full occlusion (user decision, 2026-11-29)
+
+The user decided that full occlusion does not need zero target pixels: "almost fully hidden" is enough. Rule fixed before the new captures:
+
+- For `full_occlusion` slots only, a frame counts as hidden when visible/amodal <= 0.05. The duration stratum is measured on that definition.
+- If a slot has no 5% pass after at most 3 new attempts, a pass at <= 0.10 may fill it.
+- Every other check is unchanged: technical acceptance, the 2 s final clear tail, task-A first/last 15 frames >= 0.8 visible, split and seed integrity.
+- The strict zero-pixel reports stay where they are. The near-full reports are new files: `validation/expansion_acceptance_near_full_005.json` and `_010.json`.
+- `audit_omy_expansion_cohort.py` takes the best tier per slot (strict > 5% > 10%), and the earliest capture within a tier. It reports `tier_counts`.
+- Disclosure: the 0.05/0.10 thresholds were chosen after seeing that the banana camera candidates reached 2.9–6.1% minimum visibility.
+
+Re-scoring existing captures with no new GPU work (`scripts/reevaluate_omy_near_full.py`) filled `box_full_occlusion_02` and `_04` at the 5% tier, for 67/90.
+
+Smoke attempt with the hold fix: `continuation_20261129_smoke/box_full_occlusion_00_attempt_00` passed, including the strict zero-pixel definition (0.37 s hidden; 0.43 s at 5%).
+
+The remaining open slots run serially in `scripts/continue_omy_expansion_20261129.py`, output `outputs/omy_expansion_90_20261129_001/continuation_20261129_001`, with up to 3 attempts per slot:
+
+- full occlusion: box, then cylinder with camera 1, then banana with camera 2. Banana uses a larger clear-side amplitude; amplitude 0.09 left it 58–73% visible.
+- banana relative motion: force scale bisected between 1x (moved 1.7 mm) and 3x (moved 123 mm and lost the occlusion).
+- box relative motion 03: force scale 0.9 / 0.8 / 0.95 (1x penetrated the table by 5.29 mm).
+- cylinder grasp 04 and release 03: alternative carry pitch.
+
+Slots that do not pass stay empty and are reported. Results are recorded below when the run ends.

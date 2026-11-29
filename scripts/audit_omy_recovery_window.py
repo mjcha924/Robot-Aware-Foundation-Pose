@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 
-def summarize(frames, hz=30):
+def summarize(frames, hz=30, hidden_max_visible_fraction=None):
+    """hidden_max_visible_fraction=None keeps the original zero-target-pixel definition.
+    A number t counts a frame hidden when visible/amodal <= t (near-full occlusion amendment)."""
     if not frames or hz <= 0:
         raise ValueError('Nonempty frames and positive frequency required')
     if any(b['frame'] != a['frame'] + 1 for a, b in zip(frames, frames[1:])):
@@ -21,7 +23,10 @@ def summarize(frames, hz=30):
     intervals = []
     start = None
     for i in range(len(frames) + 1):
-        hidden = i < len(frames) and frames[i]['target_pixels'] == 0
+        if i < len(frames):
+            hidden = frames[i]['target_pixels'] == 0 if hidden_max_visible_fraction is None else frames[i]['visible_fraction'] <= hidden_max_visible_fraction
+        else:
+            hidden = False
         if hidden and start is None:
             start = i
         if not hidden and start is not None:
@@ -40,7 +45,8 @@ def summarize(frames, hz=30):
             'longest_full_occlusion_s': max((r['duration_s'] for r in intervals), default=0),
             'final_clear_duration_s': tail/hz,
             'two_second_final_clear_pass': tail >= 2*hz,
-            'clear_definition': 'visible/amodal >= 0.8; full occlusion requires zero target pixels',
+            'clear_definition': 'visible/amodal >= 0.8; full occlusion requires zero target pixels' if hidden_max_visible_fraction is None else f'visible/amodal >= 0.8; near-full occlusion: visible/amodal <= {hidden_max_visible_fraction}',
+            'hidden_max_visible_fraction': hidden_max_visible_fraction,
             'scope': 'Visibility only; not tracking recovery accuracy or technical acceptance'}
 
 

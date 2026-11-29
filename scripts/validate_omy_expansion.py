@@ -10,7 +10,7 @@ from audit_omy_recovery_window import summarize
 from check_omy_task_behavior import drift
 
 
-def evaluate(sample, scenario, duration_bounds=None):
+def evaluate(sample, scenario, duration_bounds=None, near_full_max_visible=None):
     sample = Path(sample)
     old = json.loads((sample/'validation/acceptance.json').read_text())
     checks = dict(old['checks'])
@@ -24,7 +24,10 @@ def evaluate(sample, scenario, duration_bounds=None):
     checks['two_second_reappearance'] = visibility['two_second_final_clear_pass']
     detail = {'visibility': visibility}
     if scenario == 'full_occlusion':
-        checks['full_occlusion_duration'] = bool(duration_bounds and duration_bounds[0] <= visibility['longest_full_occlusion_s'] <= duration_bounds[1])
+        hidden = visibility if near_full_max_visible is None else summarize(geometry, hidden_max_visible_fraction=near_full_max_visible)
+        detail['occlusion_definition'] = hidden['clear_definition']
+        detail['hidden_interval_summary'] = {k: hidden[k] for k in ('full_occlusion_intervals', 'longest_full_occlusion_s', 'hidden_max_visible_fraction')}
+        checks['full_occlusion_duration'] = bool(duration_bounds and duration_bounds[0] <= hidden['longest_full_occlusion_s'] <= duration_bounds[1])
     elif scenario == 'partial_occlusion':
         checks['partial_only'] = visibility['longest_full_occlusion_s'] == 0 and visibility['minimum_visible_fraction'] <= .6
     elif scenario == 'relative_motion':
@@ -41,7 +44,8 @@ def evaluate(sample, scenario, duration_bounds=None):
     elif scenario not in ('grasp_transport','release_retreat'):
         raise ValueError('Unknown scenario')
     checks['scenario_task_match'] = manifest['omy_tracking']['task'] == {'partial_occlusion':'A','full_occlusion':'A','relative_motion':'A','grasp_transport':'B','release_retreat':'C'}[scenario]
-    return {'passed': all(checks.values()), 'scenario': scenario, 'checks': checks, 'details': detail,
+    tier = 'strict' if near_full_max_visible is None else f'near_full_{round(near_full_max_visible*100):03d}'
+    return {'passed': all(checks.values()), 'scenario': scenario, 'occlusion_tier': tier if scenario == 'full_occlusion' else 'strict', 'checks': checks, 'details': detail,
             'original_technical_pass': old['technical_pass'],
             'note': 'For relative_motion only, stationary task A behavior is replaced by explicit externally forced independent-motion criteria; all other technical checks retained.'}
 
@@ -50,7 +54,8 @@ if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('sample',type=Path);p.add_argument('--scenario',required=True)
     p.add_argument('--duration-bounds',type=float,nargs=2)
+    p.add_argument('--near-full-max-visible',type=float,help='Amendment 2026-11-29: hidden means visible/amodal <= this value (full_occlusion only)')
     p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();report=evaluate(a.sample,a.scenario,a.duration_bounds)
+    a=p.parse_args();report=evaluate(a.sample,a.scenario,a.duration_bounds,a.near_full_max_visible)
     with a.output.open('x') as f:json.dump(report,f,indent=2)
     print(json.dumps(report,indent=2));raise SystemExit(0 if report['passed'] else 1)

@@ -45,6 +45,7 @@ p.add_argument('--export-observations',action='store_true')
 p.add_argument('--occlusion-probe',action='store_true')
 p.add_argument('--occlusion-preroll',type=int,default=300)
 p.add_argument('--occlusion-cycle-frames',type=int,default=240)
+p.add_argument('--occlusion-hold-frames',type=int,default=0,help='Frames held at the clear pose after preroll, inside the noncontact_sweep phase')
 p.add_argument('--occlusion-centre-x',type=float,default=0.323)
 p.add_argument('--occlusion-y',type=float,default=-0.334)
 p.add_argument('--occlusion-z',type=float,default=1.135)
@@ -304,7 +305,7 @@ try:
                 desired[:2]+=progress*progress*(3-2*progress)*np.array([a.retreat_x,a.retreat_y])
             if a.occlusion_probe:
                 phase='noncontact_preroll' if i<a.occlusion_preroll else 'noncontact_sweep'
-                progress=max(0,i-a.occlusion_preroll)/a.occlusion_cycle_frames
+                progress=max(0,i-a.occlusion_preroll-a.occlusion_hold_frames)/a.occlusion_cycle_frames
                 ramp=np.clip((progress-.125)/.25,0,1) if progress<.5 else 1-np.clip((progress-.625)/.25,0,1)
                 coverage=ramp*ramp*(3-2*ramp)
                 desired=np.array([a.occlusion_centre_x+a.occlusion_amplitude*(1-coverage),a.occlusion_y,a.occlusion_z+a.occlusion_clearance_rise*(1-coverage)])
