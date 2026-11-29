@@ -19,8 +19,12 @@ def audit(root, config_path):
     config = json.loads(Path(config_path).read_text())
     slots = {row['run_id']: row for row in config['runs']}
     dataset = json.loads((root/'dataset_manifest.json').read_text())
-    if len(slots) != 90 or set(dataset['sequences']) != set(slots):
-        raise ValueError('Delivery must contain exactly the 90 configured source slots')
+    open_slots = set(dataset.get('open_slots', []))
+    if len(slots) != 90 or not open_slots <= set(slots) or set(dataset['sequences']) != set(slots) - open_slots:
+        raise ValueError('Delivery must contain exactly the configured source slots minus its declared open slots')
+    if dataset['sequence_count'] != len(slots) - len(open_slots):
+        raise ValueError('sequence_count disagrees with declared open slots')
+    near_full = {'strict': None, 'near_full_005': .05, 'near_full_010': .10}
     sums = {}
     for line in (root/'checksums.sha256').read_text().splitlines():
         digest, name = line.split('  ', 1)
@@ -38,6 +42,8 @@ def audit(root, config_path):
     splits = Counter()
     sources = set()
     for sid, slot in sorted(slots.items()):
+        if sid in open_slots:
+            continue
         sample = root/sid
         manifest = json.loads((sample/'manifest.json').read_text())
         mesh_manifest=json.loads((sample/'mesh/manifest.json').read_text())
@@ -56,7 +62,7 @@ def audit(root, config_path):
             raise ValueError('Source reused across sequence slots')
         sources.add(source)
         splits[meta['split']] += 1
-        if not evaluate(sample, slot['scenario'], slot['occlusion_duration_stratum_s'])['passed']:
+        if not evaluate(sample, slot['scenario'], slot['occlusion_duration_stratum_s'], near_full[dataset['sequences'][sid].get('occlusion_tier', 'strict')])['passed']:
             raise ValueError(sid+' scenario revalidation failed')
         report = audit_sample(sample)
         geometry = json.loads((sample/'validation/geometry_replay.json').read_text())['frames']
@@ -90,9 +96,10 @@ def audit(root, config_path):
         report['amodal_and_visible_pixel_counts_verified'] = True
         reports[sid] = report
         print(sid+' delivery verified', flush=True)
-    if dict(splits) != {'train':54,'validation':18,'test':18}:
-        raise ValueError('Incorrect final split counts')
-    return {'passed':True,'sequence_count':len(reports),'split_counts':dict(splits),
+    planned = Counter(slots[sid]['split'] for sid in set(slots) - open_slots)
+    if dict(splits) != dict(planned) or dict(splits) != dataset['split_counts']:
+        raise ValueError('Split counts disagree with the plan minus open slots')
+    return {'passed':True,'sequence_count':len(reports),'split_counts':dict(splits),'open_slots':sorted(open_slots),
             'checksummed_files':len(sums),'sequences':reports}
 
 

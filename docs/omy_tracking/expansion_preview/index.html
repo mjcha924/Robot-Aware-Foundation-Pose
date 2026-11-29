@@ -1,0 +1,164 @@
+<title>OMY 확장 데이터 미리보기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column for text, wide band for the video grid; lab-notebook tone, steel-blue accent. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#17202a; --muted:#5b6875; --line:#d9dfe5;
+  --accent:#2f6690; --good:#2e7d4f; --bad:#b3412c; --warn:#a86a12;
+  --pred:#1aa6b7; --gt:#d0479a;
+  --display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --surface:#18202a; --fg:#e4e9ee; --muted:#97a4b1; --line:#2a3542;
+  --accent:#7fb3dc; --good:#6cc28f; --bad:#ef8a73; --warn:#e3ad55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --surface:#18202a; --fg:#e4e9ee; --muted:#97a4b1; --line:#2a3542;
+  --accent:#7fb3dc; --good:#6cc28f; --bad:#ef8a73; --warn:#e3ad55; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+.col{max-width:72ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:600}
+h2{font-size:1.4rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+section{display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.facts b{color:var(--fg);font-weight:500}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.v{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.v .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.ok .tag{color:var(--good)} .no .tag{color:var(--bad)} .mid .tag{color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+video{width:100%;max-width:100%;aspect-ratio:1280/1070;background:#000;display:block}
+figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.err{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem}
+.err .good{color:var(--good)} .err .bad{color:var(--bad)} .err .warn{color:var(--warn)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.gap{color:var(--bad)}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--mono);font-size:.85em}
+</style>
+
+<div class="wrap">
+<header class="col">
+  <span class="eyebrow">OMY tracking dataset · expansion delivery 2026-11-30</span>
+  <h1>확장 데이터 82개: 영상 미리보기와 FoundationPose 적합성</h1>
+  <p class="muted">새로 만든 데이터 중 6개를 골라, 원본 FoundationPose(우리 학습 없이 upstream 가중치)로 첫 프레임 등록과 추적을 돌려 본 결과입니다. 영상마다 예측 위치와 정답 위치를 겹쳐 그렸습니다. 6개 모두 train split이며, test split은 쓰지 않았습니다.</p>
+  <div class="facts">
+    <span><b>82</b> / 90 칸</span><span>train <b>50</b> · val <b>16</b> · test <b>16</b></span>
+    <span><b>29,837</b> 프레임 (약 16.6분)</span><span>640×480 · 30 Hz · RGB-D</span><span>묶음 검사 통과 · 체크섬 122,354 파일</span>
+  </div>
+</header>
+
+<section class="col">
+  <h2>요약: FoundationPose에 맞는 데이터인가</h2>
+  <div class="verdict">
+    <div class="v ok"><span class="tag">형식: 그대로 사용 가능</span><p>FoundationPose가 받는 입력이 모두 표준 형태로 있습니다. RGB, 깊이(16-bit PNG, mm), <code>cam_K.txt</code>, 텍스처 포함 CAD(<code>object.obj</code>, m 단위), 물체 mask. 변환 없이 프로젝트 reader와 upstream 코드가 바로 읽었습니다.</p></div>
+    <div class="v ok"><span class="tag">등록: 6/6 성공</span><p>첫 프레임 등록 오차는 1.1–1.5 mm(5개)입니다. 놓기 장면 하나는 4.0 mm, 10.8°로 조금 컸습니다. 이 장면은 시작부터 그리퍼가 물체를 일부 가리고 있어 mask가 229 픽셀뿐입니다.</p></div>
+    <div class="v ok"><span class="tag">보이는 구간 추적: 정상</span><p>부분 가림, 스스로 움직임, 잡고 옮기기에서 평균 오차 1.4–2.5 mm로 잘 따라갑니다. 데이터의 정답 pose, 카메라, 깊이가 서로 일관되다는 뜻입니다.</p></div>
+    <div class="v no"><span class="tag">완전 가림: 원본은 놓침</span><p>가려진 뒤 그리퍼 쪽으로 따라가 75–119 mm에서 끝나고 돌아오지 못했습니다. 데이터 문제가 아니라, 로봇 정보를 쓰는 우리 방법이 풀어야 할 바로 그 상황입니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="col" style="display:flex;flex-direction:column;gap:10px">
+    <h2>영상 6개</h2>
+    <p class="muted small">각 영상은 4분할입니다. 왼쪽 위는 원본 RGB, 오른쪽 위는 예측과 정답, 왼쪽 아래는 측정 관절값으로 그린 로봇(FK), 오른쪽 아래는 전부 겹친 모습입니다. 오차는 frame 0을 뺀 CAD 표면 거리 평균입니다.</p>
+    <div class="legend"><span><span class="sw" style="background:var(--pred)"></span>FoundationPose 예측(실선 상자)</span><span><span class="sw" style="background:var(--gt)"></span>정답(점선 상자)</span><span><span class="sw" style="background:#f0a020"></span>로봇 FK</span></div>
+  </div>
+  <div class="grid">
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/box_partial_occlusion_00.jpg"><source src="assets/box_partial_occlusion_00.webm" type="video/webm"><source src="assets/box_partial_occlusion_00.mp4" type="video/mp4"></video>
+      <figcaption><h3>부분 가림 · 상자</h3>
+        <div class="chips"><span class="chip">box_partial_occlusion_00</span><span class="chip">8.0 s</span><span class="chip">train</span></div>
+        <p class="small muted">로봇 팔이 지나가며 상자의 일부만 가립니다. 원본도 끝까지 잘 따라갑니다.</p>
+        <div class="err num"><span>등록 1.40 mm</span><span class="good">추적 평균 1.89 mm</span><span>마지막 1.70 mm</span></div></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/box_full_occlusion_00.jpg"><source src="assets/box_full_occlusion_00.webm" type="video/webm"><source src="assets/box_full_occlusion_00.mp4" type="video/mp4"></video>
+      <figcaption><h3>완전 가림 · 상자</h3>
+        <div class="chips"><span class="chip">box_full_occlusion_00</span><span class="chip">8.0 s</span><span class="chip">train</span><span class="chip">0.37 s 완전히 안 보임</span></div>
+        <p class="small muted">그리퍼가 위에서 상자를 완전히 덮었다가 물러납니다. 원본은 가려지는 순간 그리퍼에 붙어 따라가고, 상자가 다시 보여도 돌아오지 않습니다.</p>
+        <div class="err num"><span>등록 1.46 mm</span><span class="bad">추적 평균 119.0 mm</span><span class="bad">마지막 163.0 mm</span></div></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/cylinder_full_occlusion_01.jpg"><source src="assets/cylinder_full_occlusion_01.webm" type="video/webm"><source src="assets/cylinder_full_occlusion_01.mp4" type="video/mp4"></video>
+      <figcaption><h3>거의 다 가림 · 마커</h3>
+        <div class="chips"><span class="chip">cylinder_full_occlusion_01</span><span class="chip">8.0 s</span><span class="chip">train</span><span class="chip">5% 이하로 0.80 s</span></div>
+        <p class="small muted">"거의 다 가림" 기준(5% 이하만 보임)으로 합격한 클립입니다. 마커용으로 따로 고른 카메라 위치를 씁니다. 원본은 여기서도 놓칩니다.</p>
+        <div class="err num"><span>등록 1.06 mm</span><span class="bad">추적 평균 74.8 mm</span><span class="bad">마지막 109.1 mm</span></div></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/asymmetric_relative_motion_00.jpg"><source src="assets/asymmetric_relative_motion_00.webm" type="video/webm"><source src="assets/asymmetric_relative_motion_00.mp4" type="video/mp4"></video>
+      <figcaption><h3>스스로 움직임 · 바나나</h3>
+        <div class="chips"><span class="chip">asymmetric_relative_motion_00</span><span class="chip">8.0 s</span><span class="chip">train</span><span class="chip">외력으로 31 mm 이동</span></div>
+        <p class="small muted">로봇이 가리는 동안 시뮬레이터의 외력으로 바나나를 밉니다. 로봇은 닿지 않습니다. 원본은 이 정도 움직임을 잘 따라갑니다.</p>
+        <div class="err num"><span>등록 1.17 mm</span><span class="good">추적 평균 1.38 mm</span><span>마지막 1.05 mm</span></div></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/asymmetric_grasp_transport_00.jpg"><source src="assets/asymmetric_grasp_transport_00.webm" type="video/webm"><source src="assets/asymmetric_grasp_transport_00.mp4" type="video/mp4"></video>
+      <figcaption><h3>잡고 옮기기 · 바나나</h3>
+        <div class="chips"><span class="chip">asymmetric_grasp_transport_00</span><span class="chip">26.2 s</span><span class="chip">train</span></div>
+        <p class="small muted">다가가서 잡고, 들어 옮기고, 내려놓고, 물러납니다. 손에 잡힌 동안 그리퍼에 많이 가리지만 원본도 대체로 따라갑니다.</p>
+        <div class="err num"><span>등록 1.17 mm</span><span class="good">추적 평균 2.45 mm</span><span>마지막 1.13 mm</span></div></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="assets/cylinder_release_retreat_00.jpg"><source src="assets/cylinder_release_retreat_00.webm" type="video/webm"><source src="assets/cylinder_release_retreat_00.mp4" type="video/mp4"></video>
+      <figcaption><h3>놓고 물러나기 · 마커</h3>
+        <div class="chips"><span class="chip">cylinder_release_retreat_00</span><span class="chip">10.4 s</span><span class="chip">train</span></div>
+        <p class="small muted">잡은 채로 시작해 내려놓고 물러납니다. 손에 있는 동안 오차가 커졌다가(평균 12.7, 중앙값 3.7 mm) 손을 떠난 뒤 1.4 mm로 돌아옵니다.</p>
+        <div class="err num"><span>등록 4.02 mm</span><span class="warn">추적 평균 12.74 mm</span><span>마지막 1.41 mm</span></div></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="col">
+  <h2>들어 있는 것</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>장면</th><th class="n">상자</th><th class="n">마커</th><th class="n">바나나</th><th class="n">길이 (s)</th></tr></thead>
+    <tbody>
+      <tr><td>부분 가림</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">8.0</td></tr>
+      <tr><td>완전 / 거의 다 가림</td><td class="n">6</td><td class="n">5</td><td class="n gap">0</td><td class="n">8.0–10.7</td></tr>
+      <tr><td>잡고 옮기기</td><td class="n">6</td><td class="n">5</td><td class="n">6</td><td class="n">23.2–26.3</td></tr>
+      <tr><td>놓고 물러나기</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">8.5–11.2</td></tr>
+      <tr><td>스스로 움직임</td><td class="n">6</td><td class="n">6</td><td class="n">6</td><td class="n">8.0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">비어 있는 8칸은 바나나 완전 가림 6개, 마커 완전 가림 00, 마커 잡기 04입니다. 완전 가림 11개 중 6개는 완전히 안 보이는 기준, 5개는 5% 이하 기준으로 합격했습니다.</p>
+  <p class="small muted">시퀀스마다 들어 있는 것: <code>rgb/</code>, <code>depth/</code>, <code>masks/</code>, <code>cam_K.txt</code>, <code>mesh/object.obj</code>(텍스처 포함), <code>robot_observations.jsonl</code>(측정 관절값), <code>robot/</code>(링크 메시), 그리고 평가용 정답(<code>frames.jsonl</code>, <code>validation/</code>). 모델 입력과 정답 파일은 따로 나뉘어 있습니다.</p>
+</section>
+
+<section class="col">
+  <h2>쓰기 전에 알아 둘 점</h2>
+  <ul>
+    <li><b>물체가 화면에서 작습니다.</b> 첫 프레임 mask가 229–1,440 픽셀로, 화면의 0.1–0.5%입니다. 카메라가 약 1.1–1.2 m 떨어져 비스듬히 내려다봅니다. 등록과 추적은 됐지만, 회전 오차에 영향을 줄 수 있습니다.</li>
+    <li><b>시뮬레이터 깊이는 잡음이 없습니다.</b> 실제 RGB-D 센서의 구멍, 가장자리 번짐, 잡음이 없어서 원본 FoundationPose에 유리한 조건입니다. 실제 환경으로 넘어가려면 깊이 잡음을 넣는 것이 좋습니다.</li>
+    <li><b>장면이 단조롭습니다.</b> 조명, 테이블, 배경이 모든 클립에서 같습니다. 카메라는 대부분 하나의 고정 위치이고, 마커 완전 가림만 다른 위치를 씁니다. 다음 단계에서 조명, 질감, 카메라를 바꾸는 이유입니다.</li>
+    <li><b>확인 범위:</b> 6개 클립에 대한 형식·사용성 확인이고, 성능 비교가 아닙니다. 82개 전체에 대한 기준 성능은 아직 재지 않았습니다.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>기록</h2>
+  <p class="small muted">데이터 묶음: <code>omy-tracking-dataset/outputs/omy_expansion_delivery_20261130_001</code> (8.4 GB, 깃에는 체크섬과 문서만). 브랜치 <code>feature/omy-tracking-dataset</code>. FoundationPose 확인: <code>Robot-Aware-Foundation-Pose/outputs/omy_expansion_fp_check_20261130_001</code>, 스크립트 <code>scripts/check_omy_expansion_foundationpose.py</code>, 추적은 <code>evaluate_robot_tracker.py --method visual</code>(upstream 가중치), 초기 pose는 FoundationPose 등록(정답 mask 사용, 정답 pose 미사용).</p>
+</section>
+</div>

@@ -1,0 +1,789 @@
+[
+  {
+    "stage": "start",
+    "open_slots": [
+      "box_full_occlusion_03",
+      "box_relative_motion_03",
+      "cylinder_full_occlusion_00",
+      "cylinder_full_occlusion_01",
+      "cylinder_full_occlusion_02",
+      "cylinder_full_occlusion_03",
+      "cylinder_full_occlusion_04",
+      "cylinder_full_occlusion_05",
+      "cylinder_grasp_transport_04",
+      "cylinder_release_retreat_03",
+      "asymmetric_full_occlusion_00",
+      "asymmetric_full_occlusion_01",
+      "asymmetric_full_occlusion_02",
+      "asymmetric_full_occlusion_03",
+      "asymmetric_full_occlusion_04",
+      "asymmetric_full_occlusion_05",
+      "asymmetric_relative_motion_00",
+      "asymmetric_relative_motion_01",
+      "asymmetric_relative_motion_02",
+      "asymmetric_relative_motion_03",
+      "asymmetric_relative_motion_04",
+      "asymmetric_relative_motion_05"
+    ],
+    "unix": 1795961220.7719295
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "box_full_occlusion_03",
+    "attempt": 0,
+    "cycle": 45,
+    "amplitude": -0.08,
+    "rise": 0.09,
+    "exit_code": 0,
+    "wall_s": 103.4,
+    "visibility": {
+      "hidden5_frames": 14,
+      "final_clear_s": 5.566666666666666,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": "strict",
+    "unix": 1795961324.51711
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_00",
+    "attempt": 0,
+    "cycle": 74,
+    "amplitude": -0.1,
+    "rise": 0.08,
+    "exit_code": 0,
+    "wall_s": 99.9,
+    "visibility": {
+      "hidden5_frames": 5,
+      "final_clear_s": 4.633333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.00816326530612245
+    },
+    "accepted_tier": null,
+    "unix": 1795961424.958546
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_00",
+    "attempt": 1,
+    "cycle": 83,
+    "amplitude": -0.1,
+    "rise": 0.08,
+    "exit_code": 0,
+    "wall_s": 99.9,
+    "visibility": {
+      "hidden5_frames": 16,
+      "final_clear_s": 4.433333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.004081632653061225
+    },
+    "accepted_tier": null,
+    "unix": 1795961525.1604614
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_00",
+    "attempt": 2,
+    "cycle": 74,
+    "amplitude": -0.1,
+    "rise": 0.08,
+    "exit_code": 0,
+    "wall_s": 102.2,
+    "visibility": {
+      "hidden5_frames": 5,
+      "final_clear_s": 4.633333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.00816326530612245
+    },
+    "accepted_tier": null,
+    "unix": 1795961627.7320778
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_01",
+    "attempt": 0,
+    "cycle": 95,
+    "amplitude": -0.1,
+    "rise": 0.1,
+    "exit_code": 0,
+    "wall_s": 99.3,
+    "visibility": {
+      "hidden5_frames": 39,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": null,
+    "unix": 1795961727.3373673
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_01",
+    "attempt": 1,
+    "cycle": 67,
+    "amplitude": -0.1,
+    "rise": 0.1,
+    "exit_code": 0,
+    "wall_s": 99.4,
+    "visibility": {
+      "hidden5_frames": 32,
+      "final_clear_s": 4.9,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": null,
+    "unix": 1795961827.0876212
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_01",
+    "attempt": 2,
+    "cycle": 51,
+    "amplitude": -0.1,
+    "rise": 0.1,
+    "exit_code": 0,
+    "wall_s": 104.2,
+    "visibility": {
+      "hidden5_frames": 24,
+      "final_clear_s": 5.266666666666667,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": "near_full_005",
+    "unix": 1795961931.5982723
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_02",
+    "attempt": 0,
+    "cycle": 134,
+    "amplitude": -0.11,
+    "rise": 0.07,
+    "exit_code": 0,
+    "wall_s": 101.8,
+    "visibility": {
+      "hidden5_frames": 53,
+      "final_clear_s": 3.7,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": "strict",
+    "unix": 1795962033.7242255
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_03",
+    "attempt": 0,
+    "cycle": 74,
+    "amplitude": -0.1,
+    "rise": 0.09,
+    "exit_code": 0,
+    "wall_s": 103.6,
+    "visibility": {
+      "hidden5_frames": 4,
+      "final_clear_s": 4.666666666666667,
+      "first15_min": 1.0,
+      "minimum_visible": 0.006060606060606061
+    },
+    "accepted_tier": null,
+    "unix": 1795962137.8871448
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_03",
+    "attempt": 1,
+    "cycle": 85,
+    "amplitude": -0.1,
+    "rise": 0.09,
+    "exit_code": 0,
+    "wall_s": 100.4,
+    "visibility": {
+      "hidden5_frames": 4,
+      "final_clear_s": 4.4,
+      "first15_min": 1.0,
+      "minimum_visible": 0.006060606060606061
+    },
+    "accepted_tier": null,
+    "unix": 1795962238.602488
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_03",
+    "attempt": 2,
+    "cycle": 96,
+    "amplitude": -0.1,
+    "rise": 0.09,
+    "exit_code": 0,
+    "wall_s": 103.8,
+    "visibility": {
+      "hidden5_frames": 8,
+      "final_clear_s": 4.133333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.00404040404040404
+    },
+    "accepted_tier": "near_full_005",
+    "unix": 1795962342.7004526
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_04",
+    "attempt": 0,
+    "cycle": 95,
+    "amplitude": -0.1,
+    "rise": 0.06,
+    "exit_code": 0,
+    "wall_s": 100.1,
+    "visibility": {
+      "hidden5_frames": 39,
+      "final_clear_s": 4.166666666666667,
+      "first15_min": 0.9938650306748467,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": "strict",
+    "unix": 1795962443.1549175
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_05",
+    "attempt": 0,
+    "cycle": 134,
+    "amplitude": -0.12,
+    "rise": 0.11,
+    "exit_code": 0,
+    "wall_s": 106.1,
+    "visibility": {
+      "hidden5_frames": 7,
+      "final_clear_s": 3.7666666666666666,
+      "first15_min": 1.0,
+      "minimum_visible": 0.002061855670103093
+    },
+    "accepted_tier": "near_full_010",
+    "unix": 1795962549.7920985
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "cylinder_full_occlusion_05",
+    "attempt": 1,
+    "cycle": 200,
+    "amplitude": -0.12,
+    "rise": 0.11,
+    "exit_code": 0,
+    "wall_s": 118.5,
+    "visibility": {
+      "hidden5_frames": 44,
+      "final_clear_s": 4.266666666666667,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0
+    },
+    "accepted_tier": "near_full_005",
+    "unix": 1795962668.6854343
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_00",
+    "attempt": 0,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 99.1,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.933333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.21910112359550563
+    },
+    "accepted_tier": null,
+    "unix": 1795962768.3448484
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_00",
+    "attempt": 1,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 99.8,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.933333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.21910112359550563
+    },
+    "accepted_tier": null,
+    "unix": 1795962868.5028448
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_00",
+    "attempt": 2,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 98.9,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.933333333333334,
+      "first15_min": 1.0,
+      "minimum_visible": 0.21910112359550563
+    },
+    "accepted_tier": null,
+    "unix": 1795962967.7874043
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_01",
+    "attempt": 0,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 100.3,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.12172284644194757
+    },
+    "accepted_tier": null,
+    "unix": 1795963068.4822087
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_01",
+    "attempt": 1,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 99.1,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.12172284644194757
+    },
+    "accepted_tier": null,
+    "unix": 1795963167.9415221
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_01",
+    "attempt": 2,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 99.1,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.12172284644194757
+    },
+    "accepted_tier": null,
+    "unix": 1795963267.4034555
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_02",
+    "attempt": 0,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 103.7,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.06803995006242197
+    },
+    "accepted_tier": null,
+    "unix": 1795963371.4183984
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_02",
+    "attempt": 1,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 100.0,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.06803995006242197
+    },
+    "accepted_tier": null,
+    "unix": 1795963471.7739694
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_02",
+    "attempt": 2,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 103.5,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.06803995006242197
+    },
+    "accepted_tier": null,
+    "unix": 1795963575.6948283
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_03",
+    "attempt": 0,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 102.2,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.9,
+      "first15_min": 1.0,
+      "minimum_visible": 0.213125
+    },
+    "accepted_tier": null,
+    "unix": 1795963678.260273
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_03",
+    "attempt": 1,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 104.0,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.9,
+      "first15_min": 1.0,
+      "minimum_visible": 0.213125
+    },
+    "accepted_tier": null,
+    "unix": 1795963782.5972757
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_03",
+    "attempt": 2,
+    "cycle": 61,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 101.1,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.9,
+      "first15_min": 1.0,
+      "minimum_visible": 0.213125
+    },
+    "accepted_tier": null,
+    "unix": 1795963884.0989292
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_04",
+    "attempt": 0,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 101.4,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.11478477854023705
+    },
+    "accepted_tier": null,
+    "unix": 1795963985.9200785
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_04",
+    "attempt": 1,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 99.8,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.11478477854023705
+    },
+    "accepted_tier": null,
+    "unix": 1795964086.114418
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_04",
+    "attempt": 2,
+    "cycle": 81,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 100.5,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 4.2,
+      "first15_min": 1.0,
+      "minimum_visible": 0.11478477854023705
+    },
+    "accepted_tier": null,
+    "unix": 1795964187.0441499
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_05",
+    "attempt": 0,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 100.4,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.1666666666666665,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0764449968924798
+    },
+    "accepted_tier": null,
+    "unix": 1795964287.8328261
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_05",
+    "attempt": 1,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 101.6,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.1666666666666665,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0764449968924798
+    },
+    "accepted_tier": null,
+    "unix": 1795964389.831062
+  },
+  {
+    "stage": "full_occlusion",
+    "run_id": "asymmetric_full_occlusion_05",
+    "attempt": 2,
+    "cycle": 120,
+    "amplitude": -0.2,
+    "rise": 0.16,
+    "exit_code": 0,
+    "wall_s": 100.5,
+    "visibility": {
+      "hidden5_frames": 0,
+      "final_clear_s": 3.1666666666666665,
+      "first15_min": 1.0,
+      "minimum_visible": 0.0764449968924798
+    },
+    "accepted_tier": null,
+    "unix": 1795964490.698457
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "box_relative_motion_03",
+    "attempt": 0,
+    "force_scale": 0.9,
+    "exit_code": 0,
+    "wall_s": 104.0,
+    "moved_m": 0.07021461248449137,
+    "failed": [
+      "amodal_visibility"
+    ],
+    "accepted": false,
+    "unix": 1795964595.1235833
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "box_relative_motion_03",
+    "attempt": 1,
+    "force_scale": 0.8,
+    "exit_code": 0,
+    "wall_s": 99.9,
+    "moved_m": 0.06367928369511597,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795964695.44393
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_00",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 101.0,
+    "moved_m": 0.030750762234148934,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795964797.0227442
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_01",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 101.5,
+    "moved_m": 0.02114720807781284,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795964899.1160283
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_02",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 99.3,
+    "moved_m": 0.0321238817763335,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795964999.077923
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_03",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 100.6,
+    "moved_m": 0.028374514958967163,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795965100.2762702
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_04",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 100.0,
+    "moved_m": 0.017511509833129484,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795965200.9060833
+  },
+  {
+    "stage": "relative_motion",
+    "run_id": "asymmetric_relative_motion_05",
+    "attempt": 0,
+    "force_scale": 2.0,
+    "exit_code": 0,
+    "wall_s": 99.8,
+    "moved_m": 0.03305501705902093,
+    "failed": [],
+    "accepted": true,
+    "unix": 1795965301.3625836
+  },
+  {
+    "stage": "grasp_transport",
+    "run_id": "cylinder_grasp_transport_04",
+    "attempt": 0,
+    "carry_pitch": -18,
+    "exit_code": 0,
+    "wall_s": 126.9,
+    "accepted": false,
+    "unix": 1795965428.887328
+  },
+  {
+    "stage": "grasp_transport",
+    "run_id": "cylinder_grasp_transport_04",
+    "attempt": 1,
+    "carry_pitch": -30,
+    "exit_code": 0,
+    "wall_s": 124.3,
+    "accepted": false,
+    "unix": 1795965553.5906513
+  },
+  {
+    "stage": "grasp_transport",
+    "run_id": "cylinder_grasp_transport_04",
+    "attempt": 2,
+    "carry_pitch": -5,
+    "exit_code": 0,
+    "wall_s": 92.0,
+    "accepted": false,
+    "unix": 1795965646.0576608
+  },
+  {
+    "stage": "release_retreat",
+    "run_id": "cylinder_release_retreat_03",
+    "attempt": 0,
+    "carry_pitch": -20,
+    "exit_code": 0,
+    "wall_s": 91.9,
+    "accepted": false,
+    "unix": 1795965738.3754737
+  },
+  {
+    "stage": "release_retreat",
+    "run_id": "cylinder_release_retreat_03",
+    "attempt": 1,
+    "carry_pitch": -30,
+    "exit_code": 0,
+    "wall_s": 93.3,
+    "accepted": false,
+    "unix": 1795965832.143739
+  },
+  {
+    "stage": "release_retreat",
+    "run_id": "cylinder_release_retreat_03",
+    "attempt": 2,
+    "carry_pitch": -15,
+    "exit_code": 0,
+    "wall_s": 145.2,
+    "accepted": true,
+    "unix": 1795965977.771152
+  },
+  {
+    "stage": "done",
+    "accepted_count": 82,
+    "tier_counts": {
+      "strict": 77,
+      "near_full_005": 5
+    },
+    "split_counts": {
+      "validation": 16,
+      "train": 50,
+      "test": 16
+    },
+    "missing": [
+      "asymmetric_full_occlusion_00",
+      "asymmetric_full_occlusion_01",
+      "asymmetric_full_occlusion_02",
+      "asymmetric_full_occlusion_03",
+      "asymmetric_full_occlusion_04",
+      "asymmetric_full_occlusion_05",
+      "cylinder_full_occlusion_00",
+      "cylinder_grasp_transport_04"
+    ],
+    "issues": [],
+    "unix": 1795965977.980526
+  }
+]

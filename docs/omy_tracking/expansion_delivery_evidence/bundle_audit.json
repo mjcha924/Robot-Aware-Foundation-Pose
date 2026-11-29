@@ -1,0 +1,2154 @@
+{
+  "passed": true,
+  "sequence_count": 82,
+  "split_counts": {
+    "train": 50,
+    "validation": 16,
+    "test": 16
+  },
+  "open_slots": [
+    "asymmetric_full_occlusion_00",
+    "asymmetric_full_occlusion_01",
+    "asymmetric_full_occlusion_02",
+    "asymmetric_full_occlusion_03",
+    "asymmetric_full_occlusion_04",
+    "asymmetric_full_occlusion_05",
+    "cylinder_full_occlusion_00",
+    "cylinder_grasp_transport_04"
+  ],
+  "checksummed_files": 122354,
+  "sequences": {
+    "asymmetric_grasp_transport_00": {
+      "passed": true,
+      "frames": 787,
+      "fk_max_translation_m": 6.363728201539871e-07,
+      "fk_max_rotation_deg": 0.00011682551460498969,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        393,
+        786
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 787,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 787,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_grasp_transport_01": {
+      "passed": true,
+      "frames": 788,
+      "fk_max_translation_m": 5.727397989090299e-07,
+      "fk_max_rotation_deg": 0.00012848674368224044,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        394,
+        787
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_grasp_transport_02": {
+      "passed": true,
+      "frames": 788,
+      "fk_max_translation_m": 4.99905700550101e-07,
+      "fk_max_rotation_deg": 9.341879891400974e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        394,
+        787
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_grasp_transport_03": {
+      "passed": true,
+      "frames": 779,
+      "fk_max_translation_m": 6.381513295266342e-07,
+      "fk_max_rotation_deg": 0.0001137908448530042,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        389,
+        778
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 779,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 779,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_grasp_transport_04": {
+      "passed": true,
+      "frames": 787,
+      "fk_max_translation_m": 5.537518907231416e-07,
+      "fk_max_rotation_deg": 0.00010821473779029719,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        393,
+        786
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 787,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 787,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_grasp_transport_05": {
+      "passed": true,
+      "frames": 788,
+      "fk_max_translation_m": 8.26462100790217e-07,
+      "fk_max_rotation_deg": 0.00014432831042061574,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        394,
+        787
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 788,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.673181951860636e-07,
+      "fk_max_rotation_deg": 8.758627760925039e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.088085289967166e-07,
+      "fk_max_rotation_deg": 0.00010460655813313705,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.478900153412403e-07,
+      "fk_max_rotation_deg": 8.543236877946746e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.461513983811877e-07,
+      "fk_max_rotation_deg": 0.00011401022934079634,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.526778144777535e-07,
+      "fk_max_rotation_deg": 8.96899889133014e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_partial_occlusion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.27570492840528e-07,
+      "fk_max_rotation_deg": 9.049990012410703e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.15470183132198e-07,
+      "fk_max_rotation_deg": 9.48371171895292e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.268922752764507e-07,
+      "fk_max_rotation_deg": 9.474864928294315e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.123437044647334e-07,
+      "fk_max_rotation_deg": 0.00010464854332822137,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.3250183555595e-07,
+      "fk_max_rotation_deg": 0.00010545565312205218,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 8.081050079404772e-07,
+      "fk_max_rotation_deg": 0.00010572354856713969,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_relative_motion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.958085574559548e-07,
+      "fk_max_rotation_deg": 0.00010775701013203474,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_00": {
+      "passed": true,
+      "frames": 328,
+      "fk_max_translation_m": 7.587523319432107e-07,
+      "fk_max_rotation_deg": 0.00013007834932627315,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        164,
+        327
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 328,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 328,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_01": {
+      "passed": true,
+      "frames": 336,
+      "fk_max_translation_m": 5.215720948659763e-07,
+      "fk_max_rotation_deg": 9.186139209693032e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        168,
+        335
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 336,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 336,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_02": {
+      "passed": true,
+      "frames": 335,
+      "fk_max_translation_m": 6.47272326066053e-07,
+      "fk_max_rotation_deg": 0.00010339299233422083,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        167,
+        334
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 335,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 335,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_03": {
+      "passed": true,
+      "frames": 334,
+      "fk_max_translation_m": 5.872932134575603e-07,
+      "fk_max_rotation_deg": 9.626750372199106e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        167,
+        333
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 334,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 334,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_04": {
+      "passed": true,
+      "frames": 331,
+      "fk_max_translation_m": 5.933687976073233e-07,
+      "fk_max_rotation_deg": 0.0001227736270803831,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        165,
+        330
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 331,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 331,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "asymmetric_release_retreat_05": {
+      "passed": true,
+      "frames": 324,
+      "fk_max_translation_m": 4.552657444997043e-07,
+      "fk_max_rotation_deg": 0.00010007285457578156,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        162,
+        323
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 324,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 324,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.802564967530721e-07,
+      "fk_max_rotation_deg": 8.995397440078587e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.552311110265789e-07,
+      "fk_max_rotation_deg": 6.923781039764087e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.540835887067609e-07,
+      "fk_max_rotation_deg": 0.0001209264644228174,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.392880949952553e-07,
+      "fk_max_rotation_deg": 9.048646111281014e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.905478757729955e-07,
+      "fk_max_rotation_deg": 0.00010107349989056853,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_full_occlusion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.768530274307206e-07,
+      "fk_max_rotation_deg": 8.371374916540337e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_00": {
+      "passed": true,
+      "frames": 708,
+      "fk_max_translation_m": 6.364509900392267e-07,
+      "fk_max_rotation_deg": 0.00012145393960516599,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        354,
+        707
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 708,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 708,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_01": {
+      "passed": true,
+      "frames": 707,
+      "fk_max_translation_m": 6.316152735065917e-07,
+      "fk_max_rotation_deg": 0.00011213878227592615,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        353,
+        706
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 707,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 707,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_02": {
+      "passed": true,
+      "frames": 701,
+      "fk_max_translation_m": 5.991950301090926e-07,
+      "fk_max_rotation_deg": 9.838345994140298e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        350,
+        700
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 701,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 701,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_03": {
+      "passed": true,
+      "frames": 696,
+      "fk_max_translation_m": 7.016705975623925e-07,
+      "fk_max_rotation_deg": 0.00011309109562351622,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        348,
+        695
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 696,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 696,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_04": {
+      "passed": true,
+      "frames": 699,
+      "fk_max_translation_m": 5.774564603039402e-07,
+      "fk_max_rotation_deg": 8.464483254406597e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        349,
+        698
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 699,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 699,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_grasp_transport_05": {
+      "passed": true,
+      "frames": 701,
+      "fk_max_translation_m": 6.57695963807168e-07,
+      "fk_max_rotation_deg": 0.00010956694300243597,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        350,
+        700
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 701,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 701,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.446073073196335e-07,
+      "fk_max_rotation_deg": 0.0001078037293848975,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.481259089136592e-07,
+      "fk_max_rotation_deg": 9.758519836431949e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.368987288609053e-07,
+      "fk_max_rotation_deg": 8.650212497676607e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.812414265178378e-07,
+      "fk_max_rotation_deg": 9.873570101087997e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.183064143752216e-07,
+      "fk_max_rotation_deg": 9.941049837165846e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_partial_occlusion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.672614019148713e-07,
+      "fk_max_rotation_deg": 9.348218274169711e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.802564967530721e-07,
+      "fk_max_rotation_deg": 9.708392824690225e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.481723739403116e-07,
+      "fk_max_rotation_deg": 7.913158388405055e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.590562503271545e-07,
+      "fk_max_rotation_deg": 7.955672600810019e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.151890077888218e-07,
+      "fk_max_rotation_deg": 9.640087164313277e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.913846149991832e-07,
+      "fk_max_rotation_deg": 8.697447674640819e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_relative_motion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.704098318608472e-07,
+      "fk_max_rotation_deg": 8.801139495224918e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_00": {
+      "passed": true,
+      "frames": 256,
+      "fk_max_translation_m": 7.682179386494216e-07,
+      "fk_max_rotation_deg": 0.00011054874998588011,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        128,
+        255
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 256,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 256,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_01": {
+      "passed": true,
+      "frames": 309,
+      "fk_max_translation_m": 5.428978943628831e-07,
+      "fk_max_rotation_deg": 9.715996710215729e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        154,
+        308
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 309,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 309,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_02": {
+      "passed": true,
+      "frames": 315,
+      "fk_max_translation_m": 5.097184988029524e-07,
+      "fk_max_rotation_deg": 9.353858334168759e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        157,
+        314
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_03": {
+      "passed": true,
+      "frames": 307,
+      "fk_max_translation_m": 5.187762802057671e-07,
+      "fk_max_rotation_deg": 8.209704418533529e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        153,
+        306
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 307,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 307,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_04": {
+      "passed": true,
+      "frames": 308,
+      "fk_max_translation_m": 6.028570274725113e-07,
+      "fk_max_rotation_deg": 0.00010657101895234175,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        154,
+        307
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 308,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 308,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "box_release_retreat_05": {
+      "passed": true,
+      "frames": 302,
+      "fk_max_translation_m": 5.597346875424304e-07,
+      "fk_max_rotation_deg": 7.829650011328923e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        151,
+        301
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 302,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 302,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_full_occlusion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.640206013093459e-07,
+      "fk_max_rotation_deg": 9.788514230776793e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_full_occlusion_02": {
+      "passed": true,
+      "frames": 254,
+      "fk_max_translation_m": 6.268997347419433e-07,
+      "fk_max_rotation_deg": 9.70622309175167e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        127,
+        253
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 254,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 254,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_full_occlusion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.253681020065028e-07,
+      "fk_max_rotation_deg": 9.594699300561561e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_full_occlusion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.610210372573944e-07,
+      "fk_max_rotation_deg": 0.0001168185395487424,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_full_occlusion_05": {
+      "passed": true,
+      "frames": 320,
+      "fk_max_translation_m": 7.612482311447995e-07,
+      "fk_max_rotation_deg": 0.0001036027083584915,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        160,
+        319
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 320,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 320,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_grasp_transport_00": {
+      "passed": true,
+      "frames": 773,
+      "fk_max_translation_m": 6.04372347979823e-07,
+      "fk_max_rotation_deg": 0.00011542334798373368,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        386,
+        772
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 773,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 773,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_grasp_transport_01": {
+      "passed": true,
+      "frames": 774,
+      "fk_max_translation_m": 6.713919335708606e-07,
+      "fk_max_rotation_deg": 0.00010387196681071385,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        387,
+        773
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 774,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 774,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_grasp_transport_02": {
+      "passed": true,
+      "frames": 773,
+      "fk_max_translation_m": 5.601027818280868e-07,
+      "fk_max_rotation_deg": 9.557252167882792e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        386,
+        772
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 773,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 773,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_grasp_transport_03": {
+      "passed": true,
+      "frames": 764,
+      "fk_max_translation_m": 6.185639496959891e-07,
+      "fk_max_rotation_deg": 0.00010102499263766219,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        382,
+        763
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 764,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 764,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_grasp_transport_05": {
+      "passed": true,
+      "frames": 771,
+      "fk_max_translation_m": 6.863448329486524e-07,
+      "fk_max_rotation_deg": 0.00012360742883193632,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        385,
+        770
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 771,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 771,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.482183805508416e-07,
+      "fk_max_rotation_deg": 9.087212900232893e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.770693044139221e-07,
+      "fk_max_rotation_deg": 9.951976597874894e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.890261259951412e-07,
+      "fk_max_rotation_deg": 7.887447925986961e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.698663940160171e-07,
+      "fk_max_rotation_deg": 8.97023311814158e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.55120954081575e-07,
+      "fk_max_rotation_deg": 8.173374850535069e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_partial_occlusion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 5.668589052276087e-07,
+      "fk_max_rotation_deg": 8.018550989508533e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_00": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.301074907971622e-07,
+      "fk_max_rotation_deg": 0.00010556310900123243,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_01": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.281054102801506e-07,
+      "fk_max_rotation_deg": 0.00010031199863386165,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_02": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.247278957985355e-07,
+      "fk_max_rotation_deg": 9.452515780942725e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_03": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 6.412323536343518e-07,
+      "fk_max_rotation_deg": 9.393699730299919e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_04": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 8.043418337653264e-07,
+      "fk_max_rotation_deg": 0.00012272887973289315,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_relative_motion_05": {
+      "passed": true,
+      "frames": 240,
+      "fk_max_translation_m": 7.174600098138943e-07,
+      "fk_max_rotation_deg": 0.00011341282868275987,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        120,
+        239
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 240,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_00": {
+      "passed": true,
+      "frames": 312,
+      "fk_max_translation_m": 6.7301090619178e-07,
+      "fk_max_rotation_deg": 9.396542855412217e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        156,
+        311
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 312,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 312,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_01": {
+      "passed": true,
+      "frames": 322,
+      "fk_max_translation_m": 4.967858350149614e-07,
+      "fk_max_rotation_deg": 9.070110627254714e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        161,
+        321
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 322,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 322,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_02": {
+      "passed": true,
+      "frames": 322,
+      "fk_max_translation_m": 4.886499790912567e-07,
+      "fk_max_rotation_deg": 9.388595875365035e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        161,
+        321
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 322,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 322,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_03": {
+      "passed": true,
+      "frames": 315,
+      "fk_max_translation_m": 5.535121418284847e-07,
+      "fk_max_rotation_deg": 8.414503183650247e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        157,
+        314
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_04": {
+      "passed": true,
+      "frames": 315,
+      "fk_max_translation_m": 6.570439884130952e-07,
+      "fk_max_rotation_deg": 0.00010887651868731981,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        157,
+        314
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 315,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    },
+    "cylinder_release_retreat_05": {
+      "passed": true,
+      "frames": 308,
+      "fk_max_translation_m": 5.803580163219631e-07,
+      "fk_max_rotation_deg": 9.28596188513547e-05,
+      "reader_privileged_access_blocked": true,
+      "reader_indices": [
+        0,
+        154,
+        307
+      ],
+      "all_frame_observation_fk_audited": true,
+      "fixed_camera_all_frames": true,
+      "videos": {
+        "review.mp4": {
+          "frames": 308,
+          "fps": 30.0
+        },
+        "validation/geometry_overlay.mp4": {
+          "frames": 308,
+          "fps": 30.0
+        }
+      },
+      "all_images_decoded": true,
+      "amodal_and_visible_pixel_counts_verified": true
+    }
+  }
+}

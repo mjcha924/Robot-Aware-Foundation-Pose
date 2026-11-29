@@ -353,3 +353,10 @@ Slots that do not pass stay empty and are reported. Results are recorded below w
 - **Media fix:** `full_batch_001/box_full_occlusion_02`/`_04` had no review/overlay videos, because their strict validator failed before encoding. They were encoded afterwards with the same scripts (`video_amendment.log`, `overlay_amendment.log`). The two delivery reports written before encoding were moved to `delivery_audits_superseded/`, not deleted. Re-audit passed.
 
 Not yet done: `finalize_omy_expansion.py` refuses fewer than 90 slots by design. Packaging 82 needs an explicit decision.
+
+### Delivery (2026-11-30, user decision: package 82)
+
+- `finalize_omy_expansion.py --allow-incomplete` lists the open slots and never fills them. It revalidates each slot at the tier it was accepted at, and refuses to package if the cohort audit reports any issue.
+- `audit_omy_expansion_bundle.py` accepts exactly the plan minus the declared open slots.
+- Output: `outputs/omy_expansion_delivery_20261130_001` (8.4 GB, 82 sequences, train 50 / validation 16 / test 16). The bundle audit passed: all images decoded, mask counts verified, 122,354 checksummed files. The evidence is in `docs/omy_tracking/expansion_delivery_evidence/`.
+- FoundationPose compatibility (6 train clips, upstream weights, registered frame 0): registration error 1.1–1.5 mm on 5 clips and 4.0 mm on the release clip. Tracking error was 1.4–2.5 mm on the partial-occlusion, relative-motion and grasp clips. Upstream tracking lost the full and near-full occlusion clips (75–119 mm). Preview page: `docs/omy_tracking/expansion_preview/index.html`.

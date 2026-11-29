@@ -1,0 +1,2328 @@
+{
+  "sequences": {
+    "asymmetric_grasp_transport_00": {
+      "run_id": "asymmetric_grasp_transport_00",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291272,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_00",
+      "frames": 787,
+      "parent_group": "asymmetric_grasp_transport_00",
+      "measured_visibility": {
+        "frames": 787,
+        "duration_s": 26.233333333333334,
+        "minimum_visible_fraction": 0.09414381022979985,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.966666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_grasp_transport_01": {
+      "run_id": "asymmetric_grasp_transport_01",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291273,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_01",
+      "frames": 788,
+      "parent_group": "asymmetric_grasp_transport_01",
+      "measured_visibility": {
+        "frames": 788,
+        "duration_s": 26.266666666666666,
+        "minimum_visible_fraction": 0.10703592814371257,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_grasp_transport_02": {
+      "run_id": "asymmetric_grasp_transport_02",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291274,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_02",
+      "frames": 788,
+      "parent_group": "asymmetric_grasp_transport_02",
+      "measured_visibility": {
+        "frames": 788,
+        "duration_s": 26.266666666666666,
+        "minimum_visible_fraction": 0.1365399534522886,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.6,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_grasp_transport_03": {
+      "run_id": "asymmetric_grasp_transport_03",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291275,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_03",
+      "frames": 779,
+      "parent_group": "asymmetric_grasp_transport_03",
+      "measured_visibility": {
+        "frames": 779,
+        "duration_s": 25.966666666666665,
+        "minimum_visible_fraction": 0.1071932299012694,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_grasp_transport_04": {
+      "run_id": "asymmetric_grasp_transport_04",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291276,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_04",
+      "frames": 787,
+      "parent_group": "asymmetric_grasp_transport_04",
+      "measured_visibility": {
+        "frames": 787,
+        "duration_s": 26.233333333333334,
+        "minimum_visible_fraction": 0.09498480243161095,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.5,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_grasp_transport_05": {
+      "run_id": "asymmetric_grasp_transport_05",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291277,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_grasp_transport_05",
+      "frames": 788,
+      "parent_group": "asymmetric_grasp_transport_05",
+      "measured_visibility": {
+        "frames": 788,
+        "duration_s": 26.266666666666666,
+        "minimum_visible_fraction": 0.1336206896551724,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.9,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_00": {
+      "run_id": "asymmetric_partial_occlusion_00",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291260,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_00",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.325,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.1,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_01": {
+      "run_id": "asymmetric_partial_occlusion_01",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291261,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_01",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.3363572923935799,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.2333333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_02": {
+      "run_id": "asymmetric_partial_occlusion_02",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291262,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_02",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.3240223463687151,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_03": {
+      "run_id": "asymmetric_partial_occlusion_03",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291263,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_03",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.3333333333333333,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.966666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_04": {
+      "run_id": "asymmetric_partial_occlusion_04",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291264,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_04",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.31824512534818944,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.9,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_partial_occlusion_05": {
+      "run_id": "asymmetric_partial_occlusion_05",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291265,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_partial_occlusion_05",
+      "frames": 240,
+      "parent_group": "asymmetric_partial_occlusion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.3323903818953324,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.566666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_00": {
+      "run_id": "asymmetric_relative_motion_00",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291284,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_00",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.33652530779753764,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.233333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_01": {
+      "run_id": "asymmetric_relative_motion_01",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291285,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_01",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.33078526754690757,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.3333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_02": {
+      "run_id": "asymmetric_relative_motion_02",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291286,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_02",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.198005698005698,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.566666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_03": {
+      "run_id": "asymmetric_relative_motion_03",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291287,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_03",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.35602450646698436,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.9,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_04": {
+      "run_id": "asymmetric_relative_motion_04",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291288,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_04",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.1148936170212766,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.7666666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_relative_motion_05": {
+      "run_id": "asymmetric_relative_motion_05",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291289,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_relative_motion_05",
+      "frames": 240,
+      "parent_group": "asymmetric_relative_motion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.34788634788634787,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.7333333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_00": {
+      "run_id": "asymmetric_release_retreat_00",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291278,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_00",
+      "frames": 328,
+      "parent_group": "asymmetric_release_retreat_00",
+      "measured_visibility": {
+        "frames": 328,
+        "duration_s": 10.933333333333334,
+        "minimum_visible_fraction": 0.1019690576652602,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.7666666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_01": {
+      "run_id": "asymmetric_release_retreat_01",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291279,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_01",
+      "frames": 336,
+      "parent_group": "asymmetric_release_retreat_01",
+      "measured_visibility": {
+        "frames": 336,
+        "duration_s": 11.2,
+        "minimum_visible_fraction": 0.11965811965811966,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.5,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_02": {
+      "run_id": "asymmetric_release_retreat_02",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291280,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_02",
+      "frames": 335,
+      "parent_group": "asymmetric_release_retreat_02",
+      "measured_visibility": {
+        "frames": 335,
+        "duration_s": 11.166666666666666,
+        "minimum_visible_fraction": 0.10248681235870384,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8666666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_03": {
+      "run_id": "asymmetric_release_retreat_03",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291281,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_03",
+      "frames": 334,
+      "parent_group": "asymmetric_release_retreat_03",
+      "measured_visibility": {
+        "frames": 334,
+        "duration_s": 11.133333333333333,
+        "minimum_visible_fraction": 0.09946442234123948,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.466666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_04": {
+      "run_id": "asymmetric_release_retreat_04",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291282,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_04",
+      "frames": 331,
+      "parent_group": "asymmetric_release_retreat_04",
+      "measured_visibility": {
+        "frames": 331,
+        "duration_s": 11.033333333333333,
+        "minimum_visible_fraction": 0.07663964627855564,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.233333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "asymmetric_release_retreat_05": {
+      "run_id": "asymmetric_release_retreat_05",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291283,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "asymmetric_release_retreat_05",
+      "frames": 324,
+      "parent_group": "asymmetric_release_retreat_05",
+      "measured_visibility": {
+        "frames": 324,
+        "duration_s": 10.8,
+        "minimum_visible_fraction": 0.37901498929336186,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.566666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_full_occlusion_00": {
+      "run_id": "box_full_occlusion_00",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291206,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_00",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 354,
+            "last_frame": 364,
+            "frames": 11,
+            "duration_s": 0.36666666666666664
+          }
+        ],
+        "longest_full_occlusion_s": 0.36666666666666664,
+        "final_clear_duration_s": 5.566666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_full_occlusion_01": {
+      "run_id": "box_full_occlusion_01",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291207,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_01",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 326,
+            "last_frame": 328,
+            "frames": 3,
+            "duration_s": 0.1
+          },
+          {
+            "first_frame": 331,
+            "last_frame": 346,
+            "frames": 16,
+            "duration_s": 0.5333333333333333
+          }
+        ],
+        "longest_full_occlusion_s": 0.5333333333333333,
+        "final_clear_duration_s": 6.166666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_full_occlusion_02": {
+      "run_id": "box_full_occlusion_02",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291208,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_02",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 347,
+            "last_frame": 347,
+            "frames": 1,
+            "duration_s": 0.03333333333333333
+          },
+          {
+            "first_frame": 366,
+            "last_frame": 366,
+            "frames": 1,
+            "duration_s": 0.03333333333333333
+          },
+          {
+            "first_frame": 369,
+            "last_frame": 385,
+            "frames": 17,
+            "duration_s": 0.5666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 0.5666666666666667,
+        "final_clear_duration_s": 4.866666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "near_full_005"
+    },
+    "box_full_occlusion_03": {
+      "run_id": "box_full_occlusion_03",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291209,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_03",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 353,
+            "last_frame": 355,
+            "frames": 3,
+            "duration_s": 0.1
+          },
+          {
+            "first_frame": 358,
+            "last_frame": 364,
+            "frames": 7,
+            "duration_s": 0.23333333333333334
+          }
+        ],
+        "longest_full_occlusion_s": 0.23333333333333334,
+        "final_clear_duration_s": 5.566666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_full_occlusion_04": {
+      "run_id": "box_full_occlusion_04",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291210,
+      "split": "test",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_04",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 331,
+            "last_frame": 332,
+            "frames": 2,
+            "duration_s": 0.06666666666666667
+          },
+          {
+            "first_frame": 345,
+            "last_frame": 347,
+            "frames": 3,
+            "duration_s": 0.1
+          }
+        ],
+        "longest_full_occlusion_s": 0.1,
+        "final_clear_duration_s": 6.133333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "near_full_005"
+    },
+    "box_full_occlusion_05": {
+      "run_id": "box_full_occlusion_05",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291211,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "accepted",
+      "path": "box_full_occlusion_05",
+      "frames": 240,
+      "parent_group": "box_full_occlusion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 346,
+            "last_frame": 390,
+            "frames": 45,
+            "duration_s": 1.5
+          }
+        ],
+        "longest_full_occlusion_s": 1.5,
+        "final_clear_duration_s": 4.766666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_00": {
+      "run_id": "box_grasp_transport_00",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291212,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_00",
+      "frames": 708,
+      "parent_group": "box_grasp_transport_00",
+      "measured_visibility": {
+        "frames": 708,
+        "duration_s": 23.6,
+        "minimum_visible_fraction": 0.12058212058212059,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.6,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_01": {
+      "run_id": "box_grasp_transport_01",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291213,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_01",
+      "frames": 707,
+      "parent_group": "box_grasp_transport_01",
+      "measured_visibility": {
+        "frames": 707,
+        "duration_s": 23.566666666666666,
+        "minimum_visible_fraction": 0.1274131274131274,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.6333333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_02": {
+      "run_id": "box_grasp_transport_02",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291214,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_02",
+      "frames": 701,
+      "parent_group": "box_grasp_transport_02",
+      "measured_visibility": {
+        "frames": 701,
+        "duration_s": 23.366666666666667,
+        "minimum_visible_fraction": 0.20757825370675453,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.566666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_03": {
+      "run_id": "box_grasp_transport_03",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291215,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_03",
+      "frames": 696,
+      "parent_group": "box_grasp_transport_03",
+      "measured_visibility": {
+        "frames": 696,
+        "duration_s": 23.2,
+        "minimum_visible_fraction": 0.13804173354735153,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.533333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_04": {
+      "run_id": "box_grasp_transport_04",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291216,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_04",
+      "frames": 699,
+      "parent_group": "box_grasp_transport_04",
+      "measured_visibility": {
+        "frames": 699,
+        "duration_s": 23.3,
+        "minimum_visible_fraction": 0.20349761526232116,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.533333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_grasp_transport_05": {
+      "run_id": "box_grasp_transport_05",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291217,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_grasp_transport_05",
+      "frames": 701,
+      "parent_group": "box_grasp_transport_05",
+      "measured_visibility": {
+        "frames": 701,
+        "duration_s": 23.366666666666667,
+        "minimum_visible_fraction": 0.07610619469026549,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.533333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_00": {
+      "run_id": "box_partial_occlusion_00",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291200,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_00",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.19607843137254902,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.1,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_01": {
+      "run_id": "box_partial_occlusion_01",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291201,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_01",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.19101123595505617,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.2333333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_02": {
+      "run_id": "box_partial_occlusion_02",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291202,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_02",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.19875,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_03": {
+      "run_id": "box_partial_occlusion_03",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291203,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_03",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.18922305764411027,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.933333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_04": {
+      "run_id": "box_partial_occlusion_04",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291204,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_04",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.1970074812967581,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.9,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_partial_occlusion_05": {
+      "run_id": "box_partial_occlusion_05",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291205,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_partial_occlusion_05",
+      "frames": 240,
+      "parent_group": "box_partial_occlusion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.19924337957124844,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.6,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_00": {
+      "run_id": "box_relative_motion_00",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291224,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_00",
+      "frames": 240,
+      "parent_group": "box_relative_motion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 348,
+            "last_frame": 353,
+            "frames": 6,
+            "duration_s": 0.2
+          }
+        ],
+        "longest_full_occlusion_s": 0.2,
+        "final_clear_duration_s": 4.433333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_01": {
+      "run_id": "box_relative_motion_01",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291225,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_01",
+      "frames": 240,
+      "parent_group": "box_relative_motion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.16036308623298035,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_02": {
+      "run_id": "box_relative_motion_02",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291226,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_02",
+      "frames": 240,
+      "parent_group": "box_relative_motion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 353,
+            "last_frame": 354,
+            "frames": 2,
+            "duration_s": 0.06666666666666667
+          },
+          {
+            "first_frame": 420,
+            "last_frame": 423,
+            "frames": 4,
+            "duration_s": 0.13333333333333333
+          }
+        ],
+        "longest_full_occlusion_s": 0.13333333333333333,
+        "final_clear_duration_s": 3.3666666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_03": {
+      "run_id": "box_relative_motion_03",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291227,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_03",
+      "frames": 240,
+      "parent_group": "box_relative_motion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.5421686746987951,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.3333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_04": {
+      "run_id": "box_relative_motion_04",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291228,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_04",
+      "frames": 240,
+      "parent_group": "box_relative_motion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 354,
+            "last_frame": 355,
+            "frames": 2,
+            "duration_s": 0.06666666666666667
+          },
+          {
+            "first_frame": 418,
+            "last_frame": 421,
+            "frames": 4,
+            "duration_s": 0.13333333333333333
+          }
+        ],
+        "longest_full_occlusion_s": 0.13333333333333333,
+        "final_clear_duration_s": 3.4,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_relative_motion_05": {
+      "run_id": "box_relative_motion_05",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291229,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_relative_motion_05",
+      "frames": 240,
+      "parent_group": "box_relative_motion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.5405405405405406,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.933333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_00": {
+      "run_id": "box_release_retreat_00",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291218,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_00",
+      "frames": 256,
+      "parent_group": "box_release_retreat_00",
+      "measured_visibility": {
+        "frames": 256,
+        "duration_s": 8.533333333333333,
+        "minimum_visible_fraction": 0.13508771929824562,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 2.6333333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_01": {
+      "run_id": "box_release_retreat_01",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291219,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_01",
+      "frames": 309,
+      "parent_group": "box_release_retreat_01",
+      "measured_visibility": {
+        "frames": 309,
+        "duration_s": 10.3,
+        "minimum_visible_fraction": 0.13388429752066117,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.466666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_02": {
+      "run_id": "box_release_retreat_02",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291220,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_02",
+      "frames": 315,
+      "parent_group": "box_release_retreat_02",
+      "measured_visibility": {
+        "frames": 315,
+        "duration_s": 10.5,
+        "minimum_visible_fraction": 0.1623931623931624,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.666666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_03": {
+      "run_id": "box_release_retreat_03",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291221,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_03",
+      "frames": 307,
+      "parent_group": "box_release_retreat_03",
+      "measured_visibility": {
+        "frames": 307,
+        "duration_s": 10.233333333333333,
+        "minimum_visible_fraction": 0.16485507246376813,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.433333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_04": {
+      "run_id": "box_release_retreat_04",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291222,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_04",
+      "frames": 308,
+      "parent_group": "box_release_retreat_04",
+      "measured_visibility": {
+        "frames": 308,
+        "duration_s": 10.266666666666667,
+        "minimum_visible_fraction": 0.07426597582037997,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.566666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "box_release_retreat_05": {
+      "run_id": "box_release_retreat_05",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291223,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "box_release_retreat_05",
+      "frames": 302,
+      "parent_group": "box_release_retreat_05",
+      "measured_visibility": {
+        "frames": 302,
+        "duration_s": 10.066666666666666,
+        "minimum_visible_fraction": 0.17940199335548174,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.433333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_full_occlusion_01": {
+      "run_id": "cylinder_full_occlusion_01",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291237,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "accepted",
+      "path": "cylinder_full_occlusion_01",
+      "frames": 240,
+      "parent_group": "cylinder_full_occlusion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 352,
+            "last_frame": 352,
+            "frames": 1,
+            "duration_s": 0.03333333333333333
+          },
+          {
+            "first_frame": 371,
+            "last_frame": 372,
+            "frames": 2,
+            "duration_s": 0.06666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 0.06666666666666667,
+        "final_clear_duration_s": 5.266666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "near_full_005"
+    },
+    "cylinder_full_occlusion_02": {
+      "run_id": "cylinder_full_occlusion_02",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291238,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "accepted",
+      "path": "cylinder_full_occlusion_02",
+      "frames": 254,
+      "parent_group": "cylinder_full_occlusion_02",
+      "measured_visibility": {
+        "frames": 254,
+        "duration_s": 8.466666666666667,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 386,
+            "last_frame": 425,
+            "frames": 40,
+            "duration_s": 1.3333333333333333
+          }
+        ],
+        "longest_full_occlusion_s": 1.3333333333333333,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_full_occlusion_03": {
+      "run_id": "cylinder_full_occlusion_03",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291239,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "accepted",
+      "path": "cylinder_full_occlusion_03",
+      "frames": 240,
+      "parent_group": "cylinder_full_occlusion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.00404040404040404,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.133333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "near_full_005"
+    },
+    "cylinder_full_occlusion_04": {
+      "run_id": "cylinder_full_occlusion_04",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291240,
+      "split": "test",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "accepted",
+      "path": "cylinder_full_occlusion_04",
+      "frames": 240,
+      "parent_group": "cylinder_full_occlusion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 372,
+            "last_frame": 398,
+            "frames": 27,
+            "duration_s": 0.9
+          }
+        ],
+        "longest_full_occlusion_s": 0.9,
+        "final_clear_duration_s": 4.166666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_full_occlusion_05": {
+      "run_id": "cylinder_full_occlusion_05",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291241,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "accepted",
+      "path": "cylinder_full_occlusion_05",
+      "frames": 320,
+      "parent_group": "cylinder_full_occlusion_05",
+      "measured_visibility": {
+        "frames": 320,
+        "duration_s": 10.666666666666666,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 389,
+            "last_frame": 389,
+            "frames": 1,
+            "duration_s": 0.03333333333333333
+          },
+          {
+            "first_frame": 440,
+            "last_frame": 468,
+            "frames": 29,
+            "duration_s": 0.9666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 0.9666666666666667,
+        "final_clear_duration_s": 4.266666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "near_full_005"
+    },
+    "cylinder_grasp_transport_00": {
+      "run_id": "cylinder_grasp_transport_00",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291242,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_grasp_transport_00",
+      "frames": 773,
+      "parent_group": "cylinder_grasp_transport_00",
+      "measured_visibility": {
+        "frames": 773,
+        "duration_s": 25.766666666666666,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 769,
+            "last_frame": 838,
+            "frames": 70,
+            "duration_s": 2.3333333333333335
+          }
+        ],
+        "longest_full_occlusion_s": 2.3333333333333335,
+        "final_clear_duration_s": 3.8333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_grasp_transport_01": {
+      "run_id": "cylinder_grasp_transport_01",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291243,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_grasp_transport_01",
+      "frames": 774,
+      "parent_group": "cylinder_grasp_transport_01",
+      "measured_visibility": {
+        "frames": 774,
+        "duration_s": 25.8,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 769,
+            "last_frame": 839,
+            "frames": 71,
+            "duration_s": 2.3666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 2.3666666666666667,
+        "final_clear_duration_s": 3.8,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_grasp_transport_02": {
+      "run_id": "cylinder_grasp_transport_02",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291244,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_grasp_transport_02",
+      "frames": 773,
+      "parent_group": "cylinder_grasp_transport_02",
+      "measured_visibility": {
+        "frames": 773,
+        "duration_s": 25.766666666666666,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 818,
+            "last_frame": 867,
+            "frames": 50,
+            "duration_s": 1.6666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 1.6666666666666667,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_grasp_transport_03": {
+      "run_id": "cylinder_grasp_transport_03",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291245,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_grasp_transport_03",
+      "frames": 764,
+      "parent_group": "cylinder_grasp_transport_03",
+      "measured_visibility": {
+        "frames": 764,
+        "duration_s": 25.466666666666665,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 767,
+            "last_frame": 795,
+            "frames": 29,
+            "duration_s": 0.9666666666666667
+          },
+          {
+            "first_frame": 802,
+            "last_frame": 828,
+            "frames": 27,
+            "duration_s": 0.9
+          },
+          {
+            "first_frame": 838,
+            "last_frame": 851,
+            "frames": 14,
+            "duration_s": 0.4666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 0.9666666666666667,
+        "final_clear_duration_s": 3.6666666666666665,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_grasp_transport_05": {
+      "run_id": "cylinder_grasp_transport_05",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291247,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_grasp_transport_05",
+      "frames": 771,
+      "parent_group": "cylinder_grasp_transport_05",
+      "measured_visibility": {
+        "frames": 771,
+        "duration_s": 25.7,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 778,
+            "last_frame": 841,
+            "frames": 64,
+            "duration_s": 2.1333333333333333
+          },
+          {
+            "first_frame": 864,
+            "last_frame": 870,
+            "frames": 7,
+            "duration_s": 0.23333333333333334
+          }
+        ],
+        "longest_full_occlusion_s": 2.1333333333333333,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_00": {
+      "run_id": "cylinder_partial_occlusion_00",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291230,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_00",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.2652582159624413,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.166666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_01": {
+      "run_id": "cylinder_partial_occlusion_01",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291231,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_01",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.26744186046511625,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.3,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_02": {
+      "run_id": "cylinder_partial_occlusion_02",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291232,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_02",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.24480369515011546,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8666666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_03": {
+      "run_id": "cylinder_partial_occlusion_03",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291233,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_03",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.2583518930957684,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.033333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_04": {
+      "run_id": "cylinder_partial_occlusion_04",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291234,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_04",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.24263038548752835,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.966666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_partial_occlusion_05": {
+      "run_id": "cylinder_partial_occlusion_05",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291235,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_partial_occlusion_05",
+      "frames": 240,
+      "parent_group": "cylinder_partial_occlusion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.2639821029082774,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.6333333333333333,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_00": {
+      "run_id": "cylinder_relative_motion_00",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291254,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_00",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_00",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.008988764044943821,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 4.5,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_01": {
+      "run_id": "cylinder_relative_motion_01",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291255,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_01",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_01",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.2841409691629956,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_02": {
+      "run_id": "cylinder_relative_motion_02",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291256,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_02",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_02",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.018306636155606407,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.566666666666667,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_03": {
+      "run_id": "cylinder_relative_motion_03",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291257,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_03",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_03",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.2721238938053097,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.3333333333333335,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_04": {
+      "run_id": "cylinder_relative_motion_04",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291258,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_04",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_04",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 356,
+            "last_frame": 360,
+            "frames": 5,
+            "duration_s": 0.16666666666666666
+          },
+          {
+            "first_frame": 414,
+            "last_frame": 416,
+            "frames": 3,
+            "duration_s": 0.1
+          }
+        ],
+        "longest_full_occlusion_s": 0.16666666666666666,
+        "final_clear_duration_s": 3.6,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_relative_motion_05": {
+      "run_id": "cylinder_relative_motion_05",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291259,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_relative_motion_05",
+      "frames": 240,
+      "parent_group": "cylinder_relative_motion_05",
+      "measured_visibility": {
+        "frames": 240,
+        "duration_s": 8.0,
+        "minimum_visible_fraction": 0.018140589569160998,
+        "full_occlusion_intervals": [],
+        "longest_full_occlusion_s": 0,
+        "final_clear_duration_s": 3.8,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_00": {
+      "run_id": "cylinder_release_retreat_00",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291248,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_00",
+      "frames": 312,
+      "parent_group": "cylinder_release_retreat_00",
+      "measured_visibility": {
+        "frames": 312,
+        "duration_s": 10.4,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 764,
+            "last_frame": 786,
+            "frames": 23,
+            "duration_s": 0.7666666666666667
+          },
+          {
+            "first_frame": 788,
+            "last_frame": 802,
+            "frames": 15,
+            "duration_s": 0.5
+          },
+          {
+            "first_frame": 805,
+            "last_frame": 850,
+            "frames": 46,
+            "duration_s": 1.5333333333333334
+          }
+        ],
+        "longest_full_occlusion_s": 1.5333333333333334,
+        "final_clear_duration_s": 3.7666666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_01": {
+      "run_id": "cylinder_release_retreat_01",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291249,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_01",
+      "frames": 322,
+      "parent_group": "cylinder_release_retreat_01",
+      "measured_visibility": {
+        "frames": 322,
+        "duration_s": 10.733333333333333,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 830,
+            "last_frame": 871,
+            "frames": 42,
+            "duration_s": 1.4
+          }
+        ],
+        "longest_full_occlusion_s": 1.4,
+        "final_clear_duration_s": 3.6666666666666665,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_02": {
+      "run_id": "cylinder_release_retreat_02",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291250,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_02",
+      "frames": 322,
+      "parent_group": "cylinder_release_retreat_02",
+      "measured_visibility": {
+        "frames": 322,
+        "duration_s": 10.733333333333333,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 769,
+            "last_frame": 838,
+            "frames": 70,
+            "duration_s": 2.3333333333333335
+          }
+        ],
+        "longest_full_occlusion_s": 2.3333333333333335,
+        "final_clear_duration_s": 3.8,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_03": {
+      "run_id": "cylinder_release_retreat_03",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291251,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_03",
+      "frames": 315,
+      "parent_group": "cylinder_release_retreat_03",
+      "measured_visibility": {
+        "frames": 315,
+        "duration_s": 10.5,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 822,
+            "last_frame": 856,
+            "frames": 35,
+            "duration_s": 1.1666666666666667
+          }
+        ],
+        "longest_full_occlusion_s": 1.1666666666666667,
+        "final_clear_duration_s": 3.7333333333333334,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "hidden_max_visible_fraction": null,
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_04": {
+      "run_id": "cylinder_release_retreat_04",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291252,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_04",
+      "frames": 315,
+      "parent_group": "cylinder_release_retreat_04",
+      "measured_visibility": {
+        "frames": 315,
+        "duration_s": 10.5,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 751,
+            "last_frame": 824,
+            "frames": 74,
+            "duration_s": 2.466666666666667
+          },
+          {
+            "first_frame": 845,
+            "last_frame": 849,
+            "frames": 5,
+            "duration_s": 0.16666666666666666
+          }
+        ],
+        "longest_full_occlusion_s": 2.466666666666667,
+        "final_clear_duration_s": 3.7666666666666666,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    },
+    "cylinder_release_retreat_05": {
+      "run_id": "cylinder_release_retreat_05",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291253,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "accepted",
+      "path": "cylinder_release_retreat_05",
+      "frames": 308,
+      "parent_group": "cylinder_release_retreat_05",
+      "measured_visibility": {
+        "frames": 308,
+        "duration_s": 10.266666666666667,
+        "minimum_visible_fraction": 0.0,
+        "full_occlusion_intervals": [
+          {
+            "first_frame": 849,
+            "last_frame": 861,
+            "frames": 13,
+            "duration_s": 0.43333333333333335
+          }
+        ],
+        "longest_full_occlusion_s": 0.43333333333333335,
+        "final_clear_duration_s": 3.7,
+        "two_second_final_clear_pass": true,
+        "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+        "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+      },
+      "occlusion_tier": "strict"
+    }
+  },
+  "sequence_count": 82,
+  "planned_slot_count": 90,
+  "open_slots": [
+    "asymmetric_full_occlusion_00",
+    "asymmetric_full_occlusion_01",
+    "asymmetric_full_occlusion_02",
+    "asymmetric_full_occlusion_03",
+    "asymmetric_full_occlusion_04",
+    "asymmetric_full_occlusion_05",
+    "cylinder_full_occlusion_00",
+    "cylinder_grasp_transport_04"
+  ],
+  "occlusion_tier_counts": {
+    "strict": 77,
+    "near_full_005": 5
+  },
+  "occlusion_tier_definition": {
+    "strict": "full occlusion = zero target pixels",
+    "near_full_005": "hidden = visible/amodal <= 0.05 (amendment 2026-11-29)",
+    "near_full_010": "hidden = visible/amodal <= 0.10 fallback"
+  },
+  "capture_hz": 30,
+  "split_counts": {
+    "validation": 16,
+    "train": 50,
+    "test": 16
+  },
+  "test_policy": "Reserved for final evaluation, not training or configuration selection",
+  "quaternion_ordering": "xyzw where quaternions occur in physics metadata; pose transforms stored as matrices",
+  "transform_convention": "T_A_B maps B coordinates to A using column vectors",
+  "units": {
+    "length": "metres",
+    "joint_position": "radians",
+    "time": "simulated seconds",
+    "depth": "optical-axis uint16 millimetres; zero invalid"
+  },
+  "camera_axes": "OpenCV +X right +Y down +Z forward"
+}
