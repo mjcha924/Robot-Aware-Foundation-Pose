@@ -1,0 +1,242 @@
+{
+  "box_partial_occlusion_00": {
+    "frames": 240,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      1.1380000114440918,
+      3.492000102996826
+    ],
+    "frame0_mask_pixels": 816,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8417,
+    "mesh_extent_m": [
+      0.08918316641785573,
+      0.07311520651470405,
+      0.029983339831605393
+    ],
+    "register_surface_error_mm": 1.395500497892499,
+    "register_translation_error_mm": 1.3458144385367632,
+    "register_rotation_error_deg": 0.7165515422821045
+  },
+  "box_full_occlusion_00": {
+    "frames": 240,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      1.0460000038146973,
+      3.492000102996826
+    ],
+    "frame0_mask_pixels": 816,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8417,
+    "mesh_extent_m": [
+      0.08918316641785573,
+      0.07311520651470405,
+      0.029983339831605393
+    ],
+    "register_surface_error_mm": 1.4582688454538584,
+    "register_translation_error_mm": 1.415014499798417,
+    "register_rotation_error_deg": 0.7099673748016357
+  },
+  "cylinder_full_occlusion_01": {
+    "frames": 240,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      0.9130000472068787,
+      2.7820000648498535
+    ],
+    "frame0_mask_pixels": 490,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8499,
+    "mesh_extent_m": [
+      0.01883413987977489,
+      0.12088643757507711,
+      0.019475929897816546
+    ],
+    "register_surface_error_mm": 1.0641288245096803,
+    "register_translation_error_mm": 0.9344220743514597,
+    "register_rotation_error_deg": 3.4979357719421387
+  },
+  "asymmetric_relative_motion_00": {
+    "frames": 240,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      1.062000036239624,
+      3.492000102996826
+    ],
+    "frame0_mask_pixels": 1440,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8369,
+    "mesh_extent_m": [
+      0.19717395341752564,
+      0.03864932927528031,
+      0.0740662891998971
+    ],
+    "register_surface_error_mm": 1.1745262891054153,
+    "register_translation_error_mm": 0.7990938029251993,
+    "register_rotation_error_deg": 1.9556471109390259
+  },
+  "asymmetric_grasp_transport_00": {
+    "frames": 787,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      1.215000033378601,
+      3.492000102996826
+    ],
+    "frame0_mask_pixels": 1428,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8369,
+    "mesh_extent_m": [
+      0.19717395341752564,
+      0.03864932927528031,
+      0.0740662891998971
+    ],
+    "register_surface_error_mm": 1.1733260471373796,
+    "register_translation_error_mm": 0.9348271996714175,
+    "register_rotation_error_deg": 1.5045418739318848
+  },
+  "cylinder_release_retreat_00": {
+    "frames": 312,
+    "image": [
+      480,
+      640,
+      3
+    ],
+    "K": [
+      [
+        732.9992868491247,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        732.9992868491247,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_range_m": [
+      1.215000033378601,
+      3.492000102996826
+    ],
+    "frame0_mask_pixels": 229,
+    "frame0_mask_valid_depth_fraction": 1.0,
+    "mesh_vertices": 8499,
+    "mesh_extent_m": [
+      0.01883413987977489,
+      0.12088643757507711,
+      0.019475929897816546
+    ],
+    "register_surface_error_mm": 4.0183356031775475,
+    "register_translation_error_mm": 3.4064268693327904,
+    "register_rotation_error_deg": 10.845022201538086
+  }
+}
