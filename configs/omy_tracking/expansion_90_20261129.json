@@ -1,0 +1,874 @@
+{
+  "authorization": "User: lets start that if thats our next step and dont stop until its done",
+  "output_root": "outputs/omy_expansion_90_20261129_001",
+  "capture_hz": 30,
+  "camera_fixed_within_sequence": true,
+  "minimum_post_reappearance_seconds": 2,
+  "runs": [
+    {
+      "run_id": "box_partial_occlusion_00",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291200,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_partial_occlusion_01",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291201,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_partial_occlusion_02",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291202,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_partial_occlusion_03",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291203,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_partial_occlusion_04",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291204,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_partial_occlusion_05",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "seed": 291205,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_00",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291206,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_01",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291207,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_02",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291208,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_03",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291209,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_04",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291210,
+      "split": "test",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_full_occlusion_05",
+      "object": "box",
+      "scenario": "full_occlusion",
+      "seed": 291211,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_00",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291212,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_01",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291213,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_02",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291214,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_03",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291215,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_04",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291216,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_grasp_transport_05",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "seed": 291217,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_00",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291218,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_01",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291219,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_02",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291220,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_03",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291221,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_04",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291222,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_release_retreat_05",
+      "object": "box",
+      "scenario": "release_retreat",
+      "seed": 291223,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_00",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291224,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_01",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291225,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_02",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291226,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_03",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291227,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_04",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291228,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "box_relative_motion_05",
+      "object": "box",
+      "scenario": "relative_motion",
+      "seed": 291229,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_00",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291230,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_01",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291231,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_02",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291232,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_03",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291233,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_04",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291234,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_partial_occlusion_05",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "seed": 291235,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_00",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291236,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_01",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291237,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_02",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291238,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_03",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291239,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_04",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291240,
+      "split": "test",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_full_occlusion_05",
+      "object": "cylinder",
+      "scenario": "full_occlusion",
+      "seed": 291241,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_00",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291242,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_01",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291243,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_02",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291244,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_03",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291245,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_04",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291246,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_grasp_transport_05",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "seed": 291247,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_00",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291248,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_01",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291249,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_02",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291250,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_03",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291251,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_04",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291252,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_release_retreat_05",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "seed": 291253,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_00",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291254,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_01",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291255,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_02",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291256,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_03",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291257,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_04",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291258,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "cylinder_relative_motion_05",
+      "object": "cylinder",
+      "scenario": "relative_motion",
+      "seed": 291259,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_00",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291260,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_01",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291261,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_02",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291262,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_03",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291263,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_04",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291264,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_partial_occlusion_05",
+      "object": "asymmetric",
+      "scenario": "partial_occlusion",
+      "seed": 291265,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_00",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291266,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_01",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291267,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_02",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291268,
+      "split": "train",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_03",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291269,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        0.2,
+        0.5
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_04",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291270,
+      "split": "test",
+      "occlusion_duration_stratum_s": [
+        0.5,
+        1
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_full_occlusion_05",
+      "object": "asymmetric",
+      "scenario": "full_occlusion",
+      "seed": 291271,
+      "split": "validation",
+      "occlusion_duration_stratum_s": [
+        1,
+        2
+      ],
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_00",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291272,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_01",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291273,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_02",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291274,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_03",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291275,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_04",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291276,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_grasp_transport_05",
+      "object": "asymmetric",
+      "scenario": "grasp_transport",
+      "seed": 291277,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_00",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291278,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_01",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291279,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_02",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291280,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_03",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291281,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_04",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291282,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_release_retreat_05",
+      "object": "asymmetric",
+      "scenario": "release_retreat",
+      "seed": 291283,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_00",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291284,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_01",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291285,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_02",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291286,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_03",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291287,
+      "split": "validation",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_04",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291288,
+      "split": "test",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    },
+    {
+      "run_id": "asymmetric_relative_motion_05",
+      "object": "asymmetric",
+      "scenario": "relative_motion",
+      "seed": 291289,
+      "split": "train",
+      "occlusion_duration_stratum_s": null,
+      "status": "pending_qualification"
+    }
+  ],
+  "duration_policy": "Duration strata are controlled acceptance targets for stationary full_occlusion sequences. Other scenarios report measured visibility intervals without claiming a duration stratum; physical manipulation can create additional occlusion intervals."
+}

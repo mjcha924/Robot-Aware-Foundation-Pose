@@ -11,7 +11,7 @@ p.add_argument('--inventory',type=Path,default=Path('outputs/omy_physics_invento
 p.add_argument('--start',type=int,required=True);p.add_argument('--stop',type=int,required=True)
 p.add_argument('--task',choices=['A','B','C'],required=True);p.add_argument('--object',required=True)
 p.add_argument('--seed',type=int,required=True);p.add_argument('--parent-group',required=True)
-p.add_argument('--split',choices=['train','validation'],required=True)
+p.add_argument('--split',choices=['train','validation','test'],required=True)
 a=p.parse_args()
 all_rows=[json.loads(x) for x in (a.source/'frames.jsonl').read_text().splitlines()]
 if not 1<=a.start<a.stop<=len(all_rows):p.error('Interval must retain an actual preceding robot state')

@@ -1,0 +1,56 @@
+"""Additional scenario acceptance for the 90-source expansion.
+
+Retains the existing common technical checks. Relative motion has its own physical
+behavior check because stationary-object task A is inapplicable to a force pulse.
+"""
+import argparse
+import json
+from pathlib import Path
+from audit_omy_recovery_window import summarize
+from check_omy_task_behavior import drift
+
+
+def evaluate(sample, scenario, duration_bounds=None):
+    sample = Path(sample)
+    old = json.loads((sample/'validation/acceptance.json').read_text())
+    checks = dict(old['checks'])
+    required = json.loads((Path(__file__).resolve().parents[1]/'configs/omy_tracking/acceptance.json').read_text())['required_checks']
+    for name in required + ['clip_duration', 'physics_configuration', 'seed_provenance', 'finite_states_and_joint_limits']:
+        checks.setdefault(name, False)
+    manifest = json.loads((sample/'manifest.json').read_text())
+    frames = [json.loads(x) for x in (sample/'frames.jsonl').read_text().splitlines()]
+    geometry = json.loads((sample/'validation/geometry_replay.json').read_text())['frames']
+    visibility = summarize(geometry)
+    checks['two_second_reappearance'] = visibility['two_second_final_clear_pass']
+    detail = {'visibility': visibility}
+    if scenario == 'full_occlusion':
+        checks['full_occlusion_duration'] = bool(duration_bounds and duration_bounds[0] <= visibility['longest_full_occlusion_s'] <= duration_bounds[1])
+    elif scenario == 'partial_occlusion':
+        checks['partial_only'] = visibility['longest_full_occlusion_s'] == 0 and visibility['minimum_visible_fraction'] <= .6
+    elif scenario == 'relative_motion':
+        provenance = json.loads((sample/'validation/capture_provenance.json').read_text())
+        force = provenance.get('external_disturbance', {})
+        contacts = [json.loads(x) for x in (sample/'validation/contacts.jsonl').read_text().splitlines()]
+        noncontact = all(r['events'] is not None and not any(e['point_count'] > 0 and any(a.startswith('/World/Robot') for a in e['actors']) for e in r['events']) for r in contacts)
+        motion = drift([r['T_world_object_gt'] for r in frames])
+        tail = drift([r['T_world_object_gt'] for r in frames[-60:]])
+        checks['task_behavior'] = bool(force.get('requested_force_world_N') and any(force['requested_force_world_N']) and noncontact and motion['translation_m'] >= .01 and tail['translation_m'] <= .002 and tail['rotation_deg'] <= 2)
+        behavior = json.loads((sample/'validation/task_behavior.json').read_text())
+        checks['task_behavior'] &= bool(behavior['no_deep_table_penetration'])
+        detail['independent_motion'] = {'motion': motion, 'final_two_second_drift': tail, 'robot_noncontact': noncontact, 'mechanism': force}
+    elif scenario not in ('grasp_transport','release_retreat'):
+        raise ValueError('Unknown scenario')
+    checks['scenario_task_match'] = manifest['omy_tracking']['task'] == {'partial_occlusion':'A','full_occlusion':'A','relative_motion':'A','grasp_transport':'B','release_retreat':'C'}[scenario]
+    return {'passed': all(checks.values()), 'scenario': scenario, 'checks': checks, 'details': detail,
+            'original_technical_pass': old['technical_pass'],
+            'note': 'For relative_motion only, stationary task A behavior is replaced by explicit externally forced independent-motion criteria; all other technical checks retained.'}
+
+
+if __name__ == '__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('sample',type=Path);p.add_argument('--scenario',required=True)
+    p.add_argument('--duration-bounds',type=float,nargs=2)
+    p.add_argument('--output',type=Path,required=True)
+    a=p.parse_args();report=evaluate(a.sample,a.scenario,a.duration_bounds)
+    with a.output.open('x') as f:json.dump(report,f,indent=2)
+    print(json.dumps(report,indent=2));raise SystemExit(0 if report['passed'] else 1)
