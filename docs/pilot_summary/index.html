@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Robot-Aware FoundationPose 1차 파일럿</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column (~74ch) with wide breakout bands for figures, charts and video pairs. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #15191d;
+  --muted: #5b646d;
+  --line: #dde1e5;
+  --robot: #2a3037;          /* graphite: the OMY arm */
+  --ours: #0f8a87;           /* teal: geometry (robot + CAD) */
+  --cad: #c27a12;            /* amber: CAD-only family */
+  --gt: #c8388f;             /* magenta: GT / marker, as in the overlays */
+  --neutral: #8b949c;        /* baselines and visual-only */
+  --chip: #eceff1;
+  --good: #1f7a4a; --warn: #a8670d; --bad: #b3363a;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101316; --surface: #171b1f; --ink: #e7eaed; --muted: #9aa3ab; --line: #2a3036;
+  --robot: #c9d1d8; --ours: #3cc2bd; --cad: #e7a23c; --gt: #ec6fb8; --neutral: #7d8790; --chip: #20262b;
+  --good: #4cc286; --warn: #e3a54a; --bad: #ef6f72; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101316; --surface: #171b1f; --ink: #e7eaed; --muted: #9aa3ab; --line: #2a3036;
+  --robot: #c9d1d8; --ours: #3cc2bd; --cad: #e7a23c; --gt: #ec6fb8; --neutral: #7d8790; --chip: #20262b;
+  --good: #4cc286; --warn: #e3a54a; --bad: #ef6f72; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.72;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.col { max-width: 46rem; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.3; margin: 0 }
+h1 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); font-weight: 700; letter-spacing: -0.01em }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0 }
+a { color: var(--ours) }
+code, .mono { font-family: var(--font-mono); font-size: .88em }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums }
+.eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.muted { color: var(--muted) }
+.small { font-size: .9rem }
+.stack { display: flex; flex-direction: column; gap: 14px }
+section { padding-top: 64px; display: flex; flex-direction: column; gap: 22px }
+section > .head { display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--ink); padding-top: 14px }
+ul.plain { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px }
+
+/* hero */
+.hero { padding-block: 56px 8px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center }
+.hero .lead { font-size: 1.12rem; color: var(--muted); max-width: 40rem }
+.hero figure { margin: 0 }
+.hero img { width: 100%; border-radius: 6px; display: block }
+.tags { display: flex; flex-wrap: wrap; gap: 8px }
+.tag { font-family: var(--font-mono); font-size: .78rem; background: var(--chip); color: var(--ink); border-radius: 4px; padding: 2px 8px }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr } }
+
+/* verdict list */
+.verdicts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.verdict .k { display: flex; gap: 8px; align-items: center; font-weight: 600 }
+.pill { font-family: var(--font-mono); font-size: .72rem; border-radius: 999px; padding: 1px 9px; white-space: nowrap; border: 1px solid currentColor }
+.pill.ok { color: var(--good) } .pill.part { color: var(--warn) } .pill.no { color: var(--bad) } .pill.open { color: var(--muted) }
+@media (max-width: 720px) { .verdicts { grid-template-columns: 1fr } }
+
+/* figures */
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+figcaption { font-size: .88rem; color: var(--muted) }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.grid3 img, .strip img { width: 100%; display: block; border-radius: 4px; aspect-ratio: 4 / 3; object-fit: cover }
+.cell { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.cell span { font-size: .8rem; color: var(--muted) }
+.cell b { font-weight: 600; color: var(--ink) }
+.matrix { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center }
+.matrix .rowh { font-size: .85rem; font-weight: 600; writing-mode: horizontal-tb; padding-right: 4px }
+.matrix .colh { font-size: .82rem; color: var(--muted); text-align: left }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
+.strip.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.strip .cell span.state { font-family: var(--font-mono); font-size: .74rem }
+@media (max-width: 720px) {
+  .strip { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .matrix { grid-template-columns: repeat(3, minmax(0, 1fr)) } .matrix .rowh, .matrix .colh.blank { grid-column: 1 / -1 }
+}
+.wideimg { width: 100%; border-radius: 6px; display: block }
+
+/* tables */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 560px }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-weight: 600; font-size: .8rem; color: var(--muted); background: var(--chip) }
+tr:last-child td { border-bottom: 0 }
+td.n, th.n { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap }
+tr.hl td { background: color-mix(in srgb, var(--ours) 10%, transparent) }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline }
+
+/* architecture diagram */
+.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto }
+.arch svg { display: block; width: 100%; min-width: 720px; height: auto }
+.arch text { font-family: var(--font-body); fill: var(--ink) }
+.arch .sub { fill: var(--muted); font-size: 11.5px }
+.arch .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.2 }
+.arch .frozen { fill: var(--chip); stroke: var(--neutral); stroke-dasharray: 4 3 }
+.arch .train { fill: color-mix(in srgb, var(--ours) 12%, var(--surface)); stroke: var(--ours); stroke-width: 1.4 }
+.arch .flow { stroke: var(--muted); stroke-width: 1.4; fill: none }
+.arch .robotpts { fill: var(--robot) } .arch .cadpts { fill: var(--cad) }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted) }
+
+/* stages timeline */
+.stages { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 8px }
+.stage { position: relative; padding: 0 0 30px 26px; display: flex; flex-direction: column; gap: 10px }
+.stage::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink) }
+.stage .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.stage .id { font-family: var(--font-mono); font-size: .78rem; background: var(--ink); color: var(--bg); border-radius: 4px; padding: 1px 8px }
+.stage .q { font-weight: 600 }
+.stage dl { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: .95rem }
+.stage dt { color: var(--muted); font-size: .85rem; padding-top: 2px }
+.stage dd { margin: 0 }
+@media (max-width: 560px) { .stage dl { grid-template-columns: 1fr } .stage dt { padding-top: 6px } }
+
+/* charts */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 10px; overflow-x: auto }
+.chart svg { display: block; width: 100%; height: auto; min-width: 520px }
+#c-ladder svg { min-width: 760px }
+.chart text { font-family: var(--font-body); fill: var(--ink); font-size: 12.5px }
+.chart .axis { stroke: var(--line); stroke-width: 1 }
+.chart .tick { fill: var(--muted); font-family: var(--font-mono); font-size: 11px }
+.chart .val { font-family: var(--font-mono); font-size: 11.5px; fill: var(--ink) }
+.chart .ref { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1 }
+.chart .reflabel { fill: var(--muted); font-size: 11px }
+.chart .dot { stroke: var(--surface); stroke-width: 1.2 }
+.charts2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 900px) { .charts2 { grid-template-columns: 1fr } }
+
+/* video pairs */
+.vpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.vpair video { width: 100%; border-radius: 6px; background: #000; display: block; aspect-ratio: 1280 / 1070 }
+@media (max-width: 760px) { .vpair { grid-template-columns: 1fr } }
+.vlabel { display: flex; gap: 8px; align-items: baseline; font-size: .9rem }
+
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; font-size: .93rem }
+.note b { font-weight: 600 }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr } }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px }
+details summary { cursor: pointer; font-weight: 600 }
+details[open] summary { margin-bottom: 10px }
+:focus-visible { outline: 2px solid var(--ours); outline-offset: 2px }
+footer { padding-top: 56px; color: var(--muted); font-size: .85rem }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="stack">
+    <span class="eyebrow">Robot-Aware FoundationPose · OMY 시뮬레이션 · RTX 5080 · 2026-11-24 ~ 11-29</span>
+    <h1>1차 파일럿 실험 총정리</h1>
+    <p class="lead">로봇이 물체를 가릴 때, 로봇 자신의 관절 상태(FK로 만든 로봇 표면점)를 FoundationPose 보정기에 함께 넣으면 추적이 덜 무너지는가. 45개 시뮬레이션 클립으로 모델 7종을 34번 학습하고 추적 평가를 약 900번 돌려 확인한 내용을 한 페이지에 모았다.</p>
+    <div class="tags">
+      <span class="tag">validation 9 clips</span><span class="tag">seed 42 · 43 · 44</span><span class="tag">oracle-first-frame + registered init</span><span class="tag">독립 test 없음</span>
+    </div>
+  </div>
+  <figure>
+    <img src="assets/scene_full.jpg" alt="OMY 로봇팔과 테이블 위 마커가 보이는 시뮬레이션 카메라 영상 한 프레임" width="640" height="480">
+    <figcaption>카메라 입력 예시: cylinder_A_04 frame 120 (640×480, 30Hz). 그리퍼 옆 흰 물체가 추적 대상인 마커다.</figcaption>
+  </figure>
+</header>
+
+<!-- ============ 1. 결론 ============ -->
+<section id="summary">
+  <div class="head"><span class="eyebrow">요약</span><h2>지금까지 확인한 것</h2></div>
+  <div class="verdicts">
+    <div class="verdict"><div class="k"><span class="pill ok">확인</span>로봇 점을 넣은 geometry 모델이 가장 안정적이다</div>
+      <p class="small">전체 9개 평균 2.34mm로, 학습 없는 kinematic-refine 3.23mm를 3 seed 모두에서 이겼다. 완전 가림 시퀀스에서도 물체를 한 번도 놓치지 않았다(0/3). 시각 정보만으로 미세조정한 모델은 3/3 놓쳤다.</p></div>
+    <div class="verdict"><div class="k"><span class="pill ok">확인</span>부분 가림에서의 이득은 위치가 아니라 회전이다</div>
+      <p class="small">cylinder_A_04의 위치 오차는 학습 모델 모두 약 1mm로 같다. 마커 긴 축 회전 오차만 geometry 4.7°, CAD-only 57°로 크게 갈린다.</p></div>
+    <div class="verdict"><div class="k"><span class="pill ok">확인</span>점 개수 때문이 아니다</div>
+      <p class="small">CAD 점을 768개로 늘려 점 수를 맞춰도 8.08mm로 좋아지지 않았다(geometry 1.45, CAD-only 6.59).</p></div>
+    <div class="verdict"><div class="k"><span class="pill part">부분</span>정확한 로봇으로 학습해야 효과가 난다</div>
+      <p class="small">로봇과 무관한 무작위 점으로 학습하면 효과가 없다(5.85mm). 다른 시퀀스의 로봇 상태로 학습하면 일부만 남는다(3.92mm). 반대로 학습이 끝난 모델은 추론 때 로봇 상태가 틀려도 거의 흔들리지 않는다(1.45 → 최대 1.80mm).</p></div>
+    <div class="verdict"><div class="k"><span class="pill ok">확인</span>첫 프레임 정답 없이 시작해도 순위가 같다</div>
+      <p class="small">FoundationPose 등록으로 frame 0을 잡아도 geometry 2.22, kinematic-refine 3.24, CAD-only 5.34mm 순서다. 등록에 정답 mask는 썼고 pose 정답은 쓰지 않았다.</p></div>
+    <div class="verdict"><div class="k"><span class="pill open">미해결</span>완전 가림 뒤 회전 복구, 일반화</div>
+      <p class="small">완전 가림 후 남는 12–17mm는 마커 긴 축 87–175° 회전 오차다. 부분·완전 가림 근거가 validation에 각각 한 시퀀스뿐이고, 독립 test가 없다.</p></div>
+  </div>
+</section>
+
+<!-- ============ 2. 아키텍처 ============ -->
+<section id="architecture">
+  <div class="head"><span class="eyebrow">모델</span><h2>아키텍처: FoundationPose 보정기에 로봇 분기를 더하다</h2></div>
+  <p class="col">FoundationPose는 "지금 추정한 pose로 렌더링한 CAD 영상"과 "실제 RGB-D"를 비교해 pose를 조금씩 고치는 보정기(refiner)를 가지고 있다. 우리는 이 보정기의 시각 부분은 그대로 두고, 로봇과 물체 형상을 점 구름으로 만든 두 번째 입력을 attention으로 더했다. 추적은 프레임마다 이전 pose를 출발점으로 보정을 2번 반복한다.</p>
+
+  <div class="arch" role="img" aria-label="아키텍처 그림: 시각 분기와 로봇·CAD 점 분기가 residual cross-attention에서 합쳐져 pose head로 간다">
+    <svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <!-- visual lane -->
+      <text x="20" y="28" font-weight="600" font-size="13">시각 분기 (FoundationPose 그대로)</text>
+      <rect class="box" x="20" y="44" width="200" height="74" rx="6"/>
+      <text x="34" y="70" font-size="13">현재 RGB-D</text>
+      <text x="34" y="90" class="sub">+ 현재 추정 pose로 렌더링한 CAD</text>
+      <text x="34" y="106" class="sub">crop 160×160</text>
+      <rect class="frozen" x="270" y="44" width="220" height="74" rx="6"/>
+      <text x="284" y="70" font-size="13">encodeA → encodeAB</text>
+      <text x="284" y="90" class="sub">+ positional embedding</text>
+      <text x="284" y="106" class="sub">고정 (학습 안 함)</text>
+      <rect class="box" x="540" y="44" width="170" height="74" rx="6"/>
+      <text x="554" y="70" font-size="13">시각 토큰</text>
+      <text x="554" y="90" class="sub mono">[B, 400, 512]</text>
+      <text x="554" y="106" class="sub">attention의 Query</text>
+      <path class="flow" d="M220 81 H266" marker-end="url(#ah)"/>
+      <path class="flow" d="M490 81 H536" marker-end="url(#ah)"/>
+      <!-- point lane -->
+      <text x="20" y="176" font-weight="600" font-size="13">로봇·CAD 점 분기 (새로 학습)</text>
+      <rect class="box" x="20" y="192" width="200" height="118" rx="6"/>
+      <text x="34" y="216" font-size="13">측정 관절각 q (현재·이전)</text>
+      <text x="34" y="236" class="sub">→ FK → 로봇 표면점 512개</text>
+      <text x="34" y="256" font-size="13">물체 CAD</text>
+      <text x="34" y="276" class="sub">→ 표면점 256개</text>
+      <text x="34" y="296" class="sub">추정 pose 좌표계, 지름으로 정규화</text>
+      <g>
+        <circle class="robotpts" cx="244" cy="222" r="2.2"/><circle class="robotpts" cx="252" cy="230" r="2.2"/><circle class="robotpts" cx="246" cy="238" r="2.2"/><circle class="robotpts" cx="256" cy="244" r="2.2"/><circle class="robotpts" cx="248" cy="252" r="2.2"/>
+        <circle class="cadpts" cx="246" cy="276" r="2.2"/><circle class="cadpts" cx="254" cy="282" r="2.2"/><circle class="cadpts" cx="250" cy="290" r="2.2"/>
+      </g>
+      <rect class="train" x="280" y="192" width="210" height="118" rx="6"/>
+      <text x="294" y="216" font-size="13">점 인코더 (PointNet++식)</text>
+      <text x="294" y="238" class="sub">768점 × 11채널</text>
+      <text x="294" y="256" class="sub">→ 128 영역 (반경 0.15)</text>
+      <text x="294" y="274" class="sub">→ 32 영역 (반경 0.35)</text>
+      <text x="294" y="294" class="sub">→ 512차원 토큰 32개</text>
+      <rect class="box" x="540" y="214" width="170" height="74" rx="6"/>
+      <text x="554" y="240" font-size="13">로봇·CAD 토큰</text>
+      <text x="554" y="260" class="sub mono">[B, 32, 512]</text>
+      <text x="554" y="276" class="sub">Key / Value</text>
+      <path class="flow" d="M220 251 H276" marker-end="url(#ah)"/>
+      <path class="flow" d="M490 251 H536" marker-end="url(#ah)"/>
+      <!-- fusion -->
+      <rect class="train" x="760" y="120" width="200" height="104" rx="6"/>
+      <text x="774" y="146" font-size="13">Residual cross-attention</text>
+      <text x="774" y="168" class="sub">Fused = Visual</text>
+      <text x="774" y="184" class="sub">  + α · Attn(Visual, Robot, Robot)</text>
+      <text x="774" y="204" class="sub">4 heads · α 초기값 0.01</text>
+      <path class="flow" d="M710 81 C735 81 735 140 756 140" marker-end="url(#ah)"/>
+      <path class="flow" d="M710 251 C735 251 735 204 756 204" marker-end="url(#ah)"/>
+      <rect class="train" x="760" y="268" width="200" height="74" rx="6"/>
+      <text x="774" y="294" font-size="13">Pose heads (사전학습)</text>
+      <text x="774" y="314" class="sub">Δ이동 · Δ회전 → 새 pose</text>
+      <text x="774" y="330" class="sub">작은 학습률 1e-5로 미세조정</text>
+      <path class="flow" d="M860 224 V264" marker-end="url(#ah)"/>
+      <path class="flow" d="M860 342 V372 H120 V322" marker-end="url(#ah)"/>
+      <text x="300" y="392" class="sub">새 pose로 다시 렌더링해 한 번 더 보정 (프레임당 2회) → 다음 프레임의 출발점</text>
+    </svg>
+    <div class="legend" style="margin-top:12px">
+      <span><span class="sw" style="background:var(--chip);border:1px dashed var(--neutral)"></span>고정</span>
+      <span><span class="sw" style="background:color-mix(in srgb, var(--ours) 25%, transparent);border:1px solid var(--ours)"></span>학습</span>
+      <span><span class="sw" style="background:var(--robot)"></span>로봇 점</span>
+      <span><span class="sw" style="background:var(--cad)"></span>물체 CAD 점</span>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="stack">
+      <h3>점 하나가 가진 11개 값</h3>
+      <div class="tbl"><table style="min-width:0">
+        <thead><tr><th>채널</th><th class="n">크기</th><th>의미</th></tr></thead>
+        <tbody>
+          <tr><td>xyz / 지름</td><td class="n">3</td><td>추정 pose 기준 위치</td></tr>
+          <tr><td>normal</td><td class="n">3</td><td>표면 방향</td></tr>
+          <tr><td>속도 / 지름</td><td class="n">3</td><td>로봇 점의 초당 이동 (motion 모드만)</td></tr>
+          <tr><td>is_robot</td><td class="n">1</td><td>로봇 1, CAD 0</td></tr>
+          <tr><td>velocity_valid</td><td class="n">1</td><td>속도 유효 여부</td></tr>
+        </tbody></table></div>
+      <p class="small muted">CAD 점은 물체 자기 좌표계 값이라 pose와 상관없이 물체마다 일정하다. 로봇 점만 추정 pose에 따라 달라진다. 즉 "로봇이 지금 추정한 물체 기준으로 어디에 있는가"를 알려 준다.</p>
+    </div>
+    <div class="stack">
+      <h3>학습 설정 (모든 학습 모델 공통)</h3>
+      <div class="tbl"><table style="min-width:0">
+        <tbody>
+          <tr><td>새 모듈 학습률</td><td class="n">1e-4 (AdamW)</td></tr>
+          <tr><td>pose head 학습률</td><td class="n">1e-5</td></tr>
+          <tr><td>epoch · batch</td><td class="n">20 · 4</td></tr>
+          <tr><td>seed</td><td class="n">42 · 43 · 44</td></tr>
+          <tr><td>loss</td><td>CAD 256점 표면 거리 평균</td></tr>
+          <tr><td>checkpoint</td><td>one-step validation 최저 (best.pt)</td></tr>
+          <tr><td>학습 시간 · VRAM</td><td class="n">약 3분 · 193MiB</td></tr>
+          <tr><td>추적 속도</td><td class="n">약 43ms/frame</td></tr>
+        </tbody></table></div>
+      <p class="small muted">시각 토큰은 미리 계산해 cache에 저장하므로 학습이 가볍다. 추적 속도는 사전학습 모델(약 30ms/frame)보다 약 13ms 느리다.</p>
+    </div>
+  </div>
+
+  <h3>이번 파일럿에서 만든 모델 변형</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>모델</th><th>학습 때 점 입력</th><th>추론 때 점 입력</th><th>답하려는 질문</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--neutral)"></span>visual-ft</td><td>없음 (분기 끔)</td><td>없음</td><td>같은 데이터로 시각만 미세조정하면?</td></tr>
+      <tr class="hl"><td><span class="sw" style="background:var(--ours)"></span><b>geometry</b></td><td>로봇 512 + CAD 256, 속도 0</td><td>같음</td><td>제안 모델</td></tr>
+      <tr><td><span class="sw" style="background:var(--ours);opacity:.5"></span>motion</td><td>geometry + 로봇 속도</td><td>같음</td><td>속도 정보가 더 도움이 되나?</td></tr>
+      <tr><td><span class="sw" style="background:var(--cad)"></span>cad-only</td><td>CAD 256</td><td>같음</td><td>로봇 없이 물체 형상만으로는?</td></tr>
+      <tr><td><span class="sw" style="background:var(--cad);opacity:.6"></span>cad-only-768</td><td>CAD 768</td><td>같음</td><td>점 개수 차이 때문인가?</td></tr>
+      <tr><td><span class="sw" style="background:var(--gt)"></span>random-robot</td><td>무작위 점 512 + CAD 256</td><td>같은 무작위 점</td><td>로봇 정보 없이 점만 많으면?</td></tr>
+      <tr><td><span class="sw" style="background:var(--gt);opacity:.55"></span>shuffled-robot</td><td>다른 시퀀스의 로봇 + CAD</td><td>실제 로봇</td><td>정확한 로봇 상태로 학습해야 하나?</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ 3. 데이터 ============ -->
+<section id="data">
+  <div class="head"><span class="eyebrow">데이터</span><h2>OMY 파일럿 데이터셋: 물체 3종 × 작업 3종 × 5 클립</h2></div>
+  <p class="col">Isaac Sim으로 만든 OMY 로봇팔 시뮬레이션이다. 고정 카메라 640×480, 30Hz, 클립당 240–300프레임. 클립마다 RGB, 깊이(mm), 물체 mask, 물체 CAD, 로봇 mesh, 측정 관절값, 카메라 보정값, 정답 pose가 들어 있다. 번호 00–03은 학습(36개), 04는 validation(9개)이다. 같은 원본에서 나온 클립은 split을 넘지 않는다.</p>
+
+  <figure>
+    <div class="matrix">
+      <span class="colh blank"></span><span class="colh">A · 접촉 없이 가림</span><span class="colh">B · 잡고 옮기기</span><span class="colh">C · 내려놓고 놓기</span>
+      <span class="rowh">바나나<br><span class="muted small mono">asymmetric</span></span>
+      <img src="assets/data_asymmetric_A_04.jpg" alt="바나나, 작업 A" loading="lazy"><img src="assets/data_asymmetric_B_04.jpg" alt="바나나, 작업 B" loading="lazy"><img src="assets/data_asymmetric_C_04.jpg" alt="바나나, 작업 C" loading="lazy">
+      <span class="rowh">젤라틴 상자<br><span class="muted small mono">box</span></span>
+      <img src="assets/data_box_A_04.jpg" alt="상자, 작업 A" loading="lazy"><img src="assets/data_box_B_04.jpg" alt="상자, 작업 B" loading="lazy"><img src="assets/data_box_C_04.jpg" alt="상자, 작업 C" loading="lazy">
+      <span class="rowh">큰 마커<br><span class="muted small mono">cylinder</span></span>
+      <img src="assets/data_cylinder_A_04.jpg" alt="마커, 작업 A" loading="lazy"><img src="assets/data_cylinder_B_04.jpg" alt="마커, 작업 B" loading="lazy"><img src="assets/data_cylinder_C_04.jpg" alt="마커, 작업 C" loading="lazy">
+    </div>
+    <figcaption>validation 9개 클립(번호 04)의 중간 프레임을 물체가 움직이는 영역으로 잘라 확대했다. 그리퍼가 물체를 자주 가린다. 대칭은 선언되지 않았다. 마커는 거의 원통이지만 인쇄된 글자 때문에 긴 축 회전도 구분해야 한다.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="grid3">
+      <div class="cell"><img src="assets/mod_rgb.jpg" alt="RGB 영상" loading="lazy"><span><b>RGB</b> · 보정기 시각 입력</span></div>
+      <div class="cell"><img src="assets/mod_depth.jpg" alt="깊이 영상 색상 표시" loading="lazy"><span><b>Depth</b> · mm 단위, 색으로 표시</span></div>
+      <div class="cell"><img src="assets/mod_mask.jpg" alt="물체 mask를 분홍색으로 표시" loading="lazy"><span><b>물체 mask</b> · 분홍. 등록 초기화에만 사용</span></div>
+    </div>
+    <figcaption>한 프레임의 입력 종류 (cylinder_A_04 frame 120). 정답 pose, 접촉, 단계 라벨은 학습 정답과 채점에만 쓰고 추론 입력에는 넣지 않는다.</figcaption>
+  </figure>
+
+  <figure>
+    <img class="wideimg" src="assets/fk_overlay.jpg" alt="측정 관절값으로 계산한 로봇 표면점(초록)이 시뮬레이터 정답 링크 위치(분홍 원)와 겹쳐 보이는 영상" loading="lazy" width="1000" height="375">
+    <figcaption>로봇 점이 정말 로봇 위에 있는지 확인한 FK 감사. 초록은 측정 관절값 → FK로 만든 로봇 표면점이고, 분홍 원은 시뮬레이터 정답 링크 위치다. 학습·validation 전체에서 최대 차이 0.00087mm로 통과했다. 오른쪽은 깊이상 보이는 점만 표시했다.</figcaption>
+  </figure>
+
+  <h3>가림이 있는 두 validation 클립</h3>
+  <figure>
+    <div class="strip">
+      <div class="cell"><img src="assets/occ_cylC_60.jpg" alt="frame 60" loading="lazy"><span class="state">f60 · 잡고 있음</span></div>
+      <div class="cell"><img src="assets/occ_cylC_129.jpg" alt="frame 129" loading="lazy"><span class="state">f129 · 가시 &lt;5% 시작</span></div>
+      <div class="cell"><img src="assets/occ_cylC_160.jpg" alt="frame 160" loading="lazy"><span class="state">f160 · 완전히 가려짐</span></div>
+      <div class="cell"><img src="assets/occ_cylC_183.jpg" alt="frame 183" loading="lazy"><span class="state">f183 · 다시 보이기 시작</span></div>
+      <div class="cell"><img src="assets/occ_cylC_210.jpg" alt="frame 210" loading="lazy"><span class="state">f210 · 완전히 보임</span></div>
+      <div class="cell"><img src="assets/occ_cylC_250.jpg" alt="frame 250" loading="lazy"><span class="state">f250 · 마지막</span></div>
+    </div>
+    <figcaption><b>cylinder_C_04 (완전 가림).</b> 마커를 내려놓는 동안 frame 129–183에서 보이는 면적이 5% 미만이 된다. 학습 데이터에서 이런 완전 가림 클립은 7개(cylinder_C 4개, box_C 2개 + validation 1개)뿐이다.</figcaption>
+  </figure>
+  <figure>
+    <div class="strip three">
+      <div class="cell"><img src="assets/occ_cylA_40.jpg" alt="frame 40" loading="lazy"><span class="state">f40</span></div>
+      <div class="cell"><img src="assets/occ_cylA_120.jpg" alt="frame 120" loading="lazy"><span class="state">f120</span></div>
+      <div class="cell"><img src="assets/occ_cylA_200.jpg" alt="frame 200" loading="lazy"><span class="state">f200</span></div>
+    </div>
+    <figcaption><b>cylinder_A_04 (부분 가림).</b> 그리퍼가 닿지 않고 마커 위를 지나가며 일부를 가린다(가시 20% 미만 프레임 27.5%). 이 파일럿의 주요 차이가 대부분 이 클립에서 나왔다.</figcaption>
+  </figure>
+
+  <div class="tbl"><table>
+    <thead><tr><th>학습용 cache</th><th class="n">train</th><th class="n">validation</th><th>만드는 방법</th></tr></thead>
+    <tbody>
+      <tr><td>perturbed (pilot)</td><td class="n">1,926</td><td class="n">478</td><td>현재 정답 pose + 노이즈(이동 1cm, 회전 10°)</td></tr>
+      <tr class="hl"><td>temporal (이후 전부)</td><td class="n">1,925</td><td class="n">478</td><td>이전 프레임 정답 pose를 현재 카메라로 옮긴 뒤 + 같은 노이즈. 실제 추적 상황에 더 가깝다</td></tr>
+    </tbody></table></div>
+  <p class="small muted">5프레임마다 하나씩 샘플을 뽑았다. 보정기에 들어가는 시작 pose의 오차는 평균 약 18.5mm이고, 사전학습 FoundationPose 한 번 보정 후 약 5.1mm다. cache 생성에 3분 39초, GPU 약 1.7GB가 들었다.</p>
+</section>
+
+<!-- ============ 4. 평가 방법 ============ -->
+<section id="protocol">
+  <div class="head"><span class="eyebrow">평가</span><h2>어떻게 채점했나</h2></div>
+  <div class="two">
+    <div class="note stack">
+      <b>연속 추적 (rollout)</b>
+      <p>frame 0에 초기 pose를 주고 끝까지 모델의 추정만으로 따라간다. 중간에 정답으로 다시 맞추지 않는다. frame 0은 평균에서 뺀다. 학습 때 보는 "한 번 보정" 오차(one-step)는 모든 모델이 3.5–3.7mm로 비슷해서 추적 성능을 예측하지 못했다. 그래서 판정은 추적 결과로 한다.</p>
+    </div>
+    <div class="note stack">
+      <b>지표</b>
+      <p><b>주 지표</b>: CAD 표면점 4,096개의 대응점 거리 평균(mm). 회전도 반영된다.</p>
+      <p><b>놓침</b>: 마지막 프레임 오차가 50mm를 넘으면 놓친 것으로 본다(대개 그리퍼를 따라감).</p>
+      <p><b>보조</b>: 위치·회전 오차 분해와 ADD-S(회전 무시). 마커 회전이 중요하다는 판단에 따라 주 지표를 바꾸지 않았다.</p>
+    </div>
+    <div class="note stack">
+      <b>초기화 두 가지</b>
+      <p><b>oracle-first-frame</b>: frame 0에 정답 pose를 준다. 대부분의 비교가 이 조건이다.</p>
+      <p><b>registered</b>: FoundationPose 등록으로 frame 0을 추정한다. pose 정답은 쓰지 않지만 정답 mask는 쓴다. frame 0 오차는 0.7–8.2mm로 모두 지름의 10% 미만이었다.</p>
+    </div>
+    <div class="note stack">
+      <b>비교 기준 (학습 없음)</b>
+      <p><b>hold</b>: 이전 pose 유지 · <b>kinematic</b>: 물체가 손목(link6)에 붙어 움직인다고 가정 · <b>visual</b>: 사전학습 FoundationPose 보정 · <b>kinematic-refine</b>: kinematic 예측 후 사전학습 보정. 가장 강한 기준이다.</p>
+    </div>
+  </div>
+  <p class="small muted col">그룹: <b>all9</b> = validation 9개 평균, <b>easy7</b> = 가림이 적은 7개, <b>cylinder_A_04</b> = 부분 가림, <b>cylinder_C_04</b> = 완전 가림. 실험마다 판정 기준을 결과를 보기 전에 <code>plan.json</code>에 적었고, 결과를 본 뒤 추가한 분석은 보고서에 "사후"로 표시했다.</p>
+</section>
+
+<!-- ============ 5. 실험 단계 ============ -->
+<section id="stages">
+  <div class="head"><span class="eyebrow">진행 순서</span><h2>단계별로 한 일</h2></div>
+  <div class="stages">
+
+    <div class="stage">
+      <div class="meta"><span class="id">0</span><span class="q">환경 구축과 버그 수정</span><span class="muted small">11-26</span></div>
+      <dl>
+        <dt>한 일</dt><dd>RTX 5080용 환경(PyTorch 2.8 + CUDA 12.8, pytorch3d 소스 빌드)을 만들고 처음으로 GPU에서 전 과정을 돌렸다.</dd>
+        <dt>발견</dt><dd>보정기 회전 출력이 반대 방향으로 적용되고 있었다(upstream과 transpose 불일치). float32 누적 오차로 추적이 frame 274에서 깨지는 문제도 있었다. 둘 다 고치고 테스트를 추가했다. 수정 전 cache와 checkpoint는 다시 쓰지 않는다.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">1</span><span class="q">학습 없는 기준선</span><span class="muted small">11-26 · 추적 36회</span></div>
+      <dl>
+        <dt>질문</dt><dd>사전학습 FoundationPose만으로 얼마나 되나?</dd>
+        <dt>결과</dt><dd>all9 평균: hold 60.9, kinematic 71.5, visual 3.37, <b>kinematic-refine 3.23mm</b>. 어려운 것은 사실상 cylinder_C_04 하나다(12.1 / 10.9mm).</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">2</span><span class="q">작은 학습 확인(tiny) → pilot 3 seed</span><span class="muted small">11-26 · 학습 6회</span></div>
+      <dl>
+        <dt>질문</dt><dd>로봇 분기(geometry)가 시각만 미세조정한 모델(visual-ft)보다 나은가?</dd>
+        <dt>결과</dt><dd>cylinder_A_04는 geometry가 3/3 seed에서 1.2–1.5mm, visual-ft는 4.8–10.6mm였다. 그러나 cylinder_C_04는 geometry도 2/3 놓쳤다. seed 42만 성공했던 것은 운이었다.</dd>
+        <dt>판단</dt><dd>현재 pose 근처 노이즈만으로 만든 perturbed cache는 실제 추적 상황과 다르다. temporal cache로 바꾼다.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">3</span><span class="q">temporal cache로 3 seed (visual · geometry · motion)</span><span class="muted small">11-26 · 학습 9회</span></div>
+      <dl>
+        <dt>결과</dt><dd><b>geometry 2.34mm [2.01–2.66]</b>로 3 seed 모두 kinematic-refine 3.23을 이겼다. cylinder_C_04도 0/3 놓쳤다. 속도를 더한 motion은 3.21mm로 이득이 없고 1/3 놓쳤다. visual-ft는 6.76mm, 3/3 놓쳤다.</dd>
+        <dt>판단</dt><dd>이후 모든 실험의 기준 모델을 temporal geometry로 정했다. 다만 이 개선이 로봇 덕분인지, 점 분기 자체 덕분인지는 아직 모른다.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">4</span><span class="q">FK 감사 + CAD-only 대조 + 가림 분석</span><span class="muted small">11-27 · 학습 9회, 추적 135회 · 004</span></div>
+      <dl>
+        <dt>질문</dt><dd>로봇 점이 정확한가? 로봇을 빼고 물체 CAD 점만 넣어도 같은 효과가 나는가?</dd>
+        <dt>결과</dt><dd>FK 감사 통과(최대 0.00087mm). cad-only는 all9 4.27mm [2.85–6.69], cylinder_A_04 6.59mm로 geometry(1.45)보다 크게 나쁘다. 완전 가림 뒤 남는 12–17mm는 위치(≤1.1mm)가 아니라 마커 긴 축 회전 오차로 밝혀졌다.</dd>
+        <dt>판단</dt><dd>부분 가림 개선은 로봇 점이 있을 때 생긴다. 하지만 "정확한 로봇 상태"가 필요한지는 아직 모른다.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">5</span><span class="q">추론 때 로봇 상태를 틀리게 넣기 + 등록 초기화 + 보조 지표</span><span class="muted small">11-27 · 추적 약 400회 · 005</span></div>
+      <dl>
+        <dt>질문</dt><dd>학습된 geometry가 정말 로봇 상태 값을 쓰나? 정답 첫 프레임 없이도 결과가 같나?</dd>
+        <dt>결과</dt><dd>다른 시퀀스의 로봇(물체 근처 점이 평균 114mm 이동), 첫 프레임 고정, 0.5초 지연, 관절 노이즈를 넣어도 cylinder_A_04는 1.44–1.80mm였다. 로봇 행을 빼거나 분기를 끄면 6.3–6.4mm로 cad-only 수준이 됐다(이 두 조건은 사후 추가). 등록 초기화에서도 순위가 같다(geometry 2.22mm).</dd>
+        <dt>판단</dt><dd>지난 해석을 고쳤다. 모델은 로봇 점이 <i>있다는 것</i>에 의존하고, 그 값이 정확한지에는 둔감하다. zero-velocity 조건은 geometry가 원래 속도를 쓰지 않아 효과가 없는 조건이었다(실험 전 점검 누락).</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">6</span><span class="q">점 수를 맞춘 대조 (cad-only-768)</span><span class="muted small">11-29 · 학습 3회, 추적 81회 · 006</span></div>
+      <dl>
+        <dt>질문</dt><dd>geometry(768점)와 cad-only(256점)의 차이가 단순히 점 개수 때문인가?</dd>
+        <dt>결과</dt><dd>CAD 점 768개로 학습해도 cylinder_A_04는 8.08mm였다. 좁혀진 차이는 −0.48로, 사전 기준(≤ 0.2)상 <b>점 수는 원인 아님</b>이다. 회전 오차 71°.</dd>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="meta"><span class="id">7</span><span class="q">학습 때 로봇 입력을 바꾸기 (random-robot · shuffled-robot)</span><span class="muted small">11-29 · 학습 6회, 추적 135회 · 007</span></div>
+      <dl>
+        <dt>질문</dt><dd>로봇 정보가 없는 점으로도 되나? 틀린 로봇 상태로 학습해도 되나?</dd>
+        <dt>결과</dt><dd>random-robot은 5.85mm로 남은 개선 −0.13, 사전 기준상 <b>실제 로봇 점이 필요</b>하다. shuffled-robot은 3.92mm로 +0.37, <b>부분</b>이다. shuffled-robot은 쉬운 7개가 1.30mm로 나빠졌다.</dd>
+        <dt>판단</dt><dd>정확한 로봇으로 학습한 경험이 효과의 큰 부분을 만든다. 학습이 끝난 뒤에는 상태 값에 둔감하다. 단, seed 편차가 효과만큼 크다.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 결과 차트 ============ -->
+<section id="results">
+  <div class="head"><span class="eyebrow">결과</span><h2>숫자로 보기</h2></div>
+  <p class="col small muted">막대는 seed 3개 평균, 점은 각 seed 값이다. 학습 없는 방법은 1회 실행이라 점이 없다. 모든 값은 mm, oracle-first-frame 초기화, frame 0 제외다. 낮을수록 좋다.</p>
+  <div class="charts2">
+    <figure><div class="chart" id="c-main"></div><figcaption>전체 9개 평균. geometry만 3 seed 모두 kinematic-refine보다 낮다.</figcaption></figure>
+    <figure><div class="chart" id="c-cyla"></div><figcaption>부분 가림 cylinder_A_04. 학습 모델 사이의 차이가 가장 크게 드러나는 클립이다.</figcaption></figure>
+  </div>
+  <figure><div class="chart" id="c-ladder"></div><figcaption>무엇이 cylinder_A_04 개선을 만드나. 점선은 geometry와 cad-only. 점 수를 맞추거나(cad-only-768) 무작위 점을 주면(random-robot) cad-only 쪽에 머물고, 틀린 로봇 상태로 학습하면(shuffled-robot) 중간이다.</figcaption></figure>
+  <div class="charts2">
+    <figure><div class="chart" id="c-mismatch"></div><figcaption>학습된 geometry에 추론 때만 틀린 로봇 입력을 넣었을 때(cylinder_A_04). 상태를 망가뜨려도 거의 그대로이고, 로봇 점 자체를 없앨 때만 무너진다. ‡ 사후 추가 조건.</figcaption></figure>
+    <figure><div class="chart" id="c-rot"></div><figcaption>보조 지표: cylinder_A_04의 평균 회전 오차(°). 위치 오차는 모든 학습 모델이 약 1–1.8mm로 비슷하고, 차이는 회전에서 난다.</figcaption></figure>
+  </div>
+
+  <h3>주요 결과표</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>방법</th><th class="n">all9</th><th class="n">easy7</th><th class="n">cyl_A_04</th><th class="n">cyl_C_04</th><th class="n">놓침</th><th class="n">registered all9</th></tr></thead>
+    <tbody>
+      <tr><td>visual (사전학습)</td><td class="n">3.37</td><td class="n">2.10</td><td class="n">3.45</td><td class="n">12.13</td><td class="n">0/1</td><td class="n">3.38</td></tr>
+      <tr><td>kinematic-refine</td><td class="n">3.23</td><td class="n">2.11</td><td class="n">3.40</td><td class="n">10.93</td><td class="n">0/1</td><td class="n">3.24</td></tr>
+      <tr><td>visual-ft</td><td class="n">6.76</td><td class="n">1.00</td><td class="n">5.09</td><td class="n">48.75</td><td class="n">3/3</td><td class="n">6.75</td></tr>
+      <tr class="hl"><td><b>geometry</b></td><td class="n"><b>2.34</b></td><td class="n">1.02</td><td class="n"><b>1.45</b></td><td class="n">12.45</td><td class="n"><b>0/3</b></td><td class="n"><b>2.22</b></td></tr>
+      <tr><td>motion</td><td class="n">3.21</td><td class="n">1.05</td><td class="n">1.64</td><td class="n">19.88</td><td class="n">1/3</td><td class="n">—</td></tr>
+      <tr><td>cad-only</td><td class="n">4.27</td><td class="n">1.00</td><td class="n">6.59</td><td class="n">24.81</td><td class="n">1/3</td><td class="n">5.34</td></tr>
+      <tr><td>cad-only-768</td><td class="n">5.49</td><td class="n">1.02</td><td class="n">8.08</td><td class="n">34.15</td><td class="n">2/3</td><td class="n">6.86</td></tr>
+      <tr><td>random-robot</td><td class="n">4.16</td><td class="n">1.07</td><td class="n">5.85</td><td class="n">24.12</td><td class="n">1/3</td><td class="n">5.45</td></tr>
+      <tr><td>shuffled-robot</td><td class="n">4.17</td><td class="n">1.30</td><td class="n">3.92</td><td class="n">24.47</td><td class="n">1/3</td><td class="n">4.00</td></tr>
+    </tbody></table></div>
+  <p class="small muted">놓침은 cylinder_C_04 기준이다(학습 모델은 seed 3개 중 몇 번). "registered all9"는 FoundationPose 등록 초기화 결과다.</p>
+</section>
+
+<!-- ============ 7. 영상 ============ -->
+<section id="videos">
+  <div class="head"><span class="eyebrow">영상</span><h2>추적 결과 보기 (seed 42)</h2></div>
+  <p class="col small muted">각 영상은 4분할이다. 왼쪽 위는 원본, 오른쪽 위는 예측(청록 실선 상자)과 정답(분홍 점선 상자), 아래는 측정 관절값으로 그린 로봇 FK(주황)다. 재생 버튼을 누르면 8–10초 클립이 재생된다.</p>
+  <h3>부분 가림 cylinder_A_04: geometry 1.45mm vs cad-only 4.70mm</h3>
+  <div class="vpair">
+    <figure><div class="vlabel"><span class="sw" style="background:var(--ours)"></span><b>geometry</b><span class="muted small">로봇 + CAD</span></div>
+      <video id="v1" src="assets/video_s42-geometry-cylinder_A_04.mp4" controls muted playsinline preload="metadata"></video></figure>
+    <figure><div class="vlabel"><span class="sw" style="background:var(--cad)"></span><b>cad-only</b><span class="muted small">CAD만</span></div>
+      <video id="v2" src="assets/video_s42-cad-only-cylinder_A_04.mp4" controls muted playsinline preload="metadata"></video></figure>
+  </div>
+  <h3>완전 가림 cylinder_C_04: geometry vs visual-ft</h3>
+  <div class="vpair">
+    <figure><div class="vlabel"><span class="sw" style="background:var(--ours)"></span><b>geometry</b><span class="muted small">마지막 16.8mm, 놓치지 않음</span></div>
+      <video id="v3" src="assets/video_s42-geometry-cylinder_C_04.mp4" controls muted playsinline preload="metadata"></video></figure>
+    <figure><div class="vlabel"><span class="sw" style="background:var(--neutral)"></span><b>visual-ft</b><span class="muted small">그리퍼를 따라가 약 198mm</span></div>
+      <video id="v4" src="assets/video_s42-visual-ft-cylinder_C_04.mp4" controls muted playsinline preload="metadata"></video></figure>
+  </div>
+  <p class="small muted">geometry도 완전 가림 뒤 위치는 맞지만 마커가 긴 축으로 돌아간 채 끝난다. 이것이 남은 16.8mm의 정체다.</p>
+</section>
+
+<!-- ============ 8. 해석과 한계 ============ -->
+<section id="limits">
+  <div class="head"><span class="eyebrow">해석</span><h2>지금 말할 수 있는 것과 없는 것</h2></div>
+  <div class="two">
+    <div class="note stack">
+      <b>현재 가장 그럴듯한 그림 (가설)</b>
+      <ul class="plain small">
+        <li>정확한 로봇 점과 함께 학습하면, 모델이 부분 가림 중 마커 긴 축 회전이 틀어지지 않도록 하는 무언가를 배운다.</li>
+        <li>그 무언가는 점 개수가 아니고, 로봇과 무관한 점으로는 생기지 않는다.</li>
+        <li>학습이 끝난 모델은 추론 때 로봇 상태 값이 틀려도 그 효과를 유지한다. 정확한 상태는 학습 때 더 중요해 보인다.</li>
+        <li>로봇 형상이 무엇을 가르치는지(가림 위치 단서, 정규화 효과 등)는 아직 구분하지 못했다.</li>
+      </ul>
+    </div>
+    <div class="note stack">
+      <b>한계</b>
+      <ul class="plain small">
+        <li>부분 가림 근거는 cylinder_A_04, 완전 가림은 cylinder_C_04 하나씩이다.</li>
+        <li>seed 3개의 편차가 효과만큼 크다(cad-only cylinder_A_04 4.70–10.07mm).</li>
+        <li>validation 9개를 checkpoint 선택과 평가에 함께 썼다. 독립 test가 없다.</li>
+        <li>등록 초기화도 정답 mask를 쓴다. mask까지 추정하는 실사용 조건은 아니다.</li>
+        <li>시뮬레이터, 고정 카메라, 물체 3종뿐이다.</li>
+        <li>motion 모델에는 로봇 상태 오염 실험을 하지 않았다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 다음 단계 ============ -->
+<section id="next">
+  <div class="head"><span class="eyebrow">다음</span><h2>다음 단계 후보</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>후보</th><th>답하는 질문</th><th>필요한 것</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>가림이 많은 데이터 추가</b></td><td>지금 결론이 클립 하나의 우연인지. 부분·완전 가림 사례를 늘려 seed 편차를 넘는 근거를 만든다</td><td>데이터 팀 요청 (가림 비율, 물체 종류, 시퀀스 수 조건)</td></tr>
+      <tr><td>독립 test split</td><td>validation으로 고른 결과가 새 클립에서도 유지되는지</td><td>새 데이터의 일부를 처음부터 떼어 둠</td></tr>
+      <tr><td>추적 결과로 checkpoint 선택</td><td>one-step 기준 best.pt 대신 추적으로 고르면 편차가 줄어드는지</td><td>현재 데이터로 가능</td></tr>
+      <tr><td>on-policy cache</td><td>모델 자신의 추적 오차로 학습하면 완전 가림 뒤 회전 복구가 나아지는지</td><td>현재 데이터로 가능, 수 시간</td></tr>
+      <tr><td>mask 추정 초기화</td><td>정답 mask 없이 실사용 조건으로 시작해도 되는지</td><td>분할 모델 연결</td></tr>
+      <tr><td>약한 base model에 적용</td><td>FoundationPose보다 약한 추적기에서도 로봇 분기가 도움이 되는지</td><td>검토 필요</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ 10. 기록 ============ -->
+<section id="records">
+  <div class="head"><span class="eyebrow">기록</span><h2>보고서, 커밋, 재현</h2></div>
+  <details open>
+    <summary>단계별 보고서 (브랜치 <code>feat/omy-training-ready</code>)</summary>
+    <ul class="plain small">
+      <li><code>docs/OMY_5080_RESULTS.md</code>: 기준선, pilot, motion 단계 (0–3)</li>
+      <li><code>docs/OMY_FK_AUDIT_RESULTS.md</code>, <code>docs/OMY_CAD_ABLATION_RESULTS.md</code>: FK 감사, CAD-only, 가림 분석 (4)</li>
+      <li><code>docs/OMY_ROBOT_MISMATCH_RESULTS.md</code>: 로봇 상태 불일치, 등록 초기화, ADD-S (5)</li>
+      <li><code>docs/OMY_CAD_POINT_COUNT_RESULTS.md</code>: cad-only-768 (6)</li>
+      <li><code>docs/OMY_ROBOT_TRAINING_CONTROLS_RESULTS.md</code>: random-robot, shuffled-robot (7)</li>
+      <li><code>docs/OMY_TRAINING_GUIDE.html</code>: 초보자용 학습 가이드 27절</li>
+      <li><code>docs/results/omy_validation_5080_00{4..7}/</code>: 각 단계의 plan.json, 표, 시퀀스별 CSV</li>
+    </ul>
+  </details>
+  <details>
+    <summary>주요 커밋</summary>
+    <div class="tbl" style="margin-top:6px"><table>
+      <thead><tr><th>커밋</th><th>날짜</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">120900c</td><td class="num">11-26</td><td>보정기 회전 transpose 수정</td></tr>
+        <tr><td class="mono">5f0181e</td><td class="num">11-26</td><td>kinematic 전파 float64</td></tr>
+        <tr><td class="mono">103c075</td><td class="num">11-26</td><td>기준선·pilot·motion 결과</td></tr>
+        <tr><td class="mono">8f64440</td><td class="num">11-27</td><td>cad-only 모드, FK 감사</td></tr>
+        <tr><td class="mono">ce19aa3</td><td class="num">11-27</td><td>FK 감사·CAD-only 결과</td></tr>
+        <tr><td class="mono">1fd56fb · 729b158</td><td class="num">11-27</td><td>로봇 상태 오염, 등록 초기화, 분기 제거 대조</td></tr>
+        <tr><td class="mono">34ef8e7</td><td class="num">11-27</td><td>불일치·등록·ADD-S 결과</td></tr>
+        <tr><td class="mono">68ca056 · a25d077</td><td class="num">11-29</td><td>cad-only-768 코드·결과</td></tr>
+        <tr><td class="mono">dbc6ad8 · 4df41f9</td><td class="num">11-29</td><td>random/shuffled-robot 코드·결과</td></tr>
+      </tbody></table></div>
+  </details>
+  <details>
+    <summary>재현 방법</summary>
+    <div class="small stack">
+      <p>환경: conda <code>rafp</code> (Python 3.10, torch 2.8.0+cu128, nvdiffrast 0.3.3, pytorch3d 0.7.8, trimesh &lt;5). 데이터 checksum 37,654개 검증.</p>
+      <p>각 단계 디렉터리 <code>outputs/omy_validation_5080_00N/run_all.sh</code>가 학습과 평가를 순서대로 실행한다. 요약은 <code>scripts/summarize_*.py</code>로 다시 만든다. 새 실행은 항상 새 출력 디렉터리를 쓰고, 기존 결과를 다시 돌려 차이 0을 확인한 뒤 비교했다.</p>
+      <p>테스트: <code>python -m pytest tests</code> (127개 통과).</p>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Robot-Aware FoundationPose · OMY 1차 파일럿 정리 · 2026-11-29 · 모든 수치는 RTX 5080에서 실측한 값이다.
+</footer>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  var C = { ours: 'var(--ours)', cad: 'var(--cad)', gt: 'var(--gt)', neutral: 'var(--neutral)', robot: 'var(--robot)' };
+
+  // Horizontal bar chart: rows [{label, mean, seeds?, color, opacity?, note?}], xmax, refs [{v,label}]
+  function hbar(id, title, rows, xmax, ticks, refs, unit, opt) {
+    opt = opt || {};
+    var host = document.getElementById(id); if (!host) return;
+    var labelW = opt.labelW || 150, w = opt.w || 560, rowH = 30, top = 36, bottom = 30, right = 54;
+    var h = top + rows.length * rowH + bottom, plotW = w - labelW - right;
+    var x = function (v) { return labelW + Math.min(v, xmax) / xmax * plotW; };
+    var s = el('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': title });
+    s.appendChild(el('text', { x: 0, y: 16, 'font-weight': 600, 'font-size': 13.5 }, title));
+    ticks.forEach(function (t) {
+      s.appendChild(el('line', { x1: x(t), x2: x(t), y1: top - 6, y2: h - bottom + 4, class: 'axis' }));
+      s.appendChild(el('text', { x: x(t), y: h - bottom + 18, 'text-anchor': 'middle', class: 'tick' }, t + (t === ticks[ticks.length - 1] ? ' ' + unit : '')));
+    });
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH;
+      s.appendChild(el('text', { x: labelW - 10, y: y + rowH / 2 + 4, 'text-anchor': 'end', 'font-weight': r.bold ? 600 : 400 }, r.label));
+      s.appendChild(el('rect', { x: labelW, y: y + 6, width: Math.max(1, x(r.mean) - labelW), height: rowH - 12, rx: 2, fill: r.color, 'fill-opacity': r.opacity || 0.85 }));
+      (r.seeds || []).forEach(function (v) { s.appendChild(el('circle', { cx: x(v), cy: y + rowH / 2, r: 3.6, fill: 'var(--ink)', class: 'dot' })); });
+      var tv = r.mean > xmax ? '>' + xmax : r.mean.toFixed(opt.dec != null ? opt.dec : 2);
+      var vx = Math.max(x(r.mean), r.seeds && r.seeds.length ? x(Math.max.apply(null, r.seeds)) : 0) + 8;
+      s.appendChild(el('text', { x: Math.min(vx, w - 4), y: y + rowH / 2 + 4, class: 'val', 'text-anchor': vx > w - 40 ? 'end' : 'start' }, (r.note ? r.note + ' ' : '') + tv));
+    });
+    (refs || []).forEach(function (r) {
+      s.appendChild(el('line', { x1: x(r.v), x2: x(r.v), y1: top - 4, y2: h - bottom, class: 'ref' }));
+      s.appendChild(el('text', { x: x(r.v) + 4, y: top - 8, class: 'reflabel' }, r.label));
+    });
+    host.appendChild(s);
+  }
+
+  hbar('c-main', '전체 9개 평균 (mm)', [
+    { label: 'hold', mean: 60.88, color: C.neutral, opacity: .5 },
+    { label: 'kinematic', mean: 71.47, color: C.neutral, opacity: .5 },
+    { label: 'visual (사전학습)', mean: 3.37, color: C.neutral },
+    { label: 'kinematic-refine', mean: 3.23, color: C.neutral },
+    { label: 'visual-ft', mean: 6.76, seeds: [6.71, 6.81, 6.76], color: C.neutral, opacity: .6 },
+    { label: 'motion', mean: 3.21, seeds: [5.51, 2.05, 2.06], color: C.ours, opacity: .45 },
+    { label: 'cad-only', mean: 4.27, seeds: [3.27, 2.85, 6.69], color: C.cad },
+    { label: 'geometry', mean: 2.34, seeds: [2.34, 2.66, 2.01], color: C.ours, bold: true }
+  ], 8, [0, 2, 4, 6, 8], [{ v: 3.23, label: 'kinematic-refine' }], 'mm');
+
+  hbar('c-cyla', '부분 가림 cylinder_A_04 (mm)', [
+    { label: 'visual (사전학습)', mean: 3.45, color: C.neutral },
+    { label: 'kinematic-refine', mean: 3.40, color: C.neutral },
+    { label: 'visual-ft', mean: 5.09, seeds: [5.03, 5.16, 5.06], color: C.neutral, opacity: .6 },
+    { label: 'motion', mean: 1.64, seeds: [2.04, 1.39, 1.50], color: C.ours, opacity: .45 },
+    { label: 'cad-only', mean: 6.59, seeds: [4.70, 10.07, 4.99], color: C.cad },
+    { label: 'geometry', mean: 1.45, seeds: [1.45, 1.27, 1.63], color: C.ours, bold: true }
+  ], 12, [0, 3, 6, 9, 12], null, 'mm');
+
+  hbar('c-ladder', '학습 때 점 입력에 따른 cylinder_A_04 (mm)', [
+    { label: 'geometry · 실제 로봇', mean: 1.45, seeds: [1.45, 1.27, 1.63], color: C.ours, bold: true },
+    { label: 'shuffled · 틀린 로봇', mean: 3.92, seeds: [3.74, 3.10, 4.94], color: C.gt, opacity: .55 },
+    { label: 'random · 무작위 점', mean: 5.85, seeds: [10.35, 4.69, 2.50], color: C.gt },
+    { label: 'cad-only · CAD 256', mean: 6.59, seeds: [4.70, 10.07, 4.99], color: C.cad },
+    { label: 'cad-only-768', mean: 8.08, seeds: [5.16, 9.55, 9.53], color: C.cad, opacity: .6 }
+  ], 12, [0, 2, 4, 6, 8, 10, 12], [{ v: 1.45, label: 'geometry' }, { v: 6.59, label: 'cad-only' }], 'mm', { w: 1040, labelW: 190 });
+
+  hbar('c-mismatch', '추론 때 로봇 입력 오염 (mm)', [
+    { label: '정상', mean: 1.45, seeds: [1.45, 1.27, 1.63], color: C.ours, bold: true },
+    { label: '0.5초 지연', mean: 1.47, seeds: [1.47, 1.29, 1.63], color: C.ours, opacity: .55 },
+    { label: '관절 노이즈 0.02rad', mean: 1.47, seeds: [1.43, 1.32, 1.66], color: C.ours, opacity: .55 },
+    { label: '첫 프레임 고정', mean: 1.65, seeds: [1.31, 1.57, 2.08], color: C.ours, opacity: .55 },
+    { label: '다른 시퀀스 로봇', mean: 1.80, seeds: [1.61, 1.79, 1.98], color: C.ours, opacity: .55 },
+    { label: '로봇 행 제거 ‡', mean: 6.26, seeds: [3.60, 3.57, 11.60], color: C.cad, opacity: .7 },
+    { label: '분기 끄기 ‡', mean: 6.43, seeds: [10.28, 5.03, 3.99], color: C.cad, opacity: .7 }
+  ], 12, [0, 3, 6, 9, 12], [{ v: 6.59, label: 'cad-only' }], 'mm');
+
+  hbar('c-rot', 'cylinder_A_04 평균 회전 오차 (°)', [
+    { label: 'kinematic-refine', mean: 11.5, color: C.neutral },
+    { label: 'visual (사전학습)', mean: 12.0, color: C.neutral },
+    { label: 'geometry', mean: 4.7, seeds: [5.3, 2.9, 6.0], color: C.ours, bold: true },
+    { label: 'shuffled-robot', mean: 20.7, seeds: [18.2, 13.9, 30.1], color: C.gt, opacity: .55 },
+    { label: 'visual-ft', mean: 39.8, seeds: [37.2, 42.5, 39.8], color: C.neutral, opacity: .6 },
+    { label: 'random-robot', mean: 45.9, seeds: [96.1, 29.9, 11.6], color: C.gt },
+    { label: 'cad-only', mean: 56.9, seeds: [36.5, 95.9, 38.2], color: C.cad },
+    { label: 'cad-only-768', mean: 71.5, seeds: [39.4, 88.1, 86.9], color: C.cad, opacity: .6 }
+  ], 100, [0, 25, 50, 75, 100], null, '°', { dec: 1 });
+})();
+</script>
+
+</body>
+</html>
