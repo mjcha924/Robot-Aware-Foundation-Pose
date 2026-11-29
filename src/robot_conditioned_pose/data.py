@@ -26,6 +26,52 @@ class FeatureDataset(Dataset):
         return torch.load(path, map_location='cpu', weights_only=True)
 
 
+class DenseCadDataset(Dataset):
+    """Cache view for cad-only-768: CAD input rows resampled at `count` points.
+
+    Only sample['points'] changes: the cached robot rows are kept (the model
+    drops them by flag, as in cad-only) and the 256 cached CAD rows are replaced
+    by `count` rows from the same sampling procedure. Visual tokens, hypothesis,
+    target and the 256 loss points are untouched. Before use, a 256-point
+    resample must reproduce the cached CAD rows exactly for every sequence.
+    """
+    def __init__(self, base, dataset_dir, count):
+        import trimesh
+        from .contracts import geometry_record, mesh_diameter
+        from .omy_sequence import sample_cad
+        self.base, self.manifest, self.count = base, base.manifest, count
+        records = self.manifest['sample_records']
+        if len(records) != len(base):
+            raise ValueError('sample_records do not cover the cache')
+        geometry = {g['sequence']: g for g in self.manifest['geometries']}
+        self.rows, self.sequence = {}, [r['sequence'] for r in records]
+        for name in sorted(set(self.sequence)):
+            seq = Path(dataset_dir) / name
+            mesh_rel = json.loads((seq / 'manifest.json').read_text())['mesh']['path']
+            mesh = trimesh.load(seq / mesh_rel, force='mesh', process=False)
+            diameter = mesh_diameter(mesh)
+            if geometry_record(mesh, diameter) != {k: geometry[name][k] for k in ('geometry_version', 'mesh_sha256', 'diameter_m')}:
+                raise ValueError('mesh differs from cache geometry: ' + name)
+            cached = base[self.sequence.index(name)]['points']
+            cached = cached[cached[:, 9] == 0]
+            if not torch.equal(self._rows(*sample_cad(mesh, 256), diameter), cached):
+                raise ValueError('256-point CAD resample does not reproduce the cache: ' + name)
+            self.rows[name] = self._rows(*sample_cad(mesh, count), diameter)
+
+    @staticmethod
+    def _rows(cad, normals, diameter):
+        return torch.cat((cad / diameter, normals, torch.zeros((len(cad), 5))), -1)
+
+    def __len__(self):
+        return len(self.base)
+
+    def __getitem__(self, idx):
+        sample = dict(self.base[idx])
+        robot = sample['points'][sample['points'][:, 9] == 1]
+        sample['points'] = torch.cat((robot, self.rows[self.sequence[idx]]))
+        return sample
+
+
 def collate(samples):
     return {k: [s[k] for s in samples] if k == 'symmetries' else
             torch.stack([s[k] for s in samples]) for k in samples[0]}

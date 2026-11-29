@@ -12,6 +12,17 @@ from omy_robot_surface import canonical_surface_points
 from omy_kinematics import forward_kinematics
 
 
+def sample_cad(mesh, count):
+    """Area-weighted CAD surface points under np seed 0; global RNG state restored."""
+    import trimesh
+    state = np.random.get_state(); np.random.seed(0)
+    try:
+        cad, faces = trimesh.sample.sample_surface(mesh, count)
+    finally:
+        np.random.set_state(state)
+    return tensor(cad), tensor(mesh.face_normals[faces])
+
+
 class OmySequence:
     def __init__(self, path):
         import trimesh
@@ -30,12 +41,9 @@ class OmySequence:
             raise ValueError('Observation count mismatch')
         self.mesh = trimesh.load(self.path/self.manifest['mesh']['path'], force='mesh', process=False)
         # Fixed seed independent of sequence iteration order, shared in training/evaluation.
-        state = np.random.get_state(); np.random.seed(0)
-        try:
-            cad, faces = trimesh.sample.sample_surface(self.mesh, 256)
-        finally:
-            np.random.set_state(state)
-        self.cad, self.cad_normals = tensor(cad), tensor(self.mesh.face_normals[faces])
+        self.cad, self.cad_normals = sample_cad(self.mesh, 256)
+        # Model-input CAD rows; the 256 above stay the loss/cache points.
+        self.input_cad, self.input_cad_normals = self.cad, self.cad_normals
         self.K = np.asarray(self.manifest['camera']['K'])
         self.symmetries = tensor(self.manifest['mesh'].get('symmetries_mesh', [np.eye(4).tolist()]))
         self.mesh_to_object = tensor(self.manifest['mesh']['T_object_mesh'])
@@ -54,6 +62,10 @@ class OmySequence:
         """Inference-only mismatch control; None restores the measured state."""
         self.robot_perturbation = perturbation
         self._world_links.cache_clear(); self._surface_pair.cache_clear()
+
+    def set_input_cad_points(self, count):
+        """CAD rows fed to the model (cad-only-768). Loss/target CAD stays 256."""
+        self.input_cad, self.input_cad_normals = (self.cad, self.cad_normals) if count == 256 else sample_cad(self.mesh, count)
 
     def robot_state(self, i):
         if self.robot_perturbation is not None:
@@ -105,7 +117,7 @@ class OmySequence:
     def points(self, i, hypothesis, diameter):
         positions, normals, previous, dt = self._surface_pair(i)
         return point_features(positions, normals, previous, dt,
-            hypothesis.cpu(), self.cad, self.cad_normals, diameter)
+            hypothesis.cpu(), self.input_cad, self.input_cad_normals, diameter)
 
     def target(self, i):
         if self._targets is None:

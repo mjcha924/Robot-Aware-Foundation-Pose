@@ -7,9 +7,9 @@ import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
-from .model import RobotConditionedRefiner
+from .model import RobotConditionedRefiner, CAD_INPUT_POINTS
 from .geometry import decode_pose, pose_loss
-from .data import FeatureDataset, collate, check_splits
+from .data import FeatureDataset, DenseCadDataset, collate, check_splits
 from .contracts import portable_provenance
 from .provenance import source_snapshot
 
@@ -61,6 +61,11 @@ def run(args):
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
     train, val = FeatureDataset(args.train), FeatureDataset(args.val)
     check_splits(train, val)
+    need = CAD_INPUT_POINTS.get(args.mode)
+    if need is not None:
+        if not getattr(args, 'cad_dataset', None):
+            raise ValueError(args.mode + ' requires --cad-dataset (sequence meshes)')
+        train, val = (DenseCadDataset(d, args.cad_dataset, need) for d in (train, val))
     root = Path(args.output); root.mkdir(parents=True, exist_ok=False)
     cfg = train.manifest['cfg']
     base = CachedHeads()

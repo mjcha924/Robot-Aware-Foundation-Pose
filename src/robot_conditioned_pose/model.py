@@ -61,7 +61,9 @@ class RobotEncoder(nn.Module):
         return self.project(features) + self.position(xyz)
 
 
-MODES = ('visual', 'cad-only', 'geometry', 'motion')
+MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'motion')
+# Modes whose input CAD rows differ from the cached 256; value = required CAD row count.
+CAD_INPUT_POINTS = {'cad-only-768': 768}
 
 
 def select_cad_rows(points):
@@ -120,9 +122,12 @@ class RobotConditionedRefiner(nn.Module):
                 points = points.clone()
                 points[..., 6:9] = 0
                 points[..., 10] = 0
-            elif self.mode == 'cad-only':
+            elif self.mode in ('cad-only', 'cad-only-768'):
                 # Same encoder/fusion/heads as geometry; the robot rows are absent.
                 points = select_cad_rows(points)
+                need = CAD_INPUT_POINTS.get(self.mode)
+                if need is not None and points.shape[1] != need:
+                    raise ValueError(f'{self.mode} needs {need} CAD rows, got {points.shape[1]}')
             robot = self.robot_norm(self.robot_encoder(points))
             extra, _ = self.attention(self.visual_norm(visual), robot, robot, need_weights=False)
             fused = visual + self.residual_scale * extra

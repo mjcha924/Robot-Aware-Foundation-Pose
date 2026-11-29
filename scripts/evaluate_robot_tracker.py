@@ -135,6 +135,9 @@ def main():
             if saved['mode'] not in MODES:
                 raise ValueError('unknown checkpoint mode: '+repr(saved['mode']))
             model.mode = saved['mode']
+            from robot_conditioned_pose.model import CAD_INPUT_POINTS
+            if model.mode in CAD_INPUT_POINTS:
+                reader.set_input_cad_points(CAD_INPUT_POINTS[model.mode])
         model_mode = model.mode
         if a.branch_ablation != 'none' and model.mode not in ('geometry', 'motion'):
             p.error('branch ablation applies to robot-conditioned checkpoints only')
@@ -172,6 +175,7 @@ def main():
         split=ext.get('split', 'legacy'), parent_group=ext.get('parent_group'),
         robot_perturbation=perturbation.describe() if perturbation else None,
         branch_ablation=a.branch_ablation,
+        input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,
         first_frame_policy='supplied pose unchanged; frame 0 excluded from tracking aggregates',
         **geometry_record(reader.mesh, diameter))
     (a.output/'run.json').write_text(json.dumps(metadata, indent=2))
