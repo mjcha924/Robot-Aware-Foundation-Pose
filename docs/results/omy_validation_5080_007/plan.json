@@ -1,0 +1,29 @@
+{
+  "written_before_any_007_training_or_rollout": true,
+  "date": "2026-11-29",
+  "question": "cad-only-768 ruled out point count. Does the cylinder_A_04 gain need (a) robot information at all, (b) the correct robot state during training?",
+  "models": {
+    "geometry-random-robot": {
+      "definition": "geometry, but the 512 robot rows are replaced by robot-independent random rows in training, validation AND evaluation. xyz ~ N(mean, std) per axis in the normalised hypothesis frame; normal = random unit vector; velocity/valid channels zero (geometry zeroes them anyway); is_robot = 1. CAD rows unchanged.",
+      "scale_constants": "mean (-0.42, 0.63, -0.04), std (1.20, 0.91, 1.38): per-axis statistics of real robot xyz over the 003 training cache (1925 samples), computed before training; no validation data used",
+      "randomness": "fixed per (sequence name, frame index) via torch.Generator seeded from sha256; identical across epochs and between training and evaluation; independent of the global RNG"
+    },
+    "geometry-shuffled-robot": {
+      "definition": "geometry, but in training and validation each sample's 512 robot rows come from a donor sample of a DIFFERENT sequence (real robot shape, wrong state). Donor = sample (i + N//2) mod N within the same cache split, checked to be a different sequence. Evaluation uses the measured robot state (normal deployment input).",
+      "note": "robot rows are taken as cached (already in the donor's hypothesis frame)"
+    }
+  },
+  "training": {"cache": "outputs/omy_training_5080_003/motion-{train,validation}", "seeds": [42, 43, 44],
+    "settings": {"epochs": 20, "batch_size": 4, "warmup_epochs": 0, "lr": 0.0001, "head_lr": 1e-05}, "checkpoint": "best.pt by (transformed) validation one-step error"},
+  "evaluation": {
+    "oracle": "oracle-first-frame (omy_comparison_5080_001/initial-oracle), iterations 2, 4096 eval points seed 2026, vs 004 geometry/cad-only same seed",
+    "registered": "external init omy_validation_5080_005/initial-registered-v2 (segmentation oracle), vs 005 registered geometry/cad-only",
+    "parity": "rerun 004 geometry s42/43/44 under the new code (oracle); must match 004 exactly"
+  },
+  "primary_readout": "cylinder_A_04 mean error (oracle init); gain retained = (cad_only - X) / (cad_only - geometry), seed-matched",
+  "interpretation_rule": {
+    "geometry-random-robot": "retained >= 0.8 (seed mean) and >= 0.5 every seed: robot-independent extra rows suffice, robot shape/state not needed. retained <= 0.2: real robot points are needed. Otherwise partial.",
+    "geometry-shuffled-robot": "retained >= 0.8 (seed mean) and >= 0.5 every seed: correct robot state is not needed during training (robot shape distribution suffices). retained <= 0.2: correct state during training is needed. Otherwise partial."
+  },
+  "also_reported": "all9, easy7, cylinder_C_04 (mean, final, lost >50 mm), val one-step error, measured training time and peak VRAM, supplementary rotation error (not primary)"
+}

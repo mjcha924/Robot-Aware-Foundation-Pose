@@ -1,0 +1,21 @@
+{
+  "train": "outputs/omy_training_5080_003/motion-train",
+  "val": "outputs/omy_training_5080_003/motion-validation",
+  "output": "outputs/omy_validation_5080_007/training/temporal-geometry-shuffled-robot-s42",
+  "mode": "geometry-shuffled-robot",
+  "cad_dataset": null,
+  "device": "cuda",
+  "epochs": 20,
+  "warmup_epochs": 0,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "head_lr": 1e-05,
+  "seed": 42,
+  "resume": null,
+  "tensorboard": true,
+  "source_commit": "dbc6ad8ee72f99a568394016e7c7e288f55ec3d0",
+  "source_dirty_diff_sha256": null,
+  "source_untracked": [
+    "scripts/summarize_robot_controls.py"
+  ]
+}
