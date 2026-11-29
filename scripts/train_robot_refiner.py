@@ -10,7 +10,7 @@ if __name__ == '__main__':
     p.add_argument('--train', required=True)
     p.add_argument('--val', required=True)
     p.add_argument('--output', required=True)
-    p.add_argument('--mode', choices=['visual', 'cad-only', 'cad-only-768', 'geometry', 'motion'], default='motion')
+    p.add_argument('--mode', choices=['visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion'], default='motion')
     p.add_argument('--cad-dataset', help='Dataset root with sequence meshes; required for cad-only-768')
     p.add_argument('--device', default='cuda')
     p.add_argument('--epochs', type=int, default=20)

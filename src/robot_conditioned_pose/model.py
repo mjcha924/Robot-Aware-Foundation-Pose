@@ -61,7 +61,9 @@ class RobotEncoder(nn.Module):
         return self.project(features) + self.position(xyz)
 
 
-MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'motion')
+MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion')
+# Geometry-channel models (motion channels zeroed); the variants differ only in their robot-row data.
+GEOMETRY_MODES = ('geometry', 'geometry-random-robot', 'geometry-shuffled-robot')
 # Modes whose input CAD rows differ from the cached 256; value = required CAD row count.
 CAD_INPUT_POINTS = {'cad-only-768': 768}
 
@@ -118,7 +120,7 @@ class RobotConditionedRefiner(nn.Module):
     def forward_tokens(self, visual, points, bypass=False):
         fused = visual
         if self.mode != 'visual' and not bypass:
-            if self.mode == 'geometry':
+            if self.mode in GEOMETRY_MODES:
                 points = points.clone()
                 points[..., 6:9] = 0
                 points[..., 10] = 0

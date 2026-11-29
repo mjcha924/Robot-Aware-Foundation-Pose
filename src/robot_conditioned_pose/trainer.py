@@ -12,6 +12,7 @@ from .geometry import decode_pose, pose_loss
 from .data import FeatureDataset, DenseCadDataset, collate, check_splits
 from .contracts import portable_provenance
 from .provenance import source_snapshot
+from .robot_controls import TRAINING_VIEWS
 
 
 class CachedHeads(nn.Module):
@@ -66,6 +67,8 @@ def run(args):
         if not getattr(args, 'cad_dataset', None):
             raise ValueError(args.mode + ' requires --cad-dataset (sequence meshes)')
         train, val = (DenseCadDataset(d, args.cad_dataset, need) for d in (train, val))
+    if args.mode in TRAINING_VIEWS:
+        train, val = TRAINING_VIEWS[args.mode](train), TRAINING_VIEWS[args.mode](val)
     root = Path(args.output); root.mkdir(parents=True, exist_ok=False)
     cfg = train.manifest['cfg']
     base = CachedHeads()

@@ -123,7 +123,8 @@ def main():
     visual = method in ('visual', 'kinematic-refine', 'learned')
     if visual:
         from robot_conditioned_pose.upstream import load_upstream, RenderBridge
-        from robot_conditioned_pose.model import RobotConditionedRefiner, MODES
+        from robot_conditioned_pose.model import RobotConditionedRefiner, MODES, GEOMETRY_MODES
+        from robot_conditioned_pose.robot_controls import random_robot_rows, replace_robot_rows
         predictor, cfg = load_upstream(ROOT / 'third_party/FoundationPose')
         model = RobotConditionedRefiner(predictor.model, mode='visual').cuda().eval()
         if a.checkpoint:
@@ -139,7 +140,7 @@ def main():
             if model.mode in CAD_INPUT_POINTS:
                 reader.set_input_cad_points(CAD_INPUT_POINTS[model.mode])
         model_mode = model.mode
-        if a.branch_ablation != 'none' and model.mode not in ('geometry', 'motion'):
+        if a.branch_ablation != 'none' and model.mode not in GEOMETRY_MODES + ('motion',):
             p.error('branch ablation applies to robot-conditioned checkpoints only')
         bridge = RenderBridge(predictor, reader.mesh)
         from robot_conditioned_pose.model import select_cad_rows
@@ -154,6 +155,8 @@ def main():
             def points(h):
                 if model.mode == 'visual': return h.new_zeros((1, 1, 11))
                 p = reader.points(i, h[0], diameter)[None]
+                if model.mode == 'geometry-random-robot':
+                    p = replace_robot_rows(p[0], random_robot_rows(a.sequence.name, i))[None]
                 return select_cad_rows(p) if a.branch_ablation == 'drop-robot-rows' else p
             return bridge.refine(runner, rgb, depth, reader.K, pose[None], points, cfg, a.iterations)[0]
     if method in ('kinematic', 'kinematic-refine'):
