@@ -1,0 +1,74 @@
+<p class="lead">기하 정보를 만드는 방법은 유지하고, <strong>지금 이 입력에서 얼마나 사용할지</strong>를 배우는 작은 gate를 추가한다.</p>
+<div class="callout"><strong>2026-11-30 · 설계 단계, 아직 결과 없음.</strong> 아래는 Claude에게 맡길 새 실험이다. 기존 학습·평가 결과와 혼동하지 말자. 구현 명세는 <a href="OMY_FRAME_GATE_HANDOFF.md">OMY_FRAME_GATE_HANDOFF.md</a>에 있다. 신규 옵션과 실행 runner는 아직 구현되지 않았다.</div>
+<div class="arch" aria-label="시각과 기하 정보의 융합에 프레임별 gate를 추가하는 구조">
+ <div class="lane"><div class="node frozen">RGB-D + 후보 CAD 렌더<br>Frozen visual encoder</div><span>↓</span><div class="node">시각 토큰 V<br>[B, L, 512]</div></div>
+ <div class="lane"><div class="node trained">로봇 표면 512점 + CAD 256점<br>기존 PointNet++ 유지</div><span>↓</span><div class="node">기하 토큰 G<br>[B, 32, 512]</div></div>
+ <div class="merge node trained">Cross-attention: V가 G를 참고 → 기하 보충 특징 C</div>
+ <div class="merge node trained">V의 평균 + C의 평균 → 작은 MLP → sigmoid → gate g<br>초기 강도를 맞추는 배율 m = 2g</div>
+ <div class="merge node">F = V + α × m × C<br>기존 위치·회전 head → pose 보정</div>
+</div>
+<p><strong>핵심 비교:</strong> 같은 데이터·같은 초기 모델·같은 학습 횟수에서, gate가 있는 모델이 없는 모델보다 잘 추적하는가? 아래 항목을 하나씩 펼쳐 읽으면 된다.</p>
+
+<details><summary>1 · 기존 α와 새 gate는 무엇이 다른가?</summary>
+<p>기존 α는 학습되는 숫자 하나다. 학습이 끝나면 모든 프레임에서 같은 α를 사용한다. Cross-attention이 만드는 C는 이미 입력에 따라 달라지지만, 기하 정보의 추가 개입을 별도로 조절하는 입력별 손잡이는 없다.</p>
+<p>새 gate g는 현재 V와 C를 작은 신경망에 넣어 매번 계산한다. Cross-attention은 <strong>어떤 기하 정보를 참고할지</strong>, gate는 <strong>가져온 정보를 얼마나 추가할지</strong>를 담당한다.</p>
+<p>프레임별이라는 말은 한 호출에서 모든 visual token에 같은 숫자를 적용한다는 뜻이다. 같은 프레임에서도 후보 pose나 refinement iteration이 달라지면 g를 다시 계산한다. 과거를 기억하는 temporal memory가 추가되는 것은 아니다.</p>
+</details>
+
+<details><summary>2 · 왜 g를 그대로 곱하지 않고 2g를 곱할까?</summary>
+<p>Sigmoid는 숫자를 0~1로 바꾼다. 마지막 Linear를 0으로 초기화하면 g=0.5다. 이 값을 그대로 곱하면 학습 시작부터 기존 기하 보충 정보가 절반으로 줄어, gate의 효과와 초기 강도 변경 효과가 섞인다.</p>
+<p>따라서 이번 실험은 <strong>m=2g</strong>를 쓴다. 초기 m=1이므로 기존 모델과 같은 출력을 낸다. 이는 앞서 대화에서 설명한 단순 g 곱셈을 공정한 비교에 맞춰 구체화한 선택이다.</p>
+<div class="table"><table><thead><tr><th>g</th><th>실제 배율 m</th><th>같은 V, C, α에서의 의미</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>기하 보충 정보 차단</td></tr>
+<tr><td>0.25</td><td>0.5</td><td>기존 강도의 절반</td></tr>
+<tr><td>0.5</td><td>1</td><td>기존과 같은 강도 · 초기 상태</td></tr>
+<tr><td>0.75</td><td>1.5</td><td>기존보다 1.5배 추가</td></tr>
+</tbody></table></div>
+<p>g 자체는 신뢰 확률이 아니다. 이 설계는 감쇠뿐 아니라 증폭도 허용한다. 실제 기하 기여 크기는 α, m, C의 크기에 함께 달려 있으므로 <code>||αmC|| / (||V|| + ε)</code>도 기록한다.</p>
+</details>
+
+<details><summary>3 · Gate가 무엇을 보고, 어떻게 배우나?</summary>
+<p>V의 L개 token을 평균해 512개 숫자로 요약하고, C도 같은 방식으로 요약한다. 각각 정규화하고 이어 붙이면 1,024개 숫자가 된다. 작은 MLP가 이를 128개, 다시 1개 숫자로 바꾸고 sigmoid를 적용한다.</p>
+<pre><code>V 평균 512 + C 평균 512
+        ↓
+   Linear 1024→128
+        ↓ GELU
+   Linear 128→1
+        ↓ sigmoid
+   g → m=2g → 기하 정보에 곱하기</code></pre>
+<p>“정답 gate는 0.8” 같은 별도 label은 만들지 않는다. 최종 pose와 GT의 오차를 역전파하면 gate도 encoder·attention과 함께 학습된다. V를 만드는 CNN은 고정하고, 위치·회전 head는 기존 geometry 실험과 동일하게 학습한다.</p>
+<p>GT visibility, contact, phase는 gate 입력으로 쓰지 않는다. 나중에 “어떤 상황에서 gate가 변했나?”를 분석할 때만 사용한다. 학습 초기에 gate 첫 layer의 gradient가 0일 수 있어 두 번 이상의 update로 정상 학습을 점검한다.</p>
+</details>
+
+<details><summary>4 · 어떤 모델끼리 비교해야 공정할까?</summary>
+<div class="table"><table><thead><tr><th>비교군</th><th>차이</th><th>확인할 질문</th></tr></thead><tbody>
+<tr><td>Geometry / none</td><td>기존 α × C</td><td>기존 모델의 성능은?</td></tr>
+<tr><td>Geometry / frame</td><td>현재 특징으로 계산한 gate</td><td>입력에 맞춘 사용 강도가 도움이 되나?</td></tr>
+<tr><td>Geometry / constant</td><td>같은 gate MLP에 항상 같은 입력</td><td>단순 전역 스케일 조정과 무엇이 다른가?</td></tr>
+</tbody></table></div>
+<p>세 모델을 seed 42·43·44로 각각 학습한다. 총 9회이며, 진행 중인 기존 geometry 재학습 3개가 모든 조건과 일치하면 재사용하여 새 학습은 6회가 된다. 같은 데이터로 학습한 visual-ft, 원본 FoundationPose, kinematic-refine도 참고 기준으로 함께 평가한다.</p>
+<p>기본값은 20 epoch, batch 4, branch/gate LR 1e-4, head LR 1e-5다. 실제 진행 중인 재학습 설정과 확인한 뒤 모두에게 같은 값을 적용한다. 같은 seed뿐 아니라 공통 초기 weight와 데이터 순서까지 맞춘다.</p>
+<p>이미 20 epoch 학습한 geometry에 gate를 붙여 20 epoch 더 학습하고, 기존 20 epoch 결과와 비교하면 학습량이 다르다. 이번 주 실험은 동일 pretrained 출발점과 동일 학습 예산을 사용한다.</p>
+</details>
+
+<details><summary>5 · 데이터와 평가: 어디를 보고 잘됐다고 판단하나?</summary>
+<p><strong>Train 86 clips</strong>는 pilot train 36 + expansion train 50이다. <strong>Expansion validation 16</strong>에서 checkpoint 선택과 개발 평가를 한다. 물리 rollout parent가 split 사이에 겹치지 않는지 먼저 검사한다. <strong>Test 16은 이번에 열지 않는다.</strong></p>
+<p>예전 확장 평가의 66개는 파일럿 모델에는 모두 새 데이터였지만, 재학습 모델에는 그중 50개가 학습 데이터다. 따라서 재학습 이후 66개 평균을 새로운 데이터 성능이라고 비교하면 안 된다.</p>
+<p>주 지표는 validation 16개 전체의 clip별 평균 표면 오차를 다시 평균한 mm 값이다. <strong>frame − none이 음수면 개선</strong>이다. seed별 값과 평균·표준편차를 모두 본다. 부분 가림, 완전 가림, 잡기, 놓기, 상대 운동을 따로 봐서 손해가 다른 조건으로 옮겨가지 않았는지도 확인한다.</p>
+<p>함께 볼 값은 위치 mm, 회전 deg, 마지막 오차 50mm 초과인 lost, 프레임별 diameter 10% 초과 오류 비율, 가림 후 회복이다. ADD-S는 회전 오류를 숨길 수 있어 보조값으로만 사용한다.</p>
+<p>모든 모델은 같은 첫 pose에서 출발한다. 주 실험은 GT 첫 pose를 주는 진단이고, 등록 초기화는 별도 표로 비교한다. 첫 프레임은 지표에서 빼고 이후 GT로 다시 맞춰주지 않는다. 매 epoch의 one-step validation loss로 best.pt를 고르며, rollout 결과가 좋은 epoch를 사후에 고르지 않는다.</p>
+</details>
+
+<details><summary>6 · 학습 중과 완료 후에는 무엇을 볼까?</summary>
+<p>학습 중에는 기존 train/val loss 외에 g의 평균·분포, 0이나 1 근처로 몰리는 비율, 실제 residual 크기를 TensorBoard로 확인한다. g가 한 값에 머문다고 즉시 오류는 아니지만, 입력에 맞춰 조절하는 장점이 생겼는지 점검해야 한다.</p>
+<p>학습 후에는 같은 gate 모델을 정상 gate, g=0.5 고정, train에서 측정한 평균 g 고정, g=0으로 각각 평가한다. 정상 gate가 고정값보다 도움이 되는지 확인하는 진단이다. 이 개입은 학습 때의 분포를 바꾸므로, constant를 처음부터 학습한 비교군과 함께 해석한다.</p>
+<p>그래프에서는 같은 clip의 <strong>오차·gate·가림 구간</strong>을 시간축에 맞춰 본다. “가려질 때 gate가 올라갔다”만으로 성공은 아니다. 실제 추적 오차가 줄어야 한다. 로봇 입력을 지연·교란했을 때 기존 모델보다 악화가 적은지도 보조로 확인한다.</p>
+<p>전체 평균만 개선되고 부분 가림이 나빠지면 trade-off다. 세 seed와 적은 validation clip만으로 모든 환경에 일반화된다고 말하지 않는다. 결과가 나온 뒤 유리한 조건만 고르는 대신 모든 조건 표를 남긴다.</p>
+</details>
+
+<details><summary>7 · 이번 gate가 해결하지 않는 것과 실행 순서</summary>
+<p><strong>기하 gate를 꺼도 시각 경로의 pose 수정은 계속된다.</strong> 완전 가림에서 잘못된 시각 업데이트를 막거나, 기구학 prior로 전환하는 장치는 이번 범위가 아니다. 또한 head를 미세조정했기 때문에 g=0이 원본 FoundationPose나 별도 visual-ft와 같지는 않다.</p>
+<p>PointNet++와 attention을 계산한 뒤 gate를 적용하므로 연산을 아끼는 hard routing도 아니다. 이번 질문은 정보 사용의 품질이다.</p>
+<ol><li>Claude가 인계 문서대로 gate·metadata·로그·테스트·실험 runner를 구현한다.</li><li>CPU 검증과 5080의 2 epoch smoke를 먼저 통과한다.</li><li>설정이 맞는 baseline을 확인하고 3 seeds 본 학습을 순차 실행한다.</li><li>같은 validation에서 rollout, gate 고정 대조, 조건별 분석을 수행한다.</li><li>완료된 결과만 결과 문서와 이 절에 추가한다.</li></ol>
+<p>구현 후의 구체적인 명령 형식, 저장할 파일, 테스트 기준은 <a href="OMY_FRAME_GATE_HANDOFF.md">Claude용 인계 문서</a>에 있다. 현재는 명세만 준비했으며 학습은 시작하지 않았다.</p>
+</details>
