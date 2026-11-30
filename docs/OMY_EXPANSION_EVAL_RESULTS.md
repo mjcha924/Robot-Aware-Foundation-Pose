@@ -1,6 +1,6 @@
 # 파일럿 모델의 OMY 확장 데이터 평가 (중간 결과)
 
-상태: **중간 결과 (2026-11-30)**. 정답 첫 프레임 초기화(oracle-first-frame) 쪽은 완료됐습니다. FoundationPose 등록 초기화 쪽과 재학습(`omy_retrain_5080_001`)은 실행 중입니다. 두 작업이 끝나면 이 문서를 최종 결과로 갱신합니다.
+상태: **평가 완료, 재학습 진행 중 (2026-11-30 18:10)**. 정답 첫 프레임 초기화(oracle-first-frame)와 FoundationPose 등록 초기화 평가가 모두 끝났습니다. 재학습(`omy_retrain_5080_001`)은 실행 중이며, 끝나면 이 문서에 추가합니다.
 
 - 원자료: `docs/results/omy_expansion_eval_5080_001/`에 `plan.json`, 실행 스크립트, `tables.md`, `groups.json`이 있습니다.
 - 페이지: `docs/results/omy_expansion_eval_5080_001/report/index.html`
@@ -27,6 +27,21 @@
 
 seed별 값, split별 값, 물체별 값은 `docs/results/omy_expansion_eval_5080_001/tables.md`에 있습니다.
 
+## 결과: FoundationPose 등록 초기화 (mm, seed 평균)
+
+첫 프레임 포즈를 정답 대신 FoundationPose `register`가 찾은 값으로 시작했습니다(`registered-r2/`).
+
+| 모델 | 전체 | 완전 가림 (9) | 잡고 옮기기 (14) | 놓고 빠지기 (14) | 상대 운동 (14) | 부분 가림 (15) | lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 원본 FoundationPose | **9.74** | **37.24** | 4.18 | 4.59 | 10.13 | 2.86 | 5/66 |
+| visual-ft | 16.56 | 60.35 | 8.17 | 11.29 | 18.33 | 1.37 | 43/198 |
+| cad-only | 14.96 | 60.38 | 5.58 | 7.41 | 17.40 | 1.23 | 32/198 |
+| **geometry** | 11.39 | 57.64 | **2.63** | **3.35** | **9.86** | **0.74** | 23/198 |
+
+- geometry는 여기서도 잡기, 놓기, 부분 가림, 상대 운동에서 cad-only와 visual-ft보다 낮습니다.
+- 그러나 전체 평균은 원본 FoundationPose가 가장 낮습니다. 차이는 주로 완전 가림(37 vs 58mm)에서 납니다.
+- 원본 FoundationPose의 완전 가림 오차가 정답 초기화(51.9)보다 등록 초기화(37.2)에서 더 낮은 점은 관찰로만 기록합니다. 원인은 확인하지 않았습니다.
+
 ## 해석
 1. **잡기, 놓기, 부분 가림:** geometry가 cad-only와 visual-ft보다 낮은 오차를 냈고, seed 3개 모두 같은 방향입니다. 파일럿 결론이 처음 보는 클립에서도 이 장면들에서는 유지됩니다.
 2. **random-robot 대조군:** 로봇 정보를 무작위로 넣은 random-robot이 geometry와 비슷하고, 전체 평균은 오히려 더 낮습니다(12.47 vs 13.54). 그래서 개선이 *올바른* 로봇 정보 덕분이라고는 아직 말할 수 없습니다. shuffled-robot은 잡기·놓기에서 확실히 나빠지므로, 로봇 정보가 일부 쓰이고 있다는 신호는 있습니다.
@@ -38,7 +53,7 @@ seed별 값, split별 값, 물체별 값은 `docs/results/omy_expansion_eval_508
 - 데이터가 시뮬레이션뿐이고 깊이 노이즈가 없습니다. 실제 로봇 성능은 주장하지 않습니다.
 - 이번 결과를 보고 지표, split, 설정을 바꾸지 않았습니다.
 
-## 진행 중
-- **FoundationPose 등록 초기화 평가:** 정전(2026-11-30 오후)으로 첫 실행이 25/66 클립에서 끊겼습니다. 끊긴 결과는 `registered/`에 보존했고, 같은 명령으로 `registered-r2/`에 처음부터 다시 돌리는 중입니다(`run_resume_registered.sh`).
+## 진행 상황
+- **FoundationPose 등록 초기화 평가 (완료):** 정전(2026-11-30 오후)으로 첫 실행이 25/66 클립에서 끊겼습니다. 끊긴 결과는 `registered/`에 보존했고, 같은 명령으로 `registered-r2/`에 처음부터 다시 돌려 끝냈습니다(`run_resume_registered.sh`, exit 0).
 - **재학습 (`docs/results/omy_retrain_5080_001/plan.json`):** 파일럿 train 36 + 확장 train 50 = 86개 클립으로 학습합니다. 모델 6종 × seed 3, 설정은 파일럿과 같습니다. 평가는 확장 validation 16개로 합니다. 학습은 위 평가와 GPU를 같이 쓰므로, 이번에 잰 시간은 속도 측정값으로 쓰지 않습니다.
 - **다음 논의 후보:** 구조 변경(게이트 융합, 그리퍼 기준 상대 포즈, 융합 transformer, Point Transformer 인코더)과 sim2real 데이터. 재학습 결과를 본 뒤 정합니다.
