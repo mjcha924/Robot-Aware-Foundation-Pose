@@ -97,7 +97,7 @@ def ckpt_dir(r, arm, seed):
 
 def train_job(r, arm, seed, smoke=False):
     t = r['training']
-    out = Path(r['output_root'])/('smoke' if smoke else 'training')/f'geometry-{arm}-s{seed}'
+    out = Path(r['output_root'])/('smoke/training' if smoke else 'training')/f'geometry-{arm}-s{seed}'
     train, val = (Path(r['output_root'])/'smoke/cache/train', Path(r['output_root'])/'smoke/cache/val') if smoke else (r['train_cache'], r['val_cache'])
     cmd = [PY, ROOT/'scripts/train_robot_refiner.py', '--train', train, '--val', val, '--mode', 'geometry', '--fusion-gate', arm,
            '--seed', seed, '--epochs', 2 if smoke else t['epochs'], '--batch-size', t['batch_size'], '--warmup-epochs', t['warmup_epochs'],
