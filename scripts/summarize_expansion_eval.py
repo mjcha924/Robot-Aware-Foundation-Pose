@@ -22,8 +22,10 @@ def load(stage, init, manifest):
         seed = group.name.split('-', 1)[1] if group.name.startswith('seed-') else 'none'
         for label in sorted(p for p in group.iterdir() if p.is_dir()):
             runs = {d.name: json.loads((d/'summary.json').read_text()) for d in label.iterdir() if (d/'summary.json').is_file()}
-            if set(runs) != set(manifest):
-                raise ValueError(f'{label}: expected {len(manifest)} sequences, got {len(runs)}')
+            missing = set(manifest) - set(runs)
+            if missing:
+                raise ValueError(f'{label}: missing {len(missing)} of {len(manifest)} sequences')
+            runs = {n: runs[n] for n in manifest}  # a 66-sequence stage can be read on a subset split
             rows[label.name][seed] = runs
     return rows
 

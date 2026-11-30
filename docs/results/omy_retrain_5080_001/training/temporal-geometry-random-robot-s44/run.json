@@ -1,0 +1,21 @@
+{
+  "train": "outputs/omy_retrain_5080_001/motion-train",
+  "val": "outputs/omy_retrain_5080_001/motion-validation",
+  "output": "outputs/omy_retrain_5080_001/training/temporal-geometry-random-robot-s44",
+  "mode": "geometry-random-robot",
+  "cad_dataset": null,
+  "device": "cuda",
+  "epochs": 20,
+  "warmup_epochs": 0,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "head_lr": 1e-05,
+  "seed": 44,
+  "resume": null,
+  "tensorboard": true,
+  "source_commit": "8687d503317aa48cd31fe8e0d168de9afd61c006",
+  "source_dirty_diff_sha256": null,
+  "source_untracked": [
+    "scripts/summarize_expansion_eval.py"
+  ]
+}

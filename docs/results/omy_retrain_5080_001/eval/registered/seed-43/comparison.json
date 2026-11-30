@@ -1,0 +1,222 @@
+{
+  "aggregation": "macro average across sequences (equal weight); frame 0 excluded",
+  "caveat": "Validation pilot; A/B/C are clip categories, not per-frame contact phases. B/C may share physical parents.",
+  "methods": {
+    "visual-ft": {
+      "all": {
+        "sequence_count": 16,
+        "mean_error_m": 0.005786867774088584,
+        "final_error_m": 0.006793574835683103,
+        "failure_fraction_10pct_diameter": 0.17495026099628275,
+        "mean_tracking_seconds": 0.04373370874332695
+      },
+      "scenario=full_occlusion": {
+        "sequence_count": 2,
+        "mean_error_m": 0.02320845030896852,
+        "final_error_m": 0.02704922327393433,
+        "failure_fraction_10pct_diameter": 0.4769874476987448,
+        "mean_tracking_seconds": 0.04409473603974605
+      },
+      "scenario=grasp_transport": {
+        "sequence_count": 4,
+        "mean_error_m": 0.003078919634644098,
+        "final_error_m": 0.004515398271905724,
+        "failure_fraction_10pct_diameter": 0.10164124865959728,
+        "mean_tracking_seconds": 0.043182249478111216
+      },
+      "scenario=partial_occlusion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.0010065903467318755,
+        "final_error_m": 0.0004095855207803349,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.04412062402921869
+      },
+      "scenario=relative_motion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.004760819887238259,
+        "final_error_m": 0.005804483972800274,
+        "failure_fraction_10pct_diameter": 0.25662482566248257,
+        "mean_tracking_seconds": 0.043976001500751906
+      },
+      "scenario=release_retreat": {
+        "sequence_count": 4,
+        "mean_error_m": 0.004138768631748376,
+        "final_error_m": 0.004473737313674064,
+        "failure_fraction_10pct_diameter": 0.16719745222929935,
+        "mean_tracking_seconds": 0.04363274832784564
+      },
+      "object_name=asymmetric": {
+        "sequence_count": 4,
+        "mean_error_m": 0.0008389526687895687,
+        "final_error_m": 0.0005176842678338289,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.0437624035803265
+      },
+      "object_name=box": {
+        "sequence_count": 6,
+        "mean_error_m": 0.007615707362984697,
+        "final_error_m": 0.009229161609255243,
+        "failure_fraction_10pct_diameter": 0.1304044630404463,
+        "mean_tracking_seconds": 0.043716632748760476
+      },
+      "object_name=cylinder": {
+        "sequence_count": 6,
+        "mean_error_m": 0.007256638255391812,
+        "final_error_m": 0.008541915107343812,
+        "failure_fraction_10pct_diameter": 0.33612956628297436,
+        "mean_tracking_seconds": 0.04373165484656041
+      },
+      "data_split=validation": {
+        "sequence_count": 16,
+        "mean_error_m": 0.005786867774088584,
+        "final_error_m": 0.006793574835683103,
+        "failure_fraction_10pct_diameter": 0.17495026099628275,
+        "mean_tracking_seconds": 0.04373370874332695
+      }
+    },
+    "cad-only": {
+      "all": {
+        "sequence_count": 16,
+        "mean_error_m": 0.007696544399552358,
+        "final_error_m": 0.025450881108554313,
+        "failure_fraction_10pct_diameter": 0.14557594512134625,
+        "mean_tracking_seconds": 0.06104905921701083
+      },
+      "scenario=full_occlusion": {
+        "sequence_count": 2,
+        "mean_error_m": 0.02383580121957143,
+        "final_error_m": 0.028934230474988,
+        "failure_fraction_10pct_diameter": 0.4623430962343096,
+        "mean_tracking_seconds": 0.061462838872453116
+      },
+      "scenario=grasp_transport": {
+        "sequence_count": 4,
+        "mean_error_m": 0.012530125860526648,
+        "final_error_m": 0.08224413632706273,
+        "failure_fraction_10pct_diameter": 0.12786250446800906,
+        "mean_tracking_seconds": 0.06029173438370504
+      },
+      "scenario=partial_occlusion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.0010763218631575629,
+        "final_error_m": 0.00048129453595417243,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.06153406031526009
+      },
+      "scenario=relative_motion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.004753656025300181,
+        "final_error_m": 0.005726044008042663,
+        "failure_fraction_10pct_diameter": 0.25523012552301255,
+        "mean_tracking_seconds": 0.061421369372359584
+      },
+      "scenario=release_retreat": {
+        "sequence_count": 4,
+        "mean_error_m": 0.0019656677115537547,
+        "final_error_m": 0.00043676896166289225,
+        "failure_fraction_10pct_diameter": 0.03184713375796178,
+        "mean_tracking_seconds": 0.060956510782396986
+      },
+      "object_name=asymmetric": {
+        "sequence_count": 4,
+        "mean_error_m": 0.0009319311502468059,
+        "final_error_m": 0.0006037521088728681,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.06097250601978389
+      },
+      "object_name=box": {
+        "sequence_count": 6,
+        "mean_error_m": 0.007862631865635614,
+        "final_error_m": 0.009899758239043877,
+        "failure_fraction_10pct_diameter": 0.1290097629009763,
+        "mean_tracking_seconds": 0.061151973279080736
+      },
+      "object_name=cylinder": {
+        "sequence_count": 6,
+        "mean_error_m": 0.012040199099672801,
+        "final_error_m": 0.057566756644519046,
+        "failure_fraction_10pct_diameter": 0.2591927574226138,
+        "mean_tracking_seconds": 0.06099718061975889
+      },
+      "data_split=validation": {
+        "sequence_count": 16,
+        "mean_error_m": 0.007696544399552358,
+        "final_error_m": 0.025450881108554313,
+        "failure_fraction_10pct_diameter": 0.14557594512134625,
+        "mean_tracking_seconds": 0.06104905921701083
+      }
+    },
+    "geometry": {
+      "all": {
+        "sequence_count": 16,
+        "mean_error_m": 0.006921784714553851,
+        "final_error_m": 0.013213143304710684,
+        "failure_fraction_10pct_diameter": 0.09109357956708033,
+        "mean_tracking_seconds": 0.0593819404603709
+      },
+      "scenario=full_occlusion": {
+        "sequence_count": 2,
+        "mean_error_m": 0.022845363434502528,
+        "final_error_m": 0.028989606100367382,
+        "failure_fraction_10pct_diameter": 0.3933054393305439,
+        "mean_tracking_seconds": 0.05956493908361991
+      },
+      "scenario=grasp_transport": {
+        "sequence_count": 4,
+        "mean_error_m": 0.011880233575925155,
+        "final_error_m": 0.037068789497425314,
+        "failure_fraction_10pct_diameter": 0.1064458477302514,
+        "mean_tracking_seconds": 0.058717483752905204
+      },
+      "scenario=partial_occlusion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.0007773071013881683,
+        "final_error_m": 0.0005542053744041672,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.05987366566808469
+      },
+      "scenario=relative_motion": {
+        "sequence_count": 3,
+        "mean_error_m": 0.001819116248876815,
+        "final_error_m": 0.0006275868508964777,
+        "failure_fraction_10pct_diameter": 0.026499302649930265,
+        "mean_tracking_seconds": 0.05948359947843823
+      },
+      "scenario=release_retreat": {
+        "sequence_count": 4,
+        "mean_error_m": 0.00243690605234025,
+        "final_error_m": 0.00040263650225824676,
+        "failure_fraction_10pct_diameter": 0.041401273885350316,
+        "mean_tracking_seconds": 0.05950985968687625
+      },
+      "object_name=asymmetric": {
+        "sequence_count": 4,
+        "mean_error_m": 0.0008623785864001432,
+        "final_error_m": 0.0006291001773206517,
+        "failure_fraction_10pct_diameter": 0.0,
+        "mean_tracking_seconds": 0.05928986001904883
+      },
+      "object_name=box": {
+        "sequence_count": 6,
+        "mean_error_m": 0.007850849756794604,
+        "final_error_m": 0.009841226766487429,
+        "failure_fraction_10pct_diameter": 0.1304044630404463,
+        "mean_tracking_seconds": 0.05952663996162699
+      },
+      "object_name=cylinder": {
+        "sequence_count": 6,
+        "mean_error_m": 0.010032323757748903,
+        "final_error_m": 0.02497442192786063,
+        "failure_fraction_10pct_diameter": 0.1125117491384346,
+        "mean_tracking_seconds": 0.05929862791999618
+      },
+      "data_split=validation": {
+        "sequence_count": 16,
+        "mean_error_m": 0.006921784714553851,
+        "final_error_m": 0.013213143304710684,
+        "failure_fraction_10pct_diameter": 0.09109357956708033,
+        "mean_tracking_seconds": 0.0593819404603709
+      }
+    }
+  }
+}
