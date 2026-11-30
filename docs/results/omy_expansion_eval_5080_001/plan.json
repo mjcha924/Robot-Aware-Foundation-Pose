@@ -1,0 +1,22 @@
+{
+  "purpose": "Evaluate the pilot checkpoints (trained only on the 45-clip pilot) on the 82-sequence OMY expansion, before deciding what to do with the larger data.",
+  "dataset": "omy-tracking-dataset/outputs/omy_expansion_delivery_20261130_001 (bundle audit passed)",
+  "splits_evaluated": ["train", "validation"],
+  "splits_withheld": {"test": "16 sequences reserved for final evaluation; not opened here"},
+  "note_on_splits": "No expansion sequence was used to train or select these checkpoints, so expansion train+validation are both unseen data for them. Results are reported for all 66 and per split.",
+  "models": {
+    "upstream": ["visual (upstream FoundationPose refiner, no project training)", "kinematic-refine"],
+    "learned_3_seeds_42_43_44": {"visual-ft": "004", "cad-only": "004", "geometry": "004", "cad-only-768": "006", "geometry-random-robot": "007", "geometry-shuffled-robot": "007"}
+  },
+  "initializations": {
+    "oracle-first-frame": "frame-0 GT pose (explicit diagnostic, same as pilot judgments); all models",
+    "registered": "upstream FoundationPose.register on frame 0 with the oracle visible mask; upstream visual + visual-ft/cad-only/geometry"
+  },
+  "metrics": "mean error (CAD surface distance, frame 0 excluded), final error, lost = final > 50 mm; groups: all, scenario, object, split; macro average per sequence; seeds reported separately and averaged",
+  "questions": [
+    "Does geometry still beat cad-only and visual-ft, especially in full_occlusion (11 sequences, 8 in train+validation)?",
+    "Do the pilot conclusions (random-robot gives no gain, shuffled-robot gives a partial gain) hold on more sequences?",
+    "How far do pilot checkpoints degrade on the new scenarios (relative motion, longer grasp clips)?"
+  ],
+  "no_decisions": "Settings, metrics and splits stay fixed regardless of results; non-improving results are recorded as they are."
+}

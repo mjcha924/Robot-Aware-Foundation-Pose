@@ -1,0 +1,1021 @@
+{
+  "sequences": [
+    "asymmetric_grasp_transport_00",
+    "asymmetric_grasp_transport_01",
+    "asymmetric_grasp_transport_02",
+    "asymmetric_grasp_transport_03",
+    "asymmetric_partial_occlusion_00",
+    "asymmetric_partial_occlusion_01",
+    "asymmetric_partial_occlusion_02",
+    "asymmetric_partial_occlusion_03",
+    "asymmetric_partial_occlusion_05",
+    "asymmetric_relative_motion_00",
+    "asymmetric_relative_motion_01",
+    "asymmetric_relative_motion_02",
+    "asymmetric_relative_motion_03",
+    "asymmetric_relative_motion_05",
+    "asymmetric_release_retreat_00",
+    "asymmetric_release_retreat_01",
+    "asymmetric_release_retreat_02",
+    "asymmetric_release_retreat_03",
+    "asymmetric_release_retreat_05",
+    "box_full_occlusion_00",
+    "box_full_occlusion_01",
+    "box_full_occlusion_02",
+    "box_full_occlusion_03",
+    "box_full_occlusion_05",
+    "box_grasp_transport_00",
+    "box_grasp_transport_01",
+    "box_grasp_transport_02",
+    "box_grasp_transport_03",
+    "box_grasp_transport_05",
+    "box_partial_occlusion_00",
+    "box_partial_occlusion_01",
+    "box_partial_occlusion_02",
+    "box_partial_occlusion_03",
+    "box_partial_occlusion_05",
+    "box_relative_motion_00",
+    "box_relative_motion_01",
+    "box_relative_motion_02",
+    "box_relative_motion_03",
+    "box_release_retreat_00",
+    "box_release_retreat_01",
+    "box_release_retreat_02",
+    "box_release_retreat_03",
+    "box_release_retreat_05",
+    "cylinder_full_occlusion_01",
+    "cylinder_full_occlusion_02",
+    "cylinder_full_occlusion_03",
+    "cylinder_full_occlusion_05",
+    "cylinder_grasp_transport_00",
+    "cylinder_grasp_transport_01",
+    "cylinder_grasp_transport_02",
+    "cylinder_grasp_transport_03",
+    "cylinder_grasp_transport_05",
+    "cylinder_partial_occlusion_00",
+    "cylinder_partial_occlusion_01",
+    "cylinder_partial_occlusion_02",
+    "cylinder_partial_occlusion_03",
+    "cylinder_partial_occlusion_05",
+    "cylinder_relative_motion_00",
+    "cylinder_relative_motion_01",
+    "cylinder_relative_motion_02",
+    "cylinder_relative_motion_03",
+    "cylinder_relative_motion_05",
+    "cylinder_release_retreat_00",
+    "cylinder_release_retreat_01",
+    "cylinder_release_retreat_02",
+    "cylinder_release_retreat_03"
+  ],
+  "group_sizes": {
+    "all": 66,
+    "split=train": 50,
+    "split=validation": 16,
+    "scenario=full_occlusion": 9,
+    "scenario=grasp_transport": 14,
+    "scenario=partial_occlusion": 15,
+    "scenario=relative_motion": 14,
+    "scenario=release_retreat": 14,
+    "object=asymmetric": 19,
+    "object=box": 24,
+    "object=cylinder": 23
+  },
+  "results": {
+    "oracle": {
+      "kinematic-refine": {
+        "seeds": [
+          "none"
+        ],
+        "all": {
+          "mean_mm": 6.4508778357873835,
+          "per_seed_mm": [
+            6.4508778357873835
+          ],
+          "final_mm": 5.190451789971892
+        },
+        "split=train": {
+          "mean_mm": 6.848933940511584,
+          "per_seed_mm": [
+            6.848933940511584
+          ],
+          "final_mm": 5.438169669359922
+        },
+        "split=validation": {
+          "mean_mm": 5.206952508524255,
+          "per_seed_mm": [
+            5.206952508524255
+          ],
+          "final_mm": 4.416333416884299
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 13.143136827338008,
+          "per_seed_mm": [
+            13.143136827338008
+          ],
+          "final_mm": 11.220055651695779
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 4.2130142602742735,
+          "per_seed_mm": [
+            4.2130142602742735
+          ],
+          "final_mm": 1.8472224931299155
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 2.860107787688636,
+          "per_seed_mm": [
+            2.860107787688636
+          ],
+          "final_mm": 2.993617850976686
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 10.047200111636377,
+          "per_seed_mm": [
+            10.047200111636377
+          ],
+          "final_mm": 9.82066137034313
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 4.637506263846187,
+          "per_seed_mm": [
+            4.637506263846187
+          ],
+          "final_mm": 2.381048244257857
+        },
+        "object=asymmetric": {
+          "mean_mm": 1.7372089465647589,
+          "per_seed_mm": [
+            1.7372089465647589
+          ],
+          "final_mm": 1.2844558835862891
+        },
+        "object=box": {
+          "mean_mm": 5.019160894089203,
+          "per_seed_mm": [
+            5.019160894089203
+          ],
+          "final_mm": 4.053594423263955
+        },
+        "object=cylinder": {
+          "mean_mm": 11.838743726917215,
+          "per_seed_mm": [
+            11.838743726917215
+          ],
+          "final_mm": 9.6034300083335
+        },
+        "lost": 2,
+        "lost_of": 66,
+        "lost_sequences": [
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_05"
+        ]
+      },
+      "visual": {
+        "seeds": [
+          "none"
+        ],
+        "all": {
+          "mean_mm": 12.550871410479449,
+          "per_seed_mm": [
+            12.550871410479449
+          ],
+          "final_mm": 15.27935434944194
+        },
+        "split=train": {
+          "mean_mm": 12.799012933911099,
+          "per_seed_mm": [
+            12.799012933911099
+          ],
+          "final_mm": 15.633765707025304
+        },
+        "split=validation": {
+          "mean_mm": 11.775429149755531,
+          "per_seed_mm": [
+            11.775429149755531
+          ],
+          "final_mm": 14.171818856993923
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 51.90950412423365,
+          "per_seed_mm": [
+            51.90950412423365
+          ],
+          "final_mm": 68.34205567267621
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 4.383453917849204,
+          "per_seed_mm": [
+            4.383453917849204
+          ],
+          "final_mm": 3.4506581848420734
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 2.8541018068822908,
+          "per_seed_mm": [
+            2.8541018068822908
+          ],
+          "final_mm": 2.9868950756887593
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 13.656728626404918,
+          "per_seed_mm": [
+            13.656728626404918
+          ],
+          "final_mm": 19.078716960003867
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 4.699849517910619,
+          "per_seed_mm": [
+            4.699849517910619
+          ],
+          "final_mm": 2.3674434175648327
+        },
+        "object=asymmetric": {
+          "mean_mm": 1.7327077594770517,
+          "per_seed_mm": [
+            1.7327077594770517
+          ],
+          "final_mm": 1.2864722919307259
+        },
+        "object=box": {
+          "mean_mm": 20.20667885358469,
+          "per_seed_mm": [
+            20.20667885358469
+          ],
+          "final_mm": 25.424936310931418
+        },
+        "object=cylinder": {
+          "mean_mm": 13.49894665980639,
+          "per_seed_mm": [
+            13.49894665980639
+          ],
+          "final_mm": 16.251997480614353
+        },
+        "lost": 7,
+        "lost_of": 66,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_02",
+          "cylinder_relative_motion_02"
+        ]
+      },
+      "cad-only": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 14.955609338332565,
+          "per_seed_mm": [
+            11.547946657453698,
+            16.968004856041436,
+            16.350876501502558
+          ],
+          "final_mm": 25.59788784698196
+        },
+        "split=train": {
+          "mean_mm": 16.76453632220435,
+          "per_seed_mm": [
+            13.446002947532437,
+            19.494409087974518,
+            17.353196931106094
+          ],
+          "final_mm": 28.138146923690027
+        },
+        "split=validation": {
+          "mean_mm": 9.302712513733242,
+          "per_seed_mm": [
+            5.616520750957644,
+            9.072991631250561,
+            13.218625158991525
+          ],
+          "final_mm": 17.65957823226927
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 58.14995216207435,
+          "per_seed_mm": [
+            33.21087309435241,
+            83.24836156573804,
+            57.99062182613258
+          ],
+          "final_mm": 81.34689494531982
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 6.574011624774236,
+          "per_seed_mm": [
+            7.142989160489598,
+            2.635027144552092,
+            9.94401856928102
+          ],
+          "final_mm": 28.7514962560852
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 1.2235387541555953,
+          "per_seed_mm": [
+            1.1628852754275543,
+            1.2588970318205739,
+            1.248833955218658
+          ],
+          "final_mm": 0.46562435179819456
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 16.002991020650807,
+          "per_seed_mm": [
+            15.800835757771578,
+            18.52458419966466,
+            13.683553104516177
+          ],
+          "final_mm": 22.9558221534327
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 9.234966323071125,
+          "per_seed_mm": [
+            8.900699539693047,
+            3.9667894364820997,
+            14.83740999303823
+          ],
+          "final_mm": 16.175122884479133
+        },
+        "object=asymmetric": {
+          "mean_mm": 0.935282594713558,
+          "per_seed_mm": [
+            0.9396297074702408,
+            0.8859435584136187,
+            0.9802745182568148
+          ],
+          "final_mm": 0.5831283605514551
+        },
+        "object=box": {
+          "mean_mm": 20.984040281871604,
+          "per_seed_mm": [
+            12.521068357132066,
+            29.74536562613935,
+            20.685686862343395
+          ],
+          "final_mm": 28.64148215626806
+        },
+        "object=cylinder": {
+          "mean_mm": 20.24708175067275,
+          "per_seed_mm": [
+            19.29590758168869,
+            16.920287733110072,
+            24.525049937219478
+          ],
+          "final_mm": 43.08632988260428
+        },
+        "lost": 36,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_00",
+          "cylinder_grasp_transport_01",
+          "cylinder_grasp_transport_02",
+          "cylinder_grasp_transport_03",
+          "cylinder_grasp_transport_05",
+          "cylinder_release_retreat_00",
+          "cylinder_release_retreat_01",
+          "cylinder_release_retreat_02",
+          "cylinder_release_retreat_03"
+        ]
+      },
+      "cad-only-768": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 14.9080436182143,
+          "per_seed_mm": [
+            18.210681037756057,
+            11.605850940318986,
+            14.907598876567858
+          ],
+          "final_mm": 25.403277129292047
+        },
+        "split=train": {
+          "mean_mm": 16.671647802367307,
+          "per_seed_mm": [
+            20.58175188332602,
+            13.253395863449304,
+            16.179795660326597
+          ],
+          "final_mm": 28.653379555180436
+        },
+        "split=validation": {
+          "mean_mm": 9.39678054273615,
+          "per_seed_mm": [
+            10.801084645349915,
+            6.457273055536734,
+            10.9319839273218
+          ],
+          "final_mm": 15.246707048390817
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 56.4950714347047,
+          "per_seed_mm": [
+            73.03853843954295,
+            44.569806707128556,
+            51.876869157442606
+          ],
+          "final_mm": 79.66125379661443
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 6.8294006286682665,
+          "per_seed_mm": [
+            9.643483502761326,
+            3.1412360092774865,
+            7.703482373965986
+          ],
+          "final_mm": 29.611910044054852
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 1.307552666797493,
+          "per_seed_mm": [
+            1.4247942719008773,
+            1.265148678384533,
+            1.232715050107069
+          ],
+          "final_mm": 0.506650372214305
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 16.318019150248904,
+          "per_seed_mm": [
+            16.556857125452307,
+            17.30050593956761,
+            15.096694385726796
+          ],
+          "final_mm": 22.958102633787174
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 9.41414778449991,
+          "per_seed_mm": [
+            11.170101404464962,
+            4.264020302664041,
+            12.808321646370727
+          ],
+          "final_mm": 15.434648092195857
+        },
+        "object=asymmetric": {
+          "mean_mm": 0.9562039325722207,
+          "per_seed_mm": [
+            0.9425890992949407,
+            0.9787581978683924,
+            0.9472645005533291
+          ],
+          "final_mm": 0.5913460687192957
+        },
+        "object=box": {
+          "mean_mm": 22.412838244489,
+          "per_seed_mm": [
+            31.653663647471646,
+            16.28199341107966,
+            19.30285767491569
+          ],
+          "final_mm": 31.132771729567647
+        },
+        "object=cylinder": {
+          "mean_mm": 18.6023863571972,
+          "per_seed_mm": [
+            18.448166437651146,
+            15.505300627636595,
+            21.853692006303863
+          ],
+          "final_mm": 39.92148668339065
+        },
+        "lost": 37,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_00",
+          "cylinder_grasp_transport_01",
+          "cylinder_grasp_transport_02",
+          "cylinder_grasp_transport_03",
+          "cylinder_release_retreat_00",
+          "cylinder_release_retreat_02",
+          "cylinder_release_retreat_03"
+        ]
+      },
+      "geometry": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 13.538243839821943,
+          "per_seed_mm": [
+            14.283259843999428,
+            13.255896328991598,
+            13.0755753464748
+          ],
+          "final_mm": 18.700568620444777
+        },
+        "split=train": {
+          "mean_mm": 16.008986984453912,
+          "per_seed_mm": [
+            16.084276584537115,
+            16.48582681885554,
+            15.456857549969083
+          ],
+          "final_mm": 22.858471305614025
+        },
+        "split=validation": {
+          "mean_mm": 5.817171512847026,
+          "per_seed_mm": [
+            8.655082529819149,
+            3.1623635481667645,
+            5.634068460555166
+          ],
+          "final_mm": 5.707122729290859
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 63.901070655764734,
+          "per_seed_mm": [
+            69.06996098688278,
+            64.2891958670603,
+            58.34405511335112
+          ],
+          "final_mm": 94.448695507944
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 2.967930733267547,
+          "per_seed_mm": [
+            2.2953818308271203,
+            3.1721447458599874,
+            3.4362656231155326
+          ],
+          "final_mm": 3.576627173710481
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 0.7402720008980546,
+          "per_seed_mm": [
+            0.742471638750811,
+            0.7537598010526666,
+            0.7245845628906862
+          ],
+          "final_mm": 0.47291754421571064
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 15.2218216407207,
+          "per_seed_mm": [
+            16.770174921315874,
+            13.146996556228586,
+            15.748293444617644
+          ],
+          "final_mm": 21.17112639617907
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 3.7609888769327995,
+          "per_seed_mm": [
+            3.0721879793395073,
+            4.036572833205185,
+            4.174205818253705
+          ],
+          "final_mm": 2.1883540168692845
+        },
+        "object=asymmetric": {
+          "mean_mm": 1.0068649350483865,
+          "per_seed_mm": [
+            1.0221039880609384,
+            1.0501533925304418,
+            0.9483374245537791
+          ],
+          "final_mm": 0.6668010405918354
+        },
+        "object=box": {
+          "mean_mm": 23.15441463957984,
+          "per_seed_mm": [
+            25.489994541737836,
+            22.794350824238528,
+            21.17889855276315
+          ],
+          "final_mm": 32.11836212196633
+        },
+        "object=cylinder": {
+          "mean_mm": 13.855987317930984,
+          "per_seed_mm": [
+            13.544143692569397,
+            13.38573145537576,
+            14.638086805847795
+          ],
+          "final_mm": 19.596852967431225
+        },
+        "lost": 29,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_02"
+        ]
+      },
+      "geometry-random-robot": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 12.473925264724537,
+          "per_seed_mm": [
+            12.708122070543311,
+            14.090909527703449,
+            10.622744195926854
+          ],
+          "final_mm": 16.91102324864437
+        },
+        "split=train": {
+          "mean_mm": 14.485308713912225,
+          "per_seed_mm": [
+            14.607251475477106,
+            16.551339786040472,
+            12.297334880219097
+          ],
+          "final_mm": 19.2055885559724
+        },
+        "split=validation": {
+          "mean_mm": 6.188351986013017,
+          "per_seed_mm": [
+            6.773342680125205,
+            6.402064970400245,
+            5.3896483075136
+          ],
+          "final_mm": 9.740506663244256
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 54.88650213854206,
+          "per_seed_mm": [
+            54.546961741439276,
+            67.30264304285939,
+            42.80990163132754
+          ],
+          "final_mm": 76.26698593203737
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 3.8208601330494134,
+          "per_seed_mm": [
+            2.8984460365676,
+            3.640086311420635,
+            4.924048051160005
+          ],
+          "final_mm": 8.285876748795133
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 1.2350366089463487,
+          "per_seed_mm": [
+            1.2497436643876538,
+            1.2569183565105015,
+            1.1984478059408907
+          ],
+          "final_mm": 0.5720469887213161
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 13.325054188363689,
+          "per_seed_mm": [
+            16.264778557941188,
+            13.571359640166202,
+            10.139024366983676
+          ],
+          "final_mm": 16.800744151363944
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 5.052299899354451,
+          "per_seed_mm": [
+            4.341578692426228,
+            4.604444483772859,
+            6.2108765218642645
+          ],
+          "final_mm": 4.9950902563675
+        },
+        "object=asymmetric": {
+          "mean_mm": 1.04374245929379,
+          "per_seed_mm": [
+            1.057902969145209,
+            1.0288550504041125,
+            1.0444693583320483
+          ],
+          "final_mm": 0.6387162067224843
+        },
+        "object=box": {
+          "mean_mm": 19.91642544240967,
+          "per_seed_mm": [
+            21.903520222116484,
+            25.077380263801793,
+            12.768375841310728
+          ],
+          "final_mm": 27.19871675475992
+        },
+        "object=cylinder": {
+          "mean_mm": 14.150163049017635,
+          "per_seed_mm": [
+            12.737018039621917,
+            13.41715897997855,
+            16.29631212745244
+          ],
+          "final_mm": 19.6183793203723
+        },
+        "lost": 27,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_03",
+          "cylinder_release_retreat_00"
+        ]
+      },
+      "geometry-shuffled-robot": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 15.016495357348605,
+          "per_seed_mm": [
+            17.142251106799023,
+            13.490202386872042,
+            14.417032578374753
+          ],
+          "final_mm": 24.291053576767677
+        },
+        "split=train": {
+          "mean_mm": 17.80084786695978,
+          "per_seed_mm": [
+            20.143543677769177,
+            15.500122606035266,
+            17.7588773170749
+          ],
+          "final_mm": 28.58548703913887
+        },
+        "split=validation": {
+          "mean_mm": 6.315393764813689,
+          "per_seed_mm": [
+            7.763211822517283,
+            7.209201701986979,
+            3.973767769936805
+          ],
+          "final_mm": 10.8709490068577
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 51.69001326092761,
+          "per_seed_mm": [
+            57.40174527503353,
+            45.181397516597436,
+            52.48689699115186
+          ],
+          "final_mm": 71.702902506028
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 6.444591469114407,
+          "per_seed_mm": [
+            9.668917172119508,
+            4.2113976078975215,
+            5.45345962732619
+          ],
+          "final_mm": 22.891325557360513
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 1.297887459476658,
+          "per_seed_mm": [
+            1.3596778976183188,
+            1.2313098470250798,
+            1.3026746337865758
+          ],
+          "final_mm": 0.7201442779559228
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 20.119970114060674,
+          "per_seed_mm": [
+            18.14702496056127,
+            19.51378718284102,
+            22.699098198779723
+          ],
+          "final_mm": 28.24073876226543
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 9.607600012861331,
+          "per_seed_mm": [
+            14.639607660830574,
+            9.507038936318725,
+            4.676153441434694
+          ],
+          "final_mm": 16.516596347736638
+        },
+        "object=asymmetric": {
+          "mean_mm": 1.3187792398140086,
+          "per_seed_mm": [
+            1.387203921168324,
+            1.2865216475244743,
+            1.2826121507492274
+          ],
+          "final_mm": 0.8542171506856553
+        },
+        "object=box": {
+          "mean_mm": 21.182423208855514,
+          "per_seed_mm": [
+            23.888505113725987,
+            18.850823047392684,
+            20.807941465447875
+          ],
+          "final_mm": 28.65759070684564
+        },
+        "object=cylinder": {
+          "mean_mm": 19.897988305043892,
+          "per_seed_mm": [
+            23.117720687700594,
+            17.97781274318111,
+            18.598431484249975
+          ],
+          "final_mm": 39.09553187997148
+        },
+        "lost": 37,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_00",
+          "cylinder_grasp_transport_01",
+          "cylinder_grasp_transport_03",
+          "cylinder_relative_motion_00",
+          "cylinder_release_retreat_00",
+          "cylinder_release_retreat_02"
+        ]
+      },
+      "visual-ft": {
+        "seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "all": {
+          "mean_mm": 15.138010636131673,
+          "per_seed_mm": [
+            13.427811704276568,
+            14.699096520225178,
+            17.28712368389327
+          ],
+          "final_mm": 28.399715521972567
+        },
+        "split=train": {
+          "mean_mm": 17.500101150281026,
+          "per_seed_mm": [
+            15.3831837734709,
+            16.98661320968106,
+            20.130506467691117
+          ],
+          "final_mm": 32.21013728926967
+        },
+        "split=validation": {
+          "mean_mm": 7.756477779414939,
+          "per_seed_mm": [
+            7.317273988044272,
+            7.550606865675543,
+            8.401552484525004
+          ],
+          "final_mm": 16.492147499169125
+        },
+        "scenario=full_occlusion": {
+          "mean_mm": 54.529571250545956,
+          "per_seed_mm": [
+            42.63707616497698,
+            62.77063689019466,
+            58.18100069646622
+          ],
+          "final_mm": 75.68228286496985
+        },
+        "scenario=grasp_transport": {
+          "mean_mm": 9.471675930227958,
+          "per_seed_mm": [
+            9.387758992534708,
+            8.171117208517153,
+            10.856151589632017
+          ],
+          "final_mm": 45.86344619435425
+        },
+        "scenario=partial_occlusion": {
+          "mean_mm": 1.195665445683809,
+          "per_seed_mm": [
+            1.1588748201094323,
+            1.1910648715313434,
+            1.237056645410651
+          ],
+          "final_mm": 0.4228118270273424
+        },
+        "scenario=relative_motion": {
+          "mean_mm": 16.625256279590914,
+          "per_seed_mm": [
+            16.024392088537862,
+            13.420396090523917,
+            20.430980659710958
+          ],
+          "final_mm": 22.985296266727214
+        },
+        "scenario=release_retreat": {
+          "mean_mm": 8.932180579075393,
+          "per_seed_mm": [
+            9.239189254343085,
+            6.075534218826053,
+            11.481818264057042
+          ],
+          "final_mm": 15.929721914636458
+        },
+        "object=asymmetric": {
+          "mean_mm": 0.9543579203024466,
+          "per_seed_mm": [
+            0.9594184230426869,
+            0.941461312231896,
+            0.9621940256327571
+          ],
+          "final_mm": 0.585822799046965
+        },
+        "object=box": {
+          "mean_mm": 20.622640424888374,
+          "per_seed_mm": [
+            15.664630332199645,
+            22.1636671181235,
+            24.039623824341984
+          ],
+          "final_mm": 27.655863518197698
+        },
+        "object=cylinder": {
+          "mean_mm": 21.13184918702708,
+          "per_seed_mm": [
+            21.393717150941345,
+            18.274982372499636,
+            23.72684803764026
+          ],
+          "final_mm": 52.15260290571968
+        },
+        "lost": 43,
+        "lost_of": 198,
+        "lost_sequences": [
+          "box_full_occlusion_00",
+          "box_full_occlusion_01",
+          "box_full_occlusion_02",
+          "box_full_occlusion_03",
+          "box_full_occlusion_05",
+          "box_relative_motion_00",
+          "box_relative_motion_02",
+          "cylinder_full_occlusion_01",
+          "cylinder_full_occlusion_02",
+          "cylinder_full_occlusion_05",
+          "cylinder_grasp_transport_00",
+          "cylinder_grasp_transport_01",
+          "cylinder_grasp_transport_02",
+          "cylinder_grasp_transport_03",
+          "cylinder_grasp_transport_05",
+          "cylinder_release_retreat_00",
+          "cylinder_release_retreat_02",
+          "cylinder_release_retreat_03"
+        ]
+      }
+    }
+  }
+}

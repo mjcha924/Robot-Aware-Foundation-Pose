@@ -1,0 +1,18 @@
+{
+  "name": "omy_retrain_5080_001",
+  "written": "2026-11-30, before any training or evaluation in this directory",
+  "user_decision": "Option A: train on pilot train 36 + expansion train 50 (86 sequences); no parent_group overlap between the two datasets (checked).",
+  "recipe": "unchanged from pilot (omy_validation_5080_004/006/007): prepare_robot_refiner --stride 5 --seed 0 --hypothesis previous; train_robot_refiner --epochs 20 --warmup-epochs 0 --batch-size 4 --lr 1e-4 --head-lr 1e-5; best.pt selected by validation surface error as before",
+  "modes": ["visual", "cad-only", "geometry", "cad-only-768", "geometry-random-robot", "geometry-shuffled-robot"],
+  "seeds": [42, 43, 44],
+  "validation_cache": "expansion validation 16 (used for best.pt selection, as in the pilot)",
+  "evaluation": "expansion validation 16 only (train sequences are now training data). Oracle-first-frame init: all 18 checkpoints. FoundationPose-registered init: visual-ft, cad-only, geometry. Initial poses reused from omy_expansion_eval_5080_001 (initial-oracle, initial-registered). Baselines (visual, kinematic-refine) not rerun: their validation-16 results exist in omy_expansion_eval_5080_001.",
+  "test": "expansion test 16 withheld; not opened.",
+  "questions": [
+    "Q1 On validation 16, does retrained geometry have lower mean error than retrained cad-only and visual-ft (all; per scenario)?",
+    "Q2 Does retrained geometry beat geometry-random-robot and geometry-shuffled-robot (is the gain from correct robot information)?",
+    "Q3 For each mode, is the retrained checkpoint better than the pilot checkpoint on the same validation 16 sequences?",
+    "Q4 full_occlusion: mean/final error and lost (final > 50 mm) per model."
+  ],
+  "rules": "Metrics, split and recipe are fixed here; results that do not improve are recorded as they are. Timing is not a speed benchmark: training ran on the GPU concurrently with the tail of omy_expansion_eval_5080_001."
+}
