@@ -74,8 +74,8 @@ def resolve(plan_file):
                     val_cache_manifest_sha256=sha(Path(p['val_cache'])/'manifest.json'),
                     heads_sha256=sha(Path(p['train_cache'])/'heads.pt'), train_samples=len(train_m['samples']),
                     val_samples=len(val_m['samples']), dataset_manifest_sha256=sha(dataset/'dataset_manifest.json'),
-                    pretrained_weight_sha256=train_m['weight_sha256'], initial_poses=inits,
-                    reference_geometry_runs=reference, **p)
+                    pretrained_weight_sha256=train_m['weight_sha256'],
+                    reference_geometry_runs=reference, **dict(p, initial_poses=inits))
     if dirty:
         raise ValueError('tracked files are modified; commit the implementation before resolving the plan')
     resolved['plan_hash'] = hashlib.sha256(json.dumps({k: v for k, v in resolved.items() if k not in ('resolved_at',)}, sort_keys=True).encode()).hexdigest()[:16]
