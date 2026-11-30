@@ -1,6 +1,7 @@
 # 오늘 밤 실행안: 기존 frame gate부터 검증
 
 2026-12-01 · 구현/실험 지시서 · 아직 실행 결과 없음.
+구현 브랜치: `feat/omy-frame-gate`. 시작 지시와 실행 완료 기준은 `OMY_GATE_CLAUDE_START.md`를 먼저 읽는다.
 이 문서는 `OMY_FRAME_GATE_HANDOFF.md`의 실행 우선순위를 최신 재학습/실패 분석에 맞춰 구체화한다. 구조 세부사항은 해당 명세를 따른다. `OMY_PRELIMINARY_ARCHITECTURE.html`의 frozen-head·update gate는 이번 주 실험에 섞지 않는다.
 
 ## 1. 오늘 정할 구조
@@ -63,7 +64,7 @@ G를 robot_norm한 뒤 또 동일 norm을 반복 적용하지 않는다. 위 수
 
 ## 5. 반드시 저장할 것
 
-Loss와 checkpoint만 남기지 않는다. Per-frame/iteration g, alpha, ||alpha*2g*C||/(||V||+eps), 적용 전 후보와 적용 후 pose, translation error, rotation error, surface error를 남긴다. GT 오차는 평가 필드이며 gate 입력과 분리한다. 이미지/GT가 없는 입력만으로 추론 가능한지도 확인한다.
+Loss와 checkpoint만 남기지 않는다. Per-frame/iteration g, alpha, ||alpha*2g*C||/(||V||+eps), 적용 전 후보와 적용 후 pose, translation error, rotation error, surface error를 남긴다. GT 오차는 평가 필드이며 gate 입력과 분리한다. 현재 RGB-D·CAD·관절 관측은 사용하되 GT pose/visibility/contact 없이 추론 가능한지도 확인한다.
 
 네 미회복 실행은 box_full_occlusion_03(s42,s43), cylinder_grasp_transport_03(s44), cylinder_grasp_transport_05(s43). 같은 clip의 성공 seed와 함께 다음을 저장한다.
 

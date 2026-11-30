@@ -2,7 +2,7 @@
 
 작성: 2026-11-30. **이 문서는 구현 명세다. 아래 신규 옵션·runner는 아직 구현되지 않았다.**
 기준 코드: `feat/omy-training-ready`, `8687d503317aa48cd31fe8e0d168de9afd61c006`.
-진행 중인 재학습을 중단하거나 output/cache/checkpoint를 덮어쓰지 않는다.
+2026-12-01 실행 지침: `feat/omy-frame-gate`에서 작업한다. `OMY_GATE_CLAUDE_START.md` → `OMY_GATE_OVERNIGHT_PLAN.md` → 본 명세 순서로 읽는다. 실제 재학습은 완료됐으며 아래 초기 배경은 작성 당시의 기록이다. 기존 실행/output/cache/checkpoint를 덮어쓰지 않는다.
 
 ## 1. 목적과 범위
 
