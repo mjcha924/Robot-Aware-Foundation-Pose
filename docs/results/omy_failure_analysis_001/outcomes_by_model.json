@@ -1,0 +1,85 @@
+{
+ "pilot:kinematic-refine": {
+  "clean": 42,
+  "recovered": 14,
+  "lost": 1,
+  "spin": 9
+ },
+ "pilot:visual": {
+  "clean": 40,
+  "lost": 6,
+  "recovered": 10,
+  "spin": 10
+ },
+ "pilot:cad-only": {
+  "clean": 126,
+  "spin": 23,
+  "lost": 30,
+  "recovered": 19
+ },
+ "pilot:cad-only-768": {
+  "clean": 129,
+  "lost": 29,
+  "spin": 28,
+  "recovered": 12
+ },
+ "pilot:geometry": {
+  "clean": 130,
+  "lost": 23,
+  "spin": 19,
+  "recovered": 26
+ },
+ "pilot:geometry-random-robot": {
+  "clean": 126,
+  "spin": 39,
+  "lost": 15,
+  "recovered": 18
+ },
+ "pilot:geometry-shuffled-robot": {
+  "clean": 123,
+  "spin": 34,
+  "lost": 25,
+  "recovered": 16
+ },
+ "pilot:visual-ft": {
+  "clean": 124,
+  "lost": 33,
+  "spin": 28,
+  "recovered": 13
+ },
+ "retrain:cad-only": {
+  "clean": 30,
+  "recovered": 8,
+  "spin": 6,
+  "lost": 4
+ },
+ "retrain:cad-only-768": {
+  "clean": 31,
+  "recovered": 7,
+  "spin": 8,
+  "lost": 2
+ },
+ "retrain:geometry": {
+  "clean": 36,
+  "lost": 4,
+  "spin": 1,
+  "recovered": 7
+ },
+ "retrain:geometry-random-robot": {
+  "clean": 31,
+  "spin": 10,
+  "lost": 2,
+  "recovered": 5
+ },
+ "retrain:geometry-shuffled-robot": {
+  "clean": 30,
+  "spin": 10,
+  "recovered": 6,
+  "lost": 2
+ },
+ "retrain:visual-ft": {
+  "clean": 30,
+  "spin": 11,
+  "recovered": 7
+ }
+}
