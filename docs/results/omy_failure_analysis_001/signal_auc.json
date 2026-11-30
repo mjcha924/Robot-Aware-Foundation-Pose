@@ -1,0 +1,14 @@
+{
+ "seen:free_space": 0.362923554875008,
+ "seen:occluded": 0.8572543644576041,
+ "seen:outside": 0.5,
+ "seen:jump_mm": 0.8986828965321376,
+ "seen:jump_deg": 0.9225874799559283,
+ "seen:effector_mm": 0.8710800337624084,
+ "not_seen:free_space": 0.37660533562497445,
+ "not_seen:occluded": 0.8385769567752446,
+ "not_seen:outside": 0.5,
+ "not_seen:jump_mm": 0.8067891187458996,
+ "not_seen:jump_deg": 0.7938082117518126,
+ "not_seen:effector_mm": 0.719089227537403
+}
