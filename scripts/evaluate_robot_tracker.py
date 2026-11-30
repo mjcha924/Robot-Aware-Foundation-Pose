@@ -91,6 +91,8 @@ def main():
     p.add_argument('--branch-ablation', choices=['none', 'drop-robot-rows', 'bypass-branch'], default='none',
                    help='Inference-only: feed only CAD rows to a trained checkpoint, or skip the point branch entirely')
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
+    p.add_argument('--gate-override', type=float,
+                   help='Inference-only intervention on a gated checkpoint: fix RAW g in [0,1] (multiplier m=2g; 0.5 = ungated strength, 0 = branch off)')
     a = p.parse_args()
     method = a.method or ('learned' if a.checkpoint else 'visual')
     if (method == 'learned') != bool(a.checkpoint):
@@ -126,9 +128,16 @@ def main():
         from robot_conditioned_pose.model import RobotConditionedRefiner, MODES, GEOMETRY_MODES
         from robot_conditioned_pose.robot_controls import random_robot_rows, replace_robot_rows
         predictor, cfg = load_upstream(ROOT / 'third_party/FoundationPose')
-        model = RobotConditionedRefiner(predictor.model, mode='visual').cuda().eval()
+        from robot_conditioned_pose.model import checkpoint_architecture
+        saved = torch.load(a.checkpoint, map_location='cuda', weights_only=True) if a.checkpoint else None
+        arch = checkpoint_architecture(saved) if saved else dict(fusion_gate='none')
+        model = RobotConditionedRefiner(predictor.model, mode=saved['mode'] if saved and arch['fusion_gate'] != 'none' else 'visual',
+                                        fusion_gate=arch['fusion_gate']).cuda().eval()
+        if a.gate_override is not None:
+            if arch['fusion_gate'] == 'none' or not 0 <= a.gate_override <= 1:
+                p.error('--gate-override needs a gated checkpoint and a raw g in [0,1]')
+            model.gate_override = a.gate_override
         if a.checkpoint:
-            saved = torch.load(a.checkpoint, map_location='cuda', weights_only=True)
             check_checkpoint(saved, cfg)
             missing, unexpected = model.load_state_dict(saved['model'], strict=False)
             if unexpected or any(not k.startswith(('upstream.encodeA.', 'upstream.encodeAB.', 'upstream.pos_embed.')) for k in missing):
@@ -149,7 +158,9 @@ def main():
             def __call__(self, x, y, pts): return model(x, y, pts, bypass=True)
         runner = Bypass() if a.branch_ablation == 'bypass-branch' else model
         initial = initial.cuda()
+        gate_rows = []
         def refine(i, pose):
+            model.gate_log = [] if arch['fusion_gate'] != 'none' else None
             rgb, depth = reader.observation(i)
             # Visual controls do not need robot meshes/FK during refinement.
             def points(h):
@@ -158,7 +169,14 @@ def main():
                 if model.mode == 'geometry-random-robot':
                     p = replace_robot_rows(p[0], random_robot_rows(a.sequence.name, i))[None]
                 return select_cad_rows(p) if a.branch_ablation == 'drop-robot-rows' else p
-            return bridge.refine(runner, rgb, depth, reader.K, pose[None], points, cfg, a.iterations)[0]
+            out = bridge.refine(runner, rgb, depth, reader.K, pose[None], points, cfg, a.iterations)[0]
+            if model.gate_log is not None:
+                # one hypothesis per frame; one gate value per refinement iteration (no GT fields here)
+                gate_rows.extend(dict(frame_index=i, frame_id=reader.frames[i]['frame_id'], hypothesis_id=0, iteration=k,
+                                      g=r['g'][0], m=r['m'][0], alpha=r['alpha'], residual_ratio=r['residual_ratio'][0],
+                                      override=r['override']) for k, r in enumerate(model.gate_log))
+                model.gate_log = None
+            return out
     if method in ('kinematic', 'kinematic-refine'):
         reader.effector_pose(0, a.effector_link)  # fail early on wrong link
     a.output.mkdir(parents=True, exist_ok=False)
@@ -178,6 +196,7 @@ def main():
         split=ext.get('split', 'legacy'), parent_group=ext.get('parent_group'),
         robot_perturbation=perturbation.describe() if perturbation else None,
         branch_ablation=a.branch_ablation,
+        architecture=arch if visual else None, gate_override_raw_g=a.gate_override,
         input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,
         first_frame_policy='supplied pose unchanged; frame 0 excluded from tracking aggregates',
         **geometry_record(reader.mesh, diameter))
@@ -188,6 +207,8 @@ def main():
             rows.append(row); stream.write(json.dumps(row)+'\n'); stream.flush()
     scores, metrics = score_predictions(reader, rows, diameter, a.evaluation_points)
     (a.output/'frame_metrics.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in scores))
+    if visual and arch['fusion_gate'] != 'none':
+        (a.output/'gate.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in gate_rows))
     (a.output/'summary.json').write_text(json.dumps(dict(**metadata, **metrics), indent=2))
     print(json.dumps(dict(output=str(a.output), **metrics), indent=2))
 

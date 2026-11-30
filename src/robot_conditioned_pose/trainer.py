@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
-from .model import RobotConditionedRefiner, CAD_INPUT_POINTS
+from .model import RobotConditionedRefiner, CAD_INPUT_POINTS, architecture, checkpoint_architecture
 from .geometry import decode_pose, pose_loss
 from .data import FeatureDataset, DenseCadDataset, collate, check_splits
 from .contracts import portable_provenance
@@ -38,6 +38,24 @@ def batch_loss(model, b, cfg):
     output = model.forward_tokens(b['visual'], b['points'])
     pose = decode_pose(output, b['hypothesis'], b['diameter'], cfg)
     return pose_loss(pose, b['target'], b['cad'], b['symmetries'])
+
+
+def numpy_state():
+    name, keys, pos, has_gauss, cached = np.random.get_state()
+    return [name, keys.tolist(), int(pos), int(has_gauss), float(cached)]  # weights_only-loadable
+
+
+def gate_summary(rows):
+    """Statistics of detached per-sample gate logs (no RNG, no graph)."""
+    if not rows:
+        return {}
+    m = np.concatenate([r['m'] for r in rows]); ratio = np.concatenate([r['residual_ratio'] for r in rows])
+    out = dict(m_mean=float(m.mean()), m_std=float(m.std()), ratio_mean=float(ratio.mean()), ratio_p95=float(np.percentile(ratio, 95)))
+    if rows[0]['g'] is not None:
+        g = np.concatenate([r['g'] for r in rows])
+        out.update(g_mean=float(g.mean()), g_std=float(g.std()), g_p05=float(np.percentile(g, 5)), g_p50=float(np.median(g)),
+                   g_p95=float(np.percentile(g, 95)), g_below_005=float((g < .05).mean()), g_above_095=float((g > .95).mean()))
+    return out
 
 
 def open_tensorboard(root, enabled):
@@ -73,7 +91,10 @@ def run(args):
     cfg = train.manifest['cfg']
     base = CachedHeads()
     base.load_state_dict(torch.load(Path(args.train) / 'heads.pt', weights_only=True, map_location='cpu'), strict=True)
-    model = RobotConditionedRefiner(base, mode=args.mode).to(args.device)
+    fusion_gate = getattr(args, 'fusion_gate', 'none')
+    arch = architecture(fusion_gate)
+    model = RobotConditionedRefiner(base, mode=args.mode, fusion_gate=fusion_gate).to(args.device)
+    gate_params = list(model.gate.parameters()) if fusion_gate != 'none' else []
     head_params = list(base.trans_head.parameters()) + list(base.rot_head.parameters())
     head_ids = {id(p) for p in head_params}
     new_params = [p for p in model.parameters() if id(p) not in head_ids and p.requires_grad]
@@ -84,11 +105,16 @@ def run(args):
         ckpt = torch.load(args.resume, map_location=args.device, weights_only=True)
         if ckpt['mode'] != args.mode or portable_provenance(ckpt['provenance']) != portable_provenance(train.manifest):
             raise ValueError('resume mode/data provenance mismatch')
+        if checkpoint_architecture(ckpt) != arch:
+            raise ValueError(f'resume architecture mismatch: {checkpoint_architecture(ckpt)} vs {arch}')
         model.load_state_dict(ckpt['model']); opt.load_state_dict(ckpt['optimizer'])
         start, best = ckpt['epoch'] + 1, ckpt['best']
         torch.set_rng_state(ckpt['rng_cpu'].cpu())
         if args.device.startswith('cuda') and ckpt['rng_cuda']:
             torch.cuda.set_rng_state_all([s.cpu() for s in ckpt['rng_cuda']])
+        # numpy/python RNG are not used by training; restored when present, legacy checkpoints lack them.
+        if 'rng_numpy' in ckpt:
+            np.random.set_state((ckpt['rng_numpy'][0], np.asarray(ckpt['rng_numpy'][1], dtype=np.uint32), *ckpt['rng_numpy'][2:])); random.setstate(ckpt['rng_python'])
     (root / 'run.json').write_text(json.dumps(dict(vars(args), **source_snapshot()), indent=2))
     train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate)
     val_loader = DataLoader(val, batch_size=args.batch_size, collate_fn=collate)
@@ -102,7 +128,8 @@ def run(args):
         if args.device.startswith('cuda'):
             torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize()
         epoch_start = time.perf_counter()
-        total = 0.
+        total, train_gate, gate_grad = 0., [], []
+        model.gate_log = train_gate if fusion_gate != 'none' else None
         for raw in train_loader:
             b = device_batch(raw, args.device)
             opt.zero_grad(set_to_none=True)
@@ -110,12 +137,17 @@ def run(args):
             if not torch.isfinite(loss):
                 raise RuntimeError('non-finite training loss')
             loss.backward()
+            if gate_params:
+                gate_grad.append(float(torch.linalg.vector_norm(torch.stack([
+                    torch.linalg.vector_norm(q.grad) if q.grad is not None else q.new_zeros(()) for q in gate_params]))))
             nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             opt.step()
             total += loss.item() * len(b['visual'])
             if writer is not None:
                 writer.add_scalar('step/train_batch_surface_error_mm', loss.item() * 1000, step)
             step += 1
+        val_gate = []
+        model.gate_log = val_gate
         model.eval(); valid = 0.
         with torch.no_grad():
             for raw in val_loader:
@@ -124,10 +156,16 @@ def run(args):
                 if not torch.isfinite(loss):
                     raise RuntimeError('non-finite validation loss')
                 valid += loss.item() * len(b['visual'])
+        model.gate_log = None
         valid /= len(val)
         improved = valid < best; best = min(best, valid)
         if args.device.startswith('cuda'): torch.cuda.synchronize()
-        record = dict(seconds=time.perf_counter()-epoch_start, peak_cuda_bytes=torch.cuda.max_memory_allocated() if args.device.startswith('cuda') else 0, epoch=epoch, train_surface_error_m=total / len(train), val_surface_error_m=valid)
+        record = dict(seconds=time.perf_counter()-epoch_start, peak_cuda_bytes=torch.cuda.max_memory_allocated() if args.device.startswith('cuda') else 0, epoch=epoch, train_surface_error_m=total / len(train), val_surface_error_m=valid,
+                      alpha=float(model.residual_scale.detach()), fusion_gate=fusion_gate,
+                      val_gate=gate_summary(val_gate), train_gate=gate_summary(train_gate))
+        if gate_params:
+            record['gate_grad_norm_mean'] = float(np.mean(gate_grad))
+            record['gate_param_norm'] = float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(q.detach()) for q in gate_params])))
         print(json.dumps(record), flush=True)
         with (root / 'metrics.jsonl').open('a') as f:
             f.write(json.dumps(record) + '\n')
@@ -144,9 +182,16 @@ def run(args):
             # Shared fusion scalar (init 0.01); a global weight, not a contact probability.
             if hasattr(model, 'residual_scale'):
                 writer.add_scalar('model/residual_scale_alpha', model.residual_scale.item(), epoch)
+            for split in ('val_gate', 'train_gate'):
+                for k, v in record[split].items():
+                    writer.add_scalar(f'gate/{split}_{k}', v, epoch)
+            if gate_params:
+                writer.add_scalar('gate/grad_norm_mean', record['gate_grad_norm_mean'], epoch)
+                writer.add_scalar('gate/param_norm', record['gate_param_norm'], epoch)
             writer.flush()
         ckpt = dict(model=model.state_dict(), optimizer=opt.state_dict(), epoch=epoch, best=best,
-                    mode=args.mode, cfg=cfg, provenance=train.manifest,
+                    mode=args.mode, cfg=cfg, provenance=train.manifest, architecture=arch,
+                    rng_numpy=numpy_state(), rng_python=random.getstate(),
                     rng_cpu=torch.get_rng_state(), rng_cuda=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])
         torch.save(ckpt, root / 'last.pt')
         if improved:

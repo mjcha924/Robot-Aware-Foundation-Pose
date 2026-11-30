@@ -67,6 +67,57 @@ GEOMETRY_MODES = ('geometry', 'geometry-random-robot', 'geometry-shuffled-robot'
 # Modes whose input CAD rows differ from the cached 256; value = required CAD row count.
 CAD_INPUT_POINTS = {'cad-only-768': 768}
 
+# Fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md 2.1). 'none' is the legacy F = V + alpha*C.
+FUSION_GATES = ('none', 'frame', 'constant')
+GATE_VERSION = 'frame-scalar-gate-v1'
+
+
+def architecture(fusion_gate='none', hidden=128):
+    """Architecture metadata stored in checkpoints; legacy checkpoints have none."""
+    if fusion_gate not in FUSION_GATES:
+        raise ValueError(fusion_gate)
+    if fusion_gate == 'none':
+        return dict(fusion_gate='none')
+    return dict(fusion_gate=fusion_gate, gate_version=GATE_VERSION, gate_hidden=hidden,
+                gate_pooling='mean over tokens of V and C, layer_norm affine=False eps=1e-5, concat',
+                gate_input='ones' if fusion_gate == 'constant' else 'pooled V,C',
+                gate_init='last Linear weight=0 bias=0 -> g=0.5', multiplier='m = 2*sigmoid(u)', g0=.5)
+
+
+def checkpoint_architecture(saved):
+    """Architecture of a saved checkpoint; only checkpoints without metadata are legacy none."""
+    arch = saved.get('architecture')
+    if arch is None:
+        return dict(fusion_gate='none')
+    if arch.get('fusion_gate') not in FUSION_GATES:
+        raise ValueError('unknown fusion gate in checkpoint: ' + repr(arch))
+    if arch != architecture(arch['fusion_gate']):
+        raise ValueError('checkpoint gate metadata does not match this code: ' + repr(arch))
+    return arch
+
+
+class FrameGate(nn.Module):
+    """One scalar per sample: m = 2*sigmoid(MLP(z)), m = 1 at initialization.
+
+    frame:    z = [LN(mean_L V), LN(mean_L C)]   (inputs are model tokens only; no GT)
+    constant: z = ones of the same shape (input-independent learned global multiplier)
+    """
+    def __init__(self, dim=512, hidden=128, constant=False):
+        super().__init__()
+        self.dim, self.constant = dim, constant
+        self.mlp = nn.Sequential(nn.Linear(2*dim, hidden), nn.GELU(), nn.Linear(hidden, 1))
+        nn.init.zeros_(self.mlp[2].weight)
+        nn.init.zeros_(self.mlp[2].bias)
+
+    def forward(self, visual, extra):
+        if self.constant:
+            z = visual.new_ones((visual.shape[0], 2*self.dim))
+        else:
+            v = nn.functional.layer_norm(visual.mean(1), (self.dim,), eps=1e-5)
+            c = nn.functional.layer_norm(extra.mean(1), (self.dim,), eps=1e-5)
+            z = torch.cat((v, c), -1)
+        return torch.sigmoid(self.mlp(z))  # raw g in (0,1), [B,1]
+
 
 def select_cad_rows(points):
     """Keep only object-CAD rows (is_robot channel 9 == 0), in their original order.
@@ -87,15 +138,29 @@ def select_cad_rows(points):
 
 
 class RobotConditionedRefiner(nn.Module):
-    def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion'):
+    def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion', fusion_gate='none'):
         super().__init__()
         if mode not in MODES:
             raise ValueError(mode)
-        self.upstream, self.mode = upstream, mode
+        if fusion_gate not in FUSION_GATES:
+            raise ValueError(fusion_gate)
+        if fusion_gate != 'none' and mode not in GEOMETRY_MODES:
+            raise ValueError('fusion gate is defined for geometry modes only')
+        self.upstream, self.mode, self.fusion_gate = upstream, mode, fusion_gate
         self.robot_encoder = RobotEncoder(dim, counts)
         self.visual_norm, self.robot_norm = nn.LayerNorm(dim), nn.LayerNorm(dim)
         self.attention = nn.MultiheadAttention(dim, 4, batch_first=True, dropout=0)
         self.residual_scale = nn.Parameter(torch.tensor(.01))
+        if fusion_gate != 'none':
+            # Created after all shared modules and inside a forked RNG scope, so the shared
+            # initial tensors and the global RNG state (DataLoader shuffle, dropout) are
+            # identical to the legacy model for the same seed.
+            devices = [torch.cuda.current_device()] if torch.cuda.is_available() else []
+            with torch.random.fork_rng(devices=devices):
+                torch.manual_seed(int(torch.initial_seed()) % 2**63)
+                self.gate = FrameGate(dim, constant=fusion_gate == 'constant')
+        self.gate_override = None   # inference-only raw g in [0,1]; never stored as architecture
+        self.gate_log = None        # list -> per-call detached diagnostics
         for name in ('encodeA', 'encodeAB'):
             getattr(self.upstream, name).requires_grad_(False)
         self.train()
@@ -132,7 +197,25 @@ class RobotConditionedRefiner(nn.Module):
                     raise ValueError(f'{self.mode} needs {need} CAD rows, got {points.shape[1]}')
             robot = self.robot_norm(self.robot_encoder(points))
             extra, _ = self.attention(self.visual_norm(visual), robot, robot, need_weights=False)
-            fused = visual + self.residual_scale * extra
+            if self.fusion_gate == 'none' and self.gate_override is None:
+                fused = visual + self.residual_scale * extra
+                g = None
+            else:
+                if self.fusion_gate == 'none':
+                    raise ValueError('gate override needs a gated checkpoint')
+                g = self.gate(visual, extra)
+                if self.gate_override is not None:
+                    g = torch.full_like(g, float(self.gate_override))
+                fused = visual + self.residual_scale * (2*g)[:, :, None] * extra
+            if self.gate_log is not None:
+                with torch.no_grad():
+                    m = torch.ones((len(visual), 1), device=visual.device) if g is None else 2*g
+                    contrib = (self.residual_scale * m[:, :, None] * extra).flatten(1).norm(dim=1)
+                    ratio = contrib / (visual.flatten(1).norm(dim=1) + 1e-8)
+                    self.gate_log.append(dict(g=None if g is None else g.detach().flatten().cpu().tolist(),
+                                              m=m.detach().flatten().cpu().tolist(), alpha=float(self.residual_scale),
+                                              residual_ratio=ratio.detach().cpu().tolist(),
+                                              override=self.gate_override))
         return {'trans': self.upstream.trans_head(fused).mean(1),
                 'rot': self.upstream.rot_head(fused).mean(1)}
 
