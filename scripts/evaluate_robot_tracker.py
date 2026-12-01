@@ -99,7 +99,7 @@ def main():
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
     p.add_argument('--record-hypotheses', action='store_true',
                    help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
-    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold'], default='static',
+    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
     p.add_argument('--gate-override', type=float,
@@ -194,7 +194,8 @@ def main():
     if a.policy != 'static':
         if method not in ('visual', 'learned') or not a.policy_calibration:
             p.error('--policy needs --method visual/learned and --policy-calibration')
-        from robot_conditioned_pose.tracking_policy import finger_closure, SurfaceProbe
+        from robot_conditioned_pose.tracking_policy import finger_closure, SurfaceProbe, CarryEvidence
+        evidence = CarryEvidence()
         from robot_conditioned_pose.motion_prior import propagate_pose
         calibration = json.loads(a.policy_calibration.read_text())
         probe = SurfaceProbe(reader.mesh)
@@ -209,12 +210,23 @@ def main():
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
-            hint = attached if closed else static
+            if a.policy in ('hide-hold', 'hide-carry'):
+                carried = evidence.carried
+                hint = attached if (a.policy == 'hide-carry' and closed and carried) else static
+            else:
+                hint = attached if closed else static
             rgb, depth = reader.observation(i)
             hidden_frac, counted = probe.hidden_fraction(hint.detach().cpu().numpy(), depth, reader.K, tau)
             hidden = hidden_frac > calibration['hidden_threshold']
             row = dict(frame_index=i, closed=bool(closed), hidden_fraction=hidden_frac, probe_points=counted, hidden=bool(hidden))
-            if a.policy == 'attach-closed':
+            if a.policy in ('hide-hold', 'hide-carry'):
+                row['carried'] = carried
+                if hidden:
+                    out = hint; row['choice'] = ('attached' if hint is attached else 'static') + '-hold'
+                else:
+                    out = refine(i, static); row['choice'] = 'static-refine'
+                    evidence.update(cur_e.detach().cpu().numpy(), (current_camera.double() @ out.double()).detach().cpu().numpy())
+            elif a.policy == 'attach-closed':
                 out = refine(i, hint); row['choice'] = 'attached' if closed else 'static'
             elif a.policy == 'dual-hold' and hidden:
                 out = hint; row['choice'] = ('attached' if closed else 'static') + '-hold'

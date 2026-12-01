@@ -24,3 +24,28 @@ def test_hidden_fraction_detects_occluder_in_front():
     assert frac > .95
     empty = np.zeros((128, 128), dtype=np.float32)              # no depth: nothing counted
     assert probe.hidden_fraction(pose, empty, K, tau=.004) == (1.0, 0)
+
+
+def _pose(x):
+    t = np.eye(4); t[0, 3] = x; return t
+
+
+def test_carry_evidence_follows_hand_only_when_object_moves_with_it():
+    from robot_conditioned_pose.tracking_policy import CarryEvidence
+    held, still = CarryEvidence(window=5), CarryEvidence(window=5)
+    for k in range(6):
+        e = _pose(.01*k)
+        held.update(e, _pose(.01*k + .05))       # object keeps a fixed offset to the hand
+        still.update(e, _pose(.30))              # hand sweeps past, object stays
+    assert held.carried and not still.carried
+
+
+def test_carry_evidence_keeps_decision_when_hand_is_still():
+    from robot_conditioned_pose.tracking_policy import CarryEvidence
+    ev = CarryEvidence(window=3)
+    for k in range(4):
+        ev.update(_pose(.01*k), _pose(.01*k))
+    assert ev.carried
+    for k in range(5):
+        ev.update(_pose(.03), _pose(.03 + .002*k))   # hand still (< 5 mm): undetermined -> keep
+    assert ev.carried
