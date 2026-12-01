@@ -88,6 +88,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--resolved-plan', type=Path, required=True)
     p.add_argument('--output', type=Path)
+    p.add_argument('--baseline-arm', default='none', help='arm that the paired differences are taken against')
     a = p.parse_args()
     r = json.loads(a.resolved_plan.read_text())
     out = a.output or Path(r['output_root'])/'analysis'
@@ -132,12 +133,12 @@ def main():
         if key.startswith('reference'):
             continue
         init, cond, arm = key.split('/')
-        if arm.startswith('geometry-none'):
+        if arm.startswith(f'geometry-{a.baseline_arm}-s'):
             continue
         seed = arm.rsplit('-s', 1)[1]
-        base = f'{init}/{cond}/geometry-none-s{seed}'
+        base = f'{init}/{cond}/geometry-{a.baseline_arm}-s{seed}'
         if base not in runs:
-            base = f'{init}/learned/geometry-none-s{seed}'   # gate interventions compare to the clean none
+            base = f'{init}/learned/geometry-{a.baseline_arm}-s{seed}'   # interventions compare to the clean baseline
         if base not in runs:
             continue
         d = {g: agg(runs[key], n, 'mean_mm')-agg(runs[base], n, 'mean_mm') for g, n in groups.items()}
@@ -149,7 +150,14 @@ def main():
         vals = {g: [by_seed[s][g] for s in sorted(by_seed)] for g in groups}
         summary[k] = {g: dict(mean=float(np.mean(v)), std=float(np.std(v, ddof=1)) if len(v) > 1 else None, per_seed=v) for g, v in vals.items()}
         summary[k]['seeds'] = sorted(by_seed)
-    (out/'results.json').write_text(json.dumps(dict(groups={g: n for g, n in groups.items()}, runs=runs, table=table, paired=paired,
+    repeat = {}
+    for key in runs:
+        if '/repeat/' in key and key.replace('/repeat/', '/learned/') in runs:
+            other = runs[key.replace('/repeat/', '/learned/')]
+            diffs = [abs(runs[key][s]['mean_mm'] - other[s]['mean_mm']) for s in seqs]
+            repeat[key] = dict(max_clip_abs_diff_mm=float(max(diffs)), identical_clips=int(sum(d == 0 for d in diffs)),
+                               all_mean_diff_mm=float(np.mean([runs[key][s]['mean_mm'] for s in seqs]) - np.mean([other[s]['mean_mm'] for s in seqs])))
+    (out/'results.json').write_text(json.dumps(dict(repeatability=repeat, groups={g: n for g, n in groups.items()}, runs=runs, table=table, paired=paired,
                                                     paired_summary=summary, missing=missing), indent=1))
     lines = ['# Frame gate: validation 16 tables', '', f'Evaluations read: {len(runs)}; incomplete or missing: {missing or "none"}', '']
     gnames = ['all'] + [g for g in groups if g.startswith('scenario=')]
@@ -168,6 +176,9 @@ def main():
         t = table[key]['all']; ra = table[key]['reappearance']
         lines.append(f'| {key} | {t["trans_mm"]:.2f} | {t["rot_deg"]:.2f} | {t["adds_mm"]:.2f} | {t["bad_fraction"]:.3f} | '
                      f'{ra["recovered"]}/{ra["not_recovered"]}/{ra["insufficient_observation"]} | {ra["median_recovery_s"] if ra["median_recovery_s"] is not None else "-"} |')
+    if repeat:
+        lines += ['', '## Re-evaluation of the same checkpoint (repeat vs learned)', '', '| run | max clip diff mm | identical clips | all-mean diff mm |', '|---|---:|---:|---:|']
+        lines += [f'| {k} | {v["max_clip_abs_diff_mm"]:.4f} | {v["identical_clips"]}/16 | {v["all_mean_diff_mm"]:+.4f} |' for k, v in sorted(repeat.items())]
     lines += ['', 'Clip counts: ' + ', '.join(f'{g} {len(n)}' for g, n in groups.items()), '']
     (out/'tables.md').write_text('\n'.join(lines))
     print('\n'.join(lines)); print('wrote', out)
