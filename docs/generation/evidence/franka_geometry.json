@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "protocol": "exported_OBJ_encoder_FK_and_object_GT_same_camera_replay",
+  "frame_count": 853,
+  "limits": {
+    "target_mask_iou_min": 0.9,
+    "interior_depth_p95_max_m": 0.003
+  },
+  "accepted_pilot_sequence": false,
+  "full_report_in_release": "outputs/generation_franka_geometry_audit_002/report.json",
+  "minimum_target_iou": 1.0,
+  "maximum_robot_depth_p95_m": 0.000476970100402907
+}

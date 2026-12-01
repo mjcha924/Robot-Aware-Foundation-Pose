@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "name": "baseline",
+    "lights": []
+  },
+  "weak_diffuse": {
+    "name": "weak_diffuse",
+    "lights": [
+      {
+        "path": "/World/Fill",
+        "intensity": 500,
+        "temperature_k": 5000
+      },
+      {
+        "path": "/World/Key",
+        "intensity": 250,
+        "temperature_k": 5000
+      }
+    ]
+  },
+  "side": {
+    "name": "side",
+    "lights": [
+      {
+        "path": "/World/Fill",
+        "intensity": 500,
+        "temperature_k": 5000
+      },
+      {
+        "path": "/World/Key",
+        "intensity": 1500,
+        "temperature_k": 4500,
+        "rotate_xyz_deg": [
+          0,
+          35,
+          0
+        ]
+      }
+    ]
+  }
+}

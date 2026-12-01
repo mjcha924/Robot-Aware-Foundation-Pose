@@ -44,7 +44,7 @@ for sid,entry in sorted(inventory['accepted'].items()):
  visibility=json.loads((dest/'validation/expansion_acceptance.json').read_text())['details']['visibility']
  manifest['sequences'][sid]={**slots[sid],'status':'accepted','path':sid,'frames':meta['frame_count'],'parent_group':meta['omy_tracking']['parent_group'],'measured_visibility':visibility,'occlusion_tier':entry['tier']}
 reader=staging/'reader';reader.mkdir()
-for name in ['read_omy_tracking_sample.py','omy_robot_surface.py','omy_kinematics.py']:shutil.copy2(Path('scripts')/name,reader/name)
+for name in ['read_omy_tracking_sample.py','omy_robot_surface.py','omy_kinematics.py','robot_kinematics.py','read_tracking_sample.py','robot_surface.py']:shutil.copy2(Path('scripts')/name,reader/name)
 (reader/'requirements.txt').write_text('numpy\nPillow\nscipy\n')
 shutil.copy2('configs/omy_tracking/assets.json',staging/'asset_inventory.json')
 shutil.copy2(a.config,staging/'generation_plan.json')

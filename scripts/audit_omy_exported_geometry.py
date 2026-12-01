@@ -3,8 +3,10 @@
 Outputs a review video with target (green) and robot (cyan) model contours on
 original RGB. Ground truth is used only in this validation tool.
 """
-import argparse,json,traceback
+import argparse,json,traceback,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from data_generation.capture import SYNC_APP_ARGS
 from isaacsim import SimulationApp
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('sequence',type=Path);p.add_argument('--model',type=Path,required=True)
@@ -13,15 +15,17 @@ p.add_argument('--inventory',type=Path,default=Path('outputs/omy_physics_invento
 p.add_argument('--start',type=int,default=0);p.add_argument('--stop',type=int)
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
-app=SimulationApp({'headless':True})
+app=SimulationApp({'headless':True,'extra_args':SYNC_APP_ARGS})
 try:
  import omni.usd
  import omni.replicator.core as rep
+ rep.orchestrator.set_capture_on_play(False)
  import numpy as np
  import cv2,imageio_ffmpeg
  from PIL import Image
  from pxr import UsdGeom,UsdPhysics,Gf
  from omy_kinematics import forward_kinematics
+ from robot_kinematics import KinematicTree
  omni.usd.get_context().open_stage(str((a.sequence/'capture_scene.usda').resolve()));stage=omni.usd.get_context().get_stage()
  for prim in stage.Traverse():
   if prim.HasAPI(UsdPhysics.RigidBodyAPI):UsdPhysics.RigidBodyAPI(prim).CreateRigidBodyEnabledAttr(False)
@@ -43,8 +47,10 @@ try:
  for link in robot['links']:mesh_from_obj(a.robot_model/link['path'],'/World/ExportedRobot/'+link['name'])
  rep.modify.semantics([('class','robot_audit')],input_prims=['/World/ExportedRobot'],mode='replace')
  rep.modify.semantics([('class','target_object')],input_prims=['/World/Target'],mode='replace')
+ rep.modify.semantics([('class','background')],input_prims=['/World/PackingTable','/World/Background'],mode='replace')
  product=rep.create.render_product('/World/sensor',(640,480));depth=rep.AnnotatorRegistry.get_annotator('distance_to_image_plane');depth.attach(product);seg=rep.AnnotatorRegistry.get_annotator('semantic_segmentation',init_params={'colorize':False});seg.attach(product)
  d=json.loads((a.sequence/'diagnostics.json').read_text());inventory=json.loads(a.inventory.read_text());frames=d['frames'][a.start:a.stop]
+ tree=KinematicTree(inventory,d['joint_names']) if 'base_link' in inventory else None
  def place(path,t):
   prim=stage.GetPrimAtPath(path);parent=np.array(UsdGeom.XformCache().GetLocalToWorldTransform(prim.GetParent())).T
   UsdGeom.Xformable(prim).MakeMatrixXform().Set(Gf.Matrix4d((np.linalg.inv(parent)@t).T.tolist()))
@@ -53,15 +59,18 @@ try:
  (a.output/'amodal_masks').mkdir()
  for row in frames:
   index=row['frame'];stem=f'{index:06d}.png'
-  poses=forward_kinematics(inventory,d['joint_names'],row['measured_joint_positions'][0],row['T_world_robot_base'])
+  poses=(tree.evaluate(row['measured_joint_positions'][0],row['T_world_robot_base']) if tree else
+         forward_kinematics(inventory,d['joint_names'],row['measured_joint_positions'][0],row['T_world_robot_base']))
   for name,t in poses.items():place('/World/ExportedRobot/'+name,t)
   place('/World/Target',np.array(row['target_usd_world']))
-  rep.orchestrator.step(delta_time=0,rt_subframes=1,pause_timeline=True)
-  data=seg.get_data();labels=data['data'].reshape(480,640)
+  rep.orchestrator.step(delta_time=0,rt_subframes=2,pause_timeline=True,wait_for_render=True)
+  data=seg.get_data(do_array_copy=True);labels=data['data'].reshape(480,640)
   masks={name:np.isin(labels,[int(k) for k,v in data['info']['idToLabels'].items() if v.get('class')==name]) for name in ['robot_audit','target_object']}
-  original_depth=np.array(Image.open(a.sequence/'depth'/stem))*.001;rendered_depth=depth.get_data().reshape(480,640)
+  original_depth=np.array(Image.open(a.sequence/'depth'/stem))*.001;rendered_depth=depth.get_data(do_array_copy=True).reshape(480,640)
   target_mask=np.array(Image.open(a.sequence/'masks'/stem))>0;intersection=target_mask&masks['target_object'];union=target_mask|masks['target_object']
   metrics={'frame':index,'target_mask_iou':float(intersection.sum()/union.sum()) if union.any() else 1.,'target_pixels':int(target_mask.sum())}
+  metrics['robot_audit_pixels']=int(masks['robot_audit'].sum())
+  metrics['semantic_labels']=data['info']['idToLabels']
   image=np.array(Image.open(a.sequence/'rgb'/stem))[:,:,:3].copy()
   for name,color in [('target_object',(0,255,0)),('robot_audit',(0,255,255))]:
    mask=masks[name];inside=cv2.erode(mask.astype(np.uint8),np.ones((3,3),np.uint8))>0
@@ -72,8 +81,8 @@ try:
   occluders=[stage.GetPrimAtPath(path) for path in ['/World/ExportedRobot','/World/PackingTable','/World/Background']]
   for prim in occluders:
    if prim:UsdGeom.Imageable(prim).MakeInvisible()
-  rep.orchestrator.step(delta_time=0,rt_subframes=1,pause_timeline=True)
-  isolated=seg.get_data();target_ids=[int(k) for k,v in isolated['info']['idToLabels'].items() if v.get('class')=='target_object']
+  rep.orchestrator.step(delta_time=0,rt_subframes=2,pause_timeline=True,wait_for_render=True)
+  isolated=seg.get_data(do_array_copy=True);target_ids=[int(k) for k,v in isolated['info']['idToLabels'].items() if v.get('class')=='target_object']
   amodal=np.isin(isolated['data'].reshape(480,640),target_ids)
   for prim in occluders:
    if prim:UsdGeom.Imageable(prim).MakeVisible()
@@ -94,4 +103,5 @@ try:
  (a.output/'report.json').write_text(json.dumps(report,indent=2));print({'passed':passes,'frames':len(results),'minimum_target_iou':min(r['target_mask_iou'] for r in results)},flush=True)
 except Exception:
  traceback.print_exc();(a.output/'error.txt').write_text(traceback.format_exc())
-finally:app.close()
+ raise
+finally:app.close(exit_code=1 if sys.exc_info()[0] is not None else 0)

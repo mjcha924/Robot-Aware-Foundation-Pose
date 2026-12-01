@@ -1,0 +1,60 @@
+# Pipeline changes and lighting examples
+
+The work is on branch `feat/data-generation-pipeline-v1`.
+See the [media-rich overview](README.md) and [downloadable data](DATA.md).
+
+| Area | What changed | Why it matters |
+| --- | --- | --- |
+| Running experiments | Existing OMY scripts are orchestrated by one deterministic plan and stage runner | The same command sequence, reports and acceptance policy are applied to each selected condition |
+| Robot portability | Typed revolute, prismatic and fixed-joint FK, explicit base frames, and a shared observation reader | Panda's seven arm joints and two sliding fingers fit the same measured-state representation; OMY readers remain compatible |
+| Appearance variation | Lighting is configured separately and replayed from recorded robot, object and camera poses | Lighting effects can be compared without changing the underlying physical execution |
+| Capture correctness | Paused synchronous rendering, copied sensor arrays, and image/physics clock checks | Fixes observed stale depth frames that had been paired with advanced joint states |
+| Physical validity | Existing grasp, slip, support and release checks remain gates; finger contact identities can come from a robot contract | Robot-specific names no longer have to be embedded in the bilateral-contact check |
+| Reproducibility | Separate physics/appearance seeds, source hashes, fresh attempt directories, explicit failed reports | Failed attempts stay inspectable; reruns and lighting derivatives are not counted as new independent episodes |
+| Dataset boundary | Public readers load measured robot observations and RGB-D; simulator object truth stays in validation files | Tracking inputs remain separate from privileged labels |
+
+The earlier pipeline already contained physical and geometry validators. The new
+runner coordinates and requires them; it does not invent those checks or replace
+measured behavior with commanded trajectories.
+
+## Lighting examples
+
+Artifacts from the same accepted OMY **noncontact occlusion** parent, frame 120:
+
+- Figure: `outputs/generation_lighting_examples_001/lighting_comparison.png`
+- Eight-second video: `outputs/generation_lighting_examples_001/lighting_comparison.mp4`
+- Input paths, frame alignment and source hashes: `outputs/generation_lighting_examples_001/comparison.json`
+
+Columns are **baseline**, **weak diffuse**, and **side lighting**. The comparison
+uses original rendered RGB values; there is no brightness correction or synthetic
+image editing. Robot/object/camera poses are identical across variants.
+The box remains on the table; perspective can make the gripper appear to hold it.
+
+Baseline preserves the authored scene lights. Weak diffuse uses fill/key
+intensities 500/250 and 5000 K. Side lighting uses 500/1500, fill/key temperatures
+5000/4500 K, and a 35-degree tilt of the key light. These are USD renderer intensity
+settings, not measured illuminance in lux. Exposure is fixed.
+
+Both variants passed the 240-frame geometry comparison: target mask IoU 1.0 and
+maximum per-frame depth p95 of 0.4783 mm. The dim condition visibly removes detail
+from the black arm and is an appearance stress condition. These checks establish
+geometric consistency, not improved tracking accuracy or training usefulness.
+
+## Demonstrated scope
+
+- OMY box: all three conditions passed end-to-end—partial occlusion,
+  grasp/transport, and release/retreat. Other objects/repetitions still require
+  qualification under this runner.
+- Franka: the asset and all nine measured DOFs passed actuation/FK qualification.
+  `qualify_franka_tasks.py` adds a native task-space controller and synchronized
+  RGB-D/contact capture. A physical box pick/place trial now passes the shared
+  grasp/transport and supported-release behavior gates. It lifted the box 12 cm,
+  transported it 7.9 cm with 25.7-degree rotation, and had under 0.04 mm of relative
+  translation drift during transport. Its reports are separate from full dataset
+  and tracker acceptance. Independent geometry replay also passed all 853 selected
+  frames: target mask IoU 1.0, maximum robot depth p95 0.477 mm. A review video is at
+  `outputs/generation_franka_tasks_003/review/pick_place.mp4`.
+- Lighting derivatives remain outside accepted training delivery until temporal
+  appearance review, portable packaging and feature-cache checks are complete.
+
+Measured GPU details and artifact paths are in [GPU_QUALIFICATION.md](GPU_QUALIFICATION.md).

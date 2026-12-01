@@ -18,7 +18,10 @@ def check(root,model):
     target=np.array([r['target_usd_world'] for r in rows]);effector=np.array([r['T_world_effector'] for r in rows])
     relative=np.linalg.inv(effector)@target
     bottom=np.array([(vertices@t[:3,:3].T+t[:3,3])[:,2].min() for t in target])
-    table=.9940513388652052
+    contract=d.get('robot_contract',{})
+    table=contract.get('table_height_m',.9940513388652052)
+    finger_links=contract.get('finger_contact_links',['rh_p12_rn_l2','rh_p12_rn_r2'])
+    if len(finger_links)!=2 or len(set(finger_links))!=2:raise ValueError('Two distinct finger contact links required')
     phases={phase:[i for i,r in enumerate(rows) if r['phase']==phase] for phase in {r['phase'] for r in rows}}
     report={'validator_version':3,'accepted_pilot_sequence':False,'table_height_m':table,'minimum_object_bottom_m':float(bottom.min()),
             'maximum_object_clearance_m':float(bottom.max()-table),'phase_frames':{p:len(v) for p,v in phases.items()}}
@@ -34,7 +37,7 @@ def check(root,model):
         bilateral=False
         if robot_contacts is not None and len(hold)==30:
             bodies={actor for i in hold for e in events[i] if e['point_count']>0 for actor in e['actors']}
-            bilateral=any(x.endswith('rh_p12_rn_l2') for x in bodies) and any(x.endswith('rh_p12_rn_r2') for x in bodies)
+            bilateral=all(any(x.rsplit('/',1)[-1]==name for x in bodies) for name in finger_links)
         report['B']={'hold_frames':hold,'relative_hold_drift':motion,'hold_minimum_clearance_m':float(bottom[hold].min()-table),
                      'hold_bilateral_pad_contact':bilateral}
         carried=phases.get('carry',[])

@@ -1,0 +1,34 @@
+{
+  "repository_tests": {
+    "ran": 149,
+    "skipped": 6,
+    "passed": true
+  },
+  "isaac_generation_tests": {
+    "ran": 20,
+    "skipped": 0,
+    "passed": true
+  },
+  "franka_video": {
+    "frames": 853,
+    "fps": 30.0
+  },
+  "checks": {
+    "franka_physical": {
+      "passed": true,
+      "report": "outputs/generation_franka_tasks_003/report.json"
+    },
+    "franka_geometry": {
+      "passed": true,
+      "report": "outputs/generation_franka_geometry_audit_002/report.json"
+    },
+    "omy_geometry_compatibility": {
+      "passed": true,
+      "report": "outputs/generation_omy_geometry_smoke_001/report.json"
+    },
+    "synchronous_lighting": {
+      "passed": true,
+      "report": "outputs/generation_omy_lighting_004/replay_report.json"
+    }
+  }
+}

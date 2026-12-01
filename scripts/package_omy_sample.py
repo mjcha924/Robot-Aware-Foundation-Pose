@@ -37,10 +37,13 @@ for link in robot['links']:
 shutil.copy2(a.inventory,a.output/'robot'/'joint_inventory.json')
 camera=json.loads((a.source/'camera.json').read_text());np.savetxt(a.output/'cam_K.txt',camera['K'])
 def observation(row,frame_id):
- return {'frame_id':frame_id,'timestamp_s':row['timeline_s'],
+ result={'frame_id':frame_id,'timestamp_s':row.get('physics_time_s',row['timeline_s']),
          'joint_positions':row['measured_joint_positions'][0],
          'joint_velocities':row['measured_joint_velocities'][0],
          'T_world_camera':row['T_world_camera'],'T_world_robot_base':row['T_world_robot_base']}
+ if diagnostics.get('render_settings',{}).get('synchronized_capture'):
+  result['sensor_timestamp_s']=row['render_time_s']
+ return result
 previous=observation(all_rows[a.start-1],None)
 (a.output/'previous_robot_state.json').write_text(json.dumps(previous,indent=2))
 with (a.output/'frames.jsonl').open('w') as ground_truth,(a.output/'robot_observations.jsonl').open('w') as observations,(a.output/'validation'/'contacts.jsonl').open('w') as contacts:

@@ -4,7 +4,26 @@ Research workspace for adding robot end-effector context to
 [FoundationPose](https://github.com/NVlabs/FoundationPose). The unchanged
 pretrained pipeline is preserved as the control for evaluating method changes.
 
-## Current state
+## Synthetic data pipeline update — December 1, 2026
+
+The new development pipeline passed all three OMY box conditions—partial
+occlusion, physical grasp/transport, and supported release/retreat—and added
+recorded-state lighting replay. A native Franka pick/place trial also passed
+physical and 853-frame geometry checks using shared mixed-joint FK and capture
+synchronization. Existing OMY deliveries remain unchanged.
+
+![Same recorded OMY state under baseline, weak diffuse, and side lighting](docs/generation/media/lighting_comparison.png)
+
+**[Media-rich pipeline overview and OMY dataset changes](docs/generation/README.md)** ·
+[Data downloads and checksums](docs/generation/DATA.md) ·
+[GitHub data release](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-v1-20261201)
+
+The overview includes looping previews, full RGB/geometry videos, RGB-D/mask
+examples, measured results, and before/after correctness fixes. Qualification is
+still limited to the demonstrated cases; lighting training acceptance, Franka
+noncontact occlusion/full packaging, and tracking evaluation remain pending.
+
+## FoundationPose baseline
 
 The unchanged, pretrained model-based FoundationPose demo has passed on the
 project machine's RTX 3070. It produced poses for all 737 frames of the mustard
@@ -13,8 +32,9 @@ run record and [`SETUP_STATUS.md`](SETUP_STATUS.md) for the current project
 checkpoint.
 
 The upstream FoundationPose source is pinned as a Git submodule under
-`third_party/FoundationPose`; downloaded assets and generated results are kept
-outside Git.
+`third_party/FoundationPose`. Downloaded assets and full generated captures are
+kept outside Git; selected documentation media is tracked and qualification data
+is distributed as GitHub release assets.
 
 ## Isaac Sim result
 
@@ -126,5 +146,6 @@ described in the baseline record, reproduce the unchanged demo with:
 
 FoundationPose is governed by its own NVIDIA license in the submodule. In
 particular, review its research/evaluation and redistribution restrictions
-before use. Pretrained weights, demo data, simulator exports, and generated
-outputs must remain outside Git.
+before use. Pretrained weights, demo data, and full simulator exports remain
+outside Git. Curated documentation media is tracked; generated qualification
+datasets are separate release downloads with their provenance and scope recorded.

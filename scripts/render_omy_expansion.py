@@ -5,10 +5,16 @@ Derived from the preserved pilot capture; acceptance is a separate step.
 import argparse
 import json
 import traceback
+import sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from data_generation.capture import SYNC_APP_ARGS,step_and_check
 from isaacsim import SimulationApp
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--scene',type=Path,required=True)
+p.add_argument('--lighting-config',type=Path,help='Explicit episode-constant light overrides')
+p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
+p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--frames',type=int,default=120)
 p.add_argument('--probe-gripper',action='store_true')
@@ -84,20 +90,31 @@ import shutil,hashlib,time
 shutil.copy2(__file__,a.output/'generator_snapshot.py')
 generator_sha256=hashlib.sha256((a.output/'generator_snapshot.py').read_bytes()).hexdigest()
 capture_wall_start=time.monotonic()
-app=SimulationApp({'headless':True,'renderer':'RaytracedLighting'})
+sync_args=SYNC_APP_ARGS if a.synchronized_capture else []
+app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':sync_args})
 try:
     import carb
     carb.settings.get_settings().set_bool('/rtx/post/histogram/enabled',False)
     import omni.usd
     import omni.replicator.core as rep
+    if a.synchronized_capture:
+        rep.orchestrator.set_capture_on_play(False)
     import omni.timeline
+    from isaacsim.core.simulation_manager import SimulationManager
     import numpy as np
     np.random.seed(a.seed)
-    rep.set_global_seed(a.seed)
+    rep.set_global_seed(a.seed if a.appearance_seed is None else a.appearance_seed)
     import cv2
     from pxr import UsdPhysics, PhysxSchema, UsdGeom, Usd, Gf, UsdShade
     omni.usd.get_context().open_stage(str(a.scene.resolve()))
     stage=omni.usd.get_context().get_stage()
+    lighting_variant=None
+    if a.lighting_config:
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+        from data_generation.lighting import apply_lighting
+        lighting_variant=apply_lighting(stage,json.loads(a.lighting_config.read_text()))
+        shutil.copy2(a.lighting_config,a.output/'lighting_config.json')
     if a.camera_eye:
         camera=UsdGeom.Xformable(stage.GetPrimAtPath('/World/sensor'))
         camera.MakeMatrixXform().Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(*a.camera_eye),Gf.Vec3d(*a.camera_look),Gf.Vec3d(0,0,1)).GetInverse())
@@ -188,9 +205,14 @@ try:
                              'inputs':{attr.GetName():str(attr.Get()) for attr in prim.GetAttributes() if attr.GetName().startswith('inputs:') and attr.Get() is not None},
                              'T_world_light':np.array(light_cache.GetLocalToWorldTransform(prim)).T.tolist()})
     render_settings={'auto_exposure':False,'renderer':'RaytracedLighting','resolution':[640,480],
-                     'lighting':lighting,'replicator_subframes':1}
+                     'lighting':lighting,'replicator_subframes':2 if a.synchronized_capture else 1,'lighting_variant':lighting_variant,
+                     'synchronized_capture':a.synchronized_capture,
+                     'timestamp_clock':'physics' if a.synchronized_capture else 'timeline',
+                     'async_rendering_disabled':a.synchronized_capture,
+                     'physics_seed':a.seed,'appearance_seed':a.seed if a.appearance_seed is None else a.appearance_seed}
     product=rep.create.render_product('/World/sensor',(640,480))
     rgb=rep.AnnotatorRegistry.get_annotator('rgb'); rgb.attach(product)
+    reference_time=rep.AnnotatorRegistry.get_annotator('ReferenceTime');reference_time.attach(product)
     if a.export_observations:
         rep.modify.semantics([('class','target_object')],input_prims=['/World/Target'],mode='replace')
         depth=rep.AnnotatorRegistry.get_annotator('distance_to_image_plane');depth.attach(product)
@@ -372,7 +394,13 @@ try:
             indices=torch.zeros(1,dtype=torch.int32,device=state.device)
             target_view.apply_forces(force,indices,is_global=True)
         contact_events.clear()
-        rep.orchestrator.step(delta_time=1/30,rt_subframes=1,pause_timeline=False)
+        if a.synchronized_capture:
+            previous_time=records[-1]['physics_time_s'] if records else None
+            render_time_s,physics_time_s=step_and_check(rep,reference_time,SimulationManager,previous_time)
+        else:
+            rep.orchestrator.step(delta_time=1/30,rt_subframes=1,pause_timeline=False,wait_for_render=True)
+            render_clock=reference_time.get_data()
+            render_time_s=render_clock['referenceTimeNumerator']/render_clock['referenceTimeDenominator']
         if articulation is None:
             import omni.physics.tensors as tensors
             simulation_view=tensors.create_simulation_view('torch', stage_id=omni.usd.get_context().get_stage_id())
@@ -387,16 +415,16 @@ try:
             physics_metadata['effective_dof_limits_rad']=articulation.get_dof_limits().cpu().tolist()
             if articulation.count != 1:
                 raise RuntimeError('Expected exactly one OMY articulation')
-        pixels=rgb.get_data()
+        pixels=rgb.get_data(do_array_copy=True)
         if pixels.size==0: raise RuntimeError('Empty image')
         if a.export_observations:
             stem=f'{i:06d}.png'
             Image.fromarray(pixels[:,:,:3]).save(a.output/'rgb'/stem,compress_level=1)
-            d=depth.get_data().reshape(480,640)
+            d=depth.get_data(do_array_copy=True).reshape(480,640)
             valid=np.isfinite(d)&(d>0)&(d<65.535)
             mm=np.zeros(d.shape,dtype=np.uint16);mm[valid]=np.rint(d[valid]*1000).astype(np.uint16)
             Image.fromarray(mm).save(a.output/'depth'/stem,compress_level=1)
-            seg=segmentation.get_data();ids=[int(k) for k,v in seg['info']['idToLabels'].items() if v.get('class')=='target_object']
+            seg=segmentation.get_data(do_array_copy=True);ids=[int(k) for k,v in seg['info']['idToLabels'].items() if v.get('class')=='target_object']
             mask=np.isin(seg['data'].reshape(480,640),ids).astype(np.uint8)*255
             Image.fromarray(mask).save(a.output/'masks'/stem,compress_level=1)
         elif not a.no_gif:
@@ -405,6 +433,8 @@ try:
         link=stage.GetPrimAtPath('/World/Robot/OMY/link6')
         records.append({'frame':i,'phase':phase,'release_lift_start':release_lift_start,'timeline_s':timeline.get_current_time(),'command_degrees':commands,'measured_joint_positions':articulation.get_dof_positions().cpu().tolist(),'measured_joint_velocities':articulation.get_dof_velocities().cpu().tolist(),'link6_usd_world':np.array(cache.GetLocalToWorldTransform(link)).T.tolist()})
         records[-1]['validation_external_force_world_N']=applied_force_world_n
+        records[-1]['render_time_s']=render_time_s
+        if a.synchronized_capture:records[-1]['physics_time_s']=physics_time_s
         records[-1]['validation_contact_normal_forces_N']=contact_view.get_normal_contact_force_matrix(1/120).cpu().tolist()
         records[-1]['validation_contact_events']=list(contact_events)
         records[-1]['T_world_robot_base']=np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/Robot/OMY/world'))).T.tolist()
@@ -429,5 +459,6 @@ try:
 except Exception:
     traceback.print_exc()
     (a.output/'error.txt').write_text(traceback.format_exc())
+    raise
 finally:
-    app.close()
+    app.close(exit_code=1 if sys.exc_info()[0] is not None else 0)

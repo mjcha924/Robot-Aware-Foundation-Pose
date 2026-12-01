@@ -1,0 +1,43 @@
+{
+  "parent_group_id": "90bd94db_omy_box_partial_occlusion_00",
+  "episode_id": "omy_box_partial_occlusion_00",
+  "variant": {
+    "variant_id": "omy_box_partial_occlusion_00_01",
+    "parent_group_id": "90bd94db_omy_box_partial_occlusion_00",
+    "split": "train",
+    "appearance_seed": 69077365,
+    "lighting": {
+      "name": "weak_diffuse",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 250,
+          "temperature_k": 5000
+        }
+      ]
+    },
+    "kind": "state_replay"
+  },
+  "split": "train",
+  "independent_episode_increment": 0,
+  "source_diagnostics_sha256": "2fdb43927bdda6f562f34ac66df3385a5618cdae36baeb1b63994c64b8f3eb11",
+  "lighting": {
+    "name": "weak_diffuse",
+    "config_sha256": "3e58b2670077fb6b7d1c068fc5271429484b94c020f1dce1a740089665474cf3",
+    "constant_within_episode": true
+  },
+  "physics_resimulated": false,
+  "geometry_consistency_passed": true,
+  "appearance_review_passed": false,
+  "accepted_for_training": false,
+  "note": "Raw derivative only; appearance thresholds, portable packaging and feature-cache regeneration remain required",
+  "frame_count": 240,
+  "full_report_in_release": "outputs/generation_omy_lighting_001/replay_report.json",
+  "minimum_target_iou": 1.0,
+  "maximum_depth_p95_m": 0.0004782763957977942
+}

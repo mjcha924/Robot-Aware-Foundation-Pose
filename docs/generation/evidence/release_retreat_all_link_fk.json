@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "frame_count": 956,
+  "per_link": {
+    "world": {
+      "max_translation_m": 0.0,
+      "max_rotation_deg": 0.0
+    },
+    "link1": {
+      "max_translation_m": 8.970391691738948e-08,
+      "max_rotation_deg": 4.902977360262815e-05
+    },
+    "link2": {
+      "max_translation_m": 1.8340274322603475e-07,
+      "max_rotation_deg": 5.3034509536902127e-05
+    },
+    "link3": {
+      "max_translation_m": 2.8140659361107017e-07,
+      "max_rotation_deg": 7.195928126167765e-05
+    },
+    "link4": {
+      "max_translation_m": 4.928312440790133e-07,
+      "max_rotation_deg": 9.743233210670512e-05
+    },
+    "link5": {
+      "max_translation_m": 4.849279565468866e-07,
+      "max_rotation_deg": 9.791285583442588e-05
+    },
+    "link6": {
+      "max_translation_m": 5.744584839076814e-07,
+      "max_rotation_deg": 0.00010659938552708355
+    },
+    "rh_p12_rn_l1": {
+      "max_translation_m": 6.0977086514887e-07,
+      "max_rotation_deg": 0.00010700938899106509
+    },
+    "rh_p12_rn_l2": {
+      "max_translation_m": 6.84665588683615e-07,
+      "max_rotation_deg": 0.00010366648127973063
+    },
+    "rh_p12_rn_r1": {
+      "max_translation_m": 5.959394257096074e-07,
+      "max_rotation_deg": 9.838947649695235e-05
+    },
+    "rh_p12_rn_r2": {
+      "max_translation_m": 5.648731493678707e-07,
+      "max_rotation_deg": 9.76788226810033e-05
+    }
+  },
+  "failure_count": 0,
+  "first_failures": []
+}

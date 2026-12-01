@@ -20,7 +20,7 @@ for episode,entry in sorted(index['accepted'].items()):
  manifest['sequences'][episode]={'path':episode,'frames':entry['frames'],'split':entry['split'],'parent_group':entry['parent_group'],'selection_proof':str(Path(episode)/'validation/pilot_acceptance.json')}
  entry['source_selection_path']=entry['path'];entry['path']=str(output/episode)
 reader=staging/'reader';reader.mkdir()
-for name in ['read_omy_tracking_sample.py','omy_robot_surface.py','omy_kinematics.py']:shutil.copy2(Path('scripts')/name,reader/name)
+for name in ['read_omy_tracking_sample.py','omy_robot_surface.py','omy_kinematics.py','robot_kinematics.py','read_tracking_sample.py','robot_surface.py']:shutil.copy2(Path('scripts')/name,reader/name)
 (reader/'requirements.txt').write_text('numpy\nPillow\nscipy\n')
 policies=staging/'validation_policies';policies.mkdir()
 for name in ['acceptance.json','postflight_acceptance.json']:shutil.copy2(Path('configs/omy_tracking')/name,policies/name)

@@ -1,0 +1,49 @@
+{
+  "release_tag": "data-generation-v1-20261201",
+  "role": "development qualification",
+  "archives": [
+    {
+      "name": "omy-three-conditions.tar.gz",
+      "bytes": 719638229,
+      "sha256": "857bb742c06c42d35a5c7f7baddeef5e26662d229347e7f48e92b3978307ed82",
+      "file_count": 12920,
+      "expanded_file_bytes": 1402578886,
+      "file_manifest": "omy-three-conditions.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/omy-three-conditions.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "lighting-replays.tar.gz",
+      "bytes": 406302725,
+      "sha256": "6b2b0bbe2ed35bbbefc821b3dfb00d5ff63ec7d9785117c11bb58ecaa5c63f20",
+      "file_count": 6275,
+      "expanded_file_bytes": 557955740,
+      "file_manifest": "lighting-replays.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/lighting-replays.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "franka-pick-place.tar.gz",
+      "bytes": 380074966,
+      "sha256": "a36288a28c521a57a7c4f40c100d8e4117c560a644b1cf26e5d616cc5eb70d30",
+      "file_count": 4691,
+      "expanded_file_bytes": 396418826,
+      "file_manifest": "franka-pick-place.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/franka-pick-place.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "validation-evidence.tar.gz",
+      "bytes": 23387262,
+      "sha256": "d699144934b3e692d043b7bfe4e747797ed046c62effcb8286b003074ae43fb4",
+      "file_count": 203,
+      "expanded_file_bytes": 83554937,
+      "file_manifest": "validation-evidence.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/validation-evidence.tar.gz",
+      "contents_verified": true
+    }
+  ],
+  "omitted": "Original installed/downloaded simulator USD dependencies, weights, previous delivered cohorts, and full rejected RGB-D captures. Selected rejection evidence is included.",
+  "extraction": "Extract all archives at the repository root; members retain outputs/... paths. See DATA.md for metadata relocation and asset dependencies.",
+  "independent_sources": "Three OMY physical parent groups plus one standalone Franka trial. Earlier OMY attempts and lighting replays do not add independent parents."
+}

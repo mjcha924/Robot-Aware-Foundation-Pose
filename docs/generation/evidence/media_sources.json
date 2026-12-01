@@ -1,0 +1,166 @@
+{
+  "copied_originals": [
+    {
+      "path": "media/lighting_comparison.png",
+      "source": "outputs/generation_lighting_examples_001/lighting_comparison.png",
+      "sha256": "0de6fe1eddfeea1fe7192c0c02a3476c980093cfb2b20fa2b3d79b77240d1e85"
+    },
+    {
+      "path": "media/lighting_comparison.mp4",
+      "source": "outputs/generation_lighting_examples_001/lighting_comparison.mp4",
+      "sha256": "d17d98198425b439df5d7384a647861f20ecf99a9889f4ecdc877a4c0d89446e"
+    },
+    {
+      "path": "media/omy_occlusion.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/review.mp4",
+      "sha256": "e5a186af86337b6910a2628e98ce25217a662362bcb5e017e7097168f5391be9"
+    },
+    {
+      "path": "media/omy_occlusion_overlay.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/validation/geometry_overlay.mp4",
+      "sha256": "3f072484e73d4b81685c5d91f9ca6afb65faf1f632ce70684b83dff2df8c7743"
+    },
+    {
+      "path": "evidence/occlusion_status.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/status.json",
+      "sha256": "5d7795a98ea179563b479df7793a89227bbec992b49908d98299e11e36211b67"
+    },
+    {
+      "path": "evidence/occlusion_delivery_audit.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/delivery_audit.json",
+      "sha256": "04069e53dea1e69e68da013271ab7770722a063510e8133bcee360daf0c63a6c"
+    },
+    {
+      "path": "evidence/occlusion_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/validation/acceptance.json",
+      "sha256": "8c4a3989d1578c899edec0b64c92dbd9ce1fbd210d98d78a74bebe9a3a6b4be2"
+    },
+    {
+      "path": "evidence/occlusion_expansion_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/validation/expansion_acceptance.json",
+      "sha256": "2baf6e8c681ef3193bfaac14f534d6f5b2e4b9510a8cac18784f8243d9836e13"
+    },
+    {
+      "path": "evidence/occlusion_task_behavior.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/validation/task_behavior.json",
+      "sha256": "f6e1fdb191039835a49355c18e2a47ea00699c4f471df69e560238f16f6d0790"
+    },
+    {
+      "path": "evidence/occlusion_all_link_fk.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample/validation/all_link_fk.json",
+      "sha256": "0b8199e749a0f0f7357adce0f6ab414a2623d251b3b24df5c005d8125a275abf"
+    },
+    {
+      "path": "media/omy_grasp_transport.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/review.mp4",
+      "sha256": "3a763cb122dde96c265b23be180b1dba12a3ffc0785af338c7df1c917c39b44f"
+    },
+    {
+      "path": "media/omy_grasp_transport_overlay.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/validation/geometry_overlay.mp4",
+      "sha256": "3822b2a43e45b96529bb92f9d846cf1e69067e09a7b7330cd8c19b6ad19bc08c"
+    },
+    {
+      "path": "evidence/grasp_transport_status.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/status.json",
+      "sha256": "23ffb272f8477a09003c05e68a97316fb19326bfaaece30b830759a2304017cb"
+    },
+    {
+      "path": "evidence/grasp_transport_delivery_audit.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/delivery_audit.json",
+      "sha256": "a8846fa094cf747fbabd634a454ec7f2400b8164a54b1b00aa41116a7b338d0a"
+    },
+    {
+      "path": "evidence/grasp_transport_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/validation/acceptance.json",
+      "sha256": "fec2e24445299e4e905795bd97424ccff8d7f1c0ae41cbf9b2116a6b87459fda"
+    },
+    {
+      "path": "evidence/grasp_transport_expansion_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/validation/expansion_acceptance.json",
+      "sha256": "23a333db8616fdf8b876d1863d52a47bf4684ff8f3e2ee394b3e95b8df62fc63"
+    },
+    {
+      "path": "evidence/grasp_transport_task_behavior.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/validation/task_behavior.json",
+      "sha256": "6d4022b615a96fa9f20bb0009e7459f77d2e0e90236cbd7bedcd50ebb7f06760"
+    },
+    {
+      "path": "evidence/grasp_transport_all_link_fk.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample/validation/all_link_fk.json",
+      "sha256": "95a3358ae349a6639d69cbfeb890587b0b9baa1181982e3297b0bab90f9172d7"
+    },
+    {
+      "path": "media/omy_release_retreat.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/review.mp4",
+      "sha256": "8dbca2e3a7f9a23ccaf2c2a657f88eb5f89bcebe1d10775b0f3f7c80b627fb4d"
+    },
+    {
+      "path": "media/omy_release_retreat_overlay.mp4",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/validation/geometry_overlay.mp4",
+      "sha256": "57efd9982a9fd7eaec1968a40d682585af93225f3581e32c678a85ed33855694"
+    },
+    {
+      "path": "evidence/release_retreat_status.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/status.json",
+      "sha256": "cb3c9e8056259c8c7b4d67293bc02c85e6068e084c90a13f00c25367998d8777"
+    },
+    {
+      "path": "evidence/release_retreat_delivery_audit.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/delivery_audit.json",
+      "sha256": "62fa1055809a3ee3c9465d0b11b2ec8f6e41490ded0c9e72baff1825f74405d8"
+    },
+    {
+      "path": "evidence/release_retreat_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/validation/acceptance.json",
+      "sha256": "98881f7cf5a9d6504d7b1952c40a61e2a81def1e301ca02eb3150ea88463e7ba"
+    },
+    {
+      "path": "evidence/release_retreat_expansion_acceptance.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/validation/expansion_acceptance.json",
+      "sha256": "ab5511af0f7a4d8dcd648326aa3bd5298acb41cef56dbd6a4c028fecd1bec0dd"
+    },
+    {
+      "path": "evidence/release_retreat_task_behavior.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/validation/task_behavior.json",
+      "sha256": "f18f72fb32abf0a1e974a2709fd95edefc740c73cc14bc0606597d9b256bb383"
+    },
+    {
+      "path": "evidence/release_retreat_all_link_fk.json",
+      "source": "outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample/validation/all_link_fk.json",
+      "sha256": "22c94ff79f98aa048682b779786e7524c436f3edbffd0537c2f011c109ed52ca"
+    },
+    {
+      "path": "media/franka_pick_place.mp4",
+      "source": "outputs/generation_franka_tasks_003/review/pick_place.mp4",
+      "sha256": "9a8933a68d8507d055b4a5965a9f373bf31c5929ef17293ad8158a249570047c"
+    },
+    {
+      "path": "media/franka_geometry_overlay.mp4",
+      "source": "outputs/generation_franka_geometry_audit_002/geometry_overlay.mp4",
+      "sha256": "3c1e98e09151838669667596c24ee182114eaf74969188be940551bc7e215149"
+    },
+    {
+      "path": "evidence/franka_physical_report.json",
+      "source": "outputs/generation_franka_tasks_003/report.json",
+      "sha256": "78514b36648a83c7808b1257057ae31055df811714253c9816c50d8660c73c13"
+    },
+    {
+      "path": "evidence/omy_summary.json",
+      "source": "outputs/generation_omy_qualification_004/summary.json",
+      "sha256": "435824f63299781f45dfe0b7521921eb514e98ceb81e6456f868a3f82a1546bd"
+    },
+    {
+      "path": "evidence/software_checks.json",
+      "source": "outputs/generation_v1_software_checks_002/report.json",
+      "sha256": "2ff3523bc14020c5c8a2ea7524bf8b3e682a36c06d651854f1c9547d1e663633"
+    },
+    {
+      "path": "evidence/existing_omy_regression.json",
+      "source": "outputs/generation_v1_regression_002/report.json",
+      "sha256": "ac9c1cb924e911e24b4e98aaf3dbf209d2b4ebbe6ccedd45e198cb13da40d7f9"
+    }
+  ],
+  "derived_figures": "Storyboards use original RGB. Depth/change panels are labeled scientific visualizations; GIFs are reduced-size previews.",
+  "builder": "scripts/package_generation_release.py"
+}

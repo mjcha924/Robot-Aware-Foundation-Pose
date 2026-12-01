@@ -1,0 +1,257 @@
+"""Physical Panda box manipulation trial with shared clocks, FK and behavior gates.
+
+Drive control only: no object attachment, pose setting or velocity injection.
+This trial is not dataset acceptance; exported-geometry and tracker checks are separate.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import traceback
+
+REPO=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(REPO/'src'),str(REPO/'scripts')]
+from data_generation.gpu import acquire_gpu_lock
+from data_generation.capture import SYNC_APP_ARGS,step_and_check
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--asset',type=Path,required=True)
+    p.add_argument('--scene',type=Path,default=REPO/'outputs/omy_workstation_preview_007/workstation.usda')
+    p.add_argument('--model',type=Path,default=REPO/'outputs/omy_target_model_001')
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--frames',type=int,default=1500)
+    p.add_argument('--target-xy',type=float,nargs=2,default=[.45,-.10])
+    p.add_argument('--grasp-height',type=float,default=1.055)
+    p.add_argument('--grasp-yaw',type=float,default=90,help='Pinch the upright box across its 30 mm thickness')
+    p.add_argument('--ik-gain',type=float,default=2)
+    p.add_argument('--seed',type=int,default=7100)
+    a=p.parse_args()
+    if a.frames<180:p.error('Need at least 180 frames')
+    if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
+    gpu_lock=acquire_gpu_lock(REPO)
+    a.output.mkdir(parents=True,exist_ok=False)
+    shutil.copy2(__file__,a.output/'generator_snapshot.py')
+    sources=['scripts/qualify_franka_tasks.py','scripts/robot_kinematics.py',
+             'scripts/robot_usd_inventory.py','scripts/check_omy_task_behavior.py',
+             'src/data_generation/capture.py','src/data_generation/gpu.py']
+    source_hashes={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in sources}
+    from isaacsim import SimulationApp
+    app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':SYNC_APP_ARGS})
+    try:
+        import carb
+        import numpy as np
+        from scipy.spatial.transform import Rotation
+        from PIL import Image
+        from pxr import Usd,UsdGeom,UsdPhysics,UsdShade,PhysxSchema,Gf,PhysicsSchemaTools
+        import omni.usd
+        import omni.timeline
+        import omni.replicator.core as rep
+        import omni.physics.tensors as tensors
+        from omni.physx import get_physx_simulation_interface
+        from isaacsim.core.simulation_manager import SimulationManager
+        from robot_usd_inventory import inventory_from_stage
+        from robot_kinematics import KinematicTree
+        from check_omy_task_behavior import check
+        carb.settings.get_settings().set_bool('/rtx/post/histogram/enabled',False)
+        rep.orchestrator.set_capture_on_play(False);rep.set_global_seed(a.seed)
+        context=omni.usd.get_context();context.open_stage(str(a.scene.resolve()));stage=context.get_stage()
+        # OMY is composed through the workstation's reference; a local RemovePrim
+        # cannot erase that weaker-layer prim. Deactivation masks its composition.
+        stage.GetPrimAtPath('/World/Robot/OMY').SetActive(False)
+        robot_path='/World/Robot/Panda'
+        robot=UsdGeom.Xform.Define(stage,robot_path)
+        robot.GetPrim().GetReferences().AddReference(str(a.asset.resolve()))
+        # Make instanced visuals/colliders traversable for explicit material and export checks.
+        while True:
+            instances=[prim for prim in Usd.PrimRange(robot.GetPrim()) if prim.IsInstance()]
+            if not instances:break
+            for prim in instances:prim.SetInstanceable(False)
+        physics=UsdPhysics.Scene.Define(stage,'/World/Physics')
+        physics.CreateGravityDirectionAttr(Gf.Vec3f(0,0,-1));physics.CreateGravityMagnitudeAttr(9.81)
+        PhysxSchema.PhysxSceneAPI.Apply(physics.GetPrim()).CreateTimeStepsPerSecondAttr(120)
+        for prim in Usd.PrimRange(robot.GetPrim()):
+            if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
+                api=PhysxSchema.PhysxArticulationAPI.Apply(prim)
+                api.CreateSolverPositionIterationCountAttr(32);api.CreateSolverVelocityIterationCountAttr(4)
+        table=.9940513388652052
+        target=stage.GetPrimAtPath('/World/Target');xf=UsdGeom.Xformable(target)
+        xf.ClearXformOpOrder();translate=xf.AddTranslateOp();translate.Set(Gf.Vec3d(*a.target_xy,1.10))
+        xf.AddRotateYOp().Set(90)
+        vertices=np.array([[float(x) for x in line.split()[1:4]] for line in (a.model/'object.obj').read_text().splitlines() if line.startswith('v ')])
+        def world(path):return np.asarray(UsdGeom.XformCache().GetLocalToWorldTransform(stage.GetPrimAtPath(path))).T
+        def bottom(t):return float((vertices@t[:3,:3].T+t[:3,3])[:,2].min())
+        translate.Set(Gf.Vec3d(*a.target_xy,1.10+table+.0005-bottom(world('/World/Target'))))
+        UsdPhysics.RigidBodyAPI.Apply(target).CreateRigidBodyEnabledAttr(True)
+        UsdPhysics.MassAPI.Apply(target).CreateMassAttr(.10)
+        for prim in Usd.PrimRange(target):
+            if prim.IsA(UsdGeom.Mesh):
+                UsdPhysics.CollisionAPI.Apply(prim).CreateCollisionEnabledAttr(True)
+                UsdPhysics.MeshCollisionAPI.Apply(prim).CreateApproximationAttr('convexHull')
+        materials={}
+        for name,static,dynamic in [('finger',.9,.8),('target',.6,.5),('table',.5,.4)]:
+            material=UsdShade.Material.Define(stage,'/World/PhysicsMaterials/'+name)
+            api=UsdPhysics.MaterialAPI.Apply(material.GetPrim())
+            api.CreateStaticFrictionAttr(static);api.CreateDynamicFrictionAttr(dynamic);api.CreateRestitutionAttr(0)
+            materials[name]=material
+        for prim in stage.Traverse():
+            if prim.HasAPI(UsdPhysics.CollisionAPI):
+                api=PhysxSchema.PhysxCollisionAPI.Apply(prim);api.CreateContactOffsetAttr(.001);api.CreateRestOffsetAttr(0)
+                path=str(prim.GetPath())
+                kind='target' if path.startswith('/World/Target') else 'finger' if 'finger' in path else 'table' if path.startswith('/World/PackingTable/') else None
+                if kind:UsdShade.MaterialBindingAPI.Apply(prim).Bind(materials[kind],materialPurpose='physics')
+        contact_events=[]
+        def on_contact(headers,data):
+            for h in headers:
+                actors=[str(PhysicsSchemaTools.intToSdfPath(v)) for v in (h.actor0,h.actor1)]
+                if '/World/Target' not in actors:continue
+                points=data[h.contact_data_offset:h.contact_data_offset+h.num_contact_data]
+                contact_events.append({'actors':actors,'type':str(h.type),'point_count':h.num_contact_data,
+                                      'impulse_norm_sum_Ns':float(sum(np.linalg.norm(v.impulse) for v in points))})
+        for prim in stage.Traverse():
+            if prim.HasAPI(UsdPhysics.RigidBodyAPI) and (str(prim.GetPath()).startswith('/World/Robot/') or prim==target):
+                PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0)
+        subscription=get_physx_simulation_interface().subscribe_contact_report_events(on_contact)
+        joints={prim.GetName():prim for prim in Usd.PrimRange(robot.GetPrim()) if prim.IsA(UsdPhysics.Joint)}
+        arm_names=[f'panda_joint{i}' for i in range(1,8)]
+        finger_names=['panda_finger_joint1','panda_finger_joint2']
+        neutral=[0,-.7,0,-2.1,0,1.4,.785398]
+        for name,q in zip(arm_names,neutral):UsdPhysics.DriveAPI(joints[name],'angular').CreateTargetPositionAttr(float(np.rad2deg(q)))
+        for name in finger_names:
+            drive=UsdPhysics.DriveAPI.Apply(joints[name],'linear')
+            drive.CreateStiffnessAttr(1000);drive.CreateDampingAttr(100);drive.CreateMaxForceAttr(40);drive.CreateTargetPositionAttr(.04)
+        inventory=inventory_from_stage(stage,robot_path,robot_path+'/panda_link0')
+        (a.output/'joint_inventory.json').write_text(json.dumps(inventory,indent=2))
+        camera=UsdGeom.Camera(stage.GetPrimAtPath('/World/sensor'))
+        UsdGeom.Xformable(camera).MakeMatrixXform().Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(.9,-.9,2.6),Gf.Vec3d(.25,0,1.25),Gf.Vec3d(0,0,1)).GetInverse())
+        fx=640*camera.GetFocalLengthAttr().Get()/camera.GetHorizontalApertureAttr().Get()
+        (a.output/'camera.json').write_text(json.dumps({'K':[[fx,0,320],[0,fx,240],[0,0,1]],'resolution':[640,480]}))
+        rep.modify.semantics([('class','target_object')],input_prims=['/World/Target'],mode='replace')
+        product=rep.create.render_product('/World/sensor',(640,480))
+        annotators={name:rep.AnnotatorRegistry.get_annotator(name) for name in ['rgb','distance_to_image_plane','semantic_segmentation','ReferenceTime']}
+        for ann in annotators.values():ann.attach(product)
+        for folder in ['rgb','depth','masks']:(a.output/folder).mkdir()
+        record_stream=(a.output/'frames.jsonl').open('x')
+        stage.GetRootLayer().Export(str((a.output/'capture_scene.usda').resolve()))
+        timeline=omni.timeline.get_timeline_interface();timeline.play()
+        for _ in range(8):app.update()
+        view=None;records=[];phase='settle';phase_start=0;converged=0;support_frames=0;place_z=None
+        max_t=max_r=0.;limit_violations=0;clock=None
+        offset=np.array([0,0,.1034]);carry=np.array([.06,.04]);lift=.12
+        for frame in range(a.frames):
+            elapsed=frame-phase_start
+            if view is not None and phase!='settle':
+                q=view.get_dof_positions().cpu().numpy()[0]
+                body=view.get_link_transforms().cpu().numpy()[0,hand_index]
+                rotation=Rotation.from_quat(body[3:]).as_matrix();rotated=rotation@offset
+                smooth=lambda t:float(np.clip(t,0,1)**2*(3-2*np.clip(t,0,1)))
+                desired=np.array([*a.target_xy,a.grasp_height+.15])
+                progress=0.
+                if phase=='descend':desired[2]=a.grasp_height+.15*(1-smooth(elapsed/90))
+                elif phase=='close':desired[2]=a.grasp_height
+                elif phase=='lift':desired[2]=a.grasp_height+lift*smooth(elapsed/60)
+                elif phase in ('carry','place','release','retreat'):
+                    progress=smooth(elapsed/90) if phase=='carry' else 1.
+                    desired[:2]+=progress*carry;desired[2]=a.grasp_height+lift
+                if phase=='place':
+                    gap=bottom(world('/World/Target'))-table
+                    if place_z is None:place_z=a.grasp_height+lift
+                    place_z-=min(max(gap-.0005,0)*.15,.0015)
+                    desired[2]=place_z
+                    supported=any(e['point_count']>0 and any(x.startswith('/World/PackingTable/') for x in e['actors']) for e in contact_events)
+                    support_frames=support_frames+1 if abs(gap)<.003 and supported else 0
+                if phase=='release':desired[2]=place_z
+                if phase=='retreat':
+                    desired[2]=place_z+.17*smooth(elapsed/60)
+                    desired[1]+=.12*smooth(elapsed/90)
+                rdes=(Rotation.from_euler('z',a.grasp_yaw+25*progress,degrees=True)*Rotation.from_euler('x',180,degrees=True)).as_matrix()
+                error=np.r_[desired-(body[:3]+rotated),Rotation.from_matrix(rdes@rotation.T).as_rotvec()]
+                converged=converged+1 if np.linalg.norm(error[:3])<.005 and np.linalg.norm(error[3:])<.06 else 0
+                jac=view.get_jacobians().cpu().numpy()[0,hand_index-1,:,:][:,arm_indices].copy()
+                skew=np.array([[0,-rotated[2],rotated[1]],[rotated[2],0,-rotated[0]],[-rotated[1],rotated[0],0]])
+                jac[:3]-=skew@jac[3:]
+                delta=jac.T@np.linalg.solve(jac@jac.T+.01*np.eye(6),error)
+                command=np.clip(q[arm_indices]+np.clip(a.ik_gain*delta,-.025,.025),limits[arm_indices,0],limits[arm_indices,1])
+                for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
+                opening=.04 if phase in ('approach','descend','retreat') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
+                for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
+            contact_events.clear()
+            sensor_time,clock=step_and_check(rep,annotators['ReferenceTime'],SimulationManager,clock)
+            if view is None:
+                sim=tensors.create_simulation_view('torch',stage_id=context.get_stage_id());sim.set_subspace_roots('/')
+                view=sim.create_articulation_view(robot_path)
+                if view.count!=1:raise ValueError('Expected exactly one Panda')
+                names=list(view.shared_metatype.dof_names);arm_indices=[names.index(n) for n in arm_names]
+                hand_index=list(view.shared_metatype.link_names).index('panda_hand')
+                limits=view.get_dof_limits().cpu().numpy()[0];tree=KinematicTree(inventory,names)
+            q=view.get_dof_positions().cpu().numpy()[0];dq=view.get_dof_velocities().cpu().numpy()[0]
+            if not np.isfinite(q).all() or not np.isfinite(dq).all():raise ValueError('Nonfinite measured states')
+            tol=np.array([.0001 if 'finger' in n else .001 for n in names])
+            limit_violations+=int(np.any(q<limits[:,0]-tol) or np.any(q>limits[:,1]+tol))
+            base=world(inventory['base_link']);predicted=tree.evaluate(q,base,full_paths=True)
+            actual={path.rsplit('/',1)[-1]:world(path) for path in tree.links}
+            for path,pose in predicted.items():
+                reference=actual[path.rsplit('/',1)[-1]]
+                max_t=max(max_t,float(np.linalg.norm(pose[:3,3]-reference[:3,3])))
+                max_r=max(max_r,float(np.rad2deg(Rotation.from_matrix(pose[:3,:3]@reference[:3,:3].T).magnitude())))
+            hand=world(robot_path+'/panda_hand');effector=hand.copy();effector[:3,3]+=hand[:3,:3]@offset
+            row={'frame':frame,'phase':phase,'timeline_s':timeline.get_current_time(),'physics_time_s':clock,'render_time_s':sensor_time,
+                 'measured_joint_positions':[q.tolist()],'measured_joint_velocities':[dq.tolist()],
+                 'T_world_robot_base':base.tolist(),'T_world_robot_links':{n:v.tolist() for n,v in actual.items()},
+                 'T_world_camera':(world('/World/sensor')@np.diag([1,-1,-1,1])).tolist(),
+                 'T_world_effector':effector.tolist(),'target_usd_world':world('/World/Target').tolist(),
+                 'validation_contact_events':list(contact_events)}
+            if phase!='settle':row['controller_error_translation_m']=float(np.linalg.norm(error[:3]))
+            records.append(row)
+            record_stream.write(json.dumps(row)+'\n')
+            if frame%120==0:record_stream.flush()
+            rgb=annotators['rgb'].get_data(do_array_copy=True)[:,:,:3]
+            depth=annotators['distance_to_image_plane'].get_data(do_array_copy=True).reshape(480,640)
+            valid=np.isfinite(depth)&(depth>0)&(depth<65.535);mm=np.zeros(depth.shape,dtype=np.uint16);mm[valid]=np.rint(depth[valid]*1000).astype(np.uint16)
+            seg=annotators['semantic_segmentation'].get_data(do_array_copy=True)
+            ids=[int(k) for k,v in seg['info']['idToLabels'].items() if v.get('class')=='target_object']
+            mask=np.isin(seg['data'].reshape(480,640),ids).astype(np.uint8)*255
+            for folder,pixels in [('rgb',rgb),('depth',mm),('masks',mask)]:Image.fromarray(pixels).save(a.output/folder/f'{frame:06d}.png',compress_level=1)
+            next_phase=None
+            if phase=='settle' and elapsed>=59:next_phase='approach'
+            elif phase=='approach' and converged>=15:next_phase='descend'
+            elif phase=='descend' and elapsed>=90 and converged>=15:next_phase='close'
+            elif phase=='close' and elapsed>=74:next_phase='lift'
+            elif phase=='lift' and elapsed>=89:next_phase='carry'
+            elif phase=='carry' and elapsed>=149:next_phase='place'
+            elif phase=='place' and support_frames>=30:next_phase='release'
+            elif phase=='release' and elapsed>=59:next_phase='retreat'
+            elif phase=='retreat' and elapsed>=179:break
+            if next_phase:
+                print('PHASE',frame,next_phase,flush=True);phase=next_phase;phase_start=frame+1;converged=0
+            if frame%120==0:print('FRAME',frame,phase,'position_error_m',row.get('controller_error_translation_m'),flush=True)
+        diagnostics={'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
+                     'joint_names':names,'frames':records,'contact_body_order':list(tree.links),
+                     'robot_contract':{'robot':'franka_panda','table_height_m':table,'finger_contact_links':['panda_leftfinger','panda_rightfinger']},
+                     'render_settings':{'resolution':[640,480],'synchronized_capture':True,'timestamp_clock':'physics'}}
+        (a.output/'diagnostics.json').write_text(json.dumps(diagnostics))
+        record_stream.close()
+        provenance={'attachment_used':False,'physics_state_directly_set_during_episode':False,
+                    'generator_sha256':hashlib.sha256((a.output/'generator_snapshot.py').read_bytes()).hexdigest(),
+                    'asset_sha256':hashlib.sha256(a.asset.read_bytes()).hexdigest(),'physics_seed':a.seed,
+                    'source_hashes':source_hashes}
+        (a.output/'capture_provenance.json').write_text(json.dumps(provenance,indent=2))
+        behavior=check(a.output,a.model)
+        report={'passed':behavior.get('B',{}).get('behavior_pass',False) and behavior.get('C',{}).get('behavior_pass',False) and behavior['no_deep_table_penetration'] and max_t<=.001 and max_r<=.1 and limit_violations==0,
+                'scope':'Physical manipulation and measured FK; geometry/visibility/tracking qualification remains separate',
+                'accepted_for_training':False,'frames':len(records),'max_fk_translation_m':max_t,'max_fk_rotation_deg':max_r,
+                'joint_limit_violation_frames':limit_violations,'behavior':behavior}
+        (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2),flush=True)
+        if not report['passed']:raise RuntimeError('Franka physical task qualification failed')
+    except Exception:
+        (a.output/'error.txt').write_text(traceback.format_exc());raise
+    finally:
+        if 'record_stream' in locals():record_stream.close()
+        app.close(exit_code=1 if sys.exc_info()[0] is not None else 0)
+        gpu_lock.close()
+
+
+if __name__=='__main__':main()

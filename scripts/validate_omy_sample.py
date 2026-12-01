@@ -25,6 +25,8 @@ rows=[json.loads(s) for s in (root/'frames.jsonl').read_text().splitlines()]
 obs=[json.loads(s) for s in (root/'robot_observations.jsonl').read_text().splitlines()]
 previous=load(root/'previous_robot_state.json');timestamps=np.array([previous['timestamp_s']]+[r['timestamp_s'] for r in rows])
 checks['capture_sync']=bool(len(rows)==len(obs)==stop-start and np.allclose(np.diff(timestamps),1/30,atol=1e-6,rtol=0))
+if meta.get('render_settings',{}).get('synchronized_capture'):
+ checks['capture_sync'] &= all('sensor_timestamp_s' in r and np.isfinite(r['sensor_timestamp_s']) and abs(r['sensor_timestamp_s']-r['timestamp_s'])<=1e-6 for r in [previous]+obs+rows)
 checks['clip_duration']=gates['minimum_clip_duration_s']<=len(rows)/30<=gates['maximum_clip_duration_s']
 checks['original_rgb_depth_masks']=True
 for row in rows:
