@@ -17,7 +17,7 @@ def file_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def rollout(reader, initial_pose, method, refine=None, effector_link='link6', policy=None):
+def rollout(reader, initial_pose, method, refine=None, effector_link='link6', policy=None, record=None):
     """Inference only. No target(), phase, contact, or object truth access."""
     import torch
     from robot_conditioned_pose.motion_prior import propagate_pose, validate_pose
@@ -43,6 +43,9 @@ def rollout(reader, initial_pose, method, refine=None, effector_link='link6', po
                     pose = policy(i, pose, previous_camera, current_camera)
                 else:
                     pose = propagate_pose(pose, previous_camera, current_camera, previous_effector, current_effector)
+                    if record is not None:
+                        # exactly the pose handed to the first refinement iteration of frame i
+                        record.append(dict(frame_index=i, frame_id=frame['frame_id'], T_camera_mesh=pose.detach().cpu().double().tolist()))
                     if refine is not None:
                         pose = refine(i, pose)
                 validate_pose(pose)
@@ -94,6 +97,8 @@ def main():
     p.add_argument('--branch-ablation', choices=['none', 'drop-robot-rows', 'bypass-branch'], default='none',
                    help='Inference-only: feed only CAD rows to a trained checkpoint, or skip the point branch entirely')
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
+    p.add_argument('--record-hypotheses', action='store_true',
+                   help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
     p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
@@ -255,10 +260,15 @@ def main():
     (a.output/'run.json').write_text(json.dumps(metadata, indent=2))
     rows = []
     with (a.output/'poses.jsonl').open('w') as stream:
-        for row in rollout(reader, initial, method, refine, a.effector_link, policy):
+        hypotheses = [] if a.record_hypotheses else None
+        if a.record_hypotheses and (policy is not None or refine is None):
+            p.error('--record-hypotheses needs the static policy and a refining method')
+        for row in rollout(reader, initial, method, refine, a.effector_link, policy, hypotheses):
             rows.append(row); stream.write(json.dumps(row)+'\n'); stream.flush()
     scores, metrics = score_predictions(reader, rows, diameter, a.evaluation_points)
     (a.output/'frame_metrics.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in scores))
+    if hypotheses is not None:
+        (a.output/'hypotheses.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in hypotheses))
     if policy_rows:
         (a.output/'policy.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in policy_rows))
     if visual and arch['fusion_gate'] != 'none':

@@ -20,6 +20,10 @@ if __name__ == '__main__':
     p.add_argument('--head-lr', type=float, default=1e-5)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--resume')
+    p.add_argument('--mix-bank', action='append', help='Rollout candidate cache (repeat per producer); same anchors as --train')
+    p.add_argument('--mix-fraction', type=float, default=0., help='Target fraction of batch slots replaced by rollout candidates')
+    p.add_argument('--mix-seed', type=int, default=0, help='Separate RNG for slot/producer choice (not the learner RNG)')
+    p.add_argument('--anchor-log', action='store_true', help='Use the anchor sampler without banks and log anchors (legacy order)')
     p.add_argument('--fusion-gate', choices=['none', 'frame', 'constant'], default='none',
                    help='Geometry fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md); none = legacy F=V+alpha*C')
     p.add_argument('--no-tensorboard', dest='tensorboard', action='store_false',
