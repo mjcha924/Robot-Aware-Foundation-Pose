@@ -1,0 +1,11 @@
+oracle: paired PT-PN2 mean +1.60 mm, sd 5.97, se 2.11, 95% t-CI [-3.39, +6.59], sign-flip p=0.477, PT better on 4/8 seeds
+   box_full_occlusion_03: PN2 clean4 recovered0 spin2 lost2 | PT clean2 recovered0 spin0 lost6
+   cylinder_grasp_transport_03: PN2 clean1 recovered3 spin0 lost4 | PT clean5 recovered3 spin0 lost0
+   cylinder_grasp_transport_05: PN2 clean1 recovered5 spin0 lost2 | PT clean2 recovered5 spin0 lost1
+   cylinder_full_occlusion_03: PN2 clean8 recovered0 spin0 lost0 | PT clean7 recovered1 spin0 lost0
+registered: paired PT-PN2 mean +0.05 mm, sd 4.94, se 1.75, 95% t-CI [-4.08, +4.19], sign-flip p=0.977, PT better on 4/8 seeds
+   box_full_occlusion_03: PN2 clean2 recovered0 spin2 lost4 | PT clean1 recovered0 spin3 lost4
+   cylinder_grasp_transport_03: PN2 clean1 recovered3 spin0 lost4 | PT clean4 recovered2 spin0 lost2
+   cylinder_grasp_transport_05: PN2 clean1 recovered5 spin0 lost2 | PT clean3 recovered5 spin0 lost0
+   cylinder_full_occlusion_03: PN2 clean8 recovered0 spin0 lost0 | PT clean5 recovered3 spin0 lost0
+one-step val: PN2 3.063, PT 3.110, paired +0.047 ± 0.080 mm, PT better 3/8

@@ -6,6 +6,8 @@
 
 ## 요약
 
+> 후속(2026-12-01): seed 45–49 추가와 실패 clip frame 분석은 `OMY_POINT_TRANSFORMER_SEEDS_RESULTS.md`. 8 seed paired oracle +1.60 ± 5.97 mm (p = 0.48), 결론 동일.
+
 - **향상은 확인되지 않았다.** Primary(oracle-init val16) clip-macro surface error: PN2 4.08 mm, PT 4.71 mm.
   같은 seed paired 차이 PT − PN2 = **+0.63 ± 3.95 mm** (seed 42/43/44: −1.46 / +5.19 / −1.83). 보조(registered-init): +1.73 ± 4.50 mm.
 - 평균 차이는 두 실패 clip이 좌우한다. 3 seed로는 방향을 결론 낼 수 없다.

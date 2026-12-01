@@ -1,0 +1,1632 @@
+{
+ "box_full_occlusion_03/oracle/PN2/s42": {
+  "mean": 1.7119391036373817,
+  "final": 0.24949261569418013,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.7119391036373817
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s42": {
+  "mean": 1.8268619373218629,
+  "final": 0.3821627760771662,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.8268619373218629
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s43": {
+  "mean": 2.4013034568292917,
+  "final": 0.5070783663541079,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 2.4013034568292917
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s43": {
+  "mean": 99.07595102653826,
+  "final": 139.0429139137268,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 99.07595102653826
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s44": {
+  "mean": 44.69034555036902,
+  "final": 57.679302990436554,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.69034555036902
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s44": {
+  "mean": 46.457897448326776,
+  "final": 60.45343726873398,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 46.457897448326776
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s45": {
+  "mean": 44.51700402462707,
+  "final": 57.66885355114937,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.51700402462707
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s45": {
+  "mean": 167.60378863125948,
+  "final": 236.83157563209534,
+  "onset": 52,
+  "phase": "noncontact_sweep",
+  "visible": 0.015037593984962405,
+  "visible_min_prev30": 0.015037593984962405,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009251952171326,
+  "phase_mean_mm": {
+   "noncontact_sweep": 167.60378863125948
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s46": {
+  "mean": 165.37864014694358,
+  "final": 234.61535573005676,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 165.37864014694358
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s46": {
+  "mean": 170.1283816564302,
+  "final": 240.7253086566925,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 170.1283816564302
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s47": {
+  "mean": 1.7810000073691736,
+  "final": 0.23909093579277396,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.7810000073691736
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s47": {
+  "mean": 47.901839354327805,
+  "final": 62.05237656831741,
+  "onset": 52,
+  "phase": "noncontact_sweep",
+  "visible": 0.015037593984962405,
+  "visible_min_prev30": 0.015037593984962405,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009251952171326,
+  "phase_mean_mm": {
+   "noncontact_sweep": 47.901839354327805
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s48": {
+  "mean": 1.6332464477740944,
+  "final": 0.32017193734645844,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.6332464477740944
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s48": {
+  "mean": 1.8667858939084019,
+  "final": 0.5752575816586614,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.8667858939084019
+  }
+ },
+ "box_full_occlusion_03/oracle/PN2/s49": {
+  "mean": 102.8584877145233,
+  "final": 146.8452513217926,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 102.8584877145233
+  }
+ },
+ "box_full_occlusion_03/oracle/PT/s49": {
+  "mean": 45.09947781434485,
+  "final": 57.80719593167305,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 45.09947781434485
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s42": {
+  "mean": 45.951765883644796,
+  "final": 60.31576544046402,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 45.951765883644796
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s42": {
+  "mean": 41.56238544240612,
+  "final": 53.917352110147476,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 41.56238544240612
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s43": {
+  "mean": 2.2672144148136377,
+  "final": 0.4724035388790071,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 2.2672144148136377
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s43": {
+  "mean": 99.45207747528973,
+  "final": 139.5409107208252,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 99.45207747528973
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s44": {
+  "mean": 44.779410274630166,
+  "final": 57.67865478992462,
+  "onset": 52,
+  "phase": "noncontact_sweep",
+  "visible": 0.015037593984962405,
+  "visible_min_prev30": 0.015037593984962405,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009251952171326,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.779410274630166
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s44": {
+  "mean": 44.56806689925554,
+  "final": 57.68429860472679,
+  "onset": 54,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009849786758423,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.56806689925554
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s45": {
+  "mean": 168.6431440459243,
+  "final": 237.62241005897522,
+  "onset": 56,
+  "phase": "noncontact_sweep",
+  "visible": 0.0012531328320802004,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8010203242301941,
+  "phase_mean_mm": {
+   "noncontact_sweep": 168.6431440459243
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s45": {
+  "mean": 167.68637447090427,
+  "final": 236.5425080060959,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 167.68637447090427
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s46": {
+  "mean": 44.207493381873824,
+  "final": 57.67278000712395,
+  "onset": 55,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8010048270225525,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.207493381873824
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s46": {
+  "mean": 170.5573911384814,
+  "final": 239.7519052028656,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 170.5573911384814
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s47": {
+  "mean": 100.00830618423511,
+  "final": 141.41854643821716,
+  "onset": 55,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8010048270225525,
+  "phase_mean_mm": {
+   "noncontact_sweep": 100.00830618423511
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s47": {
+  "mean": 47.81844511237989,
+  "final": 62.02297657728195,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 47.81844511237989
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s48": {
+  "mean": 1.79150620040437,
+  "final": 0.30239479383453727,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.79150620040437
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s48": {
+  "mean": 1.8833982306444885,
+  "final": 0.5777888582088053,
+  "onset": null,
+  "phase_mean_mm": {
+   "noncontact_sweep": 1.8833982306444885
+  }
+ },
+ "box_full_occlusion_03/registered/PN2/s49": {
+  "mean": 102.89157585462041,
+  "final": 145.51028609275818,
+  "onset": 52,
+  "phase": "noncontact_sweep",
+  "visible": 0.015037593984962405,
+  "visible_min_prev30": 0.015037593984962405,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009251952171326,
+  "phase_mean_mm": {
+   "noncontact_sweep": 102.89157585462041
+  }
+ },
+ "box_full_occlusion_03/registered/PT/s49": {
+  "mean": 44.212950003030414,
+  "final": 57.68242850899696,
+  "onset": 53,
+  "phase": "noncontact_sweep",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.8009592294692993,
+  "phase_mean_mm": {
+   "noncontact_sweep": 44.212950003030414
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s42": {
+  "mean": 28.206252264100595,
+  "final": 179.84633147716522,
+  "onset": 627,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021105406805872917,
+  "phase_mean_mm": {
+   "approach": 0.44788263187649013,
+   "descend": 0.8725289194149195,
+   "close": 1.5774304769001901,
+   "lift": 1.3609066613328953,
+   "carry": 1.2618115795656848,
+   "place": 4.678755475419336,
+   "release": 13.20174058071441,
+   "retreat": 132.2177538743847
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s42": {
+  "mean": 2.4639453015260906,
+  "final": 0.6305900169536471,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.3674832247671182,
+   "descend": 0.7561750750831485,
+   "close": 1.0891823408504326,
+   "lift": 1.1973799287807196,
+   "carry": 1.3472673075739294,
+   "place": 4.604656819178355,
+   "release": 11.856391518894169,
+   "retreat": 2.8896415498206354
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s43": {
+  "mean": 15.602513768111793,
+  "final": 76.75604522228241,
+  "onset": 628,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021107207983732224,
+  "phase_mean_mm": {
+   "approach": 0.5084078885236029,
+   "descend": 0.7759740114266465,
+   "close": 1.0031291640674074,
+   "lift": 1.153000482590869,
+   "carry": 1.5944650434017278,
+   "place": 4.1761929758142164,
+   "release": 8.326504389858908,
+   "retreat": 70.25494198900778
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s43": {
+  "mean": 4.773140594278991,
+  "final": 0.3844225429929793,
+  "onset": 596,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.05064047873020172,
+  "phase_mean_mm": {
+   "approach": 0.4482382520741262,
+   "descend": 0.7261721040847917,
+   "close": 1.224206939029197,
+   "lift": 1.298479586839676,
+   "carry": 1.681857262379848,
+   "place": 4.085974878127968,
+   "release": 14.64537504232592,
+   "retreat": 13.456593327947417
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s44": {
+  "mean": 30.968890336588107,
+  "final": 193.39552521705627,
+  "onset": 550,
+  "phase": "place",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 39.07666689122844,
+  "ang": 3.219976439636548,
+  "grip": 1.0119251012802124,
+  "phase_mean_mm": {
+   "approach": 0.4526131610796487,
+   "descend": 0.5506528118117289,
+   "close": 0.8504850537671397,
+   "lift": 1.174793988854314,
+   "carry": 1.5561173320747912,
+   "place": 7.583188076454843,
+   "release": 33.50488547649648,
+   "retreat": 138.70825201877398
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s44": {
+  "mean": 2.459776646335247,
+  "final": 0.7850949186831713,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.6096359190404794,
+   "descend": 0.8677785154794911,
+   "close": 1.2346447313514848,
+   "lift": 1.4424311905167997,
+   "carry": 1.5423992903938948,
+   "place": 4.5615487730639535,
+   "release": 11.425207255201208,
+   "retreat": 2.424145956980126
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s45": {
+  "mean": 2.2347740651469015,
+  "final": 0.5576114053837955,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.508714287237943,
+   "descend": 0.714050072952863,
+   "close": 1.0334012758297224,
+   "lift": 1.0116544959601015,
+   "carry": 1.4325918062613943,
+   "place": 4.431426384334648,
+   "release": 7.901875405675835,
+   "retreat": 2.984867322710435
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s45": {
+  "mean": 2.257697579551148,
+  "final": 0.5447192233987153,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.4497698184607898,
+   "descend": 0.7323859402737519,
+   "close": 1.4414637365068,
+   "lift": 1.5097509751406808,
+   "carry": 1.6492246139722948,
+   "place": 3.9429291927114907,
+   "release": 7.474765103931229,
+   "retreat": 2.7900455176093253
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s46": {
+  "mean": 5.843675274097972,
+  "final": 0.7977423956617713,
+  "onset": 625,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.02110183611512184,
+  "phase_mean_mm": {
+   "approach": 0.367846317743188,
+   "descend": 0.8609053235071675,
+   "close": 1.170436399212728,
+   "lift": 1.026110671615849,
+   "carry": 1.3750195915166001,
+   "place": 4.662744355723695,
+   "release": 13.041604134357637,
+   "retreat": 19.536381060818815
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s46": {
+  "mean": 2.6896994266752703,
+  "final": 0.5415116320364177,
+  "onset": 594,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.09724447876214981,
+  "phase_mean_mm": {
+   "approach": 0.4984827628813021,
+   "descend": 0.7330100687051361,
+   "close": 1.3317738225062687,
+   "lift": 1.1485171822520595,
+   "carry": 1.3582422162215106,
+   "place": 4.504371725150038,
+   "release": 16.62279126337833,
+   "retreat": 2.517270010052594
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s47": {
+  "mean": 2.8116067195235512,
+  "final": 0.6799375405535102,
+  "onset": 597,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.035910673439502716,
+  "phase_mean_mm": {
+   "approach": 0.28601918548100896,
+   "descend": 0.8062992867478472,
+   "close": 1.096264279525106,
+   "lift": 0.9812697321952631,
+   "carry": 1.3039228619816594,
+   "place": 5.1476085642461,
+   "release": 12.013079334671298,
+   "retreat": 4.456508837236301
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s47": {
+  "mean": 2.612498133306893,
+  "final": 0.36632956471294165,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.5128425171093668,
+   "descend": 0.8185313683450706,
+   "close": 1.1094061944944162,
+   "lift": 0.98360106931068,
+   "carry": 1.427417986978514,
+   "place": 4.430924657309904,
+   "release": 11.787513245104087,
+   "retreat": 3.663786642626545
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s48": {
+  "mean": 25.131396569148666,
+  "final": 162.42358088493347,
+  "onset": 628,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021107207983732224,
+  "phase_mean_mm": {
+   "approach": 0.5401143137270868,
+   "descend": 0.8141754811944125,
+   "close": 0.7714513751367728,
+   "lift": 0.9735201097403964,
+   "carry": 1.4469027468480935,
+   "place": 4.146668966588845,
+   "release": 12.436943035572767,
+   "retreat": 117.55895669516546
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s48": {
+  "mean": 2.2152258236334093,
+  "final": 0.686885614413768,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.4972674927311176,
+   "descend": 0.6650999538425066,
+   "close": 0.8246679169436296,
+   "lift": 0.9662774026704332,
+   "carry": 1.438424215078927,
+   "place": 4.600709976308957,
+   "release": 10.026635219239527,
+   "retreat": 2.3045864978509134
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PN2/s49": {
+  "mean": 2.7147957809186427,
+  "final": 0.8218296570703387,
+  "onset": 592,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.16352707147598267,
+  "phase_mean_mm": {
+   "approach": 0.6398575807629564,
+   "descend": 0.7481930657235494,
+   "close": 0.8372083927194277,
+   "lift": 1.1292112432420254,
+   "carry": 1.769633970868129,
+   "place": 5.1625190549096915,
+   "release": 12.858665263694194,
+   "retreat": 3.0519870523862935
+  }
+ },
+ "cylinder_grasp_transport_03/oracle/PT/s49": {
+  "mean": 2.549190031865619,
+  "final": 0.3156313032377511,
+  "onset": 586,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.1490557873333772,
+  "ang": 0.8800854271354994,
+  "grip": 0.44294682145118713,
+  "phase_mean_mm": {
+   "approach": 0.5120373522405023,
+   "descend": 0.8699865202879074,
+   "close": 1.0761617636308074,
+   "lift": 1.1576656845863909,
+   "carry": 1.7306317324535205,
+   "place": 4.8513677178308106,
+   "release": 13.938815798610449,
+   "retreat": 1.9758824328043874
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s42": {
+  "mean": 25.587635259964866,
+  "final": 160.49230098724365,
+  "onset": 592,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.16352707147598267,
+  "phase_mean_mm": {
+   "approach": 0.4656882211763285,
+   "descend": 0.8770437690417294,
+   "close": 1.586329098014782,
+   "lift": 1.3261084157663088,
+   "carry": 1.2517581074438893,
+   "place": 4.268507119863792,
+   "release": 13.60709700319502,
+   "retreat": 119.11537156390976
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s42": {
+  "mean": 29.799287969178305,
+  "final": 197.7836936712265,
+  "onset": 628,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021107207983732224,
+  "phase_mean_mm": {
+   "approach": 0.3677297744138356,
+   "descend": 0.7554056257457025,
+   "close": 1.0939315737535555,
+   "lift": 1.1813941050786525,
+   "carry": 1.3716548388728347,
+   "place": 4.61553048875811,
+   "release": 11.32852825232678,
+   "retreat": 141.14008554787875
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s43": {
+  "mean": 15.879708818328746,
+  "final": 80.25757968425751,
+  "onset": 618,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.02108888514339924,
+  "phase_mean_mm": {
+   "approach": 0.5049760881574603,
+   "descend": 0.7776438119494683,
+   "close": 0.9921711516411355,
+   "lift": 1.1382551700808108,
+   "carry": 1.5915151055639563,
+   "place": 4.422581465617039,
+   "release": 8.369797240528795,
+   "retreat": 71.5194394972348
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s43": {
+  "mean": 29.238668822199422,
+  "final": 205.83000779151917,
+  "onset": 594,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.09724447876214981,
+  "phase_mean_mm": {
+   "approach": 0.45088399941559437,
+   "descend": 0.7425371467516843,
+   "close": 1.2366224091965705,
+   "lift": 1.2997450004331768,
+   "carry": 1.6586541238491639,
+   "place": 4.149702883211809,
+   "release": 15.612124263619384,
+   "retreat": 136.76981222106525
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s44": {
+  "mean": 31.10584563644802,
+  "final": 192.14433431625366,
+  "onset": 548,
+  "phase": "place",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 49.00337399114138,
+  "ang": 4.7124796772556925,
+  "grip": 1.0119273662567139,
+  "phase_mean_mm": {
+   "approach": 0.4436767085897342,
+   "descend": 0.5505840201837966,
+   "close": 0.8465316612273455,
+   "lift": 1.177885679062456,
+   "carry": 1.5835269855765195,
+   "place": 8.326768261572715,
+   "release": 34.24819132520093,
+   "retreat": 138.7238316715923
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s44": {
+  "mean": 2.5827819031393484,
+  "final": 0.7852170383557677,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.6081975796220477,
+   "descend": 0.8661682644175583,
+   "close": 1.2306599093911548,
+   "lift": 1.4284136534358065,
+   "carry": 1.5198365024004419,
+   "place": 4.517719846050969,
+   "release": 12.609678982860512,
+   "retreat": 2.7571250487963934
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s45": {
+  "mean": 2.399088625088493,
+  "final": 0.5598353454843163,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.5114248295717131,
+   "descend": 0.7116945423397489,
+   "close": 1.045574361924082,
+   "lift": 1.0025329585187137,
+   "carry": 1.4546595513820648,
+   "place": 4.147219102082471,
+   "release": 8.847896309776438,
+   "retreat": 3.665213496462806
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s45": {
+  "mean": 2.124882258721542,
+  "final": 0.5312631255947053,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.44976650506368504,
+   "descend": 0.7339983627838144,
+   "close": 1.4141885672385495,
+   "lift": 1.5183828142471611,
+   "carry": 1.6642871836666018,
+   "place": 3.6689826378024857,
+   "release": 7.306248420435521,
+   "retreat": 2.314162420360248
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s46": {
+  "mean": 6.340519817560352,
+  "final": 0.7875137380324304,
+  "onset": 623,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021098261699080467,
+  "phase_mean_mm": {
+   "approach": 0.3684055369931384,
+   "descend": 0.8271941072277289,
+   "close": 1.1418686954615016,
+   "lift": 0.9951647937608262,
+   "carry": 1.3857644182653763,
+   "place": 4.608216864018982,
+   "release": 11.432648470832241,
+   "retreat": 22.59012810008551
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s46": {
+  "mean": 2.698587809981068,
+  "final": 0.5351636209525168,
+  "onset": 593,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.12816238403320312,
+  "phase_mean_mm": {
+   "approach": 0.5021916674765743,
+   "descend": 0.7245467617418375,
+   "close": 1.3221559308779736,
+   "lift": 1.147110389235119,
+   "carry": 1.3381055232364303,
+   "place": 4.50092017465152,
+   "release": 16.488599290864336,
+   "retreat": 2.638486330011946
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s47": {
+  "mean": 2.3203476393234648,
+  "final": 0.6782476557418704,
+  "onset": 597,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.035910673439502716,
+  "phase_mean_mm": {
+   "approach": 0.30538568202153604,
+   "descend": 0.8186084961415837,
+   "close": 1.0887520962084334,
+   "lift": 0.9844383806921542,
+   "carry": 1.2692111341330485,
+   "place": 5.055081621787056,
+   "release": 12.039261947696408,
+   "retreat": 2.0522210285968043
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s47": {
+  "mean": 2.6209627957187647,
+  "final": 0.3650090075097978,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.5101108404618325,
+   "descend": 0.8179253540243712,
+   "close": 1.0934098592648904,
+   "lift": 1.007477870831887,
+   "carry": 1.406405733910222,
+   "place": 4.148216604060212,
+   "release": 11.928526239676607,
+   "retreat": 3.850144468092156
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s48": {
+  "mean": 4.8302858822269865,
+  "final": 0.45904453145340085,
+  "onset": 624,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.02110004983842373,
+  "phase_mean_mm": {
+   "approach": 0.5413513079135663,
+   "descend": 0.8141103112924989,
+   "close": 0.7714000868145376,
+   "lift": 0.977720085841914,
+   "carry": 1.452179237579306,
+   "place": 3.916414398402192,
+   "release": 11.636818283134037,
+   "retreat": 15.338109150476482
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s48": {
+  "mean": 2.216780644777105,
+  "final": 0.7007045205682516,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.49239923532310304,
+   "descend": 0.6574150564167165,
+   "close": 0.8315569732803851,
+   "lift": 0.99860446061939,
+   "carry": 1.439662464709284,
+   "place": 4.553390649583212,
+   "release": 9.700712778915962,
+   "retreat": 2.4212659513947883
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PN2/s49": {
+  "mean": 28.212315165173802,
+  "final": 180.92601001262665,
+  "onset": 592,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.16352707147598267,
+  "phase_mean_mm": {
+   "approach": 0.65579487827717,
+   "descend": 0.7461730716598837,
+   "close": 0.8395155076868832,
+   "lift": 1.1433974001556635,
+   "carry": 1.769152495604104,
+   "place": 5.059977585915476,
+   "release": 12.339253971974054,
+   "retreat": 132.09087113134365
+  }
+ },
+ "cylinder_grasp_transport_03/registered/PT/s49": {
+  "mean": 2.581591720416346,
+  "final": 0.31835894333198667,
+  "onset": 590,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.24556989967823029,
+  "phase_mean_mm": {
+   "approach": 0.5129658147471688,
+   "descend": 0.8178851854467353,
+   "close": 1.0654617985710502,
+   "lift": 1.1343736624500405,
+   "carry": 1.7360809220311542,
+   "place": 4.748517702209091,
+   "release": 13.54164145886898,
+   "retreat": 2.3525994232877325
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s42": {
+  "mean": 2.7507615060804036,
+  "final": 0.4318240098655224,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.4629295697175282,
+   "descend": 0.8093902943073772,
+   "close": 1.5959485868612926,
+   "lift": 1.3111638130309682,
+   "carry": 1.4225934563467326,
+   "place": 5.915577696767919,
+   "release": 13.724829334144792,
+   "retreat": 2.4526586092311566
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s42": {
+  "mean": 3.000798174626097,
+  "final": 0.4092824237886816,
+  "onset": 536,
+  "phase": "place",
+  "visible": 0.07709251101321586,
+  "visible_min_prev30": 0.07709251101321586,
+  "lin": 73.21115996402153,
+  "ang": 8.010140958526755,
+  "grip": 1.0114696025848389,
+  "phase_mean_mm": {
+   "approach": 0.35099809352008593,
+   "descend": 0.7796323073144333,
+   "close": 1.3886276298823457,
+   "lift": 1.3572009031971295,
+   "carry": 1.3913215966357921,
+   "place": 7.79503490902362,
+   "release": 11.32612466915614,
+   "retreat": 3.477024595408904
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s43": {
+  "mean": 3.8931599452293346,
+  "final": 0.4859165637753904,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.3856682111075053,
+   "descend": 0.7932894831099429,
+   "close": 0.9915873633387188,
+   "lift": 1.2130462098866701,
+   "carry": 1.6240087498982365,
+   "place": 7.041427854742126,
+   "release": 6.982771115791467,
+   "retreat": 9.728720970991505
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s43": {
+  "mean": 3.286259693612175,
+  "final": 0.6405396852642298,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.35584419748698504,
+   "descend": 0.7031379313840984,
+   "close": 1.1868408205918968,
+   "lift": 1.290975958108902,
+   "carry": 1.573243744384784,
+   "place": 8.169043344146896,
+   "release": 10.684221134417587,
+   "retreat": 4.831918347773407
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s44": {
+  "mean": 5.634266894266112,
+  "final": 0.4506467957980931,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.32409840244681465,
+   "descend": 0.6463400036759245,
+   "close": 1.1612212487185996,
+   "lift": 1.2476812675595284,
+   "carry": 1.662095830304166,
+   "place": 14.79603073739386,
+   "release": 23.016602033749223,
+   "retreat": 9.053582036852319
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s44": {
+  "mean": 2.8506327446931126,
+  "final": 0.7123678224161267,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.6044592601799611,
+   "descend": 0.8682723650380444,
+   "close": 1.3231481472030282,
+   "lift": 1.4494167338125408,
+   "carry": 1.6103215511136044,
+   "place": 6.436700237353089,
+   "release": 12.765155298014482,
+   "retreat": 2.6691085682096367
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s45": {
+  "mean": 2.6497914643683047,
+  "final": 0.5667298682965338,
+  "onset": 634,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021048208698630333,
+  "phase_mean_mm": {
+   "approach": 0.291522171287166,
+   "descend": 0.6954740941485701,
+   "close": 1.3164211506955326,
+   "lift": 0.9916556964162737,
+   "carry": 1.3590191413337986,
+   "place": 5.832105934488304,
+   "release": 8.18058015882141,
+   "retreat": 4.1463462973556275
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s45": {
+  "mean": 2.5678330109388168,
+  "final": 0.4191568586975336,
+  "onset": 539,
+  "phase": "place",
+  "visible": 0.020737327188940093,
+  "visible_min_prev30": 0.020737327188940093,
+  "lin": 72.21082542105353,
+  "ang": 7.636498590988367,
+  "grip": 1.0114513635635376,
+  "phase_mean_mm": {
+   "approach": 0.33842308853232,
+   "descend": 0.6615815035706291,
+   "close": 1.1695461200239758,
+   "lift": 1.3163366486939292,
+   "carry": 1.5846855842914336,
+   "place": 6.874780315505948,
+   "release": 10.731599190168911,
+   "retreat": 1.9523473493122674
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s46": {
+  "mean": 3.9928766083714624,
+  "final": 0.4404643550515175,
+  "onset": 633,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021045824512839317,
+  "phase_mean_mm": {
+   "approach": 0.34635892173401633,
+   "descend": 0.8313913968800662,
+   "close": 1.282370404805988,
+   "lift": 1.1624656567194809,
+   "carry": 1.5488927574971547,
+   "place": 5.872413205392861,
+   "release": 8.643869160571032,
+   "retreat": 10.427803732840259
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s46": {
+  "mean": 2.699873821512046,
+  "final": 0.2824174880515784,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.35081603228888014,
+   "descend": 0.7617011649880367,
+   "close": 1.3877939168984692,
+   "lift": 1.064328127540648,
+   "carry": 1.458937721625448,
+   "place": 6.855517937093163,
+   "release": 13.506268916858566,
+   "retreat": 1.9331142070798808
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s47": {
+  "mean": 2.5032570761176394,
+  "final": 0.42954523814842105,
+  "onset": 538,
+  "phase": "place",
+  "visible": 0.027842227378190254,
+  "visible_min_prev30": 0.027842227378190254,
+  "lin": 72.10107917105468,
+  "ang": 7.641564156124277,
+  "grip": 1.011456847190857,
+  "phase_mean_mm": {
+   "approach": 0.3256210171858291,
+   "descend": 0.8070262974331107,
+   "close": 1.3634468118349712,
+   "lift": 1.203078544543435,
+   "carry": 1.5425963231768363,
+   "place": 7.923517861459202,
+   "release": 8.704804044423831,
+   "retreat": 1.5322698503023395
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s47": {
+  "mean": 141.73170013852908,
+  "final": 1346.277356147766,
+  "onset": 543,
+  "phase": "place",
+  "visible": 0.004819277108433735,
+  "visible_min_prev30": 0.004819277108433735,
+  "lin": 58.392924212352156,
+  "ang": 5.954416179555366,
+  "grip": 1.0114318132400513,
+  "phase_mean_mm": {
+   "approach": 0.3962671133626442,
+   "descend": 0.6770697871569353,
+   "close": 1.20959758060053,
+   "lift": 1.1729960023270298,
+   "carry": 1.6874791263268354,
+   "place": 24.415169794456627,
+   "release": 109.06652824746237,
+   "retreat": 671.4918911457062
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s48": {
+  "mean": 36.21250305887215,
+  "final": 165.22611677646637,
+  "onset": 547,
+  "phase": "place",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 54.12647379899497,
+  "ang": 5.652963696519273,
+  "grip": 1.011427879333496,
+  "phase_mean_mm": {
+   "approach": 0.49300501823535786,
+   "descend": 0.7804656622913451,
+   "close": 1.2587622584154208,
+   "lift": 1.0513796797022223,
+   "carry": 1.410197490790429,
+   "place": 29.823567868215438,
+   "release": 68.4855924712287,
+   "retreat": 142.5151965328005
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s48": {
+  "mean": 2.4895383068700565,
+  "final": 0.42951275827363133,
+  "onset": 541,
+  "phase": "place",
+  "visible": 0.013544018058690745,
+  "visible_min_prev30": 0.013544018058690745,
+  "lin": 63.333653673218485,
+  "ang": 6.474134231923021,
+  "grip": 1.0114389657974243,
+  "phase_mean_mm": {
+   "approach": 0.4278599842988207,
+   "descend": 0.6743214581570683,
+   "close": 1.376034131584068,
+   "lift": 1.3341215920324128,
+   "carry": 1.5023088082671165,
+   "place": 6.879199318380257,
+   "release": 9.321534354239702,
+   "retreat": 1.9240821414898515
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PN2/s49": {
+  "mean": 29.688148559433976,
+  "final": 227.4371087551117,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.6335914811766628,
+   "descend": 0.7189968220280627,
+   "close": 1.1615642447335024,
+   "lift": 1.1781255652507145,
+   "carry": 1.7682936657458925,
+   "place": 7.040347846391935,
+   "release": 9.454109224801263,
+   "retreat": 140.21834320333224
+  }
+ },
+ "cylinder_grasp_transport_05/oracle/PT/s49": {
+  "mean": 2.955922592667917,
+  "final": 0.5337364273145795,
+  "onset": 543,
+  "phase": "place",
+  "visible": 0.004819277108433735,
+  "visible_min_prev30": 0.004819277108433735,
+  "lin": 58.392924212352156,
+  "ang": 5.954416179555366,
+  "grip": 1.0114318132400513,
+  "phase_mean_mm": {
+   "approach": 0.31131424154825826,
+   "descend": 0.6638945532568659,
+   "close": 1.3879968551918864,
+   "lift": 1.149273901246488,
+   "carry": 1.7630644826194606,
+   "place": 10.60406386070257,
+   "release": 8.943011647918159,
+   "retreat": 1.945740402412496
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s42": {
+  "mean": 2.770525218133494,
+  "final": 0.42947157635353506,
+  "onset": 594,
+  "phase": "release",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.24955797284733072,
+  "ang": 1.4993983970428213,
+  "grip": 0.4180966317653656,
+  "phase_mean_mm": {
+   "approach": 0.4627195451313914,
+   "descend": 0.7888802514898066,
+   "close": 1.5826191504796345,
+   "lift": 1.2755528387303154,
+   "carry": 1.442986908249366,
+   "place": 5.763477355408806,
+   "release": 13.769752816814515,
+   "retreat": 2.641371956491374
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s42": {
+  "mean": 2.968849677308281,
+  "final": 0.4098756180610508,
+  "onset": 536,
+  "phase": "place",
+  "visible": 0.07709251101321586,
+  "visible_min_prev30": 0.07709251101321586,
+  "lin": 73.21115996402153,
+  "ang": 8.010140958526755,
+  "grip": 1.0114696025848389,
+  "phase_mean_mm": {
+   "approach": 0.3486691892218097,
+   "descend": 0.7776455582083704,
+   "close": 1.3868171667369704,
+   "lift": 1.3539486199927826,
+   "carry": 1.427573080544766,
+   "place": 7.5137535693458,
+   "release": 11.647478144408929,
+   "retreat": 3.34735355121762
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s43": {
+  "mean": 4.236407467907192,
+  "final": 0.4932503798045218,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.39305496552438174,
+   "descend": 0.7811750366295783,
+   "close": 0.9862344556798538,
+   "lift": 1.2217582490605612,
+   "carry": 1.619977746099138,
+   "place": 7.1793226582129765,
+   "release": 7.14369998830888,
+   "retreat": 11.353990444312156
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s43": {
+  "mean": 3.2819167373689835,
+  "final": 0.6682496168650687,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.3572948073763085,
+   "descend": 0.704840762176527,
+   "close": 1.1869332427158952,
+   "lift": 1.281476851242284,
+   "carry": 1.5233249384133767,
+   "place": 8.057767933401603,
+   "release": 10.722072763989368,
+   "retreat": 4.933979274166921
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s44": {
+  "mean": 4.340130690970555,
+  "final": 0.4542242386378348,
+  "onset": 539,
+  "phase": "place",
+  "visible": 0.020737327188940093,
+  "visible_min_prev30": 0.020737327188940093,
+  "lin": 72.21082542105353,
+  "ang": 7.636498590988367,
+  "grip": 1.0114513635635376,
+  "phase_mean_mm": {
+   "approach": 0.32677185786809076,
+   "descend": 0.6526504241777823,
+   "close": 1.1710510371873777,
+   "lift": 1.2050054998447497,
+   "carry": 1.674203003476111,
+   "place": 15.251563405795226,
+   "release": 22.89512780908909,
+   "retreat": 2.209377143376303
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s44": {
+  "mean": 2.9375931647963,
+  "final": 0.7108032004907727,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.6019128693693901,
+   "descend": 0.8711684304916372,
+   "close": 1.310827867904057,
+   "lift": 1.4857406021716695,
+   "carry": 1.6001795985712073,
+   "place": 6.56223671103362,
+   "release": 12.569354350368181,
+   "retreat": 3.0950884759157824
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s45": {
+  "mean": 2.3453927271381056,
+  "final": 0.5669163074344397,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.29371802989093554,
+   "descend": 0.6912411356610485,
+   "close": 1.3097603564771514,
+   "lift": 0.9883889245490233,
+   "carry": 1.4258193564063941,
+   "place": 5.661339149177682,
+   "release": 8.27130114970108,
+   "retreat": 2.5911159173119813
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s45": {
+  "mean": 2.623990628178165,
+  "final": 0.4142452380619943,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.3420489764243554,
+   "descend": 0.6710230188148741,
+   "close": 1.1648331035394222,
+   "lift": 1.3008408535582323,
+   "carry": 1.5707203849720268,
+   "place": 7.150883898999461,
+   "release": 11.386943934485316,
+   "retreat": 1.8969687484035158
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s46": {
+  "mean": 3.992390119910615,
+  "final": 0.4388176021166146,
+  "onset": 632,
+  "phase": "retreat",
+  "visible": 0.0,
+  "visible_min_prev30": 0.0,
+  "lin": 0.0,
+  "ang": 0.0,
+  "grip": 0.021043432876467705,
+  "phase_mean_mm": {
+   "approach": 0.34406721065120804,
+   "descend": 0.8294644858091115,
+   "close": 1.2639847514219582,
+   "lift": 1.1832656563880544,
+   "carry": 1.5597843456093987,
+   "place": 5.774043671250262,
+   "release": 7.860070399733053,
+   "retreat": 10.705465452232096
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s46": {
+  "mean": 2.6505660685043866,
+  "final": 0.27920640422962606,
+  "onset": 543,
+  "phase": "place",
+  "visible": 0.004819277108433735,
+  "visible_min_prev30": 0.004819277108433735,
+  "lin": 58.392924212352156,
+  "ang": 5.954416179555366,
+  "grip": 1.0114318132400513,
+  "phase_mean_mm": {
+   "approach": 0.3496607929819374,
+   "descend": 0.7675670468672298,
+   "close": 1.369784022681415,
+   "lift": 1.092846030369401,
+   "carry": 1.4627323888887007,
+   "place": 7.12077931624979,
+   "release": 12.021801931162676,
+   "retreat": 1.949753658923117
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s47": {
+  "mean": 2.53032805835042,
+  "final": 0.4239132395014167,
+  "onset": 536,
+  "phase": "place",
+  "visible": 0.07709251101321586,
+  "visible_min_prev30": 0.07709251101321586,
+  "lin": 73.21115996402153,
+  "ang": 8.010140958526755,
+  "grip": 1.0114696025848389,
+  "phase_mean_mm": {
+   "approach": 0.32785397725400783,
+   "descend": 0.853209666577944,
+   "close": 1.3565463999596734,
+   "lift": 1.2034826407519479,
+   "carry": 1.5278315916358947,
+   "place": 8.189756488560386,
+   "release": 8.585622849770719,
+   "retreat": 1.5411847858884007
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s47": {
+  "mean": 2.9689187467644027,
+  "final": 0.45806256821379066,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.3905322958154888,
+   "descend": 0.6800131592078683,
+   "close": 1.2280529846126835,
+   "lift": 1.190814774793883,
+   "carry": 1.6410594891147832,
+   "place": 6.9693377495834445,
+   "release": 12.637089580918351,
+   "retreat": 3.3027497794793685
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s48": {
+  "mean": 39.729346067160094,
+  "final": 166.0965085029602,
+  "onset": 544,
+  "phase": "place",
+  "visible": 0.0022624434389140274,
+  "visible_min_prev30": 0.0022624434389140274,
+  "lin": 56.90618049254981,
+  "ang": 5.82777603384827,
+  "grip": 1.0114295482635498,
+  "phase_mean_mm": {
+   "approach": 0.5042033479154363,
+   "descend": 0.7799131061078813,
+   "close": 1.255473616377761,
+   "lift": 1.0344835339734952,
+   "carry": 1.4134828105736046,
+   "place": 30.918142097146735,
+   "release": 122.25111954742007,
+   "retreat": 143.7607275827831
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s48": {
+  "mean": 2.487343645638744,
+  "final": 0.44457230251282454,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.4192370251985267,
+   "descend": 0.675650518342781,
+   "close": 1.4025854707385104,
+   "lift": 1.3362173231629033,
+   "carry": 1.493210955343854,
+   "place": 6.928436532768461,
+   "release": 9.462921988839904,
+   "retreat": 1.840959509120736
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PN2/s49": {
+  "mean": 30.25017240335681,
+  "final": 227.43859887123108,
+  "onset": 540,
+  "phase": "place",
+  "visible": 0.014354066985645933,
+  "visible_min_prev30": 0.014354066985645933,
+  "lin": 67.49986692621982,
+  "ang": 6.995453454174146,
+  "grip": 1.0114446878433228,
+  "phase_mean_mm": {
+   "approach": 0.6325518430242221,
+   "descend": 0.7180589051970926,
+   "close": 1.1631790082901716,
+   "lift": 1.164864496095106,
+   "carry": 1.783006258893949,
+   "place": 6.977610035075644,
+   "release": 9.427405526447627,
+   "retreat": 143.11815060934188
+  }
+ },
+ "cylinder_grasp_transport_05/registered/PT/s49": {
+  "mean": 2.343685517099674,
+  "final": 0.5295868031680584,
+  "onset": null,
+  "phase_mean_mm": {
+   "approach": 0.31058823786502293,
+   "descend": 0.6548047829896976,
+   "close": 1.3838145470557113,
+   "lift": 1.1634845395262043,
+   "carry": 1.7357160101453655,
+   "place": 5.787354092361689,
+   "release": 8.803424885910418,
+   "retreat": 1.835335226650874
+  }
+ }
+}
