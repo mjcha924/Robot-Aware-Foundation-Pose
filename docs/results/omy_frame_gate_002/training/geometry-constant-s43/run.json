@@ -1,0 +1,20 @@
+{
+  "train": "/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_retrain_5080_001/motion-train",
+  "val": "/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_retrain_5080_001/motion-validation",
+  "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-constant-s43",
+  "mode": "geometry",
+  "cad_dataset": null,
+  "device": "cuda",
+  "epochs": 20,
+  "warmup_epochs": 0,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "head_lr": 1e-05,
+  "seed": 43,
+  "resume": null,
+  "fusion_gate": "constant",
+  "tensorboard": true,
+  "source_commit": "61d66e76b35586d49bbe1e313acddbd4ccf6903d",
+  "source_dirty_diff_sha256": null,
+  "source_untracked": []
+}

@@ -1,0 +1,8 @@
+DONE smoke-train-none-s42 3s
+DONE smoke-train-frame-s42 3s
+DONE smoke-train-constant-s42 3s
+DONE smoke-eval-oracle-learned-none-s42 40s
+DONE smoke-eval-oracle-learned-frame-s42 40s
+DONE smoke-eval-oracle-learned-constant-s42 40s
+DONE smoke-eval-oracle-g0.0-frame-s42 40s
+SMOKE_EXIT 0

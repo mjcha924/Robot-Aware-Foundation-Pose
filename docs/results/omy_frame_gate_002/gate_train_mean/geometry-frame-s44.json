@@ -1,0 +1,10 @@
+{
+ "checkpoint": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-frame-s44/best.pt",
+ "cache": "/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_retrain_5080_001/motion-train",
+ "samples": 5521,
+ "g_mean": 0.4695326115270063,
+ "g_std": 0.27595243395612107,
+ "g_p05": 0.10534002631902695,
+ "g_p95": 0.9183803200721741,
+ "note": "eval-mode mean over cached one-step train samples"
+}

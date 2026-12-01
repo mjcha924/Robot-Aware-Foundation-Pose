@@ -1,5 +1,5 @@
 <p class="lead">기하 정보를 만드는 방법은 유지하고, <strong>지금 이 입력에서 얼마나 사용할지</strong>를 배우는 작은 gate를 추가한다.</p>
-<div class="callout"><strong>2026-11-30 · 설계 단계, 아직 결과 없음.</strong> 아래는 Claude에게 맡길 새 실험이다. 기존 학습·평가 결과와 혼동하지 말자. 구현 명세는 <a href="OMY_FRAME_GATE_HANDOFF.md">OMY_FRAME_GATE_HANDOFF.md</a>에 있다. 신규 옵션과 실행 runner는 아직 구현되지 않았다.</div>
+<div class="callout"><strong>2026-12-01 · 구현·학습·평가 완료 (omy_frame_gate_002).</strong> gate는 가림에 따라 뚜렷하게 움직였지만, validation 16의 추적 오차는 개선되지 않았다(frame − none +3.15 ± 7.16 mm, constant − none −0.35 ± 0.93 mm). 같은 설정 재학습의 변동이 더 크다. 결과는 아래 8번과 <a href="OMY_FRAME_GATE_RESULTS.md">OMY_FRAME_GATE_RESULTS.md</a>에 있다. 구현 명세는 <a href="OMY_FRAME_GATE_HANDOFF.md">OMY_FRAME_GATE_HANDOFF.md</a>.</div>
 <div class="arch" aria-label="시각과 기하 정보의 융합에 프레임별 gate를 추가하는 구조">
  <div class="lane"><div class="node frozen">RGB-D + 후보 CAD 렌더<br>Frozen visual encoder</div><span>↓</span><div class="node">시각 토큰 V<br>[B, L, 512]</div></div>
  <div class="lane"><div class="node trained">로봇 표면 512점 + CAD 256점<br>기존 PointNet++ 유지</div><span>↓</span><div class="node">기하 토큰 G<br>[B, 32, 512]</div></div>
@@ -46,7 +46,7 @@
 <tr><td>Geometry / frame</td><td>현재 특징으로 계산한 gate</td><td>입력에 맞춘 사용 강도가 도움이 되나?</td></tr>
 <tr><td>Geometry / constant</td><td>같은 gate MLP에 항상 같은 입력</td><td>단순 전역 스케일 조정과 무엇이 다른가?</td></tr>
 </tbody></table></div>
-<p>세 모델을 seed 42·43·44로 각각 학습한다. 총 9회이며, 진행 중인 기존 geometry 재학습 3개가 모든 조건과 일치하면 재사용하여 새 학습은 6회가 된다. 같은 데이터로 학습한 visual-ft, 원본 FoundationPose, kinematic-refine도 참고 기준으로 함께 평가한다.</p>
+<p>세 모델을 seed 42·43·44로 각각 학습했다. 총 9회이며, 기존 geometry 재학습은 데이터 순서까지 같다고 입증하기 어려워 재사용하지 않고 matched none 3개를 새로 학습했다. 같은 데이터로 학습한 visual-ft, 원본 FoundationPose, kinematic-refine도 참고 기준으로 함께 평가한다.</p>
 <p>기본값은 20 epoch, batch 4, branch/gate LR 1e-4, head LR 1e-5다. 실제 진행 중인 재학습 설정과 확인한 뒤 모두에게 같은 값을 적용한다. 같은 seed뿐 아니라 공통 초기 weight와 데이터 순서까지 맞춘다.</p>
 <p>이미 20 epoch 학습한 geometry에 gate를 붙여 20 epoch 더 학습하고, 기존 20 epoch 결과와 비교하면 학습량이 다르다. 이번 주 실험은 동일 pretrained 출발점과 동일 학습 예산을 사용한다.</p>
 </details>
@@ -70,5 +70,21 @@
 <p><strong>기하 gate를 꺼도 시각 경로의 pose 수정은 계속된다.</strong> 완전 가림에서 잘못된 시각 업데이트를 막거나, 기구학 prior로 전환하는 장치는 이번 범위가 아니다. 또한 head를 미세조정했기 때문에 g=0이 원본 FoundationPose나 별도 visual-ft와 같지는 않다.</p>
 <p>PointNet++와 attention을 계산한 뒤 gate를 적용하므로 연산을 아끼는 hard routing도 아니다. 이번 질문은 정보 사용의 품질이다.</p>
 <ol><li>Claude가 인계 문서대로 gate·metadata·로그·테스트·실험 runner를 구현한다.</li><li>CPU 검증과 5080의 2 epoch smoke를 먼저 통과한다.</li><li>설정이 맞는 baseline을 확인하고 3 seeds 본 학습을 순차 실행한다.</li><li>같은 validation에서 rollout, gate 고정 대조, 조건별 분석을 수행한다.</li><li>완료된 결과만 결과 문서와 이 절에 추가한다.</li></ol>
-<p>구현 후의 구체적인 명령 형식, 저장할 파일, 테스트 기준은 <a href="OMY_FRAME_GATE_HANDOFF.md">Claude용 인계 문서</a>에 있다. 현재는 명세만 준비했으며 학습은 시작하지 않았다.</p>
+<p>1~5 단계는 모두 수행했다. 실행 명령과 상태는 <a href="OMY_FRAME_GATE_RESULTS.md">결과 문서</a> 11절에 있다.</p>
+</details>
+
+<details open><summary>8 · 결과 (2026-12-01, omy_frame_gate_002)</summary>
+<p><strong>gate는 상황에 따라 움직였다.</strong> 물체가 거의 안 보이면 g≈0.87~0.90, 잘 보이면 g≈0.18~0.21이었다. 가려질수록 기하 정보를 키우고, 보이면 시각 정보를 믿는 방향이다. 가시도는 분석에만 썼고 gate 입력에는 넣지 않았다.</p>
+<p><strong>그러나 추적 오차는 줄지 않았다.</strong> validation 16, oracle 초기화의 clip 평균 표면 오차(mm)는 다음과 같다.</p>
+<div class="table"><table><thead><tr><th>arm</th><th>seed 42</th><th>seed 43</th><th>seed 44</th><th>같은 seed의 none 대비</th></tr></thead><tbody>
+<tr><td>none</td><td>3.19</td><td>2.89</td><td>6.15</td><td>기준</td></tr>
+<tr><td>frame</td><td>14.49</td><td>3.17</td><td>4.04</td><td>+3.15 ± 7.16</td></tr>
+<tr><td>constant</td><td>1.78</td><td>3.24</td><td>6.16</td><td>−0.35 ± 0.93</td></tr>
+</tbody></table></div>
+<p>frame의 +3.15는 seed 42의 clip 두 개(cylinder grasp 03, box full occlusion 03)에서 나왔다. 나머지 14개 clip의 차이는 3 mm 미만이다. 부분 가림 이득(0.64~0.81 mm)은 세 arm 모두 유지됐다.</p>
+<p><strong>가장 중요한 발견: 같은 설정을 다시 학습해도 결과가 크게 바뀐다.</strong> 이번 none은 기존 재학습 geometry와 설정이 같다. seed 44는 20 epoch이 bit 단위로 같아서 rollout도 6.15 mm로 같았다. seed 42, 43은 epoch 0부터 1e-8 수준의 수치 차이가 생겼고, rollout이 9.48→3.19, 11.72→2.89 mm로 달라졌다. 아주 작은 차이가 소수 clip의 성공·실패를 뒤집으므로, 지금 평가 규모로는 몇 mm 수준의 구조 차이를 판정할 수 없다.</p>
+<p><strong>개입 진단:</strong> 학습된 frame 모델에서 g=0으로 기하 경로를 끄면 부분 가림이 세 seed 모두 0.5~0.7 mm 나빠졌다. 부분 가림 이득이 기하 경로에서 온다는 증거다. g=0.5나 train 평균 g로 고정해도 학습된 gate보다 일관되게 나쁘거나 좋지 않았다. 완전 가림 동안에는 어떤 arm도 오차 상승(30~50 mm)을 막지 못했다. 이 문제는 update 차단이나 kinematic 전환 같은 다른 장치의 과제로 남는다.</p>
+<p><img src="results/omy_frame_gate_002/figures/timeseries_box_full_occlusion_03.png" alt="box_full_occlusion_03에서 오차, gate, 가시도의 시간축 그래프" style="max-width:100%"></p>
+<p>위 그래프에서 seed 42는 재등장 뒤 추적을 잃었고 g가 0.83 근처에 머물렀다. 회복한 seed는 g가 낮게 돌아갔다. g를 실패 감지 신호로 쓸 수 있는지는 아직 검증하지 않았다.</p>
+<p><strong>대기 항목:</strong> 실패 사례의 same-hypothesis one-step 진단, last.pt 민감도, 재현성 변동을 직접 재는 반복 실행, rollout 후보 bank. Test 16은 열지 않았다.</p>
 </details>

@@ -1,0 +1,646 @@
+{
+ "plan_hash": "6363b8e3cab5902f",
+ "jobs": {
+  "smoke-train-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:52:04+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/training/geometry-none-s42",
+   "started": "2026-12-01T00:52:00+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-train-none-s42.log",
+   "exit_code": 0,
+   "seconds": 3.1,
+   "finished": "2026-12-01T00:52:04+0900"
+  },
+  "smoke-train-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:52:07+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/training/geometry-frame-s42",
+   "started": "2026-12-01T00:52:04+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-train-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 2.9,
+   "finished": "2026-12-01T00:52:07+0900"
+  },
+  "smoke-train-constant-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:52:09+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/training/geometry-constant-s42",
+   "started": "2026-12-01T00:52:07+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-train-constant-s42.log",
+   "exit_code": 0,
+   "seconds": 3.0,
+   "finished": "2026-12-01T00:52:09+0900"
+  },
+  "smoke-eval-oracle-learned-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:52:49+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/eval/oracle/learned/geometry-none-s42",
+   "started": "2026-12-01T00:52:09+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-eval-oracle-learned-none-s42.log",
+   "exit_code": 0,
+   "seconds": 39.5,
+   "finished": "2026-12-01T00:52:49+0900"
+  },
+  "smoke-eval-oracle-learned-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:53:29+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/eval/oracle/learned/geometry-frame-s42",
+   "started": "2026-12-01T00:52:49+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-eval-oracle-learned-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 39.5,
+   "finished": "2026-12-01T00:53:29+0900"
+  },
+  "smoke-eval-oracle-learned-constant-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:54:08+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/eval/oracle/learned/geometry-constant-s42",
+   "started": "2026-12-01T00:53:29+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-eval-oracle-learned-constant-s42.log",
+   "exit_code": 0,
+   "seconds": 39.7,
+   "finished": "2026-12-01T00:54:08+0900"
+  },
+  "smoke-eval-oracle-g0.0-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T00:54:48+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/smoke/eval/oracle/g0.0/geometry-frame-s42",
+   "started": "2026-12-01T00:54:08+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/smoke-eval-oracle-g0.0-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 39.8,
+   "finished": "2026-12-01T00:54:48+0900"
+  },
+  "train-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T01:06:01+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-none-s42",
+   "started": "2026-12-01T00:55:01+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-none-s42.log",
+   "exit_code": 0,
+   "seconds": 660.0,
+   "finished": "2026-12-01T01:06:01+0900"
+  },
+  "train-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T01:17:00+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-none-s43",
+   "started": "2026-12-01T01:06:01+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-none-s43.log",
+   "exit_code": 0,
+   "seconds": 658.6,
+   "finished": "2026-12-01T01:17:00+0900"
+  },
+  "train-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T01:27:59+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-none-s44",
+   "started": "2026-12-01T01:17:00+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-none-s44.log",
+   "exit_code": 0,
+   "seconds": 659.1,
+   "finished": "2026-12-01T01:27:59+0900"
+  },
+  "train-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T01:48:17+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-frame-s42",
+   "started": "2026-12-01T01:27:59+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 1218.1,
+   "finished": "2026-12-01T01:48:17+0900"
+  },
+  "train-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T02:13:02+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-frame-s43",
+   "started": "2026-12-01T01:48:17+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 1485.0,
+   "finished": "2026-12-01T02:13:02+0900"
+  },
+  "train-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T02:38:16+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-frame-s44",
+   "started": "2026-12-01T02:13:02+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 1514.2,
+   "finished": "2026-12-01T02:38:16+0900"
+  },
+  "eval-oracle-learned-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T02:47:32+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-none-s42",
+   "started": "2026-12-01T02:38:16+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-none-s42.log",
+   "exit_code": 0,
+   "seconds": 555.9,
+   "finished": "2026-12-01T02:47:32+0900"
+  },
+  "eval-oracle-learned-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T02:56:47+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-none-s43",
+   "started": "2026-12-01T02:47:32+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-none-s43.log",
+   "exit_code": 0,
+   "seconds": 555.5,
+   "finished": "2026-12-01T02:56:47+0900"
+  },
+  "eval-oracle-learned-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T03:04:55+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-none-s44",
+   "started": "2026-12-01T02:56:47+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-none-s44.log",
+   "exit_code": 0,
+   "seconds": 488.0,
+   "finished": "2026-12-01T03:04:55+0900"
+  },
+  "eval-oracle-learned-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T03:13:06+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-frame-s42",
+   "started": "2026-12-01T03:04:55+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 490.9,
+   "finished": "2026-12-01T03:13:06+0900"
+  },
+  "eval-oracle-learned-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T03:21:18+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-frame-s43",
+   "started": "2026-12-01T03:13:06+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 491.4,
+   "finished": "2026-12-01T03:21:18+0900"
+  },
+  "eval-oracle-learned-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T03:29:32+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-frame-s44",
+   "started": "2026-12-01T03:21:18+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 494.5,
+   "finished": "2026-12-01T03:29:32+0900"
+  },
+  "train-constant-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T03:50:01+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-constant-s42",
+   "started": "2026-12-01T03:29:32+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-constant-s42.log",
+   "exit_code": 0,
+   "seconds": 1228.4,
+   "finished": "2026-12-01T03:50:01+0900"
+  },
+  "train-constant-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T04:10:16+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-constant-s43",
+   "started": "2026-12-01T03:50:01+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-constant-s43.log",
+   "exit_code": 0,
+   "seconds": 1215.7,
+   "finished": "2026-12-01T04:10:16+0900"
+  },
+  "train-constant-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T04:29:44+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/training/geometry-constant-s44",
+   "started": "2026-12-01T04:10:16+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/train-constant-s44.log",
+   "exit_code": 0,
+   "seconds": 1167.8,
+   "finished": "2026-12-01T04:29:44+0900"
+  },
+  "eval-oracle-learned-constant-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T04:37:21+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-constant-s42",
+   "started": "2026-12-01T04:29:44+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-constant-s42.log",
+   "exit_code": 0,
+   "seconds": 456.6,
+   "finished": "2026-12-01T04:37:21+0900"
+  },
+  "eval-oracle-learned-constant-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T04:45:51+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-constant-s43",
+   "started": "2026-12-01T04:37:21+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-constant-s43.log",
+   "exit_code": 0,
+   "seconds": 510.4,
+   "finished": "2026-12-01T04:45:51+0900"
+  },
+  "eval-oracle-learned-constant-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T04:54:18+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/learned/geometry-constant-s44",
+   "started": "2026-12-01T04:45:51+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-learned-constant-s44.log",
+   "exit_code": 0,
+   "seconds": 507.4,
+   "finished": "2026-12-01T04:54:18+0900"
+  },
+  "gate-train-mean-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T04:54:42+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/gate_train_mean/geometry-frame-s42.json",
+   "started": "2026-12-01T04:54:18+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/gate-train-mean-s42.log",
+   "exit_code": 0,
+   "seconds": 23.5,
+   "finished": "2026-12-01T04:54:42+0900"
+  },
+  "gate-train-mean-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T04:55:07+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/gate_train_mean/geometry-frame-s43.json",
+   "started": "2026-12-01T04:54:42+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/gate-train-mean-s43.log",
+   "exit_code": 0,
+   "seconds": 24.5,
+   "finished": "2026-12-01T04:55:07+0900"
+  },
+  "gate-train-mean-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T04:55:30+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/gate_train_mean/geometry-frame-s44.json",
+   "started": "2026-12-01T04:55:07+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/gate-train-mean-s44.log",
+   "exit_code": 0,
+   "seconds": 23.2,
+   "finished": "2026-12-01T04:55:30+0900"
+  },
+  "eval-oracle-g0.5-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T05:03:55+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.5/geometry-frame-s42",
+   "started": "2026-12-01T04:55:30+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.5-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 505.3,
+   "finished": "2026-12-01T05:03:55+0900"
+  },
+  "eval-oracle-gtrainmean-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T05:12:33+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/gtrainmean/geometry-frame-s42",
+   "started": "2026-12-01T05:03:55+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-gtrainmean-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 517.9,
+   "finished": "2026-12-01T05:12:33+0900"
+  },
+  "eval-oracle-g0.0-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T05:20:36+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.0/geometry-frame-s42",
+   "started": "2026-12-01T05:12:33+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.0-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 482.7,
+   "finished": "2026-12-01T05:20:36+0900"
+  },
+  "eval-oracle-g0.5-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T05:28:27+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.5/geometry-frame-s43",
+   "started": "2026-12-01T05:20:36+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.5-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 471.7,
+   "finished": "2026-12-01T05:28:27+0900"
+  },
+  "eval-oracle-gtrainmean-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T05:36:39+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/gtrainmean/geometry-frame-s43",
+   "started": "2026-12-01T05:28:27+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-gtrainmean-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 492.0,
+   "finished": "2026-12-01T05:36:39+0900"
+  },
+  "eval-oracle-g0.0-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T05:44:49+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.0/geometry-frame-s43",
+   "started": "2026-12-01T05:36:39+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.0-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 489.3,
+   "finished": "2026-12-01T05:44:49+0900"
+  },
+  "eval-oracle-g0.5-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T05:52:50+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.5/geometry-frame-s44",
+   "started": "2026-12-01T05:44:49+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.5-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 481.3,
+   "finished": "2026-12-01T05:52:50+0900"
+  },
+  "eval-oracle-gtrainmean-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T06:00:35+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/gtrainmean/geometry-frame-s44",
+   "started": "2026-12-01T05:52:50+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-gtrainmean-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 464.6,
+   "finished": "2026-12-01T06:00:35+0900"
+  },
+  "eval-oracle-g0.0-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T06:08:48+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/g0.0/geometry-frame-s44",
+   "started": "2026-12-01T06:00:35+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-g0.0-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 493.4,
+   "finished": "2026-12-01T06:08:48+0900"
+  },
+  "eval-registered-learned-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T06:16:52+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-none-s42",
+   "started": "2026-12-01T06:08:48+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-none-s42.log",
+   "exit_code": 0,
+   "seconds": 483.8,
+   "finished": "2026-12-01T06:16:52+0900"
+  },
+  "eval-registered-learned-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T06:24:50+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-none-s43",
+   "started": "2026-12-01T06:16:52+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-none-s43.log",
+   "exit_code": 0,
+   "seconds": 478.4,
+   "finished": "2026-12-01T06:24:50+0900"
+  },
+  "eval-registered-learned-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T06:32:37+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-none-s44",
+   "started": "2026-12-01T06:24:50+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-none-s44.log",
+   "exit_code": 0,
+   "seconds": 467.2,
+   "finished": "2026-12-01T06:32:37+0900"
+  },
+  "eval-registered-learned-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T06:40:47+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-frame-s42",
+   "started": "2026-12-01T06:32:37+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 489.8,
+   "finished": "2026-12-01T06:40:47+0900"
+  },
+  "eval-registered-learned-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T06:48:53+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-frame-s43",
+   "started": "2026-12-01T06:40:47+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 485.8,
+   "finished": "2026-12-01T06:48:53+0900"
+  },
+  "eval-registered-learned-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T06:56:56+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-frame-s44",
+   "started": "2026-12-01T06:48:53+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 483.3,
+   "finished": "2026-12-01T06:56:56+0900"
+  },
+  "eval-registered-learned-constant-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T07:04:42+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-constant-s42",
+   "started": "2026-12-01T06:56:56+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-constant-s42.log",
+   "exit_code": 0,
+   "seconds": 465.7,
+   "finished": "2026-12-01T07:04:42+0900"
+  },
+  "eval-registered-learned-constant-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T07:12:52+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-constant-s43",
+   "started": "2026-12-01T07:04:42+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-constant-s43.log",
+   "exit_code": 0,
+   "seconds": 490.0,
+   "finished": "2026-12-01T07:12:52+0900"
+  },
+  "eval-registered-learned-constant-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T07:21:02+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/registered/learned/geometry-constant-s44",
+   "started": "2026-12-01T07:12:52+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-registered-learned-constant-s44.log",
+   "exit_code": 0,
+   "seconds": 490.0,
+   "finished": "2026-12-01T07:21:02+0900"
+  },
+  "eval-oracle-delay-15-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T07:29:02+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-none-s42",
+   "started": "2026-12-01T07:21:02+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-none-s42.log",
+   "exit_code": 0,
+   "seconds": 479.9,
+   "finished": "2026-12-01T07:29:02+0900"
+  },
+  "eval-oracle-delay-15-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T07:35:34+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-none-s43",
+   "started": "2026-12-01T07:29:02+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-none-s43.log",
+   "exit_code": 0,
+   "seconds": 392.1,
+   "finished": "2026-12-01T07:35:34+0900"
+  },
+  "eval-oracle-delay-15-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T07:41:50+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-none-s44",
+   "started": "2026-12-01T07:35:34+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-none-s44.log",
+   "exit_code": 0,
+   "seconds": 375.9,
+   "finished": "2026-12-01T07:41:50+0900"
+  },
+  "eval-oracle-delay-15-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T07:48:08+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-frame-s42",
+   "started": "2026-12-01T07:41:50+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 378.5,
+   "finished": "2026-12-01T07:48:08+0900"
+  },
+  "eval-oracle-delay-15-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T07:54:27+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-frame-s43",
+   "started": "2026-12-01T07:48:08+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 378.6,
+   "finished": "2026-12-01T07:54:27+0900"
+  },
+  "eval-oracle-delay-15-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T08:00:45+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/delay-15/geometry-frame-s44",
+   "started": "2026-12-01T07:54:27+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-delay-15-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 378.4,
+   "finished": "2026-12-01T08:00:45+0900"
+  },
+  "eval-oracle-joint-noise-0.02-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T08:07:01+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-none-s42",
+   "started": "2026-12-01T08:00:45+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-none-s42.log",
+   "exit_code": 0,
+   "seconds": 375.8,
+   "finished": "2026-12-01T08:07:01+0900"
+  },
+  "eval-oracle-joint-noise-0.02-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T08:13:17+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-none-s43",
+   "started": "2026-12-01T08:07:01+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-none-s43.log",
+   "exit_code": 0,
+   "seconds": 375.7,
+   "finished": "2026-12-01T08:13:17+0900"
+  },
+  "eval-oracle-joint-noise-0.02-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T08:19:32+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-none-s44",
+   "started": "2026-12-01T08:13:17+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-none-s44.log",
+   "exit_code": 0,
+   "seconds": 375.4,
+   "finished": "2026-12-01T08:19:32+0900"
+  },
+  "eval-oracle-joint-noise-0.02-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T08:25:52+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-frame-s42",
+   "started": "2026-12-01T08:19:32+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 379.5,
+   "finished": "2026-12-01T08:25:52+0900"
+  },
+  "eval-oracle-joint-noise-0.02-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T08:32:11+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-frame-s43",
+   "started": "2026-12-01T08:25:52+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 379.1,
+   "finished": "2026-12-01T08:32:11+0900"
+  },
+  "eval-oracle-joint-noise-0.02-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T08:38:29+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/joint-noise-0.02/geometry-frame-s44",
+   "started": "2026-12-01T08:32:11+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-joint-noise-0.02-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 378.3,
+   "finished": "2026-12-01T08:38:29+0900"
+  },
+  "eval-oracle-swap-sequence-none-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T08:44:44+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-none-s42",
+   "started": "2026-12-01T08:38:29+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-none-s42.log",
+   "exit_code": 0,
+   "seconds": 375.4,
+   "finished": "2026-12-01T08:44:44+0900"
+  },
+  "eval-oracle-swap-sequence-none-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T08:51:00+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-none-s43",
+   "started": "2026-12-01T08:44:44+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-none-s43.log",
+   "exit_code": 0,
+   "seconds": 375.2,
+   "finished": "2026-12-01T08:51:00+0900"
+  },
+  "eval-oracle-swap-sequence-none-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T08:57:15+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-none-s44",
+   "started": "2026-12-01T08:51:00+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-none-s44.log",
+   "exit_code": 0,
+   "seconds": 375.8,
+   "finished": "2026-12-01T08:57:15+0900"
+  },
+  "eval-oracle-swap-sequence-frame-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T09:03:34+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-frame-s42",
+   "started": "2026-12-01T08:57:15+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-frame-s42.log",
+   "exit_code": 0,
+   "seconds": 378.5,
+   "finished": "2026-12-01T09:03:34+0900"
+  },
+  "eval-oracle-swap-sequence-frame-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T09:09:53+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-frame-s43",
+   "started": "2026-12-01T09:03:34+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-frame-s43.log",
+   "exit_code": 0,
+   "seconds": 378.6,
+   "finished": "2026-12-01T09:09:53+0900"
+  },
+  "eval-oracle-swap-sequence-frame-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T09:16:11+0900",
+   "output": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/eval/oracle/swap-sequence/geometry-frame-s44",
+   "started": "2026-12-01T09:09:53+0900",
+   "log": "/home/a09/mj-projects/rafp-frame-gate/outputs/omy_frame_gate_002/logs/eval-oracle-swap-sequence-frame-s44.log",
+   "exit_code": 0,
+   "seconds": 378.7,
+   "finished": "2026-12-01T09:16:11+0900"
+  }
+ },
+ "updated": "2026-12-01T09:16:11+0900"
+}
