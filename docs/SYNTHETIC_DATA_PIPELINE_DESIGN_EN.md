@@ -1,6 +1,15 @@
 # Synthetic Data Pipeline for Object Tracking During Robot Manipulation
 
-2026-12-01 · Preliminary design v0.1 · No generation or training has been executed for this proposal.
+2026-12-01 · Preliminary design v0.2 · No generation or training has been executed for this proposal.
+
+
+## Architecture at a glance
+
+![Synthetic Data Generation Pipeline](assets/synthetic_data_pipeline_en.svg)
+
+A reusable pipeline, not a single giant script. Robot-specific behavior lives in an adapter; recording, validation and delivery stay shared.
+
+Configure → Simulate → Record → Validate → Deliver. First complete OMY, then validate reuse on a second robot, and only then scale up.
 
 ## 0. Recommended direction
 
