@@ -1,0 +1,50 @@
+{
+  "train": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/data/transfer/train_cache",
+  "val": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/data/transfer/val_cache",
+  "output": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001/training/geometry-point_transformer_local-s42",
+  "mode": "geometry",
+  "cad_dataset": null,
+  "device": "cuda",
+  "epochs": 20,
+  "warmup_epochs": 0,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "head_lr": 1e-05,
+  "seed": 42,
+  "resume": null,
+  "fusion_gate": "none",
+  "point_encoder": "point_transformer_local",
+  "tensorboard": true,
+  "source_commit": "bb79b2d2a1b9bd581c34ddd8360581bc9478bc26",
+  "source_dirty_diff_sha256": null,
+  "source_untracked": [],
+  "architecture": {
+    "fusion_gate": "none",
+    "point_encoder": "point_transformer_local",
+    "point_encoder_version": "ptv1-local-vector-attention-v1",
+    "point_dim": 512,
+    "point_counts": [
+      128,
+      32
+    ],
+    "point_widths": [
+      64,
+      128
+    ],
+    "point_radii": [
+      0.15,
+      0.35
+    ],
+    "point_neighbors": 16,
+    "point_input": "[B,P,11] xyz/diameter, normal, velocity, robot flag, velocity validity",
+    "point_centers": "farthest point sampling, shared with pointnet2",
+    "point_relative_xyz": "centre - neighbour",
+    "point_aggregation": "vector attention: softmax over neighbours per channel, value + delta",
+    "point_init": "project/position copied from pointnet2 init under the shared seed; attention layers from torch.initial_seed() + 0x50547631 in a forked RNG"
+  },
+  "parameters": {
+    "point_encoder": 485888,
+    "trainable": 4697607,
+    "total": 4697607
+  }
+}

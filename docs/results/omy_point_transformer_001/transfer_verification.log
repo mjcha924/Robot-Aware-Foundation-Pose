@@ -1,0 +1,22 @@
+start 2026-11-30T21:50:50-08:00 src=/run/media/mecha/E898D7DE98D7A8F8/rafp-transfer dst=/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/data/transfer
+copied checksums 2026-11-30T21:50:50-08:00
+copied source_environment 2026-11-30T21:50:50-08:00
+copied train_cache 2026-11-30T21:51:39-08:00
+copied val_cache 2026-11-30T21:51:55-08:00
+copied dataset 2026-11-30T21:56:28-08:00
+copied initial_oracle 2026-11-30T21:56:28-08:00
+copied initial_registered 2026-11-30T21:56:28-08:00
+copied weights 2026-11-30T21:56:31-08:00
+copied reference_none_s42 2026-11-30T21:56:33-08:00
+copied reference_none_s43 2026-11-30T21:56:34-08:00
+copied reference_none_s44 2026-11-30T21:56:36-08:00
+VERIFY OK train_cache (5523 files)
+VERIFY OK val_cache (1241 files)
+VERIFY OK dataset (98986 files)
+VERIFY OK initial_oracle (67 files)
+VERIFY OK initial_registered (68 files)
+VERIFY OK weights (4 files)
+VERIFY OK reference_none_s42 (4 files)
+VERIFY OK reference_none_s43 (4 files)
+VERIFY OK reference_none_s44 (4 files)
+end 2026-11-30T21:56:41-08:00 failures=0

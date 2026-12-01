@@ -1,0 +1,27 @@
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA GeForce RTX 5080, 595.99.02, 16303 MiB, 12.0
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Tue Dec  1 14:22:38 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 00000000:02:00.0
+    Product Name                                       : NVIDIA GeForce RTX 5080
+    Product Brand                                      : GeForce
+    Product Architecture                               : Blackwell
+    Display Mode                                       : Requested functionality has been deprecated
+    Display Attached                                   : Yes
+    Display Active                                     : Enabled
+    Persistence Mode                                   : Disabled
+    Addressing Mode                                    : HMM
+    MIG Mode
+        Current                                        : N/A
+        Pending                                        : N/A
+    Accounting Mode                                    : Disabled
+    Accounting Mode Buffer Size                        : 4000
+    Driver Model
+        Current                                        : N/A
+        Pending                                        : N/A

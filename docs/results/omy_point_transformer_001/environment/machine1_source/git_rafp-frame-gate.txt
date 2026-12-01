@@ -1,0 +1,6 @@
+repo /home/a09/mj-projects/rafp-frame-gate
+a837039bb267ca3ddf759fa6c977c92d1f2445b8
+feat/omy-frame-gate
+ a1b694b83e633c2cb6115b9063d940a687759392 third_party/FoundationPose (heads/main)
+origin	https://github.com/mjcha924/Robot-Aware-Foundation-Pose.git (fetch)
+origin	https://github.com/mjcha924/Robot-Aware-Foundation-Pose.git (push)

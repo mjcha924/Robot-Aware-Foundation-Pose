@@ -1,7 +1,7 @@
 # 두 번째 RTX 5080: 데이터 전송부터 encoder 비교 완료까지
 
 2026-12-01 · Claude 실행 인계서. 모델 명세는 `OMY_POINT_TRANSFORMER_DESIGN.md`.
-새 브랜치 `feat/omy-point-transformer`. 여기서는 문서만 작성됐으며 전송/환경 설치/모델 구현/학습이 아직 실행되지 않았다.
+새 브랜치 `feat/omy-point-transformer`. **실행 완료(2026-12-01)**: 아래 인계 내용은 원래 계획으로 보존한다. 실제 명령·환경·전송 검증은 `OMY_POINT_TRANSFORMER_MACHINE2.md`, 결과는 `OMY_POINT_TRANSFORMER_RESULTS.md`. 5절의 runner(`scripts/run_omy_encoder_experiment.py`)와 `docs/point_transformer_plan.example.json`은 구현되어 있다.
 
 ## 0. 작업 원칙
 

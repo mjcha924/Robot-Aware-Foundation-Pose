@@ -1,0 +1,53 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "torch": "2.8.0+cu128",
+ "cache": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/data/transfer/train_cache",
+ "visual_tokens": [
+  4,
+  400,
+  512
+ ],
+ "points": [
+  4,
+  768,
+  11
+ ],
+ "arms": {
+  "pointnet2": {
+   "parameters": {
+    "point_encoder": 361280,
+    "trainable": 4572999,
+    "total": 4572999
+   },
+   "train_step_batch4": {
+    "ms_per_step": 10.896544940769672,
+    "peak_allocated_MiB": 193.8876953125,
+    "peak_reserved_MiB": 224.0
+   },
+   "inference_batch1": {
+    "ms_per_forward": 6.06513159815222,
+    "peak_allocated_MiB": 97.5966796875,
+    "peak_reserved_MiB": 224.0,
+    "note": "robot-conditioned tokens->heads only; rendering and the frozen CNN are identical across arms"
+   }
+  },
+  "point_transformer_local": {
+   "parameters": {
+    "point_encoder": 485888,
+    "trainable": 4697607,
+    "total": 4697607
+   },
+   "train_step_batch4": {
+    "ms_per_step": 11.667017820291221,
+    "peak_allocated_MiB": 210.09716796875,
+    "peak_reserved_MiB": 234.0
+   },
+   "inference_batch1": {
+    "ms_per_forward": 6.415781462565064,
+    "peak_allocated_MiB": 99.6318359375,
+    "peak_reserved_MiB": 234.0,
+    "note": "robot-conditioned tokens->heads only; rendering and the frozen CNN are identical across arms"
+   }
+  }
+ }
+}

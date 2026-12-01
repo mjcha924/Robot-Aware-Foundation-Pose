@@ -1,6 +1,6 @@
 # 경량 Point Transformer 기하 encoder: 구현·실험 설계
 
-2026-12-01 · 설계 v1 · 아직 구현/학습되지 않음.
+2026-12-01 · 설계 v1 · 구현·학습·평가 완료(두 번째 5080, `omy_point_transformer_001`): 결과 `OMY_POINT_TRANSFORMER_RESULTS.md`, 실제 실행 기록 `OMY_POINT_TRANSFORMER_MACHINE2.md`.
 브랜치 `feat/omy-point-transformer`, 분기 기준 `2336e36`.
 시작 문서: `OMY_POINT_TRANSFORMER_RUNBOOK.md`.
 

@@ -1,0 +1,6 @@
+repo /home/a09/mj-projects/Robot-Aware-Foundation-Pose
+7c5784f65556830809f5f0becc654bd1407db004
+feat/omy-training-ready
+ a1b694b83e633c2cb6115b9063d940a687759392 third_party/FoundationPose (heads/main)
+origin	https://github.com/mjcha924/Robot-Aware-Foundation-Pose.git (fetch)
+origin	https://github.com/mjcha924/Robot-Aware-Foundation-Pose.git (push)

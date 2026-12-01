@@ -131,11 +131,11 @@ def main():
         repeat = {}
         for s in rep['sequences']:
             p1, p2 = ([json.loads(l)['T_camera_mesh'] for l in (base/'repeatability'/f'run{k}'/s/'poses.jsonl').read_text().splitlines()] for k in (1, 2))
-            m1, m2 = (json.loads((base/'repeatability'/f'run{k}'/s/'summary.json').read_text()) for k in (1, 2))
-            key = next(k for k in ('mean_surface_error_m', 'symmetry_surface_error_mean_m', 'mean_symmetry_surface_error_m') if k in m1) if any(
-                k in m1 for k in ('mean_surface_error_m', 'symmetry_surface_error_mean_m', 'mean_symmetry_surface_error_m')) else None
+            e1, e2 = (np.array([json.loads(l)['symmetry_surface_error_m'] for l in (base/'repeatability'/f'run{k}'/s/'frame_metrics.jsonl').read_text().splitlines()])
+                      for k in (1, 2))
             repeat[s] = dict(max_abs_pose_difference=float(np.abs(np.array(p1) - np.array(p2)).max()), bit_identical=p1 == p2,
-                             summary_metric=key, run1=m1.get(key) if key else None, run2=m2.get(key) if key else None)
+                             summary_metric='clip mean symmetry surface error mm, frames 1..',
+                             run1=float(e1[1:].mean()*1000), run2=float(e2[1:].mean()*1000), frames=len(p1))
 
     smoke = {}
     for kind in ('training', 'overfit'):
@@ -207,12 +207,12 @@ def main():
                      f'{tr["train_seconds"]:.0f} | {tr["epoch_seconds_mean"]:.1f} | {tr["best_epoch"]} | {tr["best_val_mm"]:.3f} | '
                      + (f'{row["oracle_eval_seconds"]:.0f} | {row["oracle_eval_seconds_per_frame"]:.3f} |' if row['oracle_eval_seconds'] else '- | - |'))
     if benchmark:
-        L += ['', '### Isolated encoder benchmark (synthetic inputs of the real shapes)', '', '```json', json.dumps(benchmark, indent=1), '```']
+        L += ['', '### Isolated encoder benchmark (real cached samples, fresh weights; scripts/benchmark_point_encoder.py)', '', '```json', json.dumps(benchmark, indent=1), '```']
     L += ['', '## Repeatability (same reference checkpoint evaluated twice)', '']
     if repeat:
         for s, v in repeat.items():
-            L.append(f'- {s}: bit-identical poses {v["bit_identical"]}, max |Δpose| {v["max_abs_pose_difference"]:.3g}, '
-                     f'{v["summary_metric"]}: {v["run1"]} vs {v["run2"]}')
+            L.append(f'- {s} ({v["frames"]} frames): bit-identical poses {v["bit_identical"]}, max |Δpose| {v["max_abs_pose_difference"]:.3g}, '
+                     f'{v["summary_metric"]}: {v["run1"]:.4f} vs {v["run2"]:.4f}')
     else:
         L.append('not available')
     L += ['', '## Smoke / overfit diagnostics (excluded from the result tables)', '', '```json', json.dumps(smoke, indent=1), '```', '',

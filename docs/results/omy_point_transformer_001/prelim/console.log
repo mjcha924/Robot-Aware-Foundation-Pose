@@ -1,0 +1,37 @@
+PRELIM_START 2026-11-30T21:57:41-08:00 commit 59e977b8fbe0458d239391bb3d1aed50bcf6fdfc
+{
+ "plan_hash": "96284a94aff434e2",
+ "code_commit": "59e977b8fbe0458d239391bb3d1aed50bcf6fdfc",
+ "train_samples": 5521,
+ "val_samples": 1239,
+ "optimizer_steps_per_run": 27620,
+ "validation_sequences": [
+  "asymmetric_grasp_transport_03",
+  "asymmetric_partial_occlusion_03",
+  "asymmetric_relative_motion_03",
+  "asymmetric_release_retreat_03",
+  "box_full_occlusion_03",
+  "box_grasp_transport_03",
+  "box_partial_occlusion_03",
+  "box_relative_motion_03",
+  "box_release_retreat_03",
+  "box_release_retreat_05",
+  "cylinder_full_occlusion_03",
+  "cylinder_grasp_transport_03",
+  "cylinder_grasp_transport_05",
+  "cylinder_partial_occlusion_03",
+  "cylinder_relative_motion_03",
+  "cylinder_release_retreat_03"
+ ]
+}
+wrote /run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001_prelim/resolved_plan.json
+DONE repeat-1 38s
+DONE repeat-2 36s
+DONE smoke-train-pointnet2-s42 3s
+DONE smoke-train-point_transformer_local-s42 3s
+DONE overfit-train-pointnet2-s42 12s
+DONE overfit-train-point_transformer_local-s42 12s
+DONE smoke-eval-oracle-pointnet2-s42 37s
+DONE smoke-eval-oracle-point_transformer_local-s42 38s
+DONE benchmark-encoders 4s
+PRELIM_EXIT 0 2026-11-30T22:00:43-08:00
