@@ -56,14 +56,20 @@ def main():
             base_keys = {(x['sequence'], x['frame_index']) for x in base.manifest['sample_records']}
             heads_same = hashlib.sha256((a.cache/'heads.pt').read_bytes()).hexdigest() == hashlib.sha256((a.base_cache/'heads.pt').read_bytes()).hexdigest()
         bad = dict(hypothesis=0, target=0, points=0, anchor=0, file_sha=0)
+        checked = 0
         for k, rec in enumerate(cache.manifest['sample_records']):
+            if rec['sequence'] not in readers:
+                continue  # only the listed sequences are re-derived; file hashes are checked below for all
+            checked += 1
             s = cache[k]; r = readers[rec['sequence']]; i = rec['frame_index']
             line = next(json.loads(l) for l in (a.rollout_dir/rec['sequence']/'hypotheses.jsonl').read_text().splitlines() if json.loads(l)['frame_index'] == i)
             bad['hypothesis'] += not torch.equal(s['hypothesis'], torch.tensor(line['T_camera_mesh'], dtype=torch.float32))
             bad['target'] += not torch.equal(s['target'], r.target(i))
             bad['points'] += not torch.equal(s['points'], r.points(i, s['hypothesis'], float(s['diameter'])))
             bad['anchor'] += base_keys is not None and (rec['sequence'], i) not in base_keys
+        for k, rec in enumerate(cache.manifest['sample_records']):
             bad['file_sha'] += hashlib.sha256((a.cache/cache.files[k]).read_bytes()).hexdigest() != rec['file_sha256']
+            bad['anchor'] += base_keys is not None and rec['sequence'] not in readers and (rec['sequence'], rec['frame_index']) not in base_keys
         rerender = []
         if a.rerender:
             import torch as T
@@ -71,7 +77,8 @@ def main():
             from robot_conditioned_pose.model import RobotConditionedRefiner
             predictor, cfg = load_upstream(ROOT/'third_party/FoundationPose')
             model = RobotConditionedRefiner(predictor.model).cuda().eval()
-            for k in np.linspace(0, len(cache)-1, a.rerender, dtype=int):
+            listed = [k for k, rec in enumerate(cache.manifest['sample_records']) if rec['sequence'] in readers]
+            for k in [listed[j] for j in np.linspace(0, len(listed)-1, a.rerender, dtype=int)]:
                 rec = cache.manifest['sample_records'][k]; r = readers[rec['sequence']]; s = cache[int(k)]
                 bridge = RenderBridge(predictor, r.mesh)
                 rgb, depth = r.observation(rec['frame_index'])
@@ -79,7 +86,7 @@ def main():
                     va, vb = bridge.pair(rgb, depth, r.K, s['hypothesis'][None].cuda())
                     v = model.encode_visual(va, vb).cpu()[0]
                 rerender.append(dict(sample=int(k), max_abs_diff=float((v - s['visual']).abs().max()), scale=float(s['visual'].abs().max())))
-        report['cache'] = dict(samples=len(cache), mismatches=bad, heads_equal_base=heads_same if a.base_cache else None,
+        report['cache'] = dict(samples=len(cache), samples_rederived=checked, mismatches=bad, heads_equal_base=heads_same if a.base_cache else None,
                                invalid=cache.manifest['rollout']['invalid'], rerender=rerender)
     a.output.write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1)[:3000])
