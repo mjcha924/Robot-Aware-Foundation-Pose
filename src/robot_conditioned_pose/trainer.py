@@ -58,6 +58,14 @@ def gate_summary(rows):
     return out
 
 
+def parameter_counts(model):
+    """Parameter counts of the robot-conditioned model (encoder / all trainable / total)."""
+    count = lambda ps: int(sum(p.numel() for p in ps))
+    return dict(point_encoder=count(model.robot_encoder.parameters()),
+                trainable=count(p for p in model.parameters() if p.requires_grad),
+                total=count(model.parameters()))
+
+
 def open_tensorboard(root, enabled):
     """Optional TensorBoard writer under <output>/tensorboard; logging only.
 
@@ -92,8 +100,10 @@ def run(args):
     base = CachedHeads()
     base.load_state_dict(torch.load(Path(args.train) / 'heads.pt', weights_only=True, map_location='cpu'), strict=True)
     fusion_gate = getattr(args, 'fusion_gate', 'none')
-    arch = architecture(fusion_gate)
-    model = RobotConditionedRefiner(base, mode=args.mode, fusion_gate=fusion_gate).to(args.device)
+    point_encoder = getattr(args, 'point_encoder', 'pointnet2')
+    arch = architecture(fusion_gate, point_encoder=point_encoder)
+    model = RobotConditionedRefiner(base, mode=args.mode, fusion_gate=fusion_gate,
+                                    point_encoder=point_encoder).to(args.device)
     gate_params = list(model.gate.parameters()) if fusion_gate != 'none' else []
     head_params = list(base.trans_head.parameters()) + list(base.rot_head.parameters())
     head_ids = {id(p) for p in head_params}
@@ -115,7 +125,8 @@ def run(args):
         # numpy/python RNG are not used by training; restored when present, legacy checkpoints lack them.
         if 'rng_numpy' in ckpt:
             np.random.set_state((ckpt['rng_numpy'][0], np.asarray(ckpt['rng_numpy'][1], dtype=np.uint32), *ckpt['rng_numpy'][2:])); random.setstate(ckpt['rng_python'])
-    (root / 'run.json').write_text(json.dumps(dict(vars(args), **source_snapshot()), indent=2))
+    (root / 'run.json').write_text(json.dumps(dict(vars(args), **source_snapshot(), architecture=arch,
+                                                   parameters=parameter_counts(model)), indent=2))
     train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate)
     val_loader = DataLoader(val, batch_size=args.batch_size, collate_fn=collate)
     writer = open_tensorboard(root, getattr(args, 'tensorboard', True))
@@ -161,7 +172,7 @@ def run(args):
         improved = valid < best; best = min(best, valid)
         if args.device.startswith('cuda'): torch.cuda.synchronize()
         record = dict(seconds=time.perf_counter()-epoch_start, peak_cuda_bytes=torch.cuda.max_memory_allocated() if args.device.startswith('cuda') else 0, epoch=epoch, train_surface_error_m=total / len(train), val_surface_error_m=valid,
-                      alpha=float(model.residual_scale.detach()), fusion_gate=fusion_gate,
+                      alpha=float(model.residual_scale.detach()), fusion_gate=fusion_gate, point_encoder=point_encoder,
                       val_gate=gate_summary(val_gate), train_gate=gate_summary(train_gate))
         if gate_params:
             record['gate_grad_norm_mean'] = float(np.mean(gate_grad))

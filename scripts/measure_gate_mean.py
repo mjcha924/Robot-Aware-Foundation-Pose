@@ -32,7 +32,8 @@ def main():
     if set(data.manifest.get('splits', [])) - {'train'}:
         raise ValueError('train-only cache required')
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    model = RobotConditionedRefiner(CachedHeads(), mode=saved['mode'], fusion_gate=arch['fusion_gate'])
+    model = RobotConditionedRefiner(CachedHeads(), mode=saved['mode'], fusion_gate=arch['fusion_gate'],
+                                    point_encoder=arch['point_encoder'])
     model.load_state_dict(saved['model'], strict=True)
     model.to(device).eval()
     model.gate_log = []

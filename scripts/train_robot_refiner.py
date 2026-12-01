@@ -22,6 +22,8 @@ if __name__ == '__main__':
     p.add_argument('--resume')
     p.add_argument('--fusion-gate', choices=['none', 'frame', 'constant'], default='none',
                    help='Geometry fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md); none = legacy F=V+alpha*C')
+    p.add_argument('--point-encoder', choices=['pointnet2', 'point_transformer_local'], default='pointnet2',
+                   help='Point encoder (docs/OMY_POINT_TRANSFORMER_DESIGN.md); pointnet2 = legacy')
     p.add_argument('--no-tensorboard', dest='tensorboard', action='store_false',
                    help='Do not write <output>/tensorboard event files (logging only)')
     from robot_conditioned_pose.trainer import run

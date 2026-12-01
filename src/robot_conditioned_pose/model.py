@@ -26,6 +26,20 @@ def farthest_points(xyz, count):
     return chosen
 
 
+def group(xyz, count, radius, neighbors):
+    """Shared FPS centres + k-nearest neighbours with radius mask (both encoders).
+
+    Returns centre indices [B,S], centres [B,S,3], neighbour indices [B,S,K] and the
+    radius validity mask [B,S,K]; K = min(neighbors, P). Radius is in the caller's
+    (diameter-normalised) coordinates.
+    """
+    centers_idx = farthest_points(xyz, count)
+    centers = gather(xyz, centers_idx)
+    distance = torch.cdist(centers, xyz)
+    distances, idx = distance.topk(min(neighbors, xyz.shape[1]), largest=False)
+    return centers_idx, centers, idx, distances <= radius
+
+
 class SetAbstraction(nn.Module):
     def __init__(self, feature_dim, width, count, radius, neighbors=16):
         super().__init__()
@@ -34,16 +48,14 @@ class SetAbstraction(nn.Module):
                                  nn.GELU(), nn.Linear(width, width), nn.GELU())
 
     def forward(self, xyz, features):
-        centers = gather(xyz, farthest_points(xyz, self.count))
-        distance = torch.cdist(centers, xyz)
-        distances, idx = distance.topk(min(self.neighbors, xyz.shape[1]), largest=False)
-        valid = distances <= self.radius
+        _, centers, idx, valid = group(xyz, self.count, self.radius, self.neighbors)
         local = torch.cat((gather(xyz, idx) - centers[:, :, None], gather(features, idx)), -1)
         encoded = self.mlp(local).masked_fill(~valid[..., None], -torch.inf)
         return centers, encoded.max(2).values  # centers are sampled points: >=1 valid neighbor
 
 
 class RobotEncoder(nn.Module):
+    """PointNet++-style encoder (independent implementation): point_encoder='pointnet2'."""
     def __init__(self, dim=512, counts=(128, 32)):
         super().__init__()
         self.sa1 = SetAbstraction(8, 64, counts[0], .15)
@@ -52,13 +64,97 @@ class RobotEncoder(nn.Module):
         self.position = nn.Sequential(nn.Linear(3, dim), nn.GELU(), nn.Linear(dim, dim))
 
     def forward(self, points):
-        if points.ndim != 3 or points.shape[-1] != 11 or points.shape[1] == 0:
-            raise ValueError('expected nonempty [B,P,11] point features')
-        if not torch.isfinite(points).all():
-            raise ValueError('non-finite points')
+        check_points(points)
         xyz, features = self.sa1(points[..., :3], points[..., 3:])
         xyz, features = self.sa2(xyz, features)
         return self.project(features) + self.position(xyz)
+
+
+def check_points(points):
+    if points.ndim != 3 or points.shape[-1] != 11 or points.shape[1] == 0:
+        raise ValueError('expected nonempty [B,P,11] point features')
+    if not torch.isfinite(points).all():
+        raise ValueError('non-finite points')
+
+
+class LocalVectorAttentionAbstraction(nn.Module):
+    """PTv1-inspired local vector attention over the same FPS/kNN/radius groups.
+
+    Not the full Point Transformer backbone (docs/OMY_POINT_TRANSFORMER_DESIGN.md 3):
+      h = GELU(LN(Linear(D,W) f));  hc = h[centre];  hj = h[neighbour]
+      delta = MLP_pos(centre_xyz - neighbour_xyz)
+      logits = MLP_w(Q hc - K hj + delta);  masked neighbours -> -inf
+      a = softmax over the neighbour axis, independently per channel
+      out = GELU(LN(Linear(W,W)(sum_j a * (V hj + delta)) + hc))
+    """
+    def __init__(self, feature_dim, width, count, radius, neighbors=16):
+        super().__init__()
+        self.count, self.radius, self.neighbors = count, radius, neighbors
+        self.input = nn.Sequential(nn.Linear(feature_dim, width), nn.LayerNorm(width), nn.GELU())
+        self.query, self.key, self.value = (nn.Linear(width, width) for _ in range(3))
+        self.delta = nn.Sequential(nn.Linear(3, width), nn.GELU(), nn.Linear(width, width))
+        self.weight = nn.Sequential(nn.Linear(width, width), nn.GELU(), nn.Linear(width, width))
+        self.output = nn.Linear(width, width)
+        self.norm = nn.LayerNorm(width)
+        self.last_attention = None  # set only when record_attention is True (tests/diagnostics)
+        self.record_attention = False
+
+    def attend(self, xyz, h, centers_idx, centers, idx, valid):
+        """Aggregation for given groups; exposed so tests can fix the neighbour tensors."""
+        if not valid.any(-1).all():
+            raise ValueError('local attention: a centre has no valid neighbour within the radius')
+        hc, hj = gather(h, centers_idx), gather(h, idx)
+        delta = self.delta(centers[:, :, None] - gather(xyz, idx))
+        logits = self.weight(self.query(hc)[:, :, None] - self.key(hj) + delta)
+        attention = logits.masked_fill(~valid[..., None], -torch.inf).softmax(2)
+        if self.record_attention:
+            self.last_attention = attention.detach()
+        aggregate = (attention * (self.value(hj) + delta)).sum(2)
+        return nn.functional.gelu(self.norm(self.output(aggregate) + hc))
+
+    def forward(self, xyz, features):
+        centers_idx, centers, idx, valid = group(xyz, self.count, self.radius, self.neighbors)
+        return centers, self.attend(xyz, self.input(features), centers_idx, centers, idx, valid)
+
+
+class PointTransformerEncoder(nn.Module):
+    """point_encoder='point_transformer_local': same centres/neighbours/widths/output as RobotEncoder."""
+    def __init__(self, dim=512, counts=(128, 32)):
+        super().__init__()
+        self.sa1 = LocalVectorAttentionAbstraction(8, 64, counts[0], .15)
+        self.sa2 = LocalVectorAttentionAbstraction(64, 128, counts[1], .35)
+        self.project = nn.Linear(128, dim)
+        self.position = nn.Sequential(nn.Linear(3, dim), nn.GELU(), nn.Linear(dim, dim))
+
+    def forward(self, points):
+        check_points(points)
+        xyz, features = self.sa1(points[..., :3], points[..., 3:])
+        xyz, features = self.sa2(xyz, features)
+        return self.project(features) + self.position(xyz)
+
+
+POINT_ENCODERS = ('pointnet2', 'point_transformer_local')
+POINT_ENCODER_VERSION = {'pointnet2': 'pointnet2-ssg-mlp-max-v1',
+                         'point_transformer_local': 'ptv1-local-vector-attention-v1'}
+# Seed offset for the encoder-specific layers of point_transformer_local (independent RNG stream).
+PT_INIT_SEED_OFFSET = 0x50547631
+
+
+def encoder_architecture(point_encoder='pointnet2', dim=512, counts=(128, 32)):
+    if point_encoder not in POINT_ENCODERS:
+        raise ValueError('unknown point encoder: ' + repr(point_encoder))
+    meta = dict(point_encoder=point_encoder, point_encoder_version=POINT_ENCODER_VERSION[point_encoder],
+                point_dim=int(dim), point_counts=[int(c) for c in counts], point_widths=[64, 128],
+                point_radii=[.15, .35], point_neighbors=16, point_input='[B,P,11] xyz/diameter, normal, velocity, robot flag, velocity validity',
+                point_centers='farthest point sampling, shared with pointnet2')
+    if point_encoder == 'pointnet2':
+        meta.update(point_relative_xyz='neighbour - centre', point_aggregation='MLP then max over valid neighbours')
+    else:
+        meta.update(point_relative_xyz='centre - neighbour',
+                    point_aggregation='vector attention: softmax over neighbours per channel, value + delta',
+                    point_init='project/position copied from pointnet2 init under the shared seed; '
+                               'attention layers from torch.initial_seed() + 0x50547631 in a forked RNG')
+    return meta
 
 
 MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion')
@@ -72,8 +168,8 @@ FUSION_GATES = ('none', 'frame', 'constant')
 GATE_VERSION = 'frame-scalar-gate-v1'
 
 
-def architecture(fusion_gate='none', hidden=128):
-    """Architecture metadata stored in checkpoints; legacy checkpoints have none."""
+def gate_architecture(fusion_gate='none', hidden=128):
+    """Gate part of the metadata (exactly the pre-encoder-option architecture dict)."""
     if fusion_gate not in FUSION_GATES:
         raise ValueError(fusion_gate)
     if fusion_gate == 'none':
@@ -84,15 +180,33 @@ def architecture(fusion_gate='none', hidden=128):
                 gate_init='last Linear weight=0 bias=0 -> g=0.5', multiplier='m = 2*sigmoid(u)', g0=.5)
 
 
+def architecture(fusion_gate='none', hidden=128, point_encoder='pointnet2', dim=512, counts=(128, 32)):
+    """Architecture metadata stored in checkpoints (gate + point encoder)."""
+    return dict(gate_architecture(fusion_gate, hidden), **encoder_architecture(point_encoder, dim, counts))
+
+
 def checkpoint_architecture(saved):
-    """Architecture of a saved checkpoint; only checkpoints without metadata are legacy none."""
+    """Normalised architecture of a saved checkpoint.
+
+    No metadata (legacy) and gate-only metadata (frame-gate era) are exactly the
+    production pointnet2 encoder. Unknown or mismatching metadata fails; it is
+    never reinterpreted.
+    """
     arch = saved.get('architecture')
     if arch is None:
-        return dict(fusion_gate='none')
+        arch = dict(fusion_gate='none')
     if arch.get('fusion_gate') not in FUSION_GATES:
         raise ValueError('unknown fusion gate in checkpoint: ' + repr(arch))
-    if arch != architecture(arch['fusion_gate']):
-        raise ValueError('checkpoint gate metadata does not match this code: ' + repr(arch))
+    if 'point_encoder' not in arch:
+        if arch != gate_architecture(arch['fusion_gate']):
+            raise ValueError('checkpoint gate metadata does not match this code: ' + repr(arch))
+        return architecture(arch['fusion_gate'])
+    if arch['point_encoder'] not in POINT_ENCODERS:
+        raise ValueError('unknown point encoder in checkpoint: ' + repr(arch['point_encoder']))
+    expected = architecture(arch['fusion_gate'], point_encoder=arch['point_encoder'],
+                            dim=arch.get('point_dim', 512), counts=arch.get('point_counts', (128, 32)))
+    if arch != expected:
+        raise ValueError('checkpoint architecture metadata does not match this code: ' + repr(arch))
     return arch
 
 
@@ -138,16 +252,32 @@ def select_cad_rows(points):
 
 
 class RobotConditionedRefiner(nn.Module):
-    def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion', fusion_gate='none'):
+    def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion', fusion_gate='none',
+                 point_encoder='pointnet2'):
         super().__init__()
         if mode not in MODES:
             raise ValueError(mode)
         if fusion_gate not in FUSION_GATES:
             raise ValueError(fusion_gate)
+        if point_encoder not in POINT_ENCODERS:
+            raise ValueError('unknown point encoder: ' + repr(point_encoder))
         if fusion_gate != 'none' and mode not in GEOMETRY_MODES:
             raise ValueError('fusion gate is defined for geometry modes only')
         self.upstream, self.mode, self.fusion_gate = upstream, mode, fusion_gate
+        self.point_encoder = point_encoder
+        # The pointnet2 encoder is always constructed first so the global RNG stream (shared
+        # norms/attention/alpha init, DataLoader shuffle, dropout) is identical across encoders.
         self.robot_encoder = RobotEncoder(dim, counts)
+        if point_encoder == 'point_transformer_local':
+            reference = self.robot_encoder
+            devices = [torch.cuda.current_device()] if torch.cuda.is_available() else []
+            with torch.random.fork_rng(devices=devices):
+                torch.manual_seed((int(torch.initial_seed()) + PT_INIT_SEED_OFFSET) % 2**63)
+                encoder = PointTransformerEncoder(dim, counts)
+            # Paired init: same-shaped output projection / centre position MLP as the baseline arm.
+            encoder.project.load_state_dict(reference.project.state_dict())
+            encoder.position.load_state_dict(reference.position.state_dict())
+            self.robot_encoder = encoder
         self.visual_norm, self.robot_norm = nn.LayerNorm(dim), nn.LayerNorm(dim)
         self.attention = nn.MultiheadAttention(dim, 4, batch_first=True, dropout=0)
         self.residual_scale = nn.Parameter(torch.tensor(.01))

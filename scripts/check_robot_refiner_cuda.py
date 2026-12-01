@@ -12,12 +12,15 @@ if __name__ == '__main__':
     args = p.parse_args()
     import torch
     from robot_conditioned_pose.upstream import load_upstream
-    from robot_conditioned_pose.model import RobotConditionedRefiner
+    from robot_conditioned_pose.model import RobotConditionedRefiner, checkpoint_architecture
     from robot_conditioned_pose.geometry import decode_pose
     from robot_conditioned_pose.trainer import CachedHeads
     from robot_conditioned_pose.contracts import check_checkpoint
     predictor, cfg = load_upstream(ROOT / 'third_party/FoundationPose')
-    model = RobotConditionedRefiner(predictor.model).cuda().eval()
+    saved = torch.load(args.checkpoint, map_location='cuda', weights_only=True) if args.checkpoint else None
+    arch = checkpoint_architecture(saved) if saved else dict(fusion_gate='none', point_encoder='pointnet2')
+    model = RobotConditionedRefiner(predictor.model, mode=saved['mode'] if saved else 'motion',
+                                    fusion_gate=arch['fusion_gate'], point_encoder=arch['point_encoder']).cuda().eval()
     h, w = cfg['input_resize']
     a = torch.randn(2, cfg['c_in'], h, w, device='cuda')
     b = torch.randn_like(a)
@@ -41,7 +44,6 @@ if __name__ == '__main__':
         expected = egocentric_delta_pose_to_pose(pose, t, r)
         torch.testing.assert_close(decode_pose(original, pose, diameter, cfg), expected)
     if args.checkpoint:
-        saved = torch.load(args.checkpoint, map_location='cuda', weights_only=True)
         check_checkpoint(saved, cfg)
         # Training checkpoints omit the frozen encoder; only those keys may be missing.
         missing, unexpected = model.load_state_dict(saved['model'], strict=False)

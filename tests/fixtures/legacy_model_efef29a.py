@@ -1,0 +1,225 @@
+# Frozen copy of src/robot_conditioned_pose/model.py at efef29a (pre point-encoder option).
+# Used only by tests/test_point_transformer_encoder.py as the legacy regression reference.
+"""Local PointNet++-style set abstraction and residual cross-attention.
+
+Tensor-only reference backend, no additional custom CUDA extension. Hierarchical
+sampling/grouping follows Qi et al., PointNet++ (2017); independently implemented.
+"""
+import torch
+from torch import nn
+
+
+def gather(points, indices):
+    batch = torch.arange(points.shape[0], device=points.device)
+    return points[batch.reshape((-1,) + (1,) * (indices.ndim - 1)), indices]
+
+
+@torch.no_grad()
+def farthest_points(xyz, count):
+    count = min(count, xyz.shape[1])
+    chosen = torch.zeros((len(xyz), count), dtype=torch.long, device=xyz.device)
+    distance = torch.full(xyz.shape[:2], float('inf'), device=xyz.device)
+    current = (xyz - xyz.mean(1, keepdim=True)).square().sum(-1).argmax(-1)
+    for i in range(count):
+        chosen[:, i] = current
+        center = gather(xyz, current[:, None])
+        distance = torch.minimum(distance, (xyz - center).square().sum(-1))
+        current = distance.argmax(-1)
+    return chosen
+
+
+class SetAbstraction(nn.Module):
+    def __init__(self, feature_dim, width, count, radius, neighbors=16):
+        super().__init__()
+        self.count, self.radius, self.neighbors = count, radius, neighbors
+        self.mlp = nn.Sequential(nn.Linear(feature_dim + 3, width), nn.LayerNorm(width),
+                                 nn.GELU(), nn.Linear(width, width), nn.GELU())
+
+    def forward(self, xyz, features):
+        centers = gather(xyz, farthest_points(xyz, self.count))
+        distance = torch.cdist(centers, xyz)
+        distances, idx = distance.topk(min(self.neighbors, xyz.shape[1]), largest=False)
+        valid = distances <= self.radius
+        local = torch.cat((gather(xyz, idx) - centers[:, :, None], gather(features, idx)), -1)
+        encoded = self.mlp(local).masked_fill(~valid[..., None], -torch.inf)
+        return centers, encoded.max(2).values  # centers are sampled points: >=1 valid neighbor
+
+
+class RobotEncoder(nn.Module):
+    def __init__(self, dim=512, counts=(128, 32)):
+        super().__init__()
+        self.sa1 = SetAbstraction(8, 64, counts[0], .15)
+        self.sa2 = SetAbstraction(64, 128, counts[1], .35)
+        self.project = nn.Linear(128, dim)
+        self.position = nn.Sequential(nn.Linear(3, dim), nn.GELU(), nn.Linear(dim, dim))
+
+    def forward(self, points):
+        if points.ndim != 3 or points.shape[-1] != 11 or points.shape[1] == 0:
+            raise ValueError('expected nonempty [B,P,11] point features')
+        if not torch.isfinite(points).all():
+            raise ValueError('non-finite points')
+        xyz, features = self.sa1(points[..., :3], points[..., 3:])
+        xyz, features = self.sa2(xyz, features)
+        return self.project(features) + self.position(xyz)
+
+
+MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion')
+# Geometry-channel models (motion channels zeroed); the variants differ only in their robot-row data.
+GEOMETRY_MODES = ('geometry', 'geometry-random-robot', 'geometry-shuffled-robot')
+# Modes whose input CAD rows differ from the cached 256; value = required CAD row count.
+CAD_INPUT_POINTS = {'cad-only-768': 768}
+
+# Fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md 2.1). 'none' is the legacy F = V + alpha*C.
+FUSION_GATES = ('none', 'frame', 'constant')
+GATE_VERSION = 'frame-scalar-gate-v1'
+
+
+def architecture(fusion_gate='none', hidden=128):
+    """Architecture metadata stored in checkpoints; legacy checkpoints have none."""
+    if fusion_gate not in FUSION_GATES:
+        raise ValueError(fusion_gate)
+    if fusion_gate == 'none':
+        return dict(fusion_gate='none')
+    return dict(fusion_gate=fusion_gate, gate_version=GATE_VERSION, gate_hidden=hidden,
+                gate_pooling='mean over tokens of V and C, layer_norm affine=False eps=1e-5, concat',
+                gate_input='ones' if fusion_gate == 'constant' else 'pooled V,C',
+                gate_init='last Linear weight=0 bias=0 -> g=0.5', multiplier='m = 2*sigmoid(u)', g0=.5)
+
+
+def checkpoint_architecture(saved):
+    """Architecture of a saved checkpoint; only checkpoints without metadata are legacy none."""
+    arch = saved.get('architecture')
+    if arch is None:
+        return dict(fusion_gate='none')
+    if arch.get('fusion_gate') not in FUSION_GATES:
+        raise ValueError('unknown fusion gate in checkpoint: ' + repr(arch))
+    if arch != architecture(arch['fusion_gate']):
+        raise ValueError('checkpoint gate metadata does not match this code: ' + repr(arch))
+    return arch
+
+
+class FrameGate(nn.Module):
+    """One scalar per sample: m = 2*sigmoid(MLP(z)), m = 1 at initialization.
+
+    frame:    z = [LN(mean_L V), LN(mean_L C)]   (inputs are model tokens only; no GT)
+    constant: z = ones of the same shape (input-independent learned global multiplier)
+    """
+    def __init__(self, dim=512, hidden=128, constant=False):
+        super().__init__()
+        self.dim, self.constant = dim, constant
+        self.mlp = nn.Sequential(nn.Linear(2*dim, hidden), nn.GELU(), nn.Linear(hidden, 1))
+        nn.init.zeros_(self.mlp[2].weight)
+        nn.init.zeros_(self.mlp[2].bias)
+
+    def forward(self, visual, extra):
+        if self.constant:
+            z = visual.new_ones((visual.shape[0], 2*self.dim))
+        else:
+            v = nn.functional.layer_norm(visual.mean(1), (self.dim,), eps=1e-5)
+            c = nn.functional.layer_norm(extra.mean(1), (self.dim,), eps=1e-5)
+            z = torch.cat((v, c), -1)
+        return torch.sigmoid(self.mlp(z))  # raw g in (0,1), [B,1]
+
+
+def select_cad_rows(points):
+    """Keep only object-CAD rows (is_robot channel 9 == 0), in their original order.
+
+    Rows are chosen by the flag, never by position. CAD xyz/normal and their
+    original zero robot-flag/velocity/validity channels are kept unchanged; no
+    robot rows are zeroed, padded or moved. Every sample must hold the same
+    nonzero number of CAD rows so the batch stays rectangular.
+    """
+    flag = points[..., 9]
+    if not torch.all((flag == 0) | (flag == 1)):
+        raise ValueError('is_robot channel must be exactly 0 or 1')
+    cad = flag == 0
+    counts = cad.sum(1)
+    if (counts == 0).any() or (counts != counts[0]).any():
+        raise ValueError(f'cad-only needs the same nonzero CAD row count per sample, got {counts.tolist()}')
+    return points[cad].reshape(points.shape[0], int(counts[0]), points.shape[-1])
+
+
+class RobotConditionedRefiner(nn.Module):
+    def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion', fusion_gate='none'):
+        super().__init__()
+        if mode not in MODES:
+            raise ValueError(mode)
+        if fusion_gate not in FUSION_GATES:
+            raise ValueError(fusion_gate)
+        if fusion_gate != 'none' and mode not in GEOMETRY_MODES:
+            raise ValueError('fusion gate is defined for geometry modes only')
+        self.upstream, self.mode, self.fusion_gate = upstream, mode, fusion_gate
+        self.robot_encoder = RobotEncoder(dim, counts)
+        self.visual_norm, self.robot_norm = nn.LayerNorm(dim), nn.LayerNorm(dim)
+        self.attention = nn.MultiheadAttention(dim, 4, batch_first=True, dropout=0)
+        self.residual_scale = nn.Parameter(torch.tensor(.01))
+        if fusion_gate != 'none':
+            # Created after all shared modules and inside a forked RNG scope, so the shared
+            # initial tensors and the global RNG state (DataLoader shuffle, dropout) are
+            # identical to the legacy model for the same seed.
+            devices = [torch.cuda.current_device()] if torch.cuda.is_available() else []
+            with torch.random.fork_rng(devices=devices):
+                torch.manual_seed(int(torch.initial_seed()) % 2**63)
+                self.gate = FrameGate(dim, constant=fusion_gate == 'constant')
+        self.gate_override = None   # inference-only raw g in [0,1]; never stored as architecture
+        self.gate_log = None        # list -> per-call detached diagnostics
+        for name in ('encodeA', 'encodeAB'):
+            getattr(self.upstream, name).requires_grad_(False)
+        self.train()
+
+    def train(self, mode=True):
+        super().train(mode)
+        self.upstream.encodeA.eval()
+        self.upstream.encodeAB.eval()
+        return self
+
+    def set_head_training(self, enabled):
+        self.upstream.trans_head.requires_grad_(enabled)
+        self.upstream.rot_head.requires_grad_(enabled)
+
+    @torch.no_grad()
+    def encode_visual(self, a, b):
+        n = len(a)
+        shared = self.upstream.encodeA(torch.cat((a, b), 0))
+        paired = self.upstream.encodeAB(torch.cat((shared[:n], shared[n:]), 1).contiguous())
+        return self.upstream.pos_embed(paired.flatten(2).transpose(1, 2))
+
+    def forward_tokens(self, visual, points, bypass=False):
+        fused = visual
+        if self.mode != 'visual' and not bypass:
+            if self.mode in GEOMETRY_MODES:
+                points = points.clone()
+                points[..., 6:9] = 0
+                points[..., 10] = 0
+            elif self.mode in ('cad-only', 'cad-only-768'):
+                # Same encoder/fusion/heads as geometry; the robot rows are absent.
+                points = select_cad_rows(points)
+                need = CAD_INPUT_POINTS.get(self.mode)
+                if need is not None and points.shape[1] != need:
+                    raise ValueError(f'{self.mode} needs {need} CAD rows, got {points.shape[1]}')
+            robot = self.robot_norm(self.robot_encoder(points))
+            extra, _ = self.attention(self.visual_norm(visual), robot, robot, need_weights=False)
+            if self.fusion_gate == 'none' and self.gate_override is None:
+                fused = visual + self.residual_scale * extra
+                g = None
+            else:
+                if self.fusion_gate == 'none':
+                    raise ValueError('gate override needs a gated checkpoint')
+                g = self.gate(visual, extra)
+                if self.gate_override is not None:
+                    g = torch.full_like(g, float(self.gate_override))
+                fused = visual + self.residual_scale * (2*g)[:, :, None] * extra
+            if self.gate_log is not None:
+                with torch.no_grad():
+                    m = torch.ones((len(visual), 1), device=visual.device) if g is None else 2*g
+                    contrib = (self.residual_scale * m[:, :, None] * extra).flatten(1).norm(dim=1)
+                    ratio = contrib / (visual.flatten(1).norm(dim=1) + 1e-8)
+                    self.gate_log.append(dict(g=None if g is None else g.detach().flatten().cpu().tolist(),
+                                              m=m.detach().flatten().cpu().tolist(), alpha=float(self.residual_scale),
+                                              residual_ratio=ratio.detach().cpu().tolist(),
+                                              override=self.gate_override))
+        return {'trans': self.upstream.trans_head(fused).mean(1),
+                'rot': self.upstream.rot_head(fused).mean(1)}
+
+    def forward(self, a, b, points, bypass=False):
+        return self.forward_tokens(self.encode_visual(a, b), points, bypass)

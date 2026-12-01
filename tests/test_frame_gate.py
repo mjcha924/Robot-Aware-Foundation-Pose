@@ -159,7 +159,9 @@ def test_two_updates_train_gate_branch_and_keep_cnn_frozen():
 
 
 def test_architecture_metadata_and_legacy():
-    assert checkpoint_architecture({}) == {'fusion_gate': 'none'}
+    # Legacy (no metadata) is exactly the production pointnet2 encoder without a gate.
+    assert checkpoint_architecture({}) == architecture('none')
+    assert checkpoint_architecture({})['fusion_gate'] == 'none' and checkpoint_architecture({})['point_encoder'] == 'pointnet2'
     assert checkpoint_architecture({'architecture': architecture('frame')})['fusion_gate'] == 'frame'
     bad = dict(architecture('frame')); bad['gate_hidden'] = 64
     with pytest.raises(ValueError):

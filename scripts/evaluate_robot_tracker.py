@@ -132,7 +132,8 @@ def main():
         saved = torch.load(a.checkpoint, map_location='cuda', weights_only=True) if a.checkpoint else None
         arch = checkpoint_architecture(saved) if saved else dict(fusion_gate='none')
         model = RobotConditionedRefiner(predictor.model, mode=saved['mode'] if saved and arch['fusion_gate'] != 'none' else 'visual',
-                                        fusion_gate=arch['fusion_gate']).cuda().eval()
+                                        fusion_gate=arch['fusion_gate'],
+                                        point_encoder=arch.get('point_encoder', 'pointnet2')).cuda().eval()
         if a.gate_override is not None:
             if arch['fusion_gate'] == 'none' or not 0 <= a.gate_override <= 1:
                 p.error('--gate-override needs a gated checkpoint and a raw g in [0,1]')
