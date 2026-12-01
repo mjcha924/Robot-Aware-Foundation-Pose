@@ -1,0 +1,26 @@
+import sys
+from pathlib import Path
+import numpy as np
+import trimesh
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from robot_conditioned_pose.tracking_policy import SurfaceProbe, finger_closure
+
+
+def test_finger_closure_mean():
+    assert finger_closure(['a', 'f1', 'f2'], [9., 1., 3.], ['f1', 'f2']) == 2.
+
+
+def test_hidden_fraction_detects_occluder_in_front():
+    box = trimesh.creation.box((.04, .04, .04))
+    probe = SurfaceProbe(box, count=400)
+    K = np.array([[500., 0, 64], [0, 500., 64], [0, 0, 1]])
+    pose = np.eye(4); pose[2, 3] = .5
+    free = np.full((128, 128), .52, dtype=np.float32)          # surface visible: depth ~ object front
+    free[:] = .48 + .0                                           # object front face at z=.48
+    frac, n = probe.hidden_fraction(pose, free, K, tau=.004)
+    assert n > 0 and frac < .05
+    occluded = np.full((128, 128), .30, dtype=np.float32)       # something much nearer covers the object
+    frac, n = probe.hidden_fraction(pose, occluded, K, tau=.004)
+    assert frac > .95
+    empty = np.zeros((128, 128), dtype=np.float32)              # no depth: nothing counted
+    assert probe.hidden_fraction(pose, empty, K, tau=.004) == (1.0, 0)
