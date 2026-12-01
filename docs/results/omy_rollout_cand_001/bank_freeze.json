@@ -1,0 +1,172 @@
+{
+ "producers": {
+  "visual-ft": {
+   "samples": 5521,
+   "anchors_covered": 5521,
+   "anchors_missing": 0,
+   "invalid": {},
+   "translation_error_mm": {
+    "0.5": 0.7318994612433016,
+    "0.9": 8.043215610086918,
+    "0.99": 262.2746407985688,
+    "1.0": 352.3065745830536
+   },
+   "rotation_error_deg": {
+    "0.5": 1.368021011352539,
+    "0.9": 91.056396484375,
+    "0.99": 178.3505645751953,
+    "1.0": 180.0
+   },
+   "fraction_beyond_10pct_diameter": 0.09128781017931534,
+   "beyond_10pct_by_scenario": {
+    "full_occlusion": {
+     "fraction": 0.5577464788732395,
+     "samples": 355
+    },
+    "grasp_transport": {
+     "fraction": 0.04258150365934797,
+     "samples": 1503
+    },
+    "partial_occlusion": {
+     "fraction": 0.0,
+     "samples": 576
+    },
+    "pilot": {
+     "fraction": 0.0374025974025974,
+     "samples": 1925
+    },
+    "relative_motion": {
+     "fraction": 0.19128787878787878,
+     "samples": 528
+    },
+    "release_retreat": {
+     "fraction": 0.10883280757097792,
+     "samples": 634
+    }
+   },
+   "samples_with_object_hidden_lt5pct": 155,
+   "samples_with_visibility_known": 3596,
+   "check": {
+    "mismatches": {
+     "hypothesis": 0,
+     "target": 0,
+     "points": 0,
+     "anchor": 0,
+     "file_sha": 0
+    },
+    "heads_equal_base": true,
+    "rerender": [
+     {
+      "sample": 0,
+      "max_abs_diff": 0.0,
+      "scale": 10.959020614624023
+     },
+     {
+      "sample": 2967,
+      "max_abs_diff": 0.0,
+      "scale": 9.761762619018555
+     },
+     {
+      "sample": 4503,
+      "max_abs_diff": 0.0,
+      "scale": 10.788981437683105
+     },
+     {
+      "sample": 4633,
+      "max_abs_diff": 0.0,
+      "scale": 9.659860610961914
+     }
+    ],
+    "max_link_diff": 0.0
+   },
+   "manifest_sha256": "c5960e1ec1b85eab3d8e80d7ba67060a60c6f025d734e377acf82d8c0e2782b1",
+   "heads_sha256": "c588e64496ec144559e46368011333c6e33af3b40be0073df743b594fd9fb772"
+  },
+  "geometry-none": {
+   "samples": 5521,
+   "anchors_covered": 5521,
+   "anchors_missing": 0,
+   "invalid": {},
+   "translation_error_mm": {
+    "0.5": 0.7001296035014093,
+    "0.9": 4.718002397567034,
+    "0.99": 262.6176595687868,
+    "1.0": 314.73809480667114
+   },
+   "rotation_error_deg": {
+    "0.5": 1.210469126701355,
+    "0.9": 20.62110137939453,
+    "0.99": 175.0972808837891,
+    "1.0": 180.0
+   },
+   "fraction_beyond_10pct_diameter": 0.0802390871218982,
+   "beyond_10pct_by_scenario": {
+    "full_occlusion": {
+     "fraction": 0.7352112676056338,
+     "samples": 355
+    },
+    "grasp_transport": {
+     "fraction": 0.020625415834996674,
+     "samples": 1503
+    },
+    "partial_occlusion": {
+     "fraction": 0.0,
+     "samples": 576
+    },
+    "pilot": {
+     "fraction": 0.028051948051948054,
+     "samples": 1925
+    },
+    "relative_motion": {
+     "fraction": 0.08333333333333333,
+     "samples": 528
+    },
+    "release_retreat": {
+     "fraction": 0.083596214511041,
+     "samples": 634
+    }
+   },
+   "samples_with_object_hidden_lt5pct": 155,
+   "samples_with_visibility_known": 3596,
+   "check": {
+    "mismatches": {
+     "hypothesis": 0,
+     "target": 0,
+     "points": 0,
+     "anchor": 0,
+     "file_sha": 0
+    },
+    "heads_equal_base": true,
+    "rerender": [
+     {
+      "sample": 0,
+      "max_abs_diff": 0.0,
+      "scale": 10.959020614624023
+     },
+     {
+      "sample": 2967,
+      "max_abs_diff": 0.0,
+      "scale": 9.755311965942383
+     },
+     {
+      "sample": 4503,
+      "max_abs_diff": 0.0,
+      "scale": 10.547733306884766
+     },
+     {
+      "sample": 4633,
+      "max_abs_diff": 0.0,
+      "scale": 10.859395027160645
+     }
+    ],
+    "max_link_diff": 0.0
+   },
+   "manifest_sha256": "637c55f99bcda24fbc93660a9c00206249d89f8a881c22e9598f94daeacf64a3",
+   "heads_sha256": "c588e64496ec144559e46368011333c6e33af3b40be0073df743b594fd9fb772"
+  }
+ },
+ "base_anchors": 5521,
+ "previous_perturbation_reference": "base cache: previous GT + N(0, 1 cm) translation, N(0, 10 deg) rotation",
+ "problems": [],
+ "frozen_at": "2026-12-01T14:10:02+0900"
+}
