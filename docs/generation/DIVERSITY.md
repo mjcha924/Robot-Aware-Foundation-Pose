@@ -4,6 +4,23 @@ The pipeline now varies **what the robot does and where it is seen**, with an ex
 
 The objective is to reduce identifiable shortcuts and broaden the situations available for training and analysis. More scenarios alone do **not** prove that a dataset or a model is unbiased. Generalization still needs evaluation on independent trajectories, contexts, objects, and robots.
 
+## How the reusable pipeline fits together
+
+```mermaid
+flowchart TD
+  P[Versioned plan: robot, object, condition, motion, context] --> S[Explicit selected cells and seeds]
+  S --> A[Native robot adapter and qualified physical settings]
+  A --> C[Synchronized physical capture and measured states]
+  C --> G[Behavior, FK, numerical Jacobian, geometry and image gates]
+  G -->|pass all stages| D[Unique-ID development cohort and payload checksums]
+  G -->|fail| F[Retained diagnostic evidence]
+  D --> M[Coverage, measured motion, visibility and media]
+  C --> R[Recorded-state lighting replay]
+  R --> L[Separate geometry checks and appearance qualification]
+```
+
+Plans and analysis are shared; control frames, drive gains, grasp parameters, asset geometry, and collision assumptions remain robot/object-specific. Every new combination is a qualification attempt. Lighting variants reuse recorded states and therefore do not enlarge the count of physical executions. The coverage ledger measures what passed, while failed attempts remain available to explain gaps and corrections.
+
 ## Why keep the three conditions?
 
 The three conditions vary the **relationship between robot motion and object motion**. That relationship is central to a robot-aware pose tracker: the robot can be a useful motion cue, an occluder, or a cue that has stopped being valid.
