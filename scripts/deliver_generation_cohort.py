@@ -54,6 +54,14 @@ def deliver(runs,output):
     for a in chosen:
         identifier=a['episode_id'];source=Path(a['source'])/'sample';target=output/identifier
         proof=copy_sample(source,target,identifier)
+        stages=[s['name'] for s in read(Path(a['source'])/'status.json')['stages']]
+        if 'control_jacobian' in stages:
+            original=Path(a['source'])/'raw/control_jacobian_audit.json'
+            if read(original).get('passed') is not True:raise ValueError('Controller Jacobian audit did not pass')
+            destination=target/'validation/control_jacobian_audit.json'
+            if destination.exists():raise ValueError('Controller audit destination already exists')
+            shutil.copy2(original,destination)
+            proof['additional_evidence']=[dict(source=str(original),path=str(destination.relative_to(target)),sha256=sha(destination))]
         report=audit_sample(target)
         if report.get('passed') is not True:raise ValueError('Delivered sample failed: '+identifier)
         # The original acceptance reports are preserved byte-for-byte. Only the
@@ -64,6 +72,7 @@ def deliver(runs,output):
         entry=dict(sequence_id=identifier,path=identifier,source=str(source),
             parent_group_id=a['parent_group_id'],factors=a['factors'],
             capture_config_sha256=a['capture_config_sha256'],
+            acceptance_stages=stages,
             frames=a['measured']['selected_frames'],split='train',role='development',
             payload_identical=True,delivery_passed=True)
         entries.append(entry);print(identifier,entry['frames'],'frames; unique ID and delivery verified',flush=True)
