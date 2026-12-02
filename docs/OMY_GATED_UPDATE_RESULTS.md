@@ -40,7 +40,7 @@ family in both inits. hide-hold fails only c2, by +0.6 to +1.7 mm on grasp_trans
 fewest failure clips; hide-carry fails c2 through the release clip (none, P, frame).
 
 Runtime hidden flag (all frames, oracle): gate-* accept refinement on many flagged frames, including frames the label calls
-hidden; flagged-and-visible counts rise from ~1,400 (hide-*) to ~1,900, because accepted drift keeps the probe mismatched.
+hidden; flagged-and-visible counts rise from ~1,400 (hide-*) to ~1,900 (cause not checked; possibly accepted drift keeping the probe mismatched).
 
 Check: clips with no frame judged hidden are bit-identical to static in all 64 runs (0 mismatches).
 
