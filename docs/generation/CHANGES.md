@@ -3,6 +3,21 @@
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
+## December 2–3: scenario diversity and controller qualification
+
+[Overall design and rationale](DIVERSITY.md) explains the experimental choices;
+[rebuilding the evidence](DIVERSITY_BUILD.md) documents the analysis tools.
+
+| Area | New behavior | Dataset implication |
+| --- | --- | --- |
+| Motion and context | Three versioned motion recipes and three procedural workstation contexts, independently specified in the plan | A balanced selection targets each pair of condition, context, and motion within both OMY objects; full three-way coverage is not claimed |
+| Physical control | COM-aware control-point Jacobian, measured placement feedback, support-impulse gating, bounded OMY starting posture, explicit arm gains and object-specific gripper limits | New combinations must physically qualify; successful rendering is insufficient |
+| Acceptance | An additional numerical Jacobian stage and both grasp/release behavior gates for v2 manipulation | Existing behavior, geometry, visibility, and penetration thresholds are preserved |
+| Initialization | B intervals exclude the explicit preposition warmup while retaining approach | Raw observations are preserved and the same clear-start visibility gate still applies |
+| Coverage | Accepted-versus-attempted tables, measured motion/visibility, configuration hashes, conservative family grouping and retry deduplication | Counts describe accepted data rather than the plan; correlated variants should stay together in future splits |
+| Delivery | Unique episode IDs, verified observation payloads, preserved original reports, collection index and bounded checksummed archives | New development/train samples can be combined without duplicate `sample` IDs; old deliveries and splits remain unchanged |
+| Review | Context grids, measured motion plots, original RGB/overlay videos, matched-state lighting and failed/corrected comparisons | Overall scenario analysis is separate from the media index; no tracker accuracy or universal robot-support claim is introduced |
+
 ## December 2: shared-runner Franka qualification
 
 All three Franka box conditions now pass the same runner as OMY. New work includes
