@@ -1,0 +1,57 @@
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
+from robot_conditioned_pose.imm_filter import IMMFilter, IMMParams, boxplus, boxminus, so3_exp, so3_log  # noqa: E402
+
+
+def params(**kw):
+    d = dict(switch_closed=[[.995, .005], [.005, .995]], switch_open=[[.998, .002], [.2, .8]],
+             q_rot_deg={0: [.5]*3, 1: [.5]*3}, q_trans_mm={0: [.3]*3, 1: [.3]*3},
+             r_bins=[0, .5, .9], r_trans_mm=[.3, 1, 3], r_rot_deg=[1, 2, 3])
+    d.update(kw)
+    return IMMParams(**d)
+
+
+def pose(t=(0, 0, 0), w=(0, 0, 0)):
+    T = np.eye(4); T[:3, :3] = so3_exp(np.array(w, float)); T[:3, 3] = t
+    return T
+
+
+def test_boxplus_boxminus_roundtrip_and_log_near_pi():
+    rng = np.random.default_rng(0)
+    for _ in range(20):
+        A = pose(rng.normal(size=3), rng.normal(size=3)); xi = rng.normal(size=6)*.3
+        assert np.allclose(boxminus(boxplus(A, xi), A), xi, atol=1e-9)
+    w = np.array([0, 0, np.pi-1e-8])
+    assert np.allclose(so3_exp(so3_log(so3_exp(w))), so3_exp(w), atol=1e-6)
+
+
+def test_degenerate_settings_reproduce_hide_hold_decisions():
+    """R = 0 when visible -> output is the measurement; R = inf when hidden -> output is the static prediction."""
+    R = lambda h: np.zeros((6, 6)) if h <= .85 else np.diag([np.inf]*6)
+    f = IMMFilter(params(switch_closed=[[1, 0], [1, 0]], switch_open=[[1, 0], [1, 0]]), pose(), R_override=R)
+    M = pose((.05, 0, 0))                          # hand moves; static-only model ignores it
+    f.predict(M, True); z = pose((.001, .002, 0), (.01, 0, 0))
+    assert np.allclose(f.update(z, .1), z, atol=1e-9)
+    prior = f.predict(M, True)
+    assert np.allclose(prior, z, atol=1e-12)        # static prediction = previous output
+    assert np.allclose(f.update(pose((.3, 0, 0)), .95), z, atol=1e-12)
+
+
+def test_mode_probability_moves_to_held_when_measurements_follow_the_hand():
+    f = IMMFilter(params(), pose())
+    T = pose(); M = pose((.004, 0, 0))
+    for _ in range(30):
+        f.predict(M, True); T = M @ T
+        f.update(T, .1)
+    assert f.mu[1] > .9 and np.allclose(f.output()[:3, 3], T[:3, 3], atol=1e-3)
+
+
+def test_hidden_frames_trust_measurement_less():
+    a = IMMFilter(params(), pose()); b = IMMFilter(params(), pose())
+    for f in (a, b):
+        f.predict(pose(), False)
+    z = pose((.005, 0, 0))
+    da = a.update(z, .1)[0, 3]; db = b.update(z, .95)[0, 3]
+    assert 0 < db < da < .005

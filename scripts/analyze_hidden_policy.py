@@ -76,7 +76,7 @@ def main():
                             for x in pr:  # runtime flag vs GT label (visible/amodal < 0.1): tp fp fn tn
                                 y = vis[x['frame_index']] < .1
                                 flag[(init, pol)][[0, 1, 2, 3][(not x['hidden'])*2 + (not y)]] += 1
-                            if not any(hidden):
+                            if not any(hidden) and not pol.startswith('imm'):  # the filter changes visible frames too
                                 sp = static_dir(init, model)/s/'poses.jsonl'
                                 load = lambda q: np.array([json.loads(l)['T_camera_mesh'] for l in q.read_text().splitlines()])
                                 if sp.is_file() and not np.array_equal(load(sp), load(f/'poses.jsonl')):  # exact values; text may differ in -0.0

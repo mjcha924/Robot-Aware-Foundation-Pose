@@ -99,9 +99,10 @@ def main():
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
     p.add_argument('--record-hypotheses', action='store_true',
                    help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
-    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'], default='static',
+    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry', 'imm', 'imm-corr'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
+    p.add_argument('--filter-params', type=Path, help='IMM parameters (scripts/build_filter_params.py) for --policy imm/imm-corr')
     p.add_argument('--gate-override', type=float,
                    help='Inference-only intervention on a gated checkpoint: fix RAW g in [0,1] (multiplier m=2g; 0.5 = ungated strength, 0 = branch off)')
     a = p.parse_args()
@@ -196,6 +197,15 @@ def main():
             p.error('--policy needs --method visual/learned and --policy-calibration')
         from robot_conditioned_pose.tracking_policy import finger_closure, SurfaceProbe, CarryEvidence
         evidence = CarryEvidence()
+        filt, filter_params = {}, None
+        if a.policy in ('imm', 'imm-corr'):
+            from robot_conditioned_pose.imm_filter import IMMFilter, IMMParams
+            if not a.filter_params:
+                p.error('--policy imm needs --filter-params')
+            fp = json.loads(a.filter_params.read_text())
+            filter_params = IMMParams(fp['switch_closed'], fp['switch_open'], {int(k): v for k, v in fp['q_rot_deg'].items()},
+                                      {int(k): v for k, v in fp['q_trans_mm'].items()}, fp['r_bins'], fp['r_trans_mm'],
+                                      fp['r_rot_deg'], fp.get('r_scale'))
         from robot_conditioned_pose.motion_prior import propagate_pose
         calibration = json.loads(a.policy_calibration.read_text())
         probe = SurfaceProbe(reader.mesh)
@@ -210,6 +220,25 @@ def main():
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
+            if a.policy in ('imm', 'imm-corr'):
+                # IMM filter (docs/OMY_IMM_FILTER_PLAN.md): world-frame state; one refinement per frame from the more
+                # probable mode's prior; R from the probe hidden fraction at that start pose.
+                np64 = lambda t: t.detach().double().cpu().numpy()
+                cam0, cam1 = np64(previous_camera), np64(current_camera)
+                if 'f' not in filt:
+                    filt['f'] = IMMFilter(filter_params, cam0 @ np64(pose))
+                M = np64(cur_e) @ np.linalg.inv(np64(prev_e))
+                start_w = filt['f'].predict(M, closed)
+                start = torch.as_tensor(np.linalg.inv(cam1) @ start_w, dtype=pose.dtype, device=pose.device)
+                rgb, depth = reader.observation(i)
+                h, counted = probe.hidden_fraction(np64(start), depth, reader.K, tau)
+                z = refine(i, start)
+                out_w = filt['f'].update(cam1 @ np64(z), h)
+                out = torch.as_tensor(np.linalg.inv(cam1) @ out_w, dtype=pose.dtype, device=pose.device)
+                policy_rows.append(dict(frame_index=i, closed=bool(closed), hidden_fraction=h, probe_points=counted,
+                                        hidden=bool(h > calibration['hidden_threshold']), mu_held=float(filt['f'].mu[1]),
+                                        start_mode=int(filt['f'].prior[0]), choice='imm'))
+                return out
             if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
                 carried = evidence.carried
                 hint = attached if (a.policy in ('hide-carry', 'gate-carry') and closed and carried) else static
@@ -276,6 +305,7 @@ def main():
         branch_ablation=a.branch_ablation,
         architecture=arch if visual else None, gate_override_raw_g=a.gate_override,
         policy=a.policy, policy_calibration=dict(path=str(a.policy_calibration), sha256=file_hash(a.policy_calibration)) if a.policy_calibration else None,
+        filter_params=dict(path=str(a.filter_params), sha256=file_hash(a.filter_params)) if a.filter_params else None,
         input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,
         first_frame_policy='supplied pose unchanged; frame 0 excluded from tracking aggregates',
         **geometry_record(reader.mesh, diameter))
