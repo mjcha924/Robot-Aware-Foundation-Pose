@@ -19,7 +19,7 @@ Thresholds come from a calibration file made on TRAIN data (scripts/calibrate_tr
 """
 import numpy as np
 
-POLICIES = ('static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry')
+POLICIES = ('static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry')
 
 
 def finger_closure(joint_names, joint_positions, fingers):
@@ -55,6 +55,12 @@ class SurfaceProbe:
         if valid.sum() == 0:
             return 1.0, 0
         return float(((obs < z - tau) & valid).sum() / valid.sum()), int(valid.sum())
+
+    def displacement(self, pose_a, pose_b):
+        """Mean distance (m) between the probe's CAD surface points placed at two poses (no symmetry handling)."""
+        a = (np.asarray(pose_a, dtype=np.float64) @ self.points.T)[:3]
+        b = (np.asarray(pose_b, dtype=np.float64) @ self.points.T)[:3]
+        return float(np.linalg.norm(a - b, axis=0).mean())
 
 
 class CarryEvidence:

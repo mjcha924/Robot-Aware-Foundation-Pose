@@ -99,7 +99,7 @@ def main():
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
     p.add_argument('--record-hypotheses', action='store_true',
                    help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
-    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry'], default='static',
+    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
     p.add_argument('--gate-override', type=float,
@@ -210,19 +210,29 @@ def main():
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
-            if a.policy in ('hide-hold', 'hide-carry'):
+            if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
                 carried = evidence.carried
-                hint = attached if (a.policy == 'hide-carry' and closed and carried) else static
+                hint = attached if (a.policy in ('hide-carry', 'gate-carry') and closed and carried) else static
             else:
                 hint = attached if closed else static
             rgb, depth = reader.observation(i)
             hidden_frac, counted = probe.hidden_fraction(hint.detach().cpu().numpy(), depth, reader.K, tau)
             hidden = hidden_frac > calibration['hidden_threshold']
             row = dict(frame_index=i, closed=bool(closed), hidden_fraction=hidden_frac, probe_points=counted, hidden=bool(hidden))
-            if a.policy in ('hide-hold', 'hide-carry'):
+            if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
                 row['carried'] = carried
-                if hidden:
-                    out = hint; row['choice'] = ('attached' if hint is attached else 'static') + '-hold'
+                kind = 'attached' if hint is attached else 'static'
+                if hidden and a.policy.startswith('gate'):
+                    # measurement gating: refine anyway, keep it only if it stays within tau of the robot prediction
+                    cand = refine(i, hint)
+                    move = probe.displacement(cand.detach().cpu().numpy(), hint.detach().cpu().numpy())
+                    row['innovation_m'] = move
+                    if move <= tau:
+                        out = cand; row['choice'] = kind + '-gated-refine'
+                    else:
+                        out = hint; row['choice'] = kind + '-hold'
+                elif hidden:
+                    out = hint; row['choice'] = kind + '-hold'
                 else:
                     out = refine(i, static); row['choice'] = 'static-refine'
                     evidence.update(cur_e.detach().cpu().numpy(), (current_camera.double() @ out.double()).detach().cpu().numpy())

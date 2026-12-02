@@ -39,9 +39,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, action='append', help='policy-run roots, searched in order (default: omy_hidden_policy_001)')
     p.add_argument('--families', default='none,P,M,FoundationPose')
+    p.add_argument('--policies', default='hide-hold,hide-carry')
     p.add_argument('--compare', action='append', default=[], help='paired comparison A:B (family A minus family B, same seed and policy)')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
+    global POLICIES
+    POLICIES = tuple(a.policies.split(','))
     roots = a.root or [ROOT/'outputs/omy_hidden_policy_001']
     families = {k: FAMILIES[k] for k in a.families.split(',')}
 

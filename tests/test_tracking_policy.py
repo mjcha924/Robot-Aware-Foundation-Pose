@@ -49,3 +49,13 @@ def test_carry_evidence_keeps_decision_when_hand_is_still():
     for k in range(5):
         ev.update(_pose(.03), _pose(.03 + .002*k))   # hand still (< 5 mm): undetermined -> keep
     assert ev.carried
+
+
+def test_probe_displacement_is_mean_point_distance():
+    from robot_conditioned_pose.tracking_policy import SurfaceProbe
+    probe = SurfaceProbe(trimesh.creation.box((.1, .1, .1)), count=64)
+    a = np.eye(4); b = np.eye(4); b[:3, 3] = [.003, .004, 0]
+    assert abs(probe.displacement(a, b) - .005) < 1e-12
+    assert probe.displacement(a, a) == 0
+    r = np.eye(4); r[:3, :3] = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]   # 180 deg flip moves points even with no translation
+    assert probe.displacement(a, r) > .02
