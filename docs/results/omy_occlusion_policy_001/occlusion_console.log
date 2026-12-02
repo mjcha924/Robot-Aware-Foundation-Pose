@@ -1,0 +1,126 @@
+OCC_START 2026-12-01T16:08:47-08:00 commit ddb9340f65868e3b35dd35a113c5581ef33e99d1
+96 jobs, 0 complete, 96 to run, workers 4
+hold-attach-depth/oracle/geometry-pointnet2-s44 completed 556s
+hold-attach-depth/oracle/geometry-pointnet2-s42 completed 579s
+hold-attach-depth/oracle/geometry-pointnet2-s43 completed 579s
+hold-attach-depth/oracle/geometry-point_transformer_local-s44 completed 583s
+hold-attach-depth/oracle/geometry-pointnet2-s45 completed 440s
+hold-attach-depth/oracle/geometry-point_transformer_local-s45 completed 432s
+Traceback (most recent call last):
+  File "/home/mecha/rv project/rafp-point-transformer/scripts/run_occlusion_policy_experiment.py", line 119, in <module>
+    main()
+  File "/home/mecha/rv project/rafp-point-transformer/scripts/run_occlusion_policy_experiment.py", line 112, in main
+    codes = list(ex.map(run, todo))
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/mecha/rv project/rafp-point-transformer/scripts/run_occlusion_policy_experiment.py", line 97, in run
+    status['jobs'][job['id']] = dict(state='running', started=time.strftime('%Y-%m-%dT%H:%M:%S'), log=str(log)); save()
+  File "/home/mecha/rv project/rafp-point-transformer/scripts/run_occlusion_policy_experiment.py", line 92, in save
+    tmp = status_file.with_suffix('.tmp'); tmp.write_text(json.dumps(status, indent=1)); tmp.replace(status_file)
+  File "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/env/rafp/lib/python3.10/pathlib.py", line 1247, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/status.tmp' -> '/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/status.json'
+OCC_EXIT 1 2026-12-01T16:25:38-08:00
+--- relaunch after runner fix 2026-12-01T16:27:47-08:00
+OCC_START 2026-12-01T16:27:47-08:00 commit 18d51743534523a6d7522ebf8dd0ec73425ab074
+96 jobs, 6 complete, 90 to run, workers 4
+hold-attach-depth/oracle/geometry-pointnet2-s46 completed 539s
+hold-attach-depth/oracle/geometry-point_transformer_local-s43 completed 556s
+hold-attach-depth/oracle/geometry-point_transformer_local-s46 completed 571s
+hold-attach-depth/oracle/geometry-point_transformer_local-s42 completed 573s
+hold-attach-depth/oracle/geometry-pointnet2-s47 completed 546s
+hold-attach-depth/oracle/geometry-pointnet2-s48 completed 541s
+hold-attach-depth/oracle/geometry-point_transformer_local-s47 completed 558s
+hold-attach-depth/oracle/geometry-point_transformer_local-s48 completed 551s
+hold-attach-depth/oracle/geometry-pointnet2-s49 completed 547s
+hold-attach-depth/registered/geometry-pointnet2-s42 completed 538s
+hold-attach-depth/oracle/geometry-point_transformer_local-s49 completed 552s
+hold-attach-depth/registered/geometry-point_transformer_local-s42 completed 550s
+hold-attach-depth/registered/geometry-pointnet2-s43 completed 541s
+hold-attach-depth/registered/geometry-pointnet2-s44 completed 535s
+hold-attach-depth/registered/geometry-point_transformer_local-s43 completed 551s
+hold-attach-depth/registered/geometry-point_transformer_local-s44 completed 543s
+hold-attach-depth/registered/geometry-pointnet2-s45 completed 551s
+hold-attach-depth/registered/geometry-pointnet2-s46 completed 556s
+hold-attach-depth/registered/geometry-point_transformer_local-s45 completed 562s
+hold-attach-depth/registered/geometry-point_transformer_local-s46 completed 548s
+hold-attach-depth/registered/geometry-pointnet2-s47 completed 542s
+hold-attach-depth/registered/geometry-pointnet2-s48 completed 538s
+hold-attach-depth/registered/geometry-point_transformer_local-s47 completed 555s
+hold-attach-depth/registered/geometry-point_transformer_local-s48 completed 557s
+hold-attach-depth/registered/geometry-pointnet2-s49 completed 547s
+hold-depth/oracle/geometry-pointnet2-s42 completed 511s
+hold-attach-depth/registered/geometry-point_transformer_local-s49 completed 542s
+hold-depth/oracle/geometry-point_transformer_local-s42 completed 525s
+hold-depth/oracle/geometry-pointnet2-s43 completed 513s
+hold-depth/oracle/geometry-point_transformer_local-s43 completed 520s
+hold-depth/oracle/geometry-pointnet2-s44 completed 513s
+hold-depth/oracle/geometry-point_transformer_local-s44 completed 521s
+hold-depth/oracle/geometry-pointnet2-s45 completed 526s
+hold-depth/oracle/geometry-pointnet2-s46 completed 521s
+hold-depth/oracle/geometry-point_transformer_local-s45 completed 531s
+hold-depth/oracle/geometry-point_transformer_local-s46 completed 517s
+hold-depth/oracle/geometry-pointnet2-s47 completed 518s
+hold-depth/oracle/geometry-point_transformer_local-s47 completed 529s
+hold-depth/oracle/geometry-pointnet2-s48 completed 533s
+hold-depth/oracle/geometry-point_transformer_local-s48 completed 526s
+hold-depth/oracle/geometry-pointnet2-s49 completed 514s
+hold-depth/oracle/geometry-point_transformer_local-s49 completed 520s
+hold-depth/registered/geometry-pointnet2-s42 completed 519s
+hold-depth/registered/geometry-point_transformer_local-s42 completed 523s
+hold-depth/registered/geometry-pointnet2-s43 completed 515s
+hold-depth/registered/geometry-point_transformer_local-s43 completed 521s
+hold-depth/registered/geometry-pointnet2-s44 completed 520s
+hold-depth/registered/geometry-point_transformer_local-s44 completed 519s
+hold-depth/registered/geometry-pointnet2-s45 completed 518s
+hold-depth/registered/geometry-point_transformer_local-s45 completed 519s
+hold-depth/registered/geometry-pointnet2-s46 completed 521s
+hold-depth/registered/geometry-point_transformer_local-s46 completed 523s
+hold-depth/registered/geometry-pointnet2-s47 completed 521s
+hold-depth/registered/geometry-pointnet2-s48 completed 518s
+hold-depth/registered/geometry-point_transformer_local-s47 completed 532s
+hold-depth/registered/geometry-point_transformer_local-s48 completed 522s
+hold-depth/registered/geometry-pointnet2-s49 completed 523s
+hold-depth/registered/geometry-point_transformer_local-s49 completed 522s
+hold-attach-oracle/oracle/geometry-pointnet2-s42 completed 547s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s42 completed 551s
+hold-attach-oracle/oracle/geometry-pointnet2-s43 completed 553s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s43 completed 556s
+hold-attach-oracle/oracle/geometry-pointnet2-s44 completed 555s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s44 completed 552s
+hold-attach-oracle/oracle/geometry-pointnet2-s45 completed 559s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s45 completed 565s
+hold-attach-oracle/oracle/geometry-pointnet2-s46 completed 560s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s46 completed 560s
+hold-attach-oracle/oracle/geometry-pointnet2-s47 completed 545s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s47 completed 557s
+hold-attach-oracle/oracle/geometry-pointnet2-s48 completed 548s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s48 completed 553s
+hold-attach-oracle/oracle/geometry-pointnet2-s49 completed 551s
+hold-attach-oracle/oracle/geometry-point_transformer_local-s49 completed 564s
+hold-attach-oracle/registered/geometry-pointnet2-s42 completed 548s
+hold-attach-oracle/registered/geometry-point_transformer_local-s42 completed 562s
+hold-attach-oracle/registered/geometry-pointnet2-s43 completed 544s
+hold-attach-oracle/registered/geometry-pointnet2-s44 completed 556s
+hold-attach-oracle/registered/geometry-point_transformer_local-s43 completed 560s
+hold-attach-oracle/registered/geometry-point_transformer_local-s44 completed 559s
+hold-attach-oracle/registered/geometry-pointnet2-s45 completed 549s
+hold-attach-oracle/registered/geometry-pointnet2-s46 completed 559s
+hold-attach-oracle/registered/geometry-point_transformer_local-s45 completed 567s
+hold-attach-oracle/registered/geometry-point_transformer_local-s46 completed 553s
+hold-attach-oracle/registered/geometry-pointnet2-s47 completed 541s
+hold-attach-oracle/registered/geometry-pointnet2-s48 completed 550s
+hold-attach-oracle/registered/geometry-point_transformer_local-s47 completed 558s
+hold-attach-oracle/registered/geometry-point_transformer_local-s48 completed 546s
+hold-attach-oracle/registered/geometry-pointnet2-s49 completed 454s
+hold-attach-oracle/registered/geometry-point_transformer_local-s49 completed 412s
+finished: 90 completed, 0 failed
+OCC_EXIT 0 2026-12-01T19:53:25-08:00

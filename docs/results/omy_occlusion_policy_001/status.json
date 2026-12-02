@@ -1,0 +1,605 @@
+{
+ "jobs": {
+  "hold-attach-depth/oracle/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 579.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s42.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 572.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s42.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 579.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s43.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 556.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s43.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 556.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s44.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 582.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s44.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 440.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s45.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 432.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s45.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 538.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s46.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 571.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s46.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 546.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s47.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 558.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s47.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 540.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s48.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 550.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s48.log"
+  },
+  "hold-attach-depth/oracle/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 547.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-pointnet2-s49.log"
+  },
+  "hold-attach-depth/oracle/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 551.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__oracle__geometry-point_transformer_local-s49.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 538.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s42.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 549.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s42.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 540.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s43.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 551.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s43.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 534.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s44.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 543.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s44.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 550.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s45.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 561.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s45.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 555.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s46.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 547.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s46.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 541.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s47.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 554.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s47.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 537.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s48.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 557.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s48.log"
+  },
+  "hold-attach-depth/registered/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 546.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-pointnet2-s49.log"
+  },
+  "hold-attach-depth/registered/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 541.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-depth__registered__geometry-point_transformer_local-s49.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 510.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s42.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 525.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s42.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 513.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s43.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 520.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s43.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 513.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s44.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 521.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s44.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 526.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s45.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 530.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s45.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 520.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s46.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 516.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s46.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 518.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s47.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 529.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s47.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 533.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s48.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 525.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s48.log"
+  },
+  "hold-depth/oracle/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 513.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-pointnet2-s49.log"
+  },
+  "hold-depth/oracle/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__oracle__geometry-point_transformer_local-s49.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 518.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s42.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 523.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s42.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 515.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s43.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 521.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s43.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s44.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s44.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 518.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s45.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s45.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 521.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s46.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 522.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s46.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 520.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s47.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 531.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s47.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 518.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s48.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 521.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s48.log"
+  },
+  "hold-depth/registered/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 522.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-pointnet2-s49.log"
+  },
+  "hold-depth/registered/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 522.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-depth__registered__geometry-point_transformer_local-s49.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 546.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s42.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 550.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s42.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 552.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s43.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 555.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s43.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 555.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s44.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 552.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s44.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 558.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s45.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 565.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s45.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 559.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s46.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 559.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s46.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 544.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s47.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 557.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s47.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 547.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s48.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 553.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s48.log"
+  },
+  "hold-attach-oracle/oracle/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 550.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-pointnet2-s49.log"
+  },
+  "hold-attach-oracle/oracle/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 563.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__oracle__geometry-point_transformer_local-s49.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 548.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s42.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 561.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s42.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 544.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s43.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 560.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s43.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 556.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s44.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 558.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s44.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 549.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s45.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 567.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s45.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 558.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s46.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 553.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s46.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 541.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s47.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 558.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s47.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 550.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s48.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 545.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s48.log"
+  },
+  "hold-attach-oracle/registered/geometry-pointnet2-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 454.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-pointnet2-s49.log"
+  },
+  "hold-attach-oracle/registered/geometry-point_transformer_local-s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 412.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_occlusion_policy_001/logs/hold-attach-oracle__registered__geometry-point_transformer_local-s49.log"
+  }
+ },
+ "code_commit": "18d51743534523a6d7522ebf8dd0ec73425ab074",
+ "variants": {
+  "hold-attach-depth": [
+   "--occlusion-policy",
+   "hold-attach",
+   "--visibility-source",
+   "depth"
+  ],
+  "hold-depth": [
+   "--occlusion-policy",
+   "hold",
+   "--visibility-source",
+   "depth"
+  ],
+  "hold-attach-oracle": [
+   "--occlusion-policy",
+   "hold-attach",
+   "--visibility-source",
+   "oracle"
+  ]
+ },
+ "sources": [
+  "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001",
+  "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_002_seeds"
+ ]
+}
