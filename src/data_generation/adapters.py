@@ -52,6 +52,8 @@ class OmyAdapter:
                   '--approach-offset-x',-.08,'--retreat-y',.12,'--retreat-tail-frames',150]
         if 'design' in episode:
             cmd+=['--design-config',output.parent/'design.json','--ik-gain',c.get('diversity_ik_gain',1.)]
+            if 'diversity_arm_stiffness' in c:
+                cmd+=['--arm-stiffness',c['diversity_arm_stiffness'],'--arm-damping',c['diversity_arm_damping']]
             if 'diversity_start_joint_positions_rad' in c:
                 cmd+=['--start-joints-rad',*c['diversity_start_joint_positions_rad'],
                       '--preposition-frames',c['diversity_preposition_frames']]

@@ -17,6 +17,8 @@ p.add_argument('--design-config',type=Path,help='Versioned context and motion re
 p.add_argument('--ik-gain',type=float,default=1.,help='Outer-loop IK gain; joint increments and motor force limits remain bounded')
 p.add_argument('--start-joints-rad',type=float,nargs=6,help='Bent-arm seed reached using joint drives before Cartesian control')
 p.add_argument('--preposition-frames',type=int,default=0)
+p.add_argument('--arm-stiffness',type=float,default=120.,help='USD angular drive stiffness, torque per degree')
+p.add_argument('--arm-damping',type=float,default=12.,help='USD angular drive damping, torque per degree/second')
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
@@ -82,6 +84,8 @@ p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0
 p.add_argument('--disturbance-start-frame',type=int,default=360)
 p.add_argument('--disturbance-frames',type=int,default=6)
 a=p.parse_args()
+import math
+if any(not math.isfinite(v) or v<=0 for v in (a.arm_stiffness,a.arm_damping)):p.error('Arm stiffness and damping must be positive and finite')
 if not 0<a.ik_gain<=5:p.error('--ik-gain must be finite and in (0, 5]')
 if bool(a.start_joints_rad)!=(a.preposition_frames>0):p.error('Supply a start pose and positive preposition duration together')
 if a.start_joints_rad and not a.design_config:p.error('Preposition requires an explicit versioned design')
@@ -214,8 +218,8 @@ try:
     names=['joint1','joint2','joint3','joint4','joint5','joint6']
     for name in names:
         drive=UsdPhysics.DriveAPI.Apply(joints[name],'angular')
-        drive.CreateStiffnessAttr(120)
-        drive.CreateDampingAttr(12)
+        drive.CreateStiffnessAttr(a.arm_stiffness)
+        drive.CreateDampingAttr(a.arm_damping)
         drive.CreateMaxForceAttr(61.4 if name in names[:2] else 31.7)
     lighting=[]
     light_cache=UsdGeom.XformCache()
@@ -508,6 +512,7 @@ try:
                 progress['controller']=controller_diagnostic
                 progress['measured_drive_position_targets_rad']=records[-1]['measured_drive_position_targets_rad']
                 progress['measured_joint_positions']=records[-1]['measured_joint_positions']
+                progress['measured_projected_joint_forces_Nm']=records[-1]['measured_projected_joint_forces_Nm']
             (a.output/'progress.json').write_text(json.dumps(progress,indent=2)+'\n')
         if i in (0,a.frames//2,a.frames-1): cv2.imwrite(str(a.output/f'frame_{i:04d}.png'),cv2.cvtColor(pixels[:,:,:3],cv2.COLOR_RGB2BGR))
         if a.stop_after_retreat and phase=='retreat' and i-phase_start>=a.retreat_tail_frames:

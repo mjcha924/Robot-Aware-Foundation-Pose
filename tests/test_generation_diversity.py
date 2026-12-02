@@ -223,12 +223,14 @@ class PlacementTests(unittest.TestCase):
         e=next(e for e in plan['episodes'] if e['object']=='cylinder' and e['scenario']=='grasp_transport')
         adapter=OmyAdapter(config);cmd=adapter.capture_command(e,Path('out/raw'),Path('light.json'))
         self.assertAlmostEqual(float(cmd[cmd.index('--target-y')+1]),-.208)
-        self.assertEqual(float(cmd[cmd.index('--ik-gain')+1]),3.)
+        self.assertEqual(float(cmd[cmd.index('--ik-gain')+1]),1.)
+        self.assertEqual(float(cmd[cmd.index('--arm-damping')+1]),1.)
         legacy={k:v for k,v in e.items() if k!='design'}
         legacy_command=adapter.capture_command(legacy,Path('out/raw'),Path('light.json'))
         self.assertAlmostEqual(float(legacy_command[legacy_command.index('--target-y')+1]),-.158)
         self.assertNotIn('--ik-gain',legacy_command)
         self.assertNotIn('--start-joints-rad',legacy_command)
+        self.assertNotIn('--arm-damping',legacy_command)
         self.assertEqual(cmd[cmd.index('--preposition-frames')+1],'120')
         config['objects']['cylinder']['diversity_target_xy_m']=[.22,float('nan')]
         with self.assertRaises(ValueError):adapter.capture_command(e,Path('out/raw'),Path('light.json'))
