@@ -9,7 +9,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from .model import RobotConditionedRefiner, CAD_INPUT_POINTS, architecture, checkpoint_architecture
 from .geometry import decode_pose, pose_loss
-from .data import FeatureDataset, DenseCadDataset, collate, check_splits
+from .data import FeatureDataset, DenseCadDataset, collate, check_splits, AnchorBatchSampler, MixedCandidateDataset
 from .contracts import portable_provenance
 from .provenance import source_snapshot
 from .robot_controls import TRAINING_VIEWS
@@ -127,7 +127,29 @@ def run(args):
             np.random.set_state((ckpt['rng_numpy'][0], np.asarray(ckpt['rng_numpy'][1], dtype=np.uint32), *ckpt['rng_numpy'][2:])); random.setstate(ckpt['rng_python'])
     (root / 'run.json').write_text(json.dumps(dict(vars(args), **source_snapshot(), architecture=arch,
                                                    parameters=parameter_counts(model)), indent=2))
-    train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate)
+    banks = [FeatureDataset(b) for b in (getattr(args, 'mix_bank', None) or [])]
+    for b in banks:
+        check_splits(b, val)
+        if set(b.manifest.get('splits', [])) - {'train'}:
+            raise ValueError('rollout bank must be train-only')
+        for key in ('upstream_commit', 'weight_sha256', 'geometry_version'):
+            if b.manifest[key] != train.manifest[key]:
+                raise ValueError('bank/base cache provenance mismatch: ' + key)
+    anchor_log = None
+    if banks or getattr(args, 'anchor_log', False):
+        if banks and not 0 < args.mix_fraction <= 1:
+            raise ValueError('mix_fraction must be in (0,1]')
+        anchor_log = (root / 'anchors.jsonl').open('x')
+        sampler = AnchorBatchSampler(train, args.batch_size, banks, getattr(args, 'mix_fraction', 0.) if banks else 0.,
+                                     getattr(args, 'mix_seed', 0), anchor_log)
+        train_loader = DataLoader(MixedCandidateDataset(train, banks), batch_sampler=sampler, collate_fn=collate)
+        if args.resume:
+            if 'mix_rng_state' not in ckpt:
+                raise ValueError('resume of an anchor-sampler run needs a checkpoint that stored the mixing RNG')
+            sampler.rng.bit_generator.state = ckpt['mix_rng_state']; sampler.epoch = ckpt['epoch'] + 1
+    else:
+        sampler = None
+        train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate)
     val_loader = DataLoader(val, batch_size=args.batch_size, collate_fn=collate)
     writer = open_tensorboard(root, getattr(args, 'tensorboard', True))
     step = start * len(train_loader)
@@ -169,11 +191,13 @@ def run(args):
                 valid += loss.item() * len(b['visual'])
         model.gate_log = None
         valid /= len(val)
+        mix_counts = sampler.counts.get(epoch) if sampler is not None else None
         improved = valid < best; best = min(best, valid)
         if args.device.startswith('cuda'): torch.cuda.synchronize()
         record = dict(seconds=time.perf_counter()-epoch_start, peak_cuda_bytes=torch.cuda.max_memory_allocated() if args.device.startswith('cuda') else 0, epoch=epoch, train_surface_error_m=total / len(train), val_surface_error_m=valid,
                       alpha=float(model.residual_scale.detach()), fusion_gate=fusion_gate, point_encoder=point_encoder,
-                      val_gate=gate_summary(val_gate), train_gate=gate_summary(train_gate))
+                      val_gate=gate_summary(val_gate), train_gate=gate_summary(train_gate), mix_counts=mix_counts,
+                      optimizer_steps=step)
         if gate_params:
             record['gate_grad_norm_mean'] = float(np.mean(gate_grad))
             record['gate_param_norm'] = float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(q.detach()) for q in gate_params])))
@@ -203,9 +227,14 @@ def run(args):
         ckpt = dict(model=model.state_dict(), optimizer=opt.state_dict(), epoch=epoch, best=best,
                     mode=args.mode, cfg=cfg, provenance=train.manifest, architecture=arch,
                     rng_numpy=numpy_state(), rng_python=random.getstate(),
+                    **(dict(mix_rng_state=sampler.rng.bit_generator.state, mix=dict(banks=[str(b) for b in (getattr(args, 'mix_bank', None) or [])],
+                                                                                   fraction=getattr(args, 'mix_fraction', 0.), seed=getattr(args, 'mix_seed', 0)))
+                       if sampler is not None else {}),
                     rng_cpu=torch.get_rng_state(), rng_cuda=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])
         torch.save(ckpt, root / 'last.pt')
         if improved:
             torch.save(ckpt, root / 'best.pt')
     if writer is not None:
         writer.close()
+    if anchor_log is not None:
+        anchor_log.close()

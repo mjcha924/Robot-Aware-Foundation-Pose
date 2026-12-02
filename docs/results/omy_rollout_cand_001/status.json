@@ -1,0 +1,350 @@
+{
+ "plan_hash": "978b4a2f233b7fe3",
+ "jobs": {
+  "bank-initial-poses": {
+   "state": "completed",
+   "updated": "2026-12-01T12:08:15+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/initial-oracle",
+   "started": "2026-12-01T12:04:46+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-initial-poses.log",
+   "exit_code": 0,
+   "seconds": 209.3,
+   "finished": "2026-12-01T12:08:15+0900"
+  },
+  "bank-rollout-visual-ft": {
+   "state": "completed",
+   "updated": "2026-12-01T13:05:43+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/rollouts/visual-ft",
+   "started": "2026-12-01T12:08:15+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-rollout-visual-ft.log",
+   "exit_code": 0,
+   "seconds": 3447.7,
+   "finished": "2026-12-01T13:05:43+0900"
+  },
+  "bank-cache-visual-ft": {
+   "state": "completed",
+   "updated": "2026-12-01T13:17:12+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/cache/visual-ft-rollout-train",
+   "started": "2026-12-01T13:05:43+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-cache-visual-ft.log",
+   "exit_code": 0,
+   "seconds": 689.6,
+   "finished": "2026-12-01T13:17:12+0900"
+  },
+  "bank-check-visual-ft": {
+   "state": "completed",
+   "updated": "2026-12-01T13:18:40+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/check-visual-ft.json",
+   "started": "2026-12-01T13:18:21+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-check-visual-ft.log",
+   "exit_code": 0,
+   "error": "exit code 1",
+   "seconds": 19.0,
+   "finished": "2026-12-01T13:18:40+0900"
+  },
+  "bank-rollout-geometry-none": {
+   "state": "completed",
+   "updated": "2026-12-01T14:01:39+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/rollouts/geometry-none",
+   "started": "2026-12-01T13:18:40+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-rollout-geometry-none.log",
+   "exit_code": 0,
+   "seconds": 2579.7,
+   "finished": "2026-12-01T14:01:39+0900"
+  },
+  "bank-cache-geometry-none": {
+   "state": "completed",
+   "updated": "2026-12-01T14:09:44+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/cache/geometry-none-rollout-train",
+   "started": "2026-12-01T14:01:39+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-cache-geometry-none.log",
+   "exit_code": 0,
+   "seconds": 484.9,
+   "finished": "2026-12-01T14:09:44+0900"
+  },
+  "bank-check-geometry-none": {
+   "state": "completed",
+   "updated": "2026-12-01T14:10:02+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/check-geometry-none.json",
+   "started": "2026-12-01T14:09:44+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-check-geometry-none.log",
+   "exit_code": 0,
+   "seconds": 17.8,
+   "finished": "2026-12-01T14:10:02+0900"
+  },
+  "bank-stats-freeze": {
+   "state": "completed",
+   "updated": "2026-12-01T14:10:02+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/bank_freeze.json",
+   "started": "2026-12-01T14:10:02+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-stats-freeze.log",
+   "exit_code": 0,
+   "seconds": 0.2,
+   "finished": "2026-12-01T14:10:02+0900"
+  },
+  "train-P-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T14:38:50+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-P-s42",
+   "started": "2026-12-01T14:10:02+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-P-s42.log",
+   "exit_code": 0,
+   "seconds": 1728.2,
+   "finished": "2026-12-01T14:38:50+0900"
+  },
+  "train-P-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T15:04:10+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-P-s43",
+   "started": "2026-12-01T14:38:50+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-P-s43.log",
+   "exit_code": 0,
+   "seconds": 1519.3,
+   "finished": "2026-12-01T15:04:10+0900"
+  },
+  "train-P-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T15:13:13+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-P-s44",
+   "started": "2026-12-01T15:04:10+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-P-s44.log",
+   "exit_code": 0,
+   "seconds": 543.3,
+   "finished": "2026-12-01T15:13:13+0900"
+  },
+  "train-M-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T15:30:15+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-M-s42",
+   "started": "2026-12-01T15:13:13+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-M-s42.log",
+   "exit_code": 0,
+   "seconds": 1022.0,
+   "finished": "2026-12-01T15:30:15+0900"
+  },
+  "train-M-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T15:48:27+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-M-s43",
+   "started": "2026-12-01T15:30:15+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-M-s43.log",
+   "exit_code": 0,
+   "seconds": 1092.4,
+   "finished": "2026-12-01T15:48:27+0900"
+  },
+  "train-M-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T16:07:16+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/training/geometry-M-s44",
+   "started": "2026-12-01T15:48:27+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/train-M-s44.log",
+   "exit_code": 0,
+   "seconds": 1128.7,
+   "finished": "2026-12-01T16:07:16+0900"
+  },
+  "eval-oracle-learned-P-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T16:15:41+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-P-s42",
+   "started": "2026-12-01T16:07:16+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-P-s42.log",
+   "exit_code": 0,
+   "seconds": 504.7,
+   "finished": "2026-12-01T16:15:41+0900"
+  },
+  "eval-oracle-learned-P-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T16:23:42+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-P-s43",
+   "started": "2026-12-01T16:15:41+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-P-s43.log",
+   "exit_code": 0,
+   "seconds": 480.9,
+   "finished": "2026-12-01T16:23:42+0900"
+  },
+  "eval-oracle-learned-P-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T16:31:47+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-P-s44",
+   "started": "2026-12-01T16:23:42+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-P-s44.log",
+   "exit_code": 0,
+   "seconds": 485.7,
+   "finished": "2026-12-01T16:31:47+0900"
+  },
+  "eval-oracle-learned-M-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T16:39:53+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-M-s42",
+   "started": "2026-12-01T16:31:47+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-M-s42.log",
+   "exit_code": 0,
+   "seconds": 485.6,
+   "finished": "2026-12-01T16:39:53+0900"
+  },
+  "eval-oracle-learned-M-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T16:47:46+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-M-s43",
+   "started": "2026-12-01T16:39:53+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-M-s43.log",
+   "exit_code": 0,
+   "seconds": 472.6,
+   "finished": "2026-12-01T16:47:46+0900"
+  },
+  "eval-oracle-learned-M-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T16:55:43+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/learned/geometry-M-s44",
+   "started": "2026-12-01T16:47:46+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-learned-M-s44.log",
+   "exit_code": 0,
+   "seconds": 477.1,
+   "finished": "2026-12-01T16:55:43+0900"
+  },
+  "eval-oracle-repeat-P-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T17:04:02+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-P-s42",
+   "started": "2026-12-01T16:55:43+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-P-s42.log",
+   "exit_code": 0,
+   "seconds": 499.0,
+   "finished": "2026-12-01T17:04:02+0900"
+  },
+  "eval-oracle-repeat-P-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T17:12:12+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-P-s43",
+   "started": "2026-12-01T17:04:02+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-P-s43.log",
+   "exit_code": 0,
+   "seconds": 490.9,
+   "finished": "2026-12-01T17:12:12+0900"
+  },
+  "eval-oracle-repeat-P-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T17:20:22+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-P-s44",
+   "started": "2026-12-01T17:12:13+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-P-s44.log",
+   "exit_code": 0,
+   "seconds": 489.7,
+   "finished": "2026-12-01T17:20:22+0900"
+  },
+  "eval-oracle-repeat-M-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T17:29:19+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-M-s42",
+   "started": "2026-12-01T17:20:22+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-M-s42.log",
+   "exit_code": 0,
+   "seconds": 537.1,
+   "finished": "2026-12-01T17:29:19+0900"
+  },
+  "eval-oracle-repeat-M-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T17:37:24+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-M-s43",
+   "started": "2026-12-01T17:29:19+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-M-s43.log",
+   "exit_code": 0,
+   "seconds": 484.7,
+   "finished": "2026-12-01T17:37:24+0900"
+  },
+  "eval-oracle-repeat-M-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T17:45:29+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/oracle/repeat/geometry-M-s44",
+   "started": "2026-12-01T17:37:24+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-oracle-repeat-M-s44.log",
+   "exit_code": 0,
+   "seconds": 484.7,
+   "finished": "2026-12-01T17:45:29+0900"
+  },
+  "eval-registered-learned-P-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T17:53:30+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-P-s42",
+   "started": "2026-12-01T17:45:29+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-P-s42.log",
+   "exit_code": 0,
+   "seconds": 481.2,
+   "finished": "2026-12-01T17:53:30+0900"
+  },
+  "eval-registered-learned-P-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T18:02:02+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-P-s43",
+   "started": "2026-12-01T17:53:30+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-P-s43.log",
+   "exit_code": 0,
+   "seconds": 512.3,
+   "finished": "2026-12-01T18:02:02+0900"
+  },
+  "eval-registered-learned-P-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T18:10:13+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-P-s44",
+   "started": "2026-12-01T18:02:02+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-P-s44.log",
+   "exit_code": 0,
+   "seconds": 490.6,
+   "finished": "2026-12-01T18:10:13+0900"
+  },
+  "eval-registered-learned-M-s42": {
+   "state": "completed",
+   "updated": "2026-12-01T18:18:22+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-M-s42",
+   "started": "2026-12-01T18:10:13+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-M-s42.log",
+   "exit_code": 0,
+   "seconds": 488.6,
+   "finished": "2026-12-01T18:18:22+0900"
+  },
+  "eval-registered-learned-M-s43": {
+   "state": "completed",
+   "updated": "2026-12-01T18:26:20+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-M-s43",
+   "started": "2026-12-01T18:18:22+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-M-s43.log",
+   "exit_code": 0,
+   "seconds": 478.4,
+   "finished": "2026-12-01T18:26:20+0900"
+  },
+  "eval-registered-learned-M-s44": {
+   "state": "completed",
+   "updated": "2026-12-01T18:34:21+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval/registered/learned/geometry-M-s44",
+   "started": "2026-12-01T18:26:20+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/eval-registered-learned-M-s44.log",
+   "exit_code": 0,
+   "seconds": 481.2,
+   "finished": "2026-12-01T18:34:21+0900"
+  },
+  "analyze": {
+   "state": "completed",
+   "updated": "2026-12-01T18:35:13+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/analysis/results.json",
+   "started": "2026-12-01T18:34:21+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/analyze.log",
+   "exit_code": 0,
+   "seconds": 51.5,
+   "finished": "2026-12-01T18:35:13+0900"
+  }
+ },
+ "updated": "2026-12-01T18:35:13+0900",
+ "history": [
+  {
+   "state": "failed",
+   "updated": "2026-12-01T13:17:24+0900",
+   "output": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/bank/check-visual-ft.json",
+   "started": "2026-12-01T13:17:12+0900",
+   "log": "/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/logs/bank-check-visual-ft.log",
+   "exit_code": 1,
+   "error": "exit code 1",
+   "seconds": 11.8,
+   "id": "bank-check-visual-ft"
+  }
+ ]
+}

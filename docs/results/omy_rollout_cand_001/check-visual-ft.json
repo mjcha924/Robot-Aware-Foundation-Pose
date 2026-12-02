@@ -1,0 +1,79 @@
+{
+ "rollout": {
+  "asymmetric_A_00": {
+   "frames": 240,
+   "hypotheses": 239,
+   "max_abs_diff_vs_propagated_previous_prediction": 0.0,
+   "first_frame_pose_equals_init": true,
+   "hypothesis_translation_error_mm": {
+    "median": 0.5445750430226326,
+    "max": 1.2326776050031185
+   }
+  },
+  "box_grasp_transport_02": {
+   "frames": 701,
+   "hypotheses": 700,
+   "max_abs_diff_vs_propagated_previous_prediction": 0.0,
+   "first_frame_pose_equals_init": true,
+   "hypothesis_translation_error_mm": {
+    "median": 0.577107653953135,
+    "max": 10.501108132302761
+   }
+  },
+  "cylinder_full_occlusion_01": {
+   "frames": 240,
+   "hypotheses": 239,
+   "max_abs_diff_vs_propagated_previous_prediction": 0.0,
+   "first_frame_pose_equals_init": true,
+   "hypothesis_translation_error_mm": {
+    "median": 191.79818034172058,
+    "max": 195.85293531417847
+   }
+  },
+  "cylinder_grasp_transport_00": {
+   "frames": 773,
+   "hypotheses": 772,
+   "max_abs_diff_vs_propagated_previous_prediction": 0.0,
+   "first_frame_pose_equals_init": true,
+   "hypothesis_translation_error_mm": {
+    "median": 1.6242025303654373,
+    "max": 352.3063361644745
+   }
+  }
+ },
+ "cache": {
+  "samples": 5521,
+  "samples_rederived": 391,
+  "mismatches": {
+   "hypothesis": 0,
+   "target": 0,
+   "points": 0,
+   "anchor": 0,
+   "file_sha": 0
+  },
+  "heads_equal_base": true,
+  "invalid": [],
+  "rerender": [
+   {
+    "sample": 0,
+    "max_abs_diff": 0.0,
+    "scale": 10.959020614624023
+   },
+   {
+    "sample": 2967,
+    "max_abs_diff": 0.0,
+    "scale": 9.761762619018555
+   },
+   {
+    "sample": 4503,
+    "max_abs_diff": 0.0,
+    "scale": 10.788981437683105
+   },
+   {
+    "sample": 4633,
+    "max_abs_diff": 0.0,
+    "scale": 9.659860610961914
+   }
+  ]
+ }
+}

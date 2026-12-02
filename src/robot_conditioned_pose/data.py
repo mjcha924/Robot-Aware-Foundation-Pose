@@ -91,3 +91,81 @@ def check_splits(train, val):
         raise ValueError('cache provenance mismatch: cfg')
     if set(train.manifest['sequence_ids']) & set(val.manifest['sequence_ids']):
         raise ValueError('train/validation sequence overlap')
+
+
+class AnchorBatchSampler:
+    """Batches of (anchor index, source) with the legacy shuffle order.
+
+    The anchor permutation comes from torch.utils.data.RandomSampler over the base cache,
+    created lazily at the first batch exactly like DataLoader(shuffle=True), so the global
+    torch RNG is consumed identically and the anchor order equals the legacy run for the
+    same seed. When rollout banks are given, a separate numpy Generator (never the learner
+    RNG) picks round(fraction * batch) slots per batch to replace with a rollout candidate
+    of the same anchor (sequence, frame_index), and picks the producer with equal probability.
+    Anchors without a valid candidate keep the base candidate and are counted as fallback.
+    """
+    def __init__(self, base, batch_size, banks=(), fraction=0., mix_seed=0, log=None):
+        import numpy as np
+        self.base, self.batch_size, self.fraction, self.log = base, batch_size, fraction, log
+        self.banks = list(banks)
+        self.rng = np.random.default_rng(mix_seed)
+        self.epoch = 0
+        keys = [(r['sequence'], r['frame_index']) for r in base.manifest['sample_records']]
+        self.lookup = []
+        for bank in self.banks:
+            index = {(r['sequence'], r['frame_index']): k for k, r in enumerate(bank.manifest['sample_records'])}
+            self.lookup.append([index.get(key) for key in keys])
+        self.counts = {}
+
+    def __len__(self):
+        return (len(self.base) + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        from torch.utils.data import RandomSampler
+        import numpy as np
+        order = iter(RandomSampler(self.base))
+        counts = {'base': 0, 'rollout': 0, 'fallback': 0, **{f'producer{k}': 0 for k in range(len(self.banks))}}
+        batch = []
+        def emit(batch):
+            n = len(batch); want = int(round(self.fraction * n)) if self.banks else 0
+            slots = set(self.rng.choice(n, size=want, replace=False).tolist()) if want else set()
+            out = []
+            for pos, anchor in enumerate(batch):
+                if pos in slots:
+                    order_p = self.rng.permutation(len(self.banks))
+                    chosen = next((int(b) for b in order_p if self.lookup[b][anchor] is not None), None)
+                    if chosen is None:
+                        counts['fallback'] += 1; counts['base'] += 1; out.append((anchor, -1, None))
+                    else:
+                        counts['rollout'] += 1; counts[f'producer{chosen}'] += 1; out.append((anchor, chosen, self.lookup[chosen][anchor]))
+                else:
+                    counts['base'] += 1; out.append((anchor, -1, None))
+            if self.log is not None:
+                self.log.write(json.dumps(dict(epoch=self.epoch, batch=[[a, s] for a, s, _ in out])) + '\n')
+            return out
+        for anchor in order:
+            batch.append(anchor)
+            if len(batch) == self.batch_size:
+                yield emit(batch); batch = []
+        if batch:
+            yield emit(batch)
+        self.counts[self.epoch] = counts
+        self.epoch += 1
+
+
+class MixedCandidateDataset(Dataset):
+    """Item (anchor, source, bank_index): base cache sample, or the rollout candidate of that anchor."""
+    def __init__(self, base, banks=()):
+        self.base, self.banks, self.manifest = base, list(banks), base.manifest
+
+    def __len__(self):
+        return len(self.base)
+
+    def __getitem__(self, item):
+        anchor, source, index = item
+        sample = self.base[anchor] if source < 0 else self.banks[source][index]
+        if source >= 0:
+            ref = self.base.manifest['sample_records'][anchor]; got = self.banks[source].manifest['sample_records'][index]
+            if (ref['sequence'], ref['frame_index']) != (got['sequence'], got['frame_index']):
+                raise ValueError('rollout candidate does not match its anchor')
+        return sample

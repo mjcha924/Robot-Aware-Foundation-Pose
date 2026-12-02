@@ -1,0 +1,19 @@
+{
+ "rule": "closed AND CarryEvidence(window 10, 5 mm), evidence fed with GT world poses on visible frames (best case)",
+ "closed_and_carried": {
+  "tp": 168,
+  "fp": 5,
+  "tn": 562,
+  "fn": 14,
+  "balanced_accuracy": 0.9571292904626238
+ },
+ "closed_only": {
+  "tp": 173,
+  "fp": 217,
+  "tn": 350,
+  "fn": 9,
+  "balanced_accuracy": 0.7839167005833672
+ },
+ "frames": "train expansion clips with visibility labels; hidden = visible/amodal < 0.1; effector moved >= 1 mm; label = object displacement in effector frame < in world frame",
+ "note": "train only; validation/test never read"
+}

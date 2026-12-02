@@ -1,0 +1,1 @@
+a512d90 Stage-2c plan and code: gated update on hidden frames (gate-hold, gate-carry)

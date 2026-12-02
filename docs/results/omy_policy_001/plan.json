@@ -1,0 +1,16 @@
+{
+ "id": "omy_policy_001",
+ "written": "2026-12-01, before any stage-1 validation evaluation",
+ "code_commit": "38f6a03",
+ "question": "Without retraining, does changing how the tracker propagates the pose through occlusion/contact (static / attach-closed / dual / dual-hold) reduce the large rollout failures on validation 16?",
+ "policies": {"static": "existing results (omy_frame_gate_002 learned none/frame; FoundationPose baseline)",
+              "attach-closed": "gripper closed -> rigid effector propagation, else static",
+              "dual": "refine static and attached candidates; visible -> higher FoundationPose score, hidden -> gripper hint",
+              "dual-hold": "dual; while hidden skip refinement and keep the hinted propagated pose"},
+ "thresholds": "calibration.json, TRAIN sequences only (gripper Otsu split; hidden-fraction threshold vs train visibility labels). Not tuned on validation.",
+ "models": ["geometry-none s42/43/44 and geometry-frame s42/43/44 from omy_frame_gate_002 (best.pt)", "original FoundationPose (method visual, no checkpoint)"],
+ "evaluation": "validation 16, oracle-first-frame init (same saved poses), 2 refinement iterations, frame 0 excluded, no GT reset; metrics as omy_frame_gate_002 (clip-macro surface mm, final>50mm lost, failure outcomes)",
+ "comparison": "each policy vs static for the same checkpoint (paired). Stage-0 (omy_stability_001) measures re-evaluation and re-training variation for interpretation.",
+ "test": "test 16 withheld",
+ "known_limitation_seen_in_smoke": "gripper reads closed in 72% of train frames and in all frames of box_full_occlusion_03 (closed gripper sweeping without holding), so attach-closed is expected to fail where the robot passes over a resting object; recorded before validation results."
+}

@@ -17,13 +17,14 @@ def file_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def rollout(reader, initial_pose, method, refine=None, effector_link='link6', occlusion=None):
+def rollout(reader, initial_pose, method, refine=None, effector_link='link6', policy=None, record=None, occlusion=None):
     """Inference only. No target(), phase, contact, or object truth access.
 
     occlusion(i, propagated_pose) -> dict(decision='refine'|'hold'|'attach', ...) optionally
     replaces the per-frame refinement: 'hold' keeps the propagated (static-world) pose,
     'attach' propagates rigidly with the effector instead; neither calls refine.
-    The default (None) is the unchanged legacy rollout.
+    The default (None) is the unchanged legacy rollout. policy (hidden-policy branch) replaces
+    propagation+refinement entirely and cannot be combined with occlusion.
     """
     import torch
     from robot_conditioned_pose.motion_prior import propagate_pose, validate_pose
@@ -46,14 +47,20 @@ def rollout(reader, initial_pose, method, refine=None, effector_link='link6', oc
                 current_camera = pose.new_tensor(frame['T_world_camera'])
                 previous_effector = reader.effector_pose(i-1, effector_link).to(pose) if use_motion else None
                 current_effector = reader.effector_pose(i, effector_link).to(pose) if use_motion else None
-                previous = pose
-                pose = propagate_pose(pose, previous_camera, current_camera, previous_effector, current_effector)
-                gate = occlusion(i, pose) if occlusion is not None else None
-                if gate is not None and gate['decision'] == 'attach':
-                    pose = propagate_pose(previous, previous_camera, current_camera,
-                                          reader.effector_pose(i-1, effector_link).to(pose), reader.effector_pose(i, effector_link).to(pose))
-                elif refine is not None and (gate is None or gate['decision'] == 'refine'):
-                    pose = refine(i, pose)
+                if policy is not None:
+                    pose = policy(i, pose, previous_camera, current_camera)
+                else:
+                    previous = pose
+                    pose = propagate_pose(pose, previous_camera, current_camera, previous_effector, current_effector)
+                    if record is not None:
+                        # exactly the pose handed to the first refinement iteration of frame i
+                        record.append(dict(frame_index=i, frame_id=frame['frame_id'], T_camera_mesh=pose.detach().cpu().double().tolist()))
+                    gate = occlusion(i, pose) if occlusion is not None else None
+                    if gate is not None and gate['decision'] == 'attach':
+                        pose = propagate_pose(previous, previous_camera, current_camera,
+                                              reader.effector_pose(i-1, effector_link).to(pose), reader.effector_pose(i, effector_link).to(pose))
+                    elif refine is not None and (gate is None or gate['decision'] == 'refine'):
+                        pose = refine(i, pose)
                 validate_pose(pose)
             if pose.is_cuda: torch.cuda.synchronize()
             seconds = time.perf_counter()-start
@@ -106,6 +113,11 @@ def main():
     p.add_argument('--branch-ablation', choices=['none', 'drop-robot-rows', 'bypass-branch'], default='none',
                    help='Inference-only: feed only CAD rows to a trained checkpoint, or skip the point branch entirely')
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
+    p.add_argument('--record-hypotheses', action='store_true',
+                   help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
+    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'], default='static',
+                   help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
+    p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
     p.add_argument('--gate-override', type=float,
                    help='Inference-only intervention on a gated checkpoint: fix RAW g in [0,1] (multiplier m=2g; 0.5 = ungated strength, 0 = branch off)')
     p.add_argument('--occlusion-policy', choices=['none', 'hold', 'hold-attach'], default='none',
@@ -219,6 +231,75 @@ def main():
         occlusion = occlusion_gate(reader, a.occlusion_policy, a.hold_threshold, oracle=oracle,
                                    attach_grip=a.attach_grip, attach_distance=a.attach_distance,
                                    gripper_joint=a.gripper_joint, effector_link=a.effector_link)
+    if occlusion is not None and a.policy != 'static':
+        p.error('--occlusion-policy and --policy are exclusive')
+    policy, policy_rows, calibration = None, [], None
+    if a.policy != 'static':
+        if method not in ('visual', 'learned') or not a.policy_calibration:
+            p.error('--policy needs --method visual/learned and --policy-calibration')
+        from robot_conditioned_pose.tracking_policy import finger_closure, SurfaceProbe, CarryEvidence
+        evidence = CarryEvidence()
+        from robot_conditioned_pose.motion_prior import propagate_pose
+        calibration = json.loads(a.policy_calibration.read_text())
+        probe = SurfaceProbe(reader.mesh)
+        tau = calibration['hidden_tau_fraction_of_diameter'] * diameter
+        scorer = None
+        if a.policy in ('dual', 'dual-hold'):
+            from learning.training.predict_score import ScorePredictor
+            scorer = ScorePredictor()
+        def policy(i, pose, previous_camera, current_camera):
+            state = reader.robot_state(i)
+            closed = finger_closure(list(reader.joint_names), state['joint_positions'], calibration['fingers']) > calibration['gripper_closed_threshold']
+            prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
+            static = propagate_pose(pose, previous_camera, current_camera)
+            attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
+            if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
+                carried = evidence.carried
+                hint = attached if (a.policy in ('hide-carry', 'gate-carry') and closed and carried) else static
+            else:
+                hint = attached if closed else static
+            rgb, depth = reader.observation(i)
+            hidden_frac, counted = probe.hidden_fraction(hint.detach().cpu().numpy(), depth, reader.K, tau)
+            hidden = hidden_frac > calibration['hidden_threshold']
+            row = dict(frame_index=i, closed=bool(closed), hidden_fraction=hidden_frac, probe_points=counted, hidden=bool(hidden))
+            if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
+                row['carried'] = carried
+                kind = 'attached' if hint is attached else 'static'
+                if hidden and a.policy.startswith('gate'):
+                    # measurement gating: refine anyway, keep it only if it stays within tau of the robot prediction
+                    cand = refine(i, hint)
+                    move = probe.displacement(cand.detach().cpu().numpy(), hint.detach().cpu().numpy())
+                    row['innovation_m'] = move
+                    if move <= tau:
+                        out = cand; row['choice'] = kind + '-gated-refine'
+                    else:
+                        out = hint; row['choice'] = kind + '-hold'
+                elif hidden:
+                    out = hint; row['choice'] = kind + '-hold'
+                else:
+                    out = refine(i, static); row['choice'] = 'static-refine'
+                    evidence.update(cur_e.detach().cpu().numpy(), (current_camera.double() @ out.double()).detach().cpu().numpy())
+            elif a.policy == 'attach-closed':
+                out = refine(i, hint); row['choice'] = 'attached' if closed else 'static'
+            elif a.policy == 'dual-hold' and hidden:
+                out = hint; row['choice'] = ('attached' if closed else 'static') + '-hold'
+            else:
+                cand = [refine(i, static), refine(i, attached)]
+                if hidden:
+                    out = cand[1] if closed else cand[0]; row['choice'] = ('attached' if closed else 'static') + '-hint'
+                else:
+                    old_type = torch.tensor(0.).type()
+                    try:
+                        d = depth.copy(); d[d < .001] = 0
+                        scores, _ = scorer.predict(rgb=rgb, depth=d, K=reader.K, ob_in_cams=torch.stack(cand).detach().cpu().numpy(),
+                                                   mesh=reader.mesh, mesh_tensors=bridge.mesh_tensors, glctx=bridge.context,
+                                                   mesh_diameter=np.float64(bridge.diameter))
+                    finally:
+                        torch.set_default_tensor_type(old_type)
+                    k = int(torch.argmax(scores)); out = cand[k]
+                    row.update(choice=('static', 'attached')[k] + '-score', scores=[float(x) for x in scores])
+            policy_rows.append(row)
+            return out
     a.output.mkdir(parents=True, exist_ok=False)
     input_files = [a.sequence/'manifest.json', a.sequence/reader.manifest['frames_file']]
     ext = reader.manifest.get('omy_tracking', {})
@@ -237,6 +318,7 @@ def main():
         robot_perturbation=perturbation.describe() if perturbation else None,
         branch_ablation=a.branch_ablation,
         architecture=arch if visual else None, gate_override_raw_g=a.gate_override,
+        policy=a.policy, policy_calibration=dict(path=str(a.policy_calibration), sha256=file_hash(a.policy_calibration)) if a.policy_calibration else None,
         input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,
         first_frame_policy='supplied pose unchanged; frame 0 excluded from tracking aggregates',
         occlusion_policy=None if a.occlusion_policy == 'none' else dict(
@@ -250,10 +332,17 @@ def main():
     (a.output/'run.json').write_text(json.dumps(metadata, indent=2))
     rows = []
     with (a.output/'poses.jsonl').open('w') as stream:
-        for row in rollout(reader, initial, method, refine, a.effector_link, occlusion):
+        hypotheses = [] if a.record_hypotheses else None
+        if a.record_hypotheses and (policy is not None or refine is None):
+            p.error('--record-hypotheses needs the static policy and a refining method')
+        for row in rollout(reader, initial, method, refine, a.effector_link, policy, hypotheses, occlusion):
             rows.append(row); stream.write(json.dumps(row)+'\n'); stream.flush()
     scores, metrics = score_predictions(reader, rows, diameter, a.evaluation_points)
     (a.output/'frame_metrics.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in scores))
+    if hypotheses is not None:
+        (a.output/'hypotheses.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in hypotheses))
+    if policy_rows:
+        (a.output/'policy.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in policy_rows))
     if visual and arch['fusion_gate'] != 'none':
         (a.output/'gate.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in gate_rows))
     (a.output/'summary.json').write_text(json.dumps(dict(**metadata, **metrics), indent=2))
