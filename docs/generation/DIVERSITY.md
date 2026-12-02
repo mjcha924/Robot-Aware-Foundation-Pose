@@ -16,6 +16,8 @@ The three conditions vary the **relationship between robot motion and object mot
 
 B captures include the full manipulation sequence, whereas C selects its later release portion from a separate capture. They are not disjoint semantic classes at every frame. Phase and contact labels are privileged analysis/supervision; they are not inference inputs.
 
+Supported release does not imply zero object motion throughout opening and settling. The audit measures object and effector motion over release/retreat separately from carry and from the final stability window. Inspect those transients alongside the behavior report; a stationary final tail must not be described as a completely stationary release interval.
+
 The rationale is grounded in the repository's [motion-baseline experiment plan](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/b249a69a219461b1ba2541d5923e8910675d4eed/docs/OMY_MOTION_BASELINE_EXPERIMENTS.md) and [hidden-policy plan](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_HIDDEN_POLICY_PLAN.md). Those documents identify the mismatch between always assuming a rigid grasp and the noncontact/pregrasp/postrelease intervals. Applying that finding to generation is a design inference, not a new tracker result.
 
 ## Why these environment contexts?

@@ -52,6 +52,8 @@ def measurements(root):
         metrics[name]=motion_metrics([r[key] for r in rows],[r['timestamp_s'] for r in rows])
         carry=[r for r in rows if r['task_phase']=='carry']
         metrics[name+'_carry']=motion_metrics([r[key] for r in carry],[r['timestamp_s'] for r in carry])
+        released=[r for r in rows if r['task_phase'] in ('release','retreat')]
+        metrics[name+'_release_retreat']=motion_metrics([r[key] for r in released],[r['timestamp_s'] for r in released])
     trace=np.array([list(np.asarray(r['T_world_object_gt']).ravel())+r['joint_positions'] for r in rows])
     # Exact quantized trace duplication is a lower bound, not a near-duplicate detector.
     metrics['quantized_trace_sha256']=hashlib.sha256(np.round(trace,6).astype('<f8').tobytes()).hexdigest()
@@ -142,14 +144,15 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'coverage.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     with (args.output/'captures.csv').open('w',newline='') as stream:
-        fields=['episode_id',*FACTORS,'accepted','selected_for_coverage','parent_group_id','capture_config_sha256','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','error']
+        fields=['episode_id',*FACTORS,'accepted','selected_for_coverage','parent_group_id','capture_config_sha256','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','object_release_retreat_path_m','object_release_retreat_net_m','error']
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
         for a in report['attempt_details']:
             m=a.get('measured',{})
             row={k:a[k] for k in ['episode_id','accepted','selected_for_coverage','parent_group_id','capture_config_sha256','error']};row.update(a['factors'])
             row.update({k:m.get(k) for k in ['selected_frames','duration_s']})
             row.update(object_path_m=m.get('object',{}).get('path_m'),effector_path_m=m.get('effector',{}).get('path_m'),
-                       object_carry_path_m=(m.get('object_carry') or {}).get('path_m'),object_carry_net_m=(m.get('object_carry') or {}).get('net_m'))
+                       object_carry_path_m=(m.get('object_carry') or {}).get('path_m'),object_carry_net_m=(m.get('object_carry') or {}).get('net_m'),
+                       object_release_retreat_path_m=(m.get('object_release_retreat') or {}).get('path_m'),object_release_retreat_net_m=(m.get('object_release_retreat') or {}).get('net_m'))
             writer.writerow(row)
     print(json.dumps({k:v for k,v in report.items() if k not in ('attempt_details','coverage','physical_recipe_groups','selected_samples','conservative_motion_families')},indent=2))
 
