@@ -1,0 +1,11 @@
+{
+  "earlier_capture": "outputs/generation_franka_tasks_003",
+  "shared_runner_capture": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/raw",
+  "same_frame_count": true,
+  "same_phases": true,
+  "measured_joint_positions_max_abs_difference": 0.0,
+  "target_usd_world_max_abs_difference": 0.0,
+  "T_world_robot_base_max_abs_difference": 0.0,
+  "T_world_effector_max_abs_difference": 0.0,
+  "interpretation": "Repeated deterministic recipe validates integration. Do not count it as additional motion diversity over the December 1 standalone trial; both are development/train evidence."
+}

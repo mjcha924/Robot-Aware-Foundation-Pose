@@ -1,5 +1,7 @@
 # Shared data-generation pipeline: implementation checkpoint
 
+**Historical December 1 checkpoint.** [December 2 integration and accepted Franka box POC](franka-20261202/README.md) supersede the Franka integration status below.
+
 2026-12-01. Branch: `feat/data-generation-pipeline-v1`.
 
 This is an implementation checkpoint, **not a completed multi-robot POC**.

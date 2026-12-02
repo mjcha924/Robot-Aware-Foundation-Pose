@@ -1,0 +1,29 @@
+{
+  "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+  "frame_count": 360,
+  "column_order": [
+    "Baseline",
+    "Weak Diffuse",
+    "Side"
+  ],
+  "selected_frame": 129,
+  "sources": [
+    {
+      "label": "Baseline",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample/rgb/000129.png",
+      "sha256": "af35da22fe5be18f77f821390da551b3cff58aa21ca0dac73c78581ecdbb860d"
+    },
+    {
+      "label": "Weak Diffuse",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_lighting_003/rgb/000129.png",
+      "sha256": "d86c6d141504acf5aa20cc5bcdd111317284c95bb5555d3bbc70888f1487b872"
+    },
+    {
+      "label": "Side",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_lighting_002/rgb/000129.png",
+      "sha256": "8a15684d77a9105e89c2eb0d00b6cb2d4caeb86f434912a52d03802145070f42"
+    }
+  ],
+  "brightness_or_color_adjustment": false,
+  "note": "Figure and video compare existing simulator renders; no new physics episodes or appearance acceptance"
+}

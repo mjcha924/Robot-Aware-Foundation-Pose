@@ -1,0 +1,56 @@
+{
+  "partial_occlusion": {
+    "selected_frames": 360,
+    "raw_frames": 902,
+    "visibility": {
+      "frames": 360,
+      "duration_s": 12.0,
+      "minimum_visible_fraction": 0.5930930930930931,
+      "full_occlusion_intervals": [],
+      "longest_full_occlusion_s": 0,
+      "final_clear_duration_s": 5.3,
+      "two_second_final_clear_pass": true,
+      "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+      "hidden_max_visible_fraction": null,
+      "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+    },
+    "minimum_target_mask_iou": 1.0,
+    "maximum_robot_depth_p95_m": 0.00047751202583311546
+  },
+  "grasp_transport": {
+    "selected_frames": 853,
+    "raw_frames": 1258,
+    "visibility": {
+      "frames": 853,
+      "duration_s": 28.433333333333334,
+      "minimum_visible_fraction": 0.5667107001321003,
+      "full_occlusion_intervals": [],
+      "longest_full_occlusion_s": 0,
+      "final_clear_duration_s": 5.366666666666666,
+      "two_second_final_clear_pass": true,
+      "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+      "hidden_max_visible_fraction": null,
+      "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+    },
+    "minimum_target_mask_iou": 1.0,
+    "maximum_robot_depth_p95_m": 0.000476970100402907
+  },
+  "release_retreat": {
+    "selected_frames": 504,
+    "raw_frames": 1261,
+    "visibility": {
+      "frames": 504,
+      "duration_s": 16.8,
+      "minimum_visible_fraction": 0.579415501905972,
+      "full_occlusion_intervals": [],
+      "longest_full_occlusion_s": 0,
+      "final_clear_duration_s": 5.366666666666666,
+      "two_second_final_clear_pass": true,
+      "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+      "hidden_max_visible_fraction": null,
+      "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+    },
+    "minimum_target_mask_iou": 0.9971264367816092,
+    "maximum_robot_depth_p95_m": 0.0004767103195191247
+  }
+}

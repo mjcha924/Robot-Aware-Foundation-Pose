@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "Physical manipulation and measured FK; geometry/visibility/tracking qualification remains separate",
+  "accepted_for_training": false,
+  "frames": 902,
+  "max_fk_translation_m": 1.0536439133803639e-06,
+  "max_fk_rotation_deg": 0.02437851095530252,
+  "joint_limit_violation_frames": 0,
+  "behavior": {
+    "validator_version": 3,
+    "accepted_pilot_sequence": false,
+    "table_height_m": 0.9940513388652052,
+    "minimum_object_bottom_m": 0.9939669470793361,
+    "maximum_object_clearance_m": -6.905587993710771e-05,
+    "phase_frames": {
+      "noncontact_sweep": 360,
+      "approach": 482,
+      "settle": 60
+    },
+    "contact_substep_records_available": true,
+    "A": {
+      "object_drift_after_settle": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "robot_contact_events": 0,
+      "behavior_pass": true
+    },
+    "no_deep_table_penetration": true
+  }
+}

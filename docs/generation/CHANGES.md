@@ -3,6 +3,16 @@
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
+## December 2: shared-runner Franka qualification
+
+All three Franka box conditions now pass the same runner as OMY. New work includes
+explicit adapter selection, inherited GPU locking, metre-based prismatic limits,
+`robot_tracking` metadata, computed object physics evidence, and release interval
+selection that retains its occluded carry phase. [Media and results](franka-20261202/README.md)
+document the unchanged gates, compatibility checks, and remaining limits.
+
+## December 1 snapshot
+
 | Area | What changed | Why it matters |
 | --- | --- | --- |
 | Running experiments | Existing OMY scripts are orchestrated by one deterministic plan and stage runner | The same command sequence, reports and acceptance policy are applied to each selected condition |

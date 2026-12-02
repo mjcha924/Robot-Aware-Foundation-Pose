@@ -1,0 +1,33 @@
+{
+  "release_tag": "data-generation-franka-20261202",
+  "role": "development qualification",
+  "archives": [
+    {
+      "name": "franka-three-conditions.tar.gz",
+      "bytes": 1041962214,
+      "sha256": "4f7acd278f4dbfb483a329234690a7183fd3c8d30d4fdf6efac6272b266be558",
+      "file_count": 17431,
+      "expanded_file_bytes": 1634129182,
+      "file_manifest": "franka-three-conditions.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-franka-20261202/franka-three-conditions.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "franka-lighting-replays.tar.gz",
+      "bytes": 160397967,
+      "sha256": "e042b4e42142b4a77fc8615ba89d864d3006e289a9c1782f5141ec905ff1da21",
+      "file_count": 2166,
+      "expanded_file_bytes": 161788900,
+      "file_manifest": "franka-lighting-replays.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-franka-20261202/franka-lighting-replays.tar.gz",
+      "contents_verified": true
+    }
+  ],
+  "physical_captures": 3,
+  "selected_frames": 1717,
+  "raw_frames": 3421,
+  "lighting_derivatives": 2,
+  "lighting_frames_per_derivative": 360,
+  "limitations": "Box only; full object/repetition matrix and training/tracking acceptance remain incomplete. Grasp recipe duplicates prior standalone trial and does not add motion diversity. Full simulator dependencies and previous cohorts are excluded.",
+  "extraction": "Extract both archives at the repository root; members retain outputs/... paths. Public reader paths are relative; recorded provenance and validation paths need relocation on another machine."
+}

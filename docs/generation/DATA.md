@@ -1,5 +1,9 @@
 # Downloadable qualification data
 
+**December 2 follow-up:** [Franka three-condition data release](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-franka-20261202) · [contents and qualification scope](franka-20261202/README.md).
+
+The archive table below describes the unchanged December 1 snapshot.
+
 Release: [data-generation-v1-20261201](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-v1-20261201).
 
 The source branch contains code, documentation, compact evidence, images, and

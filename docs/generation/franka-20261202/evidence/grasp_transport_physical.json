@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "scope": "Physical manipulation and measured FK; geometry/visibility/tracking qualification remains separate",
+  "accepted_for_training": false,
+  "frames": 1258,
+  "max_fk_translation_m": 8.097505457037608e-07,
+  "max_fk_rotation_deg": 0.02437851095530252,
+  "joint_limit_violation_frames": 0,
+  "behavior": {
+    "validator_version": 3,
+    "accepted_pilot_sequence": false,
+    "table_height_m": 0.9940513388652052,
+    "minimum_object_bottom_m": 0.9939668915389296,
+    "maximum_object_clearance_m": 0.12024118115328397,
+    "phase_frames": {
+      "carry": 150,
+      "descend": 124,
+      "place": 114,
+      "retreat": 180,
+      "settle": 60,
+      "lift": 90,
+      "release": 60,
+      "approach": 405,
+      "close": 75
+    },
+    "contact_substep_records_available": true,
+    "B": {
+      "hold_frames": [
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741,
+        742,
+        743,
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        752,
+        753
+      ],
+      "relative_hold_drift": {
+        "translation_m": 3.2485208693906304e-05,
+        "rotation_deg": 0.0018539943837994483
+      },
+      "hold_minimum_clearance_m": 0.0717240721768313,
+      "hold_bilateral_pad_contact": true,
+      "carry_motion": {
+        "translation_m": 0.07936918519257927,
+        "rotation_deg": 25.72565604374892
+      },
+      "carry_relative_drift": {
+        "translation_m": 3.6994369807689014e-05,
+        "rotation_deg": 0.0011694707548722887
+      },
+      "carry_minimum_clearance_m": 0.11446669170300483,
+      "behavior_pass": true
+    },
+    "C": {
+      "release_support_gap_m": -4.648924274197608e-05,
+      "final_support_gap_m": -8.436853201110317e-05,
+      "final_object_drift": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "effector_retreat_m": 0.20781173140190765,
+      "final_robot_contact_events": 0,
+      "behavior_pass": true,
+      "table_support_impulse_before_release": true,
+      "unsupported_placement_relative_drift": {
+        "translation_m": 1.0295352632403094e-05,
+        "rotation_deg": 0.00044880104184671937
+      }
+    },
+    "no_deep_table_penetration": true
+  }
+}

@@ -14,7 +14,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('sample',type=Path);p.add_argument('--model-audit',type=Path,required=True)
 p.add_argument('--geometry-audit',type=Path,required=True)
 p.add_argument('--gates',type=Path,default=Path('configs/omy_tracking/acceptance.json'))
-a=p.parse_args();root=a.sample;manifest=json.loads((root/'manifest.json').read_text());meta=manifest['omy_tracking']
+a=p.parse_args();root=a.sample;manifest=json.loads((root/'manifest.json').read_text());meta=manifest.get('robot_tracking',manifest.get('omy_tracking'))
 parent=Path(manifest['source']['diagnostic_parent']);start,stop=meta['parent_interval'];gates=json.loads(a.gates.read_text())
 checks={};details={}
 def load(path):
@@ -90,7 +90,7 @@ finally:Path.open=original_open
 details['reader_note']='Identity caller pose tests loading only; no initialization/tracking accuracy claimed.'
 groups={}
 for path in root.parent.glob('*/manifest.json'):
- other=json.loads(path.read_text()).get('omy_tracking',{})
+ other_manifest=json.loads(path.read_text());other=other_manifest.get('robot_tracking',other_manifest.get('omy_tracking',{}))
  if 'parent_group' in other:groups.setdefault(other['parent_group'],set()).add(other['split'])
 checks['episode_parent_split_integrity']=all(len(splits)==1 for splits in groups.values())
 physics=meta.get('physics')

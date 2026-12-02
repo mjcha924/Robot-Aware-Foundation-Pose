@@ -31,7 +31,7 @@ def main():
         p.error('Invalid derivative lineage')
     if not Path('/dev/nvidiactl').exists():p.error('GPU devices are unavailable in this session')
     manifest=json.loads((sample/'manifest.json').read_text())
-    meta=manifest['omy_tracking'];start,stop=meta['parent_interval']
+    meta=manifest.get('robot_tracking',manifest.get('omy_tracking'));start,stop=meta['parent_interval']
     diagnostics=json.loads((raw/'diagnostics.json').read_text())
     if diagnostics['arguments']['seed']!=episode['physics_seed']:p.error('Physical seed mismatch')
     frames=diagnostics['frames'][start:stop]

@@ -73,8 +73,14 @@ manifest={'schema_version':'1.0','sequence_id':a.output.name,'frame_count':len(r
    'generation_arguments':diagnostics['arguments'],'render_settings':diagnostics['render_settings'],
    'scene_metadata':{'path':'validation/capture_scene.usda','sha256':hashlib.sha256((a.source/'capture_scene.usda').read_bytes()).hexdigest(),'lighting_source':'USD light definitions /World/Fill and /World/Key'},
    'physics':diagnostics.get('physics_metadata'),'contact_body_order':diagnostics['contact_body_order'],
-   'robot_source_revision':robot['source_revision'],'object_symmetry':'no_exact_textured_symmetry_declared',
+   'robot_source_revision':robot.get('source_revision',{'geometry_manifest_sha256':hashlib.sha256((a.robot_model/'manifest.json').read_bytes()).hexdigest()}),'object_symmetry':'no_exact_textured_symmetry_declared',
    'truth_boundary':'Reader whitelists robot observations; caller supplies previous estimated object pose.'},
  'source':{'diagnostic_parent':str(a.source.resolve()),'parent_diagnostics_sha256':hashlib.sha256((a.source/'diagnostics.json').read_bytes()).hexdigest()}}
+inventory=json.loads(a.inventory.read_text())
+if 'base_link' in inventory:
+ meta=manifest.pop('omy_tracking')
+ units={j['path'].rsplit('/',1)[-1]:('metres' if j['type']=='prismatic' else 'radians') for j in inventory['joints'] if j['type']!='fixed'}
+ meta.update(robot=diagnostics['robot_contract']['robot'],joint_units=[units[n] for n in diagnostics['joint_names']],robot_contract=diagnostics['robot_contract'])
+ manifest['robot_tracking']=meta
 (a.output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps({'sample':str(a.output),'frames':len(rows),'duration_s':len(rows)/30,'accepted':False}))

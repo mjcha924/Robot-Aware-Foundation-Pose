@@ -4,24 +4,26 @@ Research workspace for adding robot end-effector context to
 [FoundationPose](https://github.com/NVlabs/FoundationPose). The unchanged
 pretrained pipeline is preserved as the control for evaluating method changes.
 
-## Synthetic data pipeline update — December 1, 2026
+## Synthetic data pipeline updates — December 1–2, 2026
 
-The new development pipeline passed all three OMY box conditions—partial
-occlusion, physical grasp/transport, and supported release/retreat—and added
-recorded-state lighting replay. A native Franka pick/place trial also passed
-physical and 853-frame geometry checks using shared mixed-joint FK and capture
-synchronization. Existing OMY deliveries remain unchanged.
+Both OMY and Franka now pass all three box conditions through the shared runner:
+noncontact partial occlusion, physical grasp/transport, and supported
+release/retreat. Franka's complete second-robot box POC adds 1,717 selected frames,
+with physical, geometry, visibility, packaging, and delivery checks. Earlier OMY
+deliveries remain unchanged.
 
 ![Same recorded OMY state under baseline, weak diffuse, and side lighting](docs/generation/media/lighting_comparison.png)
 
-**[Media-rich pipeline overview and OMY dataset changes](docs/generation/README.md)** ·
-[Data downloads and checksums](docs/generation/DATA.md) ·
-[GitHub data release](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-v1-20261201)
+**[Franka: all three conditions, videos, and measured results](docs/generation/franka-20261202/README.md)** ·
+[OMY and pipeline overview](docs/generation/README.md) ·
+[Robot portability and limits](docs/generation/PORTABILITY.md) ·
+[Data downloads](docs/generation/DATA.md)
 
-The overview includes looping previews, full RGB/geometry videos, RGB-D/mask
-examples, measured results, and before/after correctness fixes. Qualification is
-still limited to the demonstrated cases; lighting training acceptance, Franka
-noncontact occlusion/full packaging, and tracking evaluation remain pending.
+The galleries include looping previews, full RGB/geometry videos, RGB-D/mask
+examples, and correctness fixes. Support remains configuration-specific: the full
+object/repetition matrix, lighting training acceptance, and tracking evaluation
+are incomplete. This is reusable infrastructure with demonstrated OMY/Franka box
+cases, not automatic support for arbitrary arms or grippers.
 
 ## FoundationPose baseline
 

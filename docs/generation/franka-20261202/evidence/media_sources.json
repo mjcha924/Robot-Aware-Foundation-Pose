@@ -1,0 +1,121 @@
+{
+  "originals": [
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample/review.mp4",
+      "destination": "media/partial_occlusion.mp4",
+      "sha256": "47a48d2fe01284377d9124feb40c8134a419fef0dff36918fbbb7786d334e1c4"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample/validation/geometry_overlay.mp4",
+      "destination": "media/partial_occlusion_overlay.mp4",
+      "sha256": "3bb76b803023f8b0fa1b22232de5aaaebcc9b01ccb2563b722bd18e7b4c560f1"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/status.json",
+      "destination": "evidence/partial_occlusion_status.json",
+      "sha256": "1463144eb3df2957785bf76d3a50dcc39db7b8916e36877a971dfcd95d2389cc"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/delivery_audit.json",
+      "destination": "evidence/partial_occlusion_delivery.json",
+      "sha256": "deb43f4100f63ac58b3bcd7257866144eed4608c9fe757731368178b27fe0e82"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample/validation/acceptance.json",
+      "destination": "evidence/partial_occlusion_acceptance.json",
+      "sha256": "25c06a2d5afe17360037f5969334bacb51204fe84b5403eb29f7b224cfefc173"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/partial_occlusion_scenario.json",
+      "sha256": "1c23d49cf1e3ae6ba133be34d162ef6c854c74ed09d3fc9f2c8b3944670b0f2a"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/raw/report.json",
+      "destination": "evidence/partial_occlusion_physical.json",
+      "sha256": "4d205f5479effcd94ae90cd33fb286fc14e990d1e841671fa4c6b3df18f960a1"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/sample/review.mp4",
+      "destination": "media/grasp_transport.mp4",
+      "sha256": "68a3a8fa5ff6194f2a36d3ae9099b025175bb9e922ada070d73ceefefe2039de"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/sample/validation/geometry_overlay.mp4",
+      "destination": "media/grasp_transport_overlay.mp4",
+      "sha256": "89c0ab67165d1d84d110a595d4d3c47acb7fa99f6b1629a693bc48c66b66244d"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/status.json",
+      "destination": "evidence/grasp_transport_status.json",
+      "sha256": "e3b1ffe4454423e41e8ae66e2a8600ba42feefd2db2afe470c1a6a3b59939f71"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/delivery_audit.json",
+      "destination": "evidence/grasp_transport_delivery.json",
+      "sha256": "83a8c0c7a8a141b4370f452994620db937e067acbbc930e81d1bece264f8ab02"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/sample/validation/acceptance.json",
+      "destination": "evidence/grasp_transport_acceptance.json",
+      "sha256": "ff25359c1e975f104d1161635a2cb972515785e4396e28d5b811e7400754fb1e"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/grasp_transport_scenario.json",
+      "sha256": "1db770c3ed70d98c53fcc48bf3617223cd24a65961562b0171ef5d9a1d57ebb4"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/raw/report.json",
+      "destination": "evidence/grasp_transport_physical.json",
+      "sha256": "ba5a1f3513c8410af7db9cecb895496fa024f2ad6c4103f7fdf2d52f6816fdb4"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/sample/review.mp4",
+      "destination": "media/release_retreat.mp4",
+      "sha256": "46a8c4ac1f6e30ec3bc6c16461edd124013bee455cccdff403bb2e2408790968"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/sample/validation/geometry_overlay.mp4",
+      "destination": "media/release_retreat_overlay.mp4",
+      "sha256": "1a1a1d2dcb365dad6aaa6b46357c3dedb98e89170717e01c47ca2f776a5f9c33"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/status.json",
+      "destination": "evidence/release_retreat_status.json",
+      "sha256": "d9070799f684d7fdf630333dbb38be87b5b586afc69cabb6bd7850fce36e6013"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/delivery_audit.json",
+      "destination": "evidence/release_retreat_delivery.json",
+      "sha256": "13373a861a9cd6e2e1f7ca9c3f02bfe3658986026e7af6d5dea1f78045af9828"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/sample/validation/acceptance.json",
+      "destination": "evidence/release_retreat_acceptance.json",
+      "sha256": "e12e5a578ba6f71eed1648a3a5895208abadf95ed976dd983c8a44e3b5f76a0b"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/release_retreat_scenario.json",
+      "sha256": "b8bfeae66c4fccfccc016c5e679dec84f58aede0e10a1c9be4f0c4699167dfd2"
+    },
+    {
+      "source": "outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/raw/report.json",
+      "destination": "evidence/release_retreat_physical.json",
+      "sha256": "0fa3df609542c9eb5231c05ea28bc67fb0fc40492b5a06866faeef673b26c776"
+    },
+    {
+      "source": "outputs/generation_franka_lighting_examples_001/lighting_comparison.png",
+      "destination": "media/lighting_comparison.png",
+      "sha256": "8a7f9fd134ce374f88b11b2f0b1fc6cc332f4d00dd7fb384426e074930e8e76a"
+    },
+    {
+      "source": "outputs/generation_franka_lighting_examples_001/lighting_comparison.mp4",
+      "destination": "media/lighting_comparison.mp4",
+      "sha256": "2c9fb6b19b9edf9fc2c1aa2eabdebce6920f047fdf03104265bf00c42dc0fda6"
+    }
+  ],
+  "builder": "scripts/package_franka_qualification.py",
+  "derived": "Storyboards use original RGB; GIFs are reduced-size, color-quantized previews."
+}

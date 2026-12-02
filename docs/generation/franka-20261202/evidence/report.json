@@ -1,0 +1,15 @@
+{
+  "repository_tests": {
+    "ran": 153,
+    "skipped": 6,
+    "passed": true
+  },
+  "isaac_generation_tests": {
+    "ran": 24,
+    "skipped": 0,
+    "passed": true
+  },
+  "omy_compatibility_technical_pass": true,
+  "omy_regression_passed": true,
+  "scope": "Shared code and legacy OMY compatibility; Franka episode acceptance is reported separately."
+}

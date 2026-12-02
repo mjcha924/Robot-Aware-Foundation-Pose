@@ -66,14 +66,68 @@ class OmyAdapter:
         for s in c['objects'].values():paths.extend([s['model']+'/object.obj',s['model_audit']+'/report.json'])
         return paths
 
+    def geometry_arguments(self, raw):
+        return ['--robot-model',self.config.get('robot_model','outputs/omy_robot_geometry_001'),
+                '--inventory',self.config.get('inventory','outputs/omy_physics_inventory_001/physics_inventory.json')]
 
-class FrankaPandaAdapter:
-    """Joint contract; object interaction and capture integration remain pending."""
+    def validate_episode(self, episode):
+        if episode['robot']!='omy' or episode['object'] not in self.config['objects']:
+            raise ValueError('Episode does not match the OMY capture configuration')
+
+
+class FrankaPandaAdapter(OmyAdapter):
+    """Native Panda drive control; every generated sample still needs all gates."""
     arm_joints=tuple(f'panda_joint{i}' for i in range(1,8))
     finger_joints=('panda_finger_joint1','panda_finger_joint2')
     base_link='panda_link0'
     hand_link='panda_hand'
     finger_links=('panda_leftfinger','panda_rightfinger')
 
-    def capture_command(self, *args):
-        raise RuntimeError('Franka task capture is not qualified; integrate native control and pass physical contact/geometry checks first')
+    def validate_episode(self, episode):
+        if episode['robot']!='franka_panda' or episode['object']!='box':
+            raise ValueError('Native Franka capture currently supports the box only')
+        if self.config.get('robot')!='franka_panda':
+            raise ValueError('Explicit Franka capture configuration required')
+
+    def capture_command(self, episode, output, lighting_file):
+        self.validate_episode(episode)
+        c=self.config;obj=c['objects'][episode['object']];repeat=episode['repeat']
+        release=episode['scenario']=='release_retreat'
+        return list(map(str,[c['python'],'scripts/qualify_franka_tasks.py',
+            '--asset',c['asset'],'--scene',c['scene'],'--model',obj['model'],
+            '--output',output,'--scenario',episode['scenario'],
+            '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
+            '--lighting-config',lighting_file,'--target-xy',.45+.003*repeat+.003*release,-.10-.002*repeat-.004*release,
+            '--occlusion-offset',c.get('occlusion_offset_m',.035)]))
+
+    def geometry_arguments(self, raw):
+        return ['--robot-model',self.config['robot_model'],'--inventory',raw/'joint_inventory.json']
+
+    def select_interval(self, episode, records):
+        if episode['scenario']=='partial_occlusion':
+            indices=[i for i,r in enumerate(records) if r['phase']=='noncontact_sweep']
+            if len(indices)!=360 or indices!=list(range(indices[0],indices[-1]+1)):
+                raise ValueError('Incomplete noncontact sweep')
+            if indices[0]<1:raise ValueError('Missing preceding measured state')
+            return indices[0],indices[-1]+1
+        if episode['scenario']=='release_retreat':
+            for phase in ('carry','place','release','retreat'):
+                if not any(r['phase']==phase for r in records):raise ValueError('Missing manipulation phases')
+            start=next(i for i,r in enumerate(records) if r['phase']=='carry')
+            if start<1:raise ValueError('Missing preceding measured state')
+            return start,len(records)
+        return super().select_interval(episode,records)
+
+    def prerequisites(self):
+        c=self.config
+        return [c['python'],c['asset'],c['scene'],c['robot_model']+'/manifest.json',
+                *[s[key]+'/'+file for s in c['objects'].values()
+                  for key,file in [('model','object.obj'),('model_audit','report.json')]]]
+
+
+def get_adapter(robot, config):
+    configured=config.get('robot','omy')
+    if configured!=robot:raise ValueError('Plan robot and capture configuration disagree')
+    if robot=='omy':return OmyAdapter(config)
+    if robot=='franka_panda':return FrankaPandaAdapter(config)
+    raise ValueError('Unknown robot adapter')

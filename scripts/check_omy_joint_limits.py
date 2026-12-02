@@ -5,6 +5,9 @@ from pathlib import Path
 TOLERANCE_RAD=json.loads((Path(__file__).resolve().parents[1]/'configs/omy_tracking/postflight_acceptance.json').read_text())['joint_limit_numerical_tolerance_rad']  # 0.057 degrees; not mechanical overtravel.
 
 def evaluate(names,rows,inventory):
+ if 'base_link' in inventory:
+  from check_robot_joint_limits import evaluate as evaluate_typed
+  return evaluate_typed(names,rows,inventory)
  limits={Path(j['path']).name:(math.radians(float(j['attributes']['physics:lowerLimit'])),math.radians(float(j['attributes']['physics:upperLimit']))) for j in inventory['joints'] if 'physics:lowerLimit' in j['attributes']}
  missing=sorted(set(names)-set(limits));finite=True;bad=[];maximum=0.;ranges={}
  for row in rows:
@@ -20,7 +23,7 @@ def evaluate(names,rows,inventory):
  return {'passed':finite and not missing and not bad,'tolerance_rad':TOLERANCE_RAD,'finite_states':finite,'missing_limits':missing,'maximum_excess_rad':maximum,'violation_count':len(bad),'first_violations':bad[:20],'per_joint':ranges,'row_count':len(rows)}
 
 def audit_sample(root):
- root=Path(root);meta=json.loads((root/'manifest.json').read_text())['omy_tracking']
+ root=Path(root);manifest=json.loads((root/'manifest.json').read_text());meta=manifest.get('robot_tracking',manifest.get('omy_tracking'))
  inventory=json.loads((root/meta['joint_inventory']).read_text())
  rows=[json.loads(line) for line in (root/'robot_observations.jsonl').read_text().splitlines()]
  previous=json.loads((root/'previous_robot_state.json').read_text());rows.insert(0,previous)

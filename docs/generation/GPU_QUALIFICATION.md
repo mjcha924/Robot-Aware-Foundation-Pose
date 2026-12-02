@@ -168,3 +168,45 @@ passed with **149 tests run / 6 skipped**; the Isaac generation suite passed all
 
 The full repository suite belongs in the FoundationPose environment because it
 needs `nvdiffrast`; the Isaac environment separately exercises USD functionality.
+
+
+## December 2: complete shared-runner Franka box POC
+
+Run: `outputs/generation_franka_qualification_004`. All three requested box
+episodes passed all ten runner stages with the existing OMY acceptance gates.
+This supersedes the earlier pending Franka integration status for the box only.
+See [the new gallery and detailed changes](franka-20261202/README.md).
+
+| Condition | Raw frames | Selected interval | Selected frames | Minimum visible fraction | Maximum robot depth p95 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Partial occlusion | 902 | [542, 902) | 360 | 0.593093 | 0.477512 mm |
+| Grasp/transport | 1,258 | [405, 1258) | 853 | 0.566711 | 0.476970 mm |
+| Release/retreat | 1,261 | [757, 1261) | 504 | 0.579416 | 0.476710 mm |
+
+Occlusion: zero object drift and zero robot/object contact during the sweep.
+Grasp: bilateral contact, minimum hold clearance 71.72 mm, transport 79.37 mm /
+25.73 degrees, relative translation drift 0.0370 mm. Separate release trial:
+table support before opening, final object drift zero, no remaining robot
+contact, and 207.80 mm retreat. All recorded joint limits passed. Geometry mask
+IoU was 1.0 for A/B and at least 0.997126 for C.
+
+The grasp run exactly reproduces the previous standalone trial's measured
+joints and object transforms. It proves runner integration, not extra motion
+diversity. The initial occlusion probe `generation_franka_occlusion_001` passed
+physical/FK checks but obscured too little of the box; its evidence is retained.
+The accepted sweep moved 1 cm closer to the viewing ray without changing gates.
+
+Compatibility: 153 repository tests run, 6 skipped; all 24 generation tests pass
+under Isaac Python; 111 legacy OMY clips / 36,140 frames pass regression, with
+16 held-out test clips excluded. An existing OMY package also passes all updated
+technical gates. Logs and reports are in
+`outputs/generation_franka_integration_checks_001`. Every recorded source hash
+from the full qualification run still matched when the run finished.
+
+Franka lighting: side replay `generation_franka_lighting_002` and weak replay
+`generation_franka_lighting_003` both completed with exit code zero and all 360
+frames passing geometry consistency (mask IoU 1.0, depth p95 maximum below
+0.478 mm). The earlier weak replay `_001` completed its frame report but returned
+143 during shutdown; it is retained and excluded from the published comparison.
+The successful derivatives remain unaccepted for training. Original-color media
+is in `outputs/generation_franka_lighting_examples_001` and the new gallery.

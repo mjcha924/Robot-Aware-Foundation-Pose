@@ -43,7 +43,7 @@ def evaluate(sample, scenario, duration_bounds=None, near_full_max_visible=None)
         detail['independent_motion'] = {'motion': motion, 'final_two_second_drift': tail, 'robot_noncontact': noncontact, 'mechanism': force}
     elif scenario not in ('grasp_transport','release_retreat'):
         raise ValueError('Unknown scenario')
-    checks['scenario_task_match'] = manifest['omy_tracking']['task'] == {'partial_occlusion':'A','full_occlusion':'A','relative_motion':'A','grasp_transport':'B','release_retreat':'C'}[scenario]
+    checks['scenario_task_match'] = manifest.get('robot_tracking',manifest.get('omy_tracking'))['task'] == {'partial_occlusion':'A','full_occlusion':'A','relative_motion':'A','grasp_transport':'B','release_retreat':'C'}[scenario]
     tier = 'strict' if near_full_max_visible is None else f'near_full_{round(near_full_max_visible*100):03d}'
     return {'passed': all(checks.values()), 'scenario': scenario, 'occlusion_tier': tier if scenario == 'full_occlusion' else 'strict', 'checks': checks, 'details': detail,
             'original_technical_pass': old['technical_pass'],

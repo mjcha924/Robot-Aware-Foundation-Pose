@@ -1,5 +1,8 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
+**December 2 update:** [Franka now passes all three conditions through the shared runner](franka-20261202/README.md).
+The page below preserves the December 1 snapshot and its scope.
+
 **December 1, 2026 · RTX 5080 · Isaac Sim 6.2 · development qualification**
 
 The new pipeline turns the existing OMY capture and validation scripts into a
@@ -13,6 +16,7 @@ benchmark or an accepted lighting-augmented training release.
 [Download RGB-D, measured states, labels, and reports](DATA.md) ·
 [Release assets](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-v1-20261201) ·
 [Implementation and commands](IMPLEMENTATION.md) ·
+[Robot portability and limits](PORTABILITY.md) ·
 [Full qualification record](GPU_QUALIFICATION.md)
 
 ## At a glance

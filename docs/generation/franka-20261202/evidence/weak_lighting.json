@@ -1,0 +1,43 @@
+{
+  "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+  "episode_id": "franka_panda_box_partial_occlusion_00",
+  "variant": {
+    "variant_id": "franka_panda_box_partial_occlusion_00_01",
+    "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+    "split": "train",
+    "appearance_seed": 2141787642,
+    "lighting": {
+      "name": "weak_diffuse",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 250,
+          "temperature_k": 5000
+        }
+      ]
+    },
+    "kind": "state_replay"
+  },
+  "split": "train",
+  "independent_episode_increment": 0,
+  "source_diagnostics_sha256": "2e5a3c117e76a58d3fad78080bf720ffa69fea31b14546c0f6ab853670435b52",
+  "lighting": {
+    "name": "weak_diffuse",
+    "config_sha256": "3e58b2670077fb6b7d1c068fc5271429484b94c020f1dce1a740089665474cf3",
+    "constant_within_episode": true
+  },
+  "physics_resimulated": false,
+  "geometry_consistency_passed": true,
+  "appearance_review_passed": false,
+  "accepted_for_training": false,
+  "note": "Raw derivative only; appearance thresholds, portable packaging and feature-cache regeneration remain required",
+  "frame_count": 360,
+  "minimum_mask_iou": 1.0,
+  "maximum_depth_p95_m": 0.0004774208068847319,
+  "source_report": "outputs/generation_franka_lighting_003/replay_report.json"
+}

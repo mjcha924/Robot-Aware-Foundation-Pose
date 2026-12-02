@@ -65,6 +65,50 @@ class GpuSerializationTests(unittest.TestCase):
                 with self.assertRaises(BlockingIOError):acquire_gpu_lock(repo)
             with acquire_gpu_lock(repo):pass
 
+    def test_child_inherits_runner_lock_without_releasing_parent(self):
+        import os, subprocess
+        from data_generation.gpu import acquire_gpu_lock
+        with tempfile.TemporaryDirectory() as directory:
+            repo=Path(directory)
+            with acquire_gpu_lock(repo) as lock:
+                environment=os.environ.copy()
+                environment['ROBOT_GENERATION_GPU_LOCK_FD']=str(lock.fileno())
+                code="""import sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from data_generation.gpu import acquire_gpu_lock
+with acquire_gpu_lock(Path(sys.argv[2])):pass
+"""
+                subprocess.run([sys.executable,'-c',code,str(ROOT/'src'),str(repo)],
+                    env=environment,pass_fds=(lock.fileno(),),check=True)
+                with self.assertRaises(BlockingIOError):acquire_gpu_lock(repo)
+            with acquire_gpu_lock(repo):pass
+
+
+class MixedJointLimitTests(unittest.TestCase):
+    def test_metres_are_not_converted_to_radians(self):
+        from check_omy_joint_limits import evaluate
+        arm=joint('arm','base','arm');arm.update(authored_limits={'lowerLimit':-90,'upperLimit':90},authored_limit_units='degrees')
+        finger=joint('finger','arm','finger','prismatic');finger.update(authored_limits={'lowerLimit':0,'upperLimit':.04},authored_limit_units='meters')
+        inventory={'base_link':'/base','joints':[arm,finger]}
+        row={'timestamp_s':0.,'joint_positions':[1.,.0399],'joint_velocities':[0.,0.]}
+        report=evaluate(['arm','finger'],[row],inventory)
+        self.assertTrue(report['passed'])
+        self.assertEqual(report['per_joint']['finger']['upper_limit'],.04)
+        self.assertAlmostEqual(report['per_joint']['arm']['upper_limit'],np.pi/2)
+        row['joint_positions'][1]=.0402
+        self.assertFalse(evaluate(['arm','finger'],[row],inventory)['passed'])
+        row['joint_positions'][1]=float('nan')
+        self.assertFalse(evaluate(['arm','finger'],[row],inventory)['passed'])
+        finger['authored_limit_units']='degrees'
+        with self.assertRaises(ValueError):evaluate(['arm','finger'],[row],inventory)
+
+    def test_legacy_fk_entrypoint_preserves_prismatic_displacement(self):
+        from omy_kinematics import forward_kinematics
+        inventory={'base_link':'/base','joints':[joint('finger','base','finger','prismatic','Y')]}
+        pose=forward_kinematics(inventory,['finger'],[.035],np.eye(4))['finger']
+        np.testing.assert_allclose(pose[:3,3],[0,.035,0])
+
 
 class CaptureClockTests(unittest.TestCase):
     def test_physics_image_pair_and_cadence(self):
@@ -100,7 +144,27 @@ class PlanningTests(unittest.TestCase):
             with self.assertRaises(ValueError):build_plan(config)
 
     def test_franka_never_falls_back_to_omy(self):
-        with self.assertRaises(RuntimeError):FrankaPandaAdapter().capture_command(None,None,None)
+        from data_generation.adapters import get_adapter
+        config=json.loads((ROOT/'configs/generation/franka_capture.json').read_text())
+        plan=build_plan(json.loads((ROOT/'configs/generation/franka_panda_qualification.json').read_text()))
+        adapter=get_adapter('franka_panda',config)
+        episode=plan['episodes'][0]
+        command=adapter.capture_command(episode,Path('/tmp/raw'),Path('/tmp/light.json'))
+        self.assertIn('scripts/qualify_franka_tasks.py',command)
+        self.assertNotIn('scripts/render_omy_expansion.py',command)
+        with self.assertRaises(ValueError):get_adapter('franka_panda',{'objects':{}})
+        bad=copy.deepcopy(episode);bad['object']='cylinder'
+        with self.assertRaises(ValueError):adapter.capture_command(bad,Path('/tmp/raw'),Path('/tmp/light.json'))
+
+    def test_franka_selection_requires_complete_sweep_and_measured_preroll(self):
+        adapter=FrankaPandaAdapter({})
+        episode={'scenario':'partial_occlusion'}
+        rows=[{'phase':'approach'}]*30+[{'phase':'noncontact_sweep'}]*360
+        self.assertEqual(adapter.select_interval(episode,rows),(30,390))
+        for bad in (rows[:-1],rows[30:]):
+            with self.assertRaises(ValueError):adapter.select_interval(episode,bad)
+        manipulation=[{'phase':phase} for phase,count in [('lift',30),('carry',150),('place',120),('release',60),('retreat',180)] for _ in range(count)]
+        self.assertEqual(adapter.select_interval({'scenario':'release_retreat'},manipulation),(30,540))
 
     def test_controller_preserves_release_safeguards(self):
         config=json.loads((ROOT/'configs/omy_tracking/pilot_capture.json').read_text())

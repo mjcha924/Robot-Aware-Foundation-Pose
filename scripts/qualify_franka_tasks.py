@@ -29,6 +29,10 @@ def main():
     p.add_argument('--grasp-yaw',type=float,default=90,help='Pinch the upright box across its 30 mm thickness')
     p.add_argument('--ik-gain',type=float,default=2)
     p.add_argument('--seed',type=int,default=7100)
+    p.add_argument('--scenario',choices=['partial_occlusion','grasp_transport','release_retreat'],default='grasp_transport')
+    p.add_argument('--appearance-seed',type=int,default=7100)
+    p.add_argument('--lighting-config',type=Path)
+    p.add_argument('--occlusion-offset',type=float,default=.035)
     a=p.parse_args()
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
@@ -37,7 +41,7 @@ def main():
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
     sources=['scripts/qualify_franka_tasks.py','scripts/robot_kinematics.py',
              'scripts/robot_usd_inventory.py','scripts/check_omy_task_behavior.py',
-             'src/data_generation/capture.py','src/data_generation/gpu.py']
+             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py']
     source_hashes={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in sources}
     from isaacsim import SimulationApp
     app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':SYNC_APP_ARGS})
@@ -56,9 +60,11 @@ def main():
         from robot_usd_inventory import inventory_from_stage
         from robot_kinematics import KinematicTree
         from check_omy_task_behavior import check
+        from data_generation.lighting import apply_lighting
         carb.settings.get_settings().set_bool('/rtx/post/histogram/enabled',False)
-        rep.orchestrator.set_capture_on_play(False);rep.set_global_seed(a.seed)
+        rep.orchestrator.set_capture_on_play(False);rep.set_global_seed(a.appearance_seed)
         context=omni.usd.get_context();context.open_stage(str(a.scene.resolve()));stage=context.get_stage()
+        lighting=apply_lighting(stage,json.loads(a.lighting_config.read_text()) if a.lighting_config else {'name':'baseline','lights':[]})
         # OMY is composed through the workstation's reference; a local RemovePrim
         # cannot erase that weaker-layer prim. Deactivation masks its composition.
         stage.GetPrimAtPath('/World/Robot/OMY').SetActive(False)
@@ -140,6 +146,11 @@ def main():
         for _ in range(8):app.update()
         view=None;records=[];phase='settle';phase_start=0;converged=0;support_frames=0;place_z=None
         max_t=max_r=0.;limit_violations=0;clock=None
+        physics_metadata={'gravity_m_s2':9.81,'physics_hz':120,'target_mass_kg':.10,
+                          'contact_offset_m':.001,'rest_offset_m':0.,'target_collider':'convexHull',
+                          'solver_position_iterations':32,'solver_velocity_iterations':4,
+                          'inertia_layout':'9 column-major entries, at COM, expressed in rigid-body frame',
+                          'com_frame':'principal_axes_frame_relative_to_rigid_body_root; xyz + quaternion xyzw'}
         offset=np.array([0,0,.1034]);carry=np.array([.06,.04]);lift=.12
         for frame in range(a.frames):
             elapsed=frame-phase_start
@@ -167,6 +178,14 @@ def main():
                 if phase=='retreat':
                     desired[2]=place_z+.17*smooth(elapsed/60)
                     desired[1]+=.12*smooth(elapsed/90)
+                if a.scenario=='partial_occlusion':
+                    # Sweep across the viewing ray above the stationary box.
+                    # The native joint drives follow this target; no body poses are set.
+                    centre=np.array([*a.target_xy,1.04])
+                    ray=np.array([.9,-.9,2.6])-centre
+                    side=np.array([-ray[1],ray[0],0.]);side/=np.linalg.norm(side)
+                    amount=0. if phase=='approach' else smooth((elapsed-60)/60)*(1-smooth((elapsed-180)/60))
+                    desired=centre+.14*ray+side*(.12+amount*(a.occlusion_offset-.12))
                 rdes=(Rotation.from_euler('z',a.grasp_yaw+25*progress,degrees=True)*Rotation.from_euler('x',180,degrees=True)).as_matrix()
                 error=np.r_[desired-(body[:3]+rotated),Rotation.from_matrix(rdes@rotation.T).as_rotvec()]
                 converged=converged+1 if np.linalg.norm(error[:3])<.005 and np.linalg.norm(error[3:])<.06 else 0
@@ -177,6 +196,7 @@ def main():
                 command=np.clip(q[arm_indices]+np.clip(a.ik_gain*delta,-.025,.025),limits[arm_indices,0],limits[arm_indices,1])
                 for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
                 opening=.04 if phase in ('approach','descend','retreat') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
+                if a.scenario=='partial_occlusion':opening=0.
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
             contact_events.clear()
             sensor_time,clock=step_and_check(rep,annotators['ReferenceTime'],SimulationManager,clock)
@@ -187,6 +207,10 @@ def main():
                 names=list(view.shared_metatype.dof_names);arm_indices=[names.index(n) for n in arm_names]
                 hand_index=list(view.shared_metatype.link_names).index('panda_hand')
                 limits=view.get_dof_limits().cpu().numpy()[0];tree=KinematicTree(inventory,names)
+                target_view=sim.create_rigid_body_view('/World/Target')
+                physics_metadata.update(computed_mass_kg=target_view.get_masses().cpu().tolist(),
+                    computed_body_com_xyz_quat_xyzw=target_view.get_coms().cpu().tolist(),
+                    computed_body_inertia_kg_m2=target_view.get_inertias().cpu().tolist())
             q=view.get_dof_positions().cpu().numpy()[0];dq=view.get_dof_velocities().cpu().numpy()[0]
             if not np.isfinite(q).all() or not np.isfinite(dq).all():raise ValueError('Nonfinite measured states')
             tol=np.array([.0001 if 'finger' in n else .001 for n in names])
@@ -217,7 +241,8 @@ def main():
             for folder,pixels in [('rgb',rgb),('depth',mm),('masks',mask)]:Image.fromarray(pixels).save(a.output/folder/f'{frame:06d}.png',compress_level=1)
             next_phase=None
             if phase=='settle' and elapsed>=59:next_phase='approach'
-            elif phase=='approach' and converged>=15:next_phase='descend'
+            elif phase=='approach' and converged>=15:next_phase='noncontact_sweep' if a.scenario=='partial_occlusion' else 'descend'
+            elif phase=='noncontact_sweep' and elapsed>=359:break
             elif phase=='descend' and elapsed>=90 and converged>=15:next_phase='close'
             elif phase=='close' and elapsed>=74:next_phase='lift'
             elif phase=='lift' and elapsed>=89:next_phase='carry'
@@ -230,8 +255,9 @@ def main():
             if frame%120==0:print('FRAME',frame,phase,'position_error_m',row.get('controller_error_translation_m'),flush=True)
         diagnostics={'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
                      'joint_names':names,'frames':records,'contact_body_order':list(tree.links),
+                     'physics_metadata':physics_metadata,
                      'robot_contract':{'robot':'franka_panda','table_height_m':table,'finger_contact_links':['panda_leftfinger','panda_rightfinger']},
-                     'render_settings':{'resolution':[640,480],'synchronized_capture':True,'timestamp_clock':'physics'}}
+                     'render_settings':{'resolution':[640,480],'synchronized_capture':True,'timestamp_clock':'physics','lighting':lighting,'appearance_seed':a.appearance_seed}}
         (a.output/'diagnostics.json').write_text(json.dumps(diagnostics))
         record_stream.close()
         provenance={'attachment_used':False,'physics_state_directly_set_during_episode':False,
@@ -240,7 +266,8 @@ def main():
                     'source_hashes':source_hashes}
         (a.output/'capture_provenance.json').write_text(json.dumps(provenance,indent=2))
         behavior=check(a.output,a.model)
-        report={'passed':behavior.get('B',{}).get('behavior_pass',False) and behavior.get('C',{}).get('behavior_pass',False) and behavior['no_deep_table_penetration'] and max_t<=.001 and max_r<=.1 and limit_violations==0,
+        tasks=['A'] if a.scenario=='partial_occlusion' else ['B','C']
+        report={'passed':all(behavior.get(task,{}).get('behavior_pass',False) for task in tasks) and behavior['no_deep_table_penetration'] and max_t<=.001 and max_r<=.1 and limit_violations==0,
                 'scope':'Physical manipulation and measured FK; geometry/visibility/tracking qualification remains separate',
                 'accepted_for_training':False,'frames':len(records),'max_fk_translation_m':max_t,'max_fk_rotation_deg':max_r,
                 'joint_limit_violation_frames':limit_violations,'behavior':behavior}

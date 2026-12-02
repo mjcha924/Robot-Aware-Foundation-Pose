@@ -1,0 +1,170 @@
+{
+  "franka_panda_box_grasp_transport_00": {
+    "accepted": true,
+    "wall_seconds": 593.1757280620004,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 357.1987596910003
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.4662568799994915
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.8985151420001785
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 216.36705653399986
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.41749555699971097
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 6.862095418000536
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.4214115729992045
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 2.6308380860009493
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 3.065957716000412
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 3.763614970999697
+      }
+    ]
+  },
+  "franka_panda_box_partial_occlusion_00": {
+    "accepted": true,
+    "wall_seconds": 381.1040744590009,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 271.9812925669994
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.38216738600021927
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.4848326510000334
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 100.67639966699971
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3156272279993573
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 3.099001041999145
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.3164888080009405
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.7790341549989535
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.8342169910010853
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.1736655610002344
+      }
+    ]
+  },
+  "franka_panda_box_release_retreat_00": {
+    "accepted": true,
+    "wall_seconds": 498.1235197770002,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 344.39819323699885
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.4728001450002921
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 2.011556034000023
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 141.59075657700123
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.4787387119995401
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 4.065928971000176
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.2707728679997672
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 1.2244762089994765
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 1.6479597430006834
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.8938593570001103
+      }
+    ]
+  }
+}

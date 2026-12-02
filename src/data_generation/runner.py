@@ -2,10 +2,11 @@
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
-from .adapters import OmyAdapter
+from .adapters import get_adapter
 from .plan import SCENARIOS, fingerprint
 
 
@@ -25,7 +26,7 @@ def require_report(path, key):
 
 
 def preflight(repo, plan, capture_config):
-    adapter=OmyAdapter(capture_config) if plan['configuration']['robot']=='omy' else None
+    adapter=get_adapter(plan['configuration']['robot'],capture_config)
     missing=[str(p) for name in adapter.prerequisites() if not (p:=Path(name) if Path(name).is_absolute() else repo/name).exists()] if adapter else []
     try:
         gpu=subprocess.run(['nvidia-smi','--query-gpu=name,memory.free','--format=csv,noheader'],
@@ -37,16 +38,18 @@ def preflight(repo, plan, capture_config):
     return {'passed':adapter is not None and not missing and gpu_available,
             'robot_backend_available':adapter is not None,'missing_prerequisites':missing,
             'gpu_available':gpu_available,'gpu_detail':gpu_detail,
-            'franka_note':None if adapter else 'Static asset and actuation/FK qualification tools available; task controller/capture integration pending',
+            'supported_objects':list(capture_config['objects']),
             'scope':'Environment only; this is not physics or dataset acceptance'}
 
 
-def run_episode(repo, output, episode, capture_config, plan_hash):
+def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=None):
     """An attempted capture stays distinct from accepted data even after failure."""
+    adapter=get_adapter(episode['robot'],capture_config)
+    adapter.validate_episode(episode)
     output.mkdir(parents=True,exist_ok=False)
     logs=output/'logs';logs.mkdir()
     raw=output/'raw';sample=output/'sample';geometry=output/'geometry'
-    adapter=OmyAdapter(capture_config);py=capture_config['python']
+    py=capture_config['python']
     obj=capture_config['objects'][episode['object']]
     lighting=output/'lighting.json';write_json(lighting,episode['variants'][0]['lighting'])
     write_json(output/'episode.json',episode)
@@ -61,8 +64,12 @@ def run_episode(repo, output, episode, capture_config, plan_hash):
         before=time.monotonic()
         with (logs/(name+'.log')).open('x') as stream:
             # Keep the caller's EULA choice; never auto-accept it here.
+            environment=os.environ.copy()
+            environment.pop('ROBOT_GENERATION_GPU_LOCK_FD',None)
+            if gpu_lock_fd is not None:environment['ROBOT_GENERATION_GPU_LOCK_FD']=str(gpu_lock_fd)
             result=subprocess.run(command,cwd=repo,stdout=stream,stderr=subprocess.STDOUT,
-                                  timeout=1800,check=False)
+                                  timeout=1800,check=False,env=environment,
+                                  pass_fds=() if gpu_lock_fd is None else (gpu_lock_fd,))
         status['stages'].append({'name':name,'returncode':result.returncode,
                                  'wall_seconds':time.monotonic()-before})
         if result.returncode:raise RuntimeError(f'Stage {name} failed; see {logs/(name+".log")}')
@@ -76,14 +83,17 @@ def run_episode(repo, output, episode, capture_config, plan_hash):
         task=SCENARIOS[episode['scenario']]
         if behavior.get(task,{}).get('behavior_pass') is not True or behavior.get('no_deep_table_penetration') is not True:
             raise ValueError('Measured physical behavior failed; capture retained')
-        stage('fk',[py,'scripts/audit_omy_all_link_fk.py',raw])
+        robot_args=adapter.geometry_arguments(raw)
+        inventory=robot_args[robot_args.index('--inventory')+1]
+        stage('fk',[py,'scripts/audit_omy_all_link_fk.py',raw,'--inventory',inventory])
         require_report(raw/'all_link_fk_audit.json','passed')
         start,stop=adapter.select_interval(episode,records)
         stage('geometry',[py,'scripts/audit_omy_exported_geometry.py',raw,'--model',obj['model'],
-                          '--start',start,'--stop',stop,'--output',geometry])
+                          '--start',start,'--stop',stop,'--output',geometry,*robot_args])
+        require_report(geometry/'report.json','passed')
         stage('package',[py,'scripts/package_omy_sample.py',raw,sample,'--model',obj['model'],
                          '--start',start,'--stop',stop,'--task',task,'--object',episode['object'],
-                         '--seed',episode['physics_seed'],'--parent-group',episode['parent_group_id'],'--split',episode['split']])
+                         '--seed',episode['physics_seed'],'--parent-group',episode['parent_group_id'],'--split',episode['split'],*robot_args])
         stage('technical',[py,'scripts/validate_omy_sample.py',sample,'--model-audit',obj['model_audit'],
                            '--geometry-audit',geometry,'--gates','configs/omy_tracking/expansion_acceptance.json'])
         require_report(sample/'validation/acceptance.json','technical_pass')
@@ -109,11 +119,11 @@ def run_episode(repo, output, episode, capture_config, plan_hash):
 
 
 def execute(repo, output, plan, capture_config, episode_ids):
-    if plan['configuration']['robot']!='omy':
-        raise RuntimeError('Franka capture remains unqualified; no data generated')
     selected=[e for e in plan['episodes'] if e['episode_id'] in episode_ids]
     if not selected or len(selected)!=len(set(episode_ids)):
         raise ValueError('Choose valid explicit --episode IDs from the plan')
+    adapter=get_adapter(plan['configuration']['robot'],capture_config)
+    for episode in selected:adapter.validate_episode(episode)
     environment=preflight(repo,plan,capture_config)
     if not environment['passed']:raise RuntimeError(json.dumps(environment))
     # Coordinates this runner's GPU stages; existing unrelated jobs are not stopped.
@@ -130,7 +140,7 @@ def execute(repo, output, plan, capture_config, episode_ids):
                 if p.is_file() and p.suffix in ('.py','.json'):
                     sources[str(p.relative_to(repo))]=hashlib.sha256(p.read_bytes()).hexdigest()
         write_json(output/'source_hashes.json',sources)
-        results=[run_episode(repo,output/e['episode_id'],e,capture_config,plan['plan_sha256']) for e in selected]
+        results=[run_episode(repo,output/e['episode_id'],e,capture_config,plan['plan_sha256'],lock.fileno()) for e in selected]
         summary={'accepted':sum(r['accepted'] for r in results),'attempted':len(results),
                  'planned_independent_episodes':len(plan['episodes']),'results':results,
                  'lighting_replay_complete':False,'role':'development'}

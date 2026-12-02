@@ -1,0 +1,48 @@
+{
+  "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+  "episode_id": "franka_panda_box_partial_occlusion_00",
+  "variant": {
+    "variant_id": "franka_panda_box_partial_occlusion_00_02",
+    "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+    "split": "train",
+    "appearance_seed": 3438441304,
+    "lighting": {
+      "name": "side",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 1500,
+          "temperature_k": 4500,
+          "rotate_xyz_deg": [
+            0,
+            35,
+            0
+          ]
+        }
+      ]
+    },
+    "kind": "state_replay"
+  },
+  "split": "train",
+  "independent_episode_increment": 0,
+  "source_diagnostics_sha256": "2e5a3c117e76a58d3fad78080bf720ffa69fea31b14546c0f6ab853670435b52",
+  "lighting": {
+    "name": "side",
+    "config_sha256": "c9c6b5566f6b845391ef2985706439ec66df07d9b26711cc3ecaaa5c40189410",
+    "constant_within_episode": true
+  },
+  "physics_resimulated": false,
+  "geometry_consistency_passed": true,
+  "appearance_review_passed": false,
+  "accepted_for_training": false,
+  "note": "Raw derivative only; appearance thresholds, portable packaging and feature-cache regeneration remain required",
+  "frame_count": 360,
+  "minimum_mask_iou": 1.0,
+  "maximum_depth_p95_m": 0.0004774208068847319,
+  "source_report": "outputs/generation_franka_lighting_002/replay_report.json"
+}

@@ -1,0 +1,63 @@
+{
+  "episode_id": "franka_panda_box_partial_occlusion_00",
+  "plan_sha256": "cf03d46d0a4f554cf74856bc197c52596bf89e4e4e979877c71c3c2b0f801d92",
+  "accepted": true,
+  "parent_group_id": "5faaa82f_franka_panda_box_partial_occlusion_00",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 271.9812925669994
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.38216738600021927
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.4848326510000334
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 100.67639966699971
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.3156272279993573
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 3.099001041999145
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.3164888080009405
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.7790341549989535
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.8342169910010853
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.1736655610002344
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample",
+  "wall_seconds": 381.1040744590009
+}

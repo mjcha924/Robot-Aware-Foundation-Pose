@@ -21,7 +21,7 @@ def audit_fixed_camera(observations,truth):
 
 
 def audit(root):
-    root=Path(root);m=json.loads((root/'manifest.json').read_text());n=m['frame_count'];meta=m['omy_tracking']
+    root=Path(root);m=json.loads((root/'manifest.json').read_text());n=m['frame_count'];meta=m.get('robot_tracking',m.get('omy_tracking'))
     rows=[json.loads(s) for s in (root/'frames.jsonl').read_text().splitlines()]
     obs=[json.loads(s) for s in (root/'robot_observations.jsonl').read_text().splitlines()]
     prev=json.loads((root/'previous_robot_state.json').read_text())
