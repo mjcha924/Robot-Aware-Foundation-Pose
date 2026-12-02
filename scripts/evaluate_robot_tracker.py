@@ -17,8 +17,14 @@ def file_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def rollout(reader, initial_pose, method, refine=None, effector_link='link6'):
-    """Inference only. No target(), phase, contact, or object truth access."""
+def rollout(reader, initial_pose, method, refine=None, effector_link='link6', occlusion=None):
+    """Inference only. No target(), phase, contact, or object truth access.
+
+    occlusion(i, propagated_pose) -> dict(decision='refine'|'hold'|'attach', ...) optionally
+    replaces the per-frame refinement: 'hold' keeps the propagated (static-world) pose,
+    'attach' propagates rigidly with the effector instead; neither calls refine.
+    The default (None) is the unchanged legacy rollout.
+    """
     import torch
     from robot_conditioned_pose.motion_prior import propagate_pose, validate_pose
     if method not in METHODS:
@@ -34,19 +40,28 @@ def rollout(reader, initial_pose, method, refine=None, effector_link='link6'):
         for i, frame in enumerate(reader.frames):
             if pose.is_cuda: torch.cuda.synchronize()
             start = time.perf_counter()
+            gate = None
             if i:
                 previous_camera = pose.new_tensor(reader.frames[i-1]['T_world_camera'])
                 current_camera = pose.new_tensor(frame['T_world_camera'])
                 previous_effector = reader.effector_pose(i-1, effector_link).to(pose) if use_motion else None
                 current_effector = reader.effector_pose(i, effector_link).to(pose) if use_motion else None
+                previous = pose
                 pose = propagate_pose(pose, previous_camera, current_camera, previous_effector, current_effector)
-                if refine is not None:
+                gate = occlusion(i, pose) if occlusion is not None else None
+                if gate is not None and gate['decision'] == 'attach':
+                    pose = propagate_pose(previous, previous_camera, current_camera,
+                                          reader.effector_pose(i-1, effector_link).to(pose), reader.effector_pose(i, effector_link).to(pose))
+                elif refine is not None and (gate is None or gate['decision'] == 'refine'):
                     pose = refine(i, pose)
                 validate_pose(pose)
             if pose.is_cuda: torch.cuda.synchronize()
             seconds = time.perf_counter()-start
-            yield dict(frame_id=frame['frame_id'], frame_index=i, initialized=(i == 0),
+            row = dict(frame_id=frame['frame_id'], frame_index=i, initialized=(i == 0),
                        T_camera_mesh=pose.cpu().tolist(), tracking_seconds=seconds if i else 0.)
+            if occlusion is not None:
+                row['occlusion'] = gate
+            yield row
 
 
 def score_predictions(reader, rows, diameter, count=4096):
@@ -93,10 +108,22 @@ def main():
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
     p.add_argument('--gate-override', type=float,
                    help='Inference-only intervention on a gated checkpoint: fix RAW g in [0,1] (multiplier m=2g; 0.5 = ungated strength, 0 = branch off)')
+    p.add_argument('--occlusion-policy', choices=['none', 'hold', 'hold-attach'], default='none',
+                   help='learned only: below --hold-threshold visibility skip refinement and hold the static-world pose; '
+                        'hold-attach instead propagates with the effector while the gripper is closed and the estimate is near it')
+    p.add_argument('--visibility-source', choices=['depth', 'oracle'], default='depth',
+                   help='depth: label-free estimate from observed depth + predicted pose + CAD (deployable); '
+                        'oracle: simulator visible_fraction (diagnostic upper bound, reads validation GT)')
+    p.add_argument('--hold-threshold', type=float, default=0.2)
+    p.add_argument('--attach-grip', type=float, default=0.5, help='gripper joint position above which the gripper counts as closed')
+    p.add_argument('--attach-distance', type=float, default=0.35, help='max distance (m) from the effector link to the estimated object origin')
+    p.add_argument('--gripper-joint', default='rh_l1')
     a = p.parse_args()
     method = a.method or ('learned' if a.checkpoint else 'visual')
     if (method == 'learned') != bool(a.checkpoint):
         p.error('only --method learned accepts/requires --checkpoint')
+    if a.occlusion_policy != 'none' and method != 'learned':
+        p.error('--occlusion-policy applies to --method learned only')
     if a.iterations < 1 or a.evaluation_points < 1:
         p.error('iterations and evaluation-points must be positive')
     from validate_isaac_export import validate_sequence
@@ -180,6 +207,18 @@ def main():
             return out
     if method in ('kinematic', 'kinematic-refine'):
         reader.effector_pose(0, a.effector_link)  # fail early on wrong link
+    occlusion, visibility_defaults = None, None
+    if a.occlusion_policy != 'none':
+        from robot_conditioned_pose.visibility import occlusion_gate, DEFAULTS
+        visibility_defaults = dict(DEFAULTS, surface_points=2048, surface_seed=0)
+        oracle = None
+        if a.visibility_source == 'oracle':
+            replay = json.loads((a.sequence/'validation/geometry_replay.json').read_text())['frames']
+            oracle = [f['visible_fraction'] for f in replay]
+            if len(oracle) != len(reader.frames): raise ValueError('visibility replay length mismatch')
+        occlusion = occlusion_gate(reader, a.occlusion_policy, a.hold_threshold, oracle=oracle,
+                                   attach_grip=a.attach_grip, attach_distance=a.attach_distance,
+                                   gripper_joint=a.gripper_joint, effector_link=a.effector_link)
     a.output.mkdir(parents=True, exist_ok=False)
     input_files = [a.sequence/'manifest.json', a.sequence/reader.manifest['frames_file']]
     ext = reader.manifest.get('omy_tracking', {})
@@ -200,11 +239,18 @@ def main():
         architecture=arch if visual else None, gate_override_raw_g=a.gate_override,
         input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,
         first_frame_policy='supplied pose unchanged; frame 0 excluded from tracking aggregates',
+        occlusion_policy=None if a.occlusion_policy == 'none' else dict(
+            policy=a.occlusion_policy, visibility_source=a.visibility_source, hold_threshold=a.hold_threshold,
+            attach_grip=a.attach_grip if a.occlusion_policy == 'hold-attach' else None,
+            attach_distance=a.attach_distance if a.occlusion_policy == 'hold-attach' else None,
+            gripper_joint=a.gripper_joint if a.occlusion_policy == 'hold-attach' else None,
+            effector_link=a.effector_link if a.occlusion_policy == 'hold-attach' else None,
+            estimator=None if a.visibility_source == 'oracle' else visibility_defaults),
         **geometry_record(reader.mesh, diameter))
     (a.output/'run.json').write_text(json.dumps(metadata, indent=2))
     rows = []
     with (a.output/'poses.jsonl').open('w') as stream:
-        for row in rollout(reader, initial, method, refine, a.effector_link):
+        for row in rollout(reader, initial, method, refine, a.effector_link, occlusion):
             rows.append(row); stream.write(json.dumps(row)+'\n'); stream.flush()
     scores, metrics = score_predictions(reader, rows, diameter, a.evaluation_points)
     (a.output/'frame_metrics.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in scores))
