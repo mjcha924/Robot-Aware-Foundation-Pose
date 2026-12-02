@@ -186,5 +186,14 @@
   },
   "additional_acceptance_policy": "configs/omy_tracking/postflight_acceptance.json",
   "diversity_workspace_note": "Opt-in v2 cylinder origin moves 50 mm away from the robot base. The long marker contacted the fixed base after wide-arc placement at the original origin; original acceptance thresholds remain unchanged. Each configured motion still requires qualification.",
-  "diversity_ik_gain": 3.0
+  "diversity_ik_gain": 3.0,
+  "diversity_start_joint_positions_rad": [
+    -0.84,
+    0.13,
+    1.95,
+    -0.5,
+    1.57,
+    -0.73
+  ],
+  "diversity_preposition_frames": 120
 }

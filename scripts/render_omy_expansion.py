@@ -15,6 +15,8 @@ p.add_argument('--scene',type=Path,required=True)
 p.add_argument('--lighting-config',type=Path,help='Explicit episode-constant light overrides')
 p.add_argument('--design-config',type=Path,help='Versioned context and motion recipe')
 p.add_argument('--ik-gain',type=float,default=1.,help='Outer-loop IK gain; joint increments and motor force limits remain bounded')
+p.add_argument('--start-joints-rad',type=float,nargs=6,help='Bent-arm seed reached using joint drives before Cartesian control')
+p.add_argument('--preposition-frames',type=int,default=0)
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
@@ -81,11 +83,13 @@ p.add_argument('--disturbance-start-frame',type=int,default=360)
 p.add_argument('--disturbance-frames',type=int,default=6)
 a=p.parse_args()
 if not 0<a.ik_gain<=5:p.error('--ik-gain must be finite and in (0, 5]')
+if bool(a.start_joints_rad)!=(a.preposition_frames>0):p.error('Supply a start pose and positive preposition duration together')
+if a.start_joints_rad and not a.design_config:p.error('Preposition requires an explicit versioned design')
 design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
     from data_generation.placement_feedback import feedback_placement_target
-    from data_generation.control import point_jacobian
+    from data_generation.control import point_jacobian,preposition_target
     design=validate_design(json.loads(a.design_config.read_text()))
     params=design['parameters']
     a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
@@ -275,7 +279,8 @@ try:
     physics_metadata['inertia_layout']='9 column-major entries, at COM, expressed in rigid-body frame'
     physics_metadata['com_frame']='principal_axes_frame_relative_to_rigid_body_root; xyz + quaternion xyzw'
     offset=None
-    phase='approach'
+    phase='preposition' if a.preposition_frames else 'approach'
+    preposition_start=None
     phase_start=0
     converged=0
     place_z=None
@@ -294,7 +299,13 @@ try:
         # Small reversible joint sweep from authored straight posture.
         s=np.sin(np.pi*i/(a.frames-1))**2
         commands=[0,0,0,0,0,0] if a.settle_target else [25*s,-25*s,35*s,-10*s,0,0]
-        if (a.grasp_probe or a.occlusion_probe) and articulation is not None:
+        if phase=='preposition' and i>=a.preposition_frames:
+            phase='approach';phase_start=i;converged=0
+        if phase=='preposition' and articulation is not None:
+            if preposition_start is None:preposition_start=articulation.get_dof_positions().cpu().numpy()[0,:6].copy()
+            commands=np.rad2deg(preposition_target(preposition_start,a.start_joints_rad,
+                articulation.get_dof_limits().cpu().numpy()[0,:6],i,a.preposition_frames)).tolist()
+        if phase!='preposition' and (a.grasp_probe or a.occlusion_probe) and articulation is not None:
             from scipy.spatial.transform import Rotation
             q=articulation.get_dof_positions().cpu().numpy()[0]
             bodies=list(articulation.shared_metatype.link_names)
@@ -484,6 +495,11 @@ try:
         records[-1]['T_world_effector']=np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/Robot/OMY/link6/end_effector_flange_link/end_effector_link'))).T.tolist()
         records[-1]['T_world_robot_links']={path.rsplit('/',1)[-1]:np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath(path))).T.tolist() for path in contact_bodies}
         records[-1]['target_usd_world']=np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/Target'))).T.tolist()
+        if i%30==0:
+            progress={'frame':i,'phase':phase,'wall_seconds':time.monotonic()-capture_wall_start}
+            if controller_diagnostic is not None:
+                progress['position_error_m']=float(np.linalg.norm(np.asarray(controller_diagnostic['target_world_m'])-controller_diagnostic['measured_control_point_before_step_m']))
+            (a.output/'progress.json').write_text(json.dumps(progress,indent=2)+'\n')
         if i in (0,a.frames//2,a.frames-1): cv2.imwrite(str(a.output/f'frame_{i:04d}.png'),cv2.cvtColor(pixels[:,:,:3],cv2.COLOR_RGB2BGR))
         if a.stop_after_retreat and phase=='retreat' and i-phase_start>=a.retreat_tail_frames:
             cv2.imwrite(str(a.output/f'frame_{i:04d}.png'),cv2.cvtColor(pixels[:,:,:3],cv2.COLOR_RGB2BGR))

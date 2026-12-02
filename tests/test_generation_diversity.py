@@ -15,6 +15,17 @@ from data_generation.adapters import get_adapter
 
 
 class DiversityTests(unittest.TestCase):
+    def test_preposition_bounds_and_invalid_goal(self):
+        from data_generation.control import preposition_target
+        start=np.zeros(6);goal=np.array([-.84,.13,1.95,-.5,1.57,-.73])
+        limits=np.tile([-3.,3.],(6,1))
+        points=np.array([preposition_target(start,goal,limits,i,120) for i in range(121)])
+        np.testing.assert_allclose(points[0],start);np.testing.assert_allclose(points[-1],goal)
+        self.assertLess(np.abs(np.diff(points,axis=0)).max(),.025)
+        with self.assertRaises(ValueError):preposition_target(start,goal,limits,1,20)
+        with self.assertRaises(ValueError):preposition_target(start,goal,np.tile([-.1,.1],(6,1)),1,120)
+        with self.assertRaises(ValueError):preposition_target(start,[float('nan')]*6,limits,1,120)
+
     def test_saved_cohort_balances_pairs_within_each_object(self):
         from collections import Counter
         plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
@@ -217,6 +228,8 @@ class PlacementTests(unittest.TestCase):
         legacy_command=adapter.capture_command(legacy,Path('out/raw'),Path('light.json'))
         self.assertAlmostEqual(float(legacy_command[legacy_command.index('--target-y')+1]),-.158)
         self.assertNotIn('--ik-gain',legacy_command)
+        self.assertNotIn('--start-joints-rad',legacy_command)
+        self.assertEqual(cmd[cmd.index('--preposition-frames')+1],'120')
         config['objects']['cylinder']['diversity_target_xy_m']=[.22,float('nan')]
         with self.assertRaises(ValueError):adapter.capture_command(e,Path('out/raw'),Path('light.json'))
 
