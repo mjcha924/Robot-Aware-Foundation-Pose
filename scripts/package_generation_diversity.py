@@ -20,6 +20,32 @@ SCENARIOS=['partial_occlusion','grasp_transport','release_retreat']
 COLORS={'compact':'#16876d','wide_arc':'#c87512','pause_reverse':'#7354a5','legacy':'#555555'}
 
 
+def plot_visibility(accepted,destination):
+    groups=[]
+    for obj in ('box','cylinder'):
+        for scenario in SCENARIOS:
+            clips=[a for a in accepted if a['factors']['robot']=='omy' and a['factors']['object']==obj and a['factors']['scenario']==scenario]
+            if not clips:continue
+            keys=('full_frames','low_frames','partial_frames','clear_frames')
+            mean={k:float(np.mean([a['measured']['visibility'][k]/a['measured']['selected_frames'] for a in clips])) for k in keys}
+            groups.append(dict(object=obj,scenario=scenario,captures=len(clips),
+                frames=sum(a['measured']['selected_frames'] for a in clips),mean_sequence_fraction=mean,
+                frame_counts={k:sum(a['measured']['visibility'][k] for a in clips) for k in keys}))
+    if not groups:return []
+    fig,axes=plt.subplots(1,2,figsize=(12,4.8));x=np.arange(len(groups))
+    labels=[g['object']+' / '+dict(zip(SCENARIOS,'ABC'))[g['scenario']] for g in groups]
+    axes[0].bar(x,[g['frames'] for g in groups],color='#73a6c2');axes[0].set(ylabel='Selected frames',title='Equal capture counts do not balance frames')
+    bottom=np.zeros(len(groups))
+    for key,label,color in [('full_frames','Hidden: 0%','#333b48'),('low_frames','Low: >0–<30%','#bd6841'),('partial_frames','Partial: 30–<80%','#d3b35d'),('clear_frames','Clear: ≥80%','#16876d')]:
+        values=np.array([g['mean_sequence_fraction'][key] for g in groups])*100
+        axes[1].bar(x,values,bottom=bottom,label=label,color=color);bottom+=values
+    axes[1].set(ylabel='Mean within-sequence share (%)',title='Visibility mix, equal weight per sequence',ylim=(0,100))
+    axes[1].legend(fontsize=8,loc='upper center',bbox_to_anchor=(.5,-.16),ncol=2)
+    for ax in axes:ax.set_xticks(x,labels,rotation=25,ha='right');ax.grid(axis='y',alpha=.15)
+    fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
+    return groups
+
+
 def plot_support(before,after,model,destination):
     vertices=np.array([[float(x) for x in line.split()[1:4]] for line in (model/'object.obj').read_text().splitlines() if line.startswith('v ')])
     fig,axes=plt.subplots(1,2,figsize=(11,4))
@@ -43,6 +69,9 @@ def prepare(runs,output,baseline=None):
     output.mkdir(parents=True,exist_ok=False);media=output/'media';media.mkdir();evidence=output/'evidence';evidence.mkdir()
     (evidence/'coverage.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     accepted=list({(a['parent_group_id'],a['episode_id']):a for a in report['attempt_details'] if a['accepted']}.values())
+    visibility=plot_visibility(accepted,media/'visibility_balance.png')
+    (evidence/'visibility_balance.json').write_text(json.dumps(dict(groups=visibility,
+        definition='Visible object pixels divided by the amodal reference area; mean fractions weight each selected sequence equally.'),indent=2)+'\n')
     sources=[];objects={'box':{},'cylinder':{}};video_links=[]
     for a in accepted:
         root=Path(a['source']);identifier=a['episode_id'];f=a['factors']
