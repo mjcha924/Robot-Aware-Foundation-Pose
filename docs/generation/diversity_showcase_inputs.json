@@ -1,0 +1,17 @@
+{
+  "gallery": "docs/generation/diversity-20261202",
+  "lighting_comparison": "outputs/generation_diversity_lighting_examples_001",
+  "franka_episode": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk",
+  "support_before_raw": "outputs/generation_diversity_003/omy_box_grasp_transport_00_compact_shelf_backdrop/raw",
+  "support_after_raw": "outputs/generation_diversity_004/omy_box_grasp_transport_00_compact_shelf_backdrop/raw",
+  "support_model": "outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_compact_shelf_backdrop/mesh",
+  "workspace_before": "outputs/generation_diversity_005/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+  "feedback_before": "outputs/generation_diversity_006/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+  "drive_before": "outputs/generation_diversity_010/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+  "jacobian_before": "outputs/generation_diversity_evidence_20261202/jacobian_probe_comparison.json",
+  "jacobian_after": "outputs/generation_jacobian_probe_003/control_jacobian_audit.json",
+  "lighting_replays": {
+    "side": "outputs/generation_diversity_lighting_001",
+    "weak": "outputs/generation_diversity_lighting_002"
+  }
+}
