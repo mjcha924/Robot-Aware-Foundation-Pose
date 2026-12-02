@@ -44,7 +44,11 @@ The versioned recipes change drive-controller targets rather than simply choosin
 
 These are **requested controller values**, not claims about achieved target motion. The coverage report measures object and effector trajectories, including range, path length, displacement, peak sampled speed, rotation, and stationary duration. Measured carry statistics are separate from the full selected interval, so approach and retreat do not inflate the reported object transport.
 
+The current controller continues settling during the commanded midpoint dwell in the pause/reverse box trial. Its recorded trajectory is nonmonotonic, but the recipe name does **not** establish a physically stationary midpoint pause. Use the measured speed/path curves when selecting data; exact Cartesian trajectory following is a remaining controller qualification target.
+
 A uses the same profile names to vary its noncontact sweep direction, extent, height, and timing. Its target object should remain stationary. The OMY sweep keeps a clear beginning and at least two seconds of clear recovery at the end. C varies placement destinations and retreat directions while retaining support and release safeguards. Robot-specific adapters translate the shared recipes into their native controller geometry; a recipe name does not imply identical joint motion on two robots.
+
+Profile names describe the full physical capture. The selected C interval retains the carry tail, placement, release, and retreat; it does not retain the earlier pause/reverse segment. That segment is visible in the selected B interval and preserved in the raw C recording. Coverage measurements use the delivered interval, not unobserved motion outside it.
 
 The changed motions exposed a placement assumption in the original controller: speculative table-contact points can exist with **zero contact impulse** while the gripper still supports the object. The new opt-in controller closes the small hovering gap with a bounded preload and requires measured table/target support impulse before opening. Excessive penetration stops the attempt. Both B and C diversity captures must now pass **both** grasp and supported-release behavior checks, even when the requested clip is B. The existing behavior validator and its thresholds are unchanged; the controller and runner were tightened to meet them.
 
@@ -66,6 +70,8 @@ The new audit reports planned, attempted, and accepted counts for individual fac
 
 For future dataset splitting, keep context variants, lighting variants, repeats of the same physical recipe, and retries together. Current output is explicitly development/train data. Existing published pilot/expansion deliveries and their splits are not rewritten.
 
+Parent IDs alone are insufficient to establish independence: B and C may reuse similar full controller paths despite separate captures. The audit therefore also supplies a conservative family index grouped by robot, object, and motion profile across conditions and repeats, plus an explicit deduplicated sample list. Use broader family/context holdouts for subsequent evaluation; the current parent grouping primarily protects against context/lighting sibling leakage.
+
 ## How lighting fits
 
 Lighting remains a separate axis: baseline, weak diffuse, and directional side lighting. A recorded-state replay changes illumination while preserving measured robot/object poses and camera geometry. This is useful for separating appearance sensitivity from motion sensitivity. It does not create another physical motion trial, and lighting derivatives require their own image/geometry checks and training-acceptance decision.
@@ -82,16 +88,18 @@ Remaining coverage gaps include unseen rooms, camera viewpoints, mounting arrang
 
 ## Reproducing and inspecting the change
 
-Configuration: [OMY design](../../configs/generation/omy_diversity.json), [Franka design](../../configs/generation/franka_diversity.json). Implementation: [recipes and contexts](../../src/data_generation/diversity.py), [plan builder](../../src/data_generation/plan.py), [coverage audit](../../scripts/audit_generation_diversity.py). V1 plans retain their original episode IDs and default controller paths. Both adapters accept a v2 design; GPU acceptance must be established per robot, object, and recipe.
+Configuration: [OMY design](../../configs/generation/omy_diversity.json), [balanced 18-capture selection](../../configs/generation/omy_diversity_selection.json), [Franka design](../../configs/generation/franka_diversity.json). Implementation: [recipes and contexts](../../src/data_generation/diversity.py), [plan builder](../../src/data_generation/plan.py), [coverage audit](../../scripts/audit_generation_diversity.py). V1 plans retain their original episode IDs and default controller paths. Both adapters accept a v2 design; GPU acceptance must be established per robot, object, and recipe.
 
 ```bash
 python3 scripts/run_generation.py --plan configs/generation/omy_diversity.json --mode plan
 OMNI_KIT_ACCEPT_EULA=YES python3 scripts/run_generation.py \
   --plan configs/generation/omy_diversity.json --mode capture \
-  --episode omy_box_grasp_transport_00_pause_reverse_desk \
+  --episode-file configs/generation/omy_diversity_selection.json \
   --output outputs/my_fresh_diversity_run
 python scripts/audit_generation_diversity.py outputs/my_fresh_diversity_run \
   --output outputs/my_fresh_diversity_audit
 ```
 
 Use the configured Isaac environment for simulation and a Python environment with NumPy for the audit. Outputs must be fresh directories. Every accepted sample must still pass capture, behavior, FK, geometry, packaging, technical, scenario, video, overlay, and delivery stages. An attractive video, a completed capture, or a passing unit test alone is not acceptance.
+
+Use `--episode ID` instead of `--episode-file` for a single capture. The saved selection balances all factor pairs within each object, while the full plan still contains 54 context/motion combinations. Whether the selected cells have actually passed is reported separately in the measured results.

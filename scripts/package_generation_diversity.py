@@ -20,12 +20,30 @@ SCENARIOS=['partial_occlusion','grasp_transport','release_retreat']
 COLORS={'compact':'#16876d','wide_arc':'#c87512','pause_reverse':'#7354a5','legacy':'#555555'}
 
 
+def plot_support(before,after,model,destination):
+    vertices=np.array([[float(x) for x in line.split()[1:4]] for line in (model/'object.obj').read_text().splitlines() if line.startswith('v ')])
+    fig,axes=plt.subplots(1,2,figsize=(11,4))
+    for root,label,color in [(before,'Before: proximity-only controller','#bd4d3a'),(after,'After: support impulse required','#16876d')]:
+        rows=read(root/'diagnostics.json')['frames'];release=next(i for i,r in enumerate(rows) if r['phase']=='release')
+        selected=rows[max(0,release-45):release+31]
+        times=np.array([r['physics_time_s'] for r in selected])-rows[release]['physics_time_s']
+        poses=np.array([r['target_usd_world'] for r in selected])
+        gap=np.array([(vertices@t[:3,:3].T+t[:3,3])[:,2].min() for t in poses])-.9940513388652052
+        impulses=[sum(e['impulse_norm_sum_Ns'] for e in r['validation_contact_events'] if any(a.startswith('/World/PackingTable/') for a in e['actors'])) for r in selected]
+        axes[0].plot(times,gap*1000,color=color,label=label);axes[1].plot(times,impulses,color=color,label=label)
+    axes[0].axhline(0,color='#777',linewidth=.7);axes[0].set(ylabel='Visual object bottom minus table (mm)',title='Near the table does not prove support',ylim=(-.3,3.5))
+    axes[1].set(ylabel='Summed table/target impulse per frame (N·s)',title='Require measured support before opening')
+    for ax in axes:
+        ax.axvline(0,color='#333',linestyle='--',linewidth=.8);ax.set(xlabel='Time relative to release phase (s)',xlim=(-.5,.5));ax.grid(alpha=.2);ax.legend(fontsize=8)
+    fig.tight_layout();fig.savefig(destination,dpi=150);plt.close(fig)
+
+
 def prepare(runs,output,baseline=None):
     report=audit(runs)
     output.mkdir(parents=True,exist_ok=False);media=output/'media';media.mkdir();evidence=output/'evidence';evidence.mkdir()
     (evidence/'coverage.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
-    accepted=list({(a['plan_sha256'],a['episode_id']):a for a in report['attempt_details'] if a['accepted']}.values())
-    sources=[];boxes={};video_links=[]
+    accepted=list({(a['parent_group_id'],a['episode_id']):a for a in report['attempt_details'] if a['accepted']}.values())
+    sources=[];objects={'box':{},'cylinder':{}};video_links=[]
     for a in accepted:
         root=Path(a['source']);identifier=a['episode_id'];f=a['factors']
         for src,dest in [('sample/review.mp4',media/(identifier+'.mp4')),
@@ -35,20 +53,23 @@ def prepare(runs,output,baseline=None):
                          ('raw/task_behavior.json',evidence/(identifier+'_behavior.json'))]:
             shutil.copy2(root/src,dest);sources.append(dict(source=str(root/src),destination=str(dest.relative_to(output)),sha256=sha(dest)))
         video_links.append(f"| {f['robot']} | {f['object']} | {f['context']} | {f['scenario']} | {f['motion']} | [RGB](media/{identifier}.mp4) / [overlay](media/{identifier}_overlay.mp4) |")
-        if f['robot']=='omy' and f['object']=='box':boxes[(f['context'],f['scenario'])]=a
+        if f['robot']=='omy' and f['object'] in objects:objects[f['object']][(f['context'],f['scenario'])]=a
 
-    fig,axes=plt.subplots(3,3,figsize=(15,11))
-    for i,context in enumerate(CONTEXTS):
-        for j,scenario in enumerate(SCENARIOS):
-            ax=axes[i,j];a=boxes.get((context,scenario));ax.axis('off')
-            if a:
-                root=Path(a['source']);rows=[json.loads(s) for s in (root/'sample/frames.jsonl').read_text().splitlines()]
-                carry=[k for k,r in enumerate(rows) if r['task_phase']=='carry']
-                index=carry[len(carry)//2] if carry else len(rows)//3
-                ax.imshow(Image.open(root/'sample/rgb'/f'{index:06d}.png'))
-                ax.set_title(f'{context} | {scenario}\n{a["factors"]["motion"]}',fontsize=10)
-            else:ax.text(.5,.5,f'{context}\n{scenario}\nNo accepted sample',ha='center')
-    fig.tight_layout();fig.savefig(media/'contexts_conditions.png',dpi=120);plt.close(fig)
+    for obj,cells in objects.items():
+        if not cells:continue
+        fig,axes=plt.subplots(3,3,figsize=(15,11))
+        for i,context in enumerate(CONTEXTS):
+            for j,scenario in enumerate(SCENARIOS):
+                ax=axes[i,j];a=cells.get((context,scenario));ax.axis('off')
+                if a:
+                    root=Path(a['source']);rows=[json.loads(s) for s in (root/'sample/frames.jsonl').read_text().splitlines()]
+                    carry=[k for k,r in enumerate(rows) if r['task_phase']=='carry']
+                    index=carry[len(carry)//2] if carry else len(rows)//3
+                    ax.imshow(Image.open(root/'sample/rgb'/f'{index:06d}.png'))
+                    ax.set_title(f'{context} | {scenario}\n{a["factors"]["motion"]}',fontsize=10)
+                else:ax.text(.5,.5,f'{context}\n{scenario}\nNo accepted sample',ha='center')
+        prefix='' if obj=='box' else obj+'_'
+        fig.tight_layout();fig.savefig(media/(prefix+'contexts_conditions.png'),dpi=120);plt.close(fig)
 
     fig,axes=plt.subplots(1,3,figsize=(14,4))
     for ax,factor in zip(axes,('context','motion','scenario')):
@@ -56,28 +77,30 @@ def prepare(runs,output,baseline=None):
         for offset,key,color in [(-.24,'planned','#d4d7de'),(0,'attempted','#73a6c2'),(.24,'accepted','#16876d')]:
             ax.bar(x+offset,[r[key] for r in values],width=.24,label=key,color=color)
         ax.set_xticks(x,[r['values'][factor].replace('_','\n') for r in values],fontsize=9);ax.set_ylabel('Captures');ax.legend(fontsize=8)
-    fig.suptitle('Plan coverage versus observed acceptance (OMY development captures)');fig.tight_layout();fig.savefig(media/'coverage.png',dpi=140);plt.close(fig)
+    fig.suptitle('Plan coverage versus observed acceptance (development captures)');fig.tight_layout();fig.savefig(media/'coverage.png',dpi=140);plt.close(fig)
 
-    curves=[a for a in accepted if a['factors']['robot']=='omy' and a['factors']['object']=='box' and a['factors']['scenario']=='grasp_transport']
-    if baseline:
-        curves += [a for a in audit([baseline])['attempt_details'] if a['accepted'] and a['factors']['scenario']=='grasp_transport']
-    fig,axes=plt.subplots(1,3,figsize=(15,4.5))
-    for a in curves:
-        rows=[json.loads(s) for s in (Path(a['source'])/'sample/frames.jsonl').read_text().splitlines()]
-        rows=[r for r in rows if r['task_phase']=='carry'];poses=np.array([r['T_world_object_gt'] for r in rows]);times=np.array([r['timestamp_s'] for r in rows]);times-=times[0]
-        xy=(poses[:,:2,3]-poses[0,:2,3])*1000;label=a['factors']['motion'];color=COLORS[label]
-        axes[0].plot(xy[:,0],xy[:,1],label=label,color=color);axes[0].scatter(*xy[-1],color=color,s=20)
-        distance=np.linalg.norm(np.diff(poses[:,:3,3],axis=0),axis=1)*1000
-        axes[1].plot(times,np.r_[0,np.cumsum(distance)],label=label,color=color)
-        axes[2].plot(times[1:],distance/np.diff(times),label=label,color=color)
-    axes[0].set(xlabel='Object ΔX (mm)',ylabel='Object ΔY (mm)',title='Measured carry paths');axes[0].axis('equal')
-    axes[1].set(xlabel='Carry time (s)',ylabel='Accumulated 3D path (mm)',title='Pause / reverse adds path, not just displacement')
-    axes[2].set(xlabel='Carry time (s)',ylabel='Sampled speed (mm/s)',title='Measured object speed')
-    for ax in axes:ax.legend(fontsize=8);ax.grid(alpha=.2)
-    fig.tight_layout();fig.savefig(media/'measured_motion.png',dpi=140);plt.close(fig)
+    baseline_rows=audit([baseline])['attempt_details'] if baseline else []
+    for obj in objects:
+        curves=[a for a in accepted+baseline_rows if a['accepted'] and a['factors']['robot']=='omy' and a['factors']['object']==obj and a['factors']['scenario']=='grasp_transport']
+        if not curves:continue
+        fig,axes=plt.subplots(1,3,figsize=(15,4.5))
+        for a in curves:
+            rows=[json.loads(s) for s in (Path(a['source'])/'sample/frames.jsonl').read_text().splitlines()]
+            rows=[r for r in rows if r['task_phase']=='carry'];poses=np.array([r['T_world_object_gt'] for r in rows]);times=np.array([r['timestamp_s'] for r in rows]);times-=times[0]
+            xy=(poses[:,:2,3]-poses[0,:2,3])*1000;label=a['factors']['motion'];color=COLORS[label]
+            axes[0].plot(xy[:,0],xy[:,1],label=label,color=color);axes[0].scatter(*xy[-1],color=color,s=20)
+            distance=np.linalg.norm(np.diff(poses[:,:3,3],axis=0),axis=1)*1000
+            axes[1].plot(times,np.r_[0,np.cumsum(distance)],label=label,color=color)
+            axes[2].plot(times[1:],distance/np.diff(times),label=label,color=color)
+        axes[0].set(xlabel='Object ΔX (mm)',ylabel='Object ΔY (mm)',title='Measured carry paths');axes[0].axis('equal')
+        axes[1].set(xlabel='Carry time (s)',ylabel='Accumulated 3D path (mm)',title='Path length versus time')
+        axes[2].set(xlabel='Carry time (s)',ylabel='Sampled speed (mm/s)',title='Measured object speed')
+        for ax in axes:ax.legend(fontsize=8);ax.grid(alpha=.2)
+        prefix='' if obj=='box' else obj+'_'
+        fig.tight_layout();fig.savefig(media/(prefix+'measured_motion.png'),dpi=140);plt.close(fig)
 
-    for scenario in SCENARIOS:
-        clips=[boxes[(c,scenario)] for c in CONTEXTS if (c,scenario) in boxes]
+    for obj,scenario in ((obj,s) for obj in objects for s in SCENARIOS):
+        cells=objects[obj];clips=[cells[(c,scenario)] for c in CONTEXTS if (c,scenario) in cells]
         if not clips:continue
         cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-v','error']
         for a in clips:cmd+=['-i',str(media/(a['episode_id']+'.mp4'))]
@@ -85,9 +108,11 @@ def prepare(runs,output,baseline=None):
         graph=[]
         for i,a in enumerate(clips):
             graph.append(f'[{i}:v]fps=4,scale=320:240,tpad=stop_mode=clone:stop_duration={duration}[v{i}]')
-        graph.append(''.join(f'[v{i}]' for i in range(len(clips)))+f'hstack=inputs={len(clips)},trim=duration={duration},split[a][b]')
+        stack=f'hstack=inputs={len(clips)},' if len(clips)>1 else ''
+        graph.append(''.join(f'[v{i}]' for i in range(len(clips)))+stack+f'trim=duration={duration},split[a][b]')
         graph.append('[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=5[out]')
-        subprocess.run(cmd+['-filter_complex',';'.join(graph),'-map','[out]','-loop','0',str(media/(scenario+'.gif'))],check=True)
+        prefix='' if obj=='box' else obj+'_'
+        subprocess.run(cmd+['-filter_complex',';'.join(graph),'-map','[out]','-loop','0',str(media/(prefix+scenario+'.gif'))],check=True)
     (evidence/'media_sources.json').write_text(json.dumps(dict(files=sources,
         note='Original RGB videos and validation overlays copied byte-for-byte. Static panels use original RGB. GIFs are 4 fps previews, ordered workbench/desk/shelf where accepted; shorter clips freeze at their final frame.'),indent=2)+'\n')
     (output/'MEDIA.md').write_text('# Accepted sample media\n\nMachine-readable factors accompany each sample. This index supplies media links; the scenario rationale is explained at pipeline level in [DIVERSITY.md](../DIVERSITY.md).\n\n| Robot | Object | Context | Condition | Motion | Video |\n| --- | --- | --- | --- | --- | --- |\n'+'\n'.join(video_links)+'\n')

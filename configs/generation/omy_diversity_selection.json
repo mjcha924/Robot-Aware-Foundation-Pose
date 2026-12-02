@@ -1,0 +1,20 @@
+[
+  "omy_box_partial_occlusion_00_compact_workbench",
+  "omy_box_partial_occlusion_00_wide_arc_desk",
+  "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+  "omy_box_grasp_transport_00_compact_shelf_backdrop",
+  "omy_box_grasp_transport_00_wide_arc_workbench",
+  "omy_box_grasp_transport_00_pause_reverse_desk",
+  "omy_box_release_retreat_00_compact_desk",
+  "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+  "omy_box_release_retreat_00_pause_reverse_workbench",
+  "omy_cylinder_partial_occlusion_00_compact_workbench",
+  "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+  "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+  "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+  "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+  "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+  "omy_cylinder_release_retreat_00_compact_desk",
+  "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+  "omy_cylinder_release_retreat_00_pause_reverse_workbench"
+]

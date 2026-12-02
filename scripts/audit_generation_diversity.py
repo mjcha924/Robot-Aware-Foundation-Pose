@@ -30,11 +30,14 @@ def motion_metrics(poses,times):
     if not np.isfinite(poses).all() or not np.isfinite(times).all() or np.any(dt<=0):
         raise ValueError('Nonfinite poses or nonincreasing time')
     xyz=poses[:,:3,3];distance=np.linalg.norm(np.diff(xyz,axis=0),axis=1)
+    net=xyz[-1]-xyz[0];net_length=float(np.linalg.norm(net))
+    projection=(xyz-xyz[0])@(net/net_length) if net_length>1e-9 else None
+    reverse=None if projection is None else float((np.maximum.accumulate(projection)-projection).max())
     rotation=poses[:,:3,:3]
     relative=np.einsum('nji,njk->nik',rotation[:-1],rotation[1:])
     angles=np.degrees(np.arccos(np.clip((np.trace(relative,axis1=1,axis2=2)-1)/2,-1,1)))
     angle_net=np.degrees(np.arccos(np.clip((np.trace(rotation[0].T@rotation[-1])-1)/2,-1,1)))
-    return dict(path_m=float(distance.sum()),net_m=float(np.linalg.norm(xyz[-1]-xyz[0])),
+    return dict(path_m=float(distance.sum()),net_m=net_length,max_backward_excursion_along_net_axis_m=reverse,
                 xyz_range_m=np.ptp(xyz,axis=0).tolist(),max_speed_m_s=float((distance/dt).max()),
                 rotation_path_deg=float(angles.sum()),rotation_net_deg=float(angle_net),
                 stationary_time_fraction=float(dt[(distance/dt<.001)&(angles/dt<1.)].sum()/dt.sum()),
@@ -63,11 +66,12 @@ def measurements(root):
 
 
 def audit(runs):
+    if len({Path(run).resolve() for run in runs})!=len(runs):raise ValueError('Duplicate run directory')
     planned={};attempts=[]
     for run in runs:
         run=Path(run);plan=read(run/'plan.json')
         for episode in plan['episodes']:
-            planned[(plan['plan_sha256'],episode['episode_id'])]=episode
+            planned[(episode['parent_group_id'],episode['episode_id'])]=episode
         for path in sorted(run.glob('*/episode.json')):
             root=path.parent;episode=read(path)
             status=read(root/'status.json') if (root/'status.json').exists() else {'accepted':False,'error':'incomplete'}
@@ -84,8 +88,10 @@ def audit(runs):
             attempts.append(entry)
     accepted=[a for a in attempts if a['accepted']]
     # Retries count as attempts, but each planned episode contributes once to coverage.
-    unique_accepted={(a['plan_sha256'],a['episode_id']):a for a in accepted}
-    unique_attempts={(a['plan_sha256'],a['episode_id']):a for a in attempts}
+    unique_accepted={(a['parent_group_id'],a['episode_id']):a for a in accepted}
+    unique_attempts={(a['parent_group_id'],a['episode_id']):a for a in attempts}
+    selected_sources={a['source'] for a in unique_accepted.values()}
+    for a in attempts:a['selected_for_coverage']=a['accepted'] and a['source'] in selected_sources
     rows=[factors(e) for e in planned.values()]
     tables={}
     for keys in [*( (f,) for f in FACTORS),*itertools.combinations(FACTORS,2)]:
@@ -100,18 +106,23 @@ def audit(runs):
     for a in accepted:duplicates[a['measured']['quantized_trace_sha256']].append(a['source'])
     groups=defaultdict(list)
     for a in unique_accepted.values():groups[a['parent_group_id']].append(a['episode_id'])
+    families=defaultdict(list)
+    for a in unique_accepted.values():
+        families[' / '.join(a['factors'][k] for k in ('robot','object','motion'))].append(a['source'])
     return dict(schema_version=1,scope='Development coverage, not training accuracy or proof of unbiasedness',
         planned_captures=len(planned),attempts=len(attempts),accepted_attempts=len(accepted),
         planned_render_targets=sum(len(e['variants']) for e in planned.values()),
         accepted_baseline_videos=len(unique_accepted),lighting_replays_in_this_report=0,
         accepted_unique_captures=len(unique_accepted),accepted_physical_recipe_groups=len(groups),
+        selected_samples=sorted(selected_sources),conservative_motion_families=dict(families),
         selected_frames=sum(a['measured']['selected_frames'] for a in unique_accepted.values()),
         selected_seconds=sum(a['measured']['duration_s'] for a in unique_accepted.values()),
         coverage=tables,physical_recipe_groups=dict(groups),
         exact_quantized_duplicate_traces=[v for v in duplicates.values() if len(v)>1],attempt_details=attempts,
-        interpretation=['Counts are clips, not frames; accepted retry coverage is deduplicated.',
+        interpretation=['Counts are clips, not frames; retries are deduplicated by physical parent and episode ID even when plan ordering or lighting targets change.',
             'Context/lighting siblings share recipe groups and must share any future split.',
             'Physical recipe groups are bookkeeping units, not evidence of statistical independence.',
+            'Conservative motion families group robot/object/profile across conditions and repeats; B/C can reuse similar controller paths despite different parent IDs.',
             'Failure/rejection gaps may introduce selection bias; inspect attempted versus accepted cells.',
             'Metrics use selected intervals. Carry metrics exclude approach/retreat; C may contain only a carry tail.',
             'Pose differences and rotation path include simulator jitter; stationary threshold is <1 mm/s AND <1 degree/s.',
@@ -125,16 +136,16 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'coverage.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     with (args.output/'captures.csv').open('w',newline='') as stream:
-        fields=['episode_id',*FACTORS,'accepted','parent_group_id','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','error']
+        fields=['episode_id',*FACTORS,'accepted','selected_for_coverage','parent_group_id','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','error']
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
         for a in report['attempt_details']:
             m=a.get('measured',{})
-            row={k:a[k] for k in ['episode_id','accepted','parent_group_id','error']};row.update(a['factors'])
+            row={k:a[k] for k in ['episode_id','accepted','selected_for_coverage','parent_group_id','error']};row.update(a['factors'])
             row.update({k:m.get(k) for k in ['selected_frames','duration_s']})
             row.update(object_path_m=m.get('object',{}).get('path_m'),effector_path_m=m.get('effector',{}).get('path_m'),
                        object_carry_path_m=(m.get('object_carry') or {}).get('path_m'),object_carry_net_m=(m.get('object_carry') or {}).get('net_m'))
             writer.writerow(row)
-    print(json.dumps({k:v for k,v in report.items() if k not in ('attempt_details','coverage','physical_recipe_groups')},indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ('attempt_details','coverage','physical_recipe_groups','selected_samples','conservative_motion_families')},indent=2))
 
 
 if __name__=='__main__':main()

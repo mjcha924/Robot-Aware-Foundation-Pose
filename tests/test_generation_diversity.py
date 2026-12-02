@@ -15,6 +15,18 @@ from data_generation.adapters import get_adapter
 
 
 class DiversityTests(unittest.TestCase):
+    def test_saved_cohort_balances_pairs_within_each_object(self):
+        from collections import Counter
+        plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
+        ids=json.loads((ROOT/'configs/generation/omy_diversity_selection.json').read_text())
+        chosen=[e for e in plan['episodes'] if e['episode_id'] in ids]
+        self.assertEqual(len(set(ids)),18);self.assertEqual(len(chosen),18)
+        for obj in ('box','cylinder'):
+            rows=[dict(scenario=e['scenario'],**{k:e['design'][k] for k in ('context','motion')}) for e in chosen if e['object']==obj]
+            for left,right in [('context','scenario'),('context','motion'),('scenario','motion')]:
+                pairs=Counter((r[left],r[right]) for r in rows)
+                self.assertEqual(len(pairs),9);self.assertEqual(set(pairs.values()),{1})
+
     def test_contexts_share_recipe_groups_but_motions_do_not(self):
         config=json.loads((ROOT/'configs/generation/omy_diversity.json').read_text())
         plan=build_plan(config)
@@ -101,12 +113,29 @@ class DiversityTests(unittest.TestCase):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_reordering_a_plan_does_not_create_new_capture_coverage(self):
+        from audit_generation_diversity import audit
+        config=json.loads((ROOT/'configs/generation/omy_diversity.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            roots=[];hashes=[]
+            for i in range(2):
+                config['contexts'].reverse();plan=build_plan(config);hashes.append(plan['plan_sha256'])
+                root=Path(tmp)/str(i);root.mkdir();roots.append(root)
+                (root/'plan.json').write_text(json.dumps(plan))
+                episode=next(e for e in plan['episodes'] if e['episode_id']=='omy_box_partial_occlusion_00_compact_workbench')
+                path=root/episode['episode_id'];path.mkdir();(path/'episode.json').write_text(json.dumps(episode))
+                (path/'status.json').write_text('{"accepted": false}')
+            self.assertNotEqual(*hashes)
+            result=audit(roots);self.assertEqual(result['planned_captures'],54);self.assertEqual(result['attempts'],2)
+            self.assertEqual(sum(r['attempted'] for r in result['coverage']['context']),1)
+
     def test_reversal_is_distinct_from_endpoint_and_bad_clock_rejected(self):
         from audit_generation_diversity import motion_metrics
         poses=np.repeat(np.eye(4)[None],4,axis=0);poses[:,0,3]=[0,.1,.05,.15]
         result=motion_metrics(poses,[0,1,2,3])
         self.assertAlmostEqual(result['path_m'],.25)
         self.assertAlmostEqual(result['net_m'],.15)
+        self.assertAlmostEqual(result['max_backward_excursion_along_net_axis_m'],.05)
         self.assertAlmostEqual(result['max_speed_m_s'],.1)
         self.assertIsNone(motion_metrics([],[]))
         with self.assertRaises(ValueError):motion_metrics(poses,[0,1,1,3])
