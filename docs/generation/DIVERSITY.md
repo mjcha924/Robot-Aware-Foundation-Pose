@@ -30,6 +30,8 @@ Each context can be combined with every motion recipe and every condition. Its i
 
 These are procedural context variants of one validated workstation, not three independently modeled rooms. Props are simple geometric proxies, not photorealistic scanned furniture. The robot base, support height, camera calibration, and target model remain fixed within a configuration. Changing those factors is valuable future work, but requires new reachability, collision, calibration, and physical qualification. The current change avoids representing a background swap as a new manipulation task.
 
+Workspace qualification must account for object extent. A wide-arc cylinder placement at the original origin ended next to the fixed robot base and failed the no-robot-contact release gate. The separate [diversity capture configuration](../../configs/generation/omy_diversity_capture.json) specifies an opt-in cylinder starting position 50 mm farther from the base. Context/profile labels alone do not make a trajectory collision-free; this setting requires its own physical qualification. Legacy captures ignore the new `diversity_target_xy_m` field.
+
 The current [visual bridge](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/src/robot_conditioned_pose/upstream.py) builds crops around the object-pose hypothesis, using object diameter and a crop ratio. Distant props may therefore never reach the pose refiner. This limits the inference we can make from attractive full-frame environment differences. Local tabletop appearance, illumination, robot/object occlusion, and motion are more direct variations of its inputs. Audit the actual crops/features before claiming that background props improve tracking; context variety here is an experimental factor, not an established model benefit.
 
 Background props are authored under `/World/Background/DiversityContext`, with static collision geometry. The geometry auditor includes them in the observed scene and removes the background for the target's amodal reference. Their settings are exported with the capture scene. A USD test verifies that context construction preserves the support transform and dimensions.
@@ -98,6 +100,7 @@ Configuration: [OMY design](../../configs/generation/omy_diversity.json), [balan
 python3 scripts/run_generation.py --plan configs/generation/omy_diversity.json --mode plan
 OMNI_KIT_ACCEPT_EULA=YES python3 scripts/run_generation.py \
   --plan configs/generation/omy_diversity.json --mode capture \
+  --capture-config configs/generation/omy_diversity_capture.json \
   --episode-file configs/generation/omy_diversity_selection.json \
   --output outputs/my_fresh_diversity_run
 python scripts/audit_generation_diversity.py outputs/my_fresh_diversity_run \

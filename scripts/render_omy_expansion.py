@@ -287,6 +287,7 @@ try:
     if design:carry_frames=design['parameters']['carry_frames']
     release_frames=45 if a.pilot_timing else 90
     for i in range(a.frames):
+        controller_diagnostic=None
         # Small reversible joint sweep from authored straight posture.
         s=np.sin(np.pi*i/(a.frames-1))**2
         commands=[0,0,0,0,0,0] if a.settle_target else [25*s,-25*s,35*s,-10*s,0,0]
@@ -373,6 +374,11 @@ try:
                 elif phase in ('release','retreat'):pitch_progress=0
             rdes=(Rotation.from_euler('z',a.grasp_yaw+carry_progress*a.carry_yaw,degrees=True)*Rotation.from_euler('x',90+pitch_progress*a.carry_pitch,degrees=True)).as_matrix()
             rotated=rotation@offset
+            if design:
+                controller_diagnostic={'phase_before_step':phase,'target_world_m':desired.tolist(),
+                    'measured_control_point_before_step_m':(pose[:3]+rotated).tolist(),
+                    'object_bottom_before_step_m':float(bottom) if phase=='place' else None,
+                    'note':'Controller observations precede this frame physics step; these are privileged diagnostics, not inference inputs.'}
             error=np.r_[desired-(pose[:3]+rotated),Rotation.from_matrix(rdes@rotation.T).as_rotvec()]
             converged=converged+1 if np.linalg.norm(error[:3])<0.005 and np.linalg.norm(error[3:])<0.06 else 0
             if phase=='approach' and converged>=15:
@@ -456,6 +462,7 @@ try:
         link=stage.GetPrimAtPath('/World/Robot/OMY/link6')
         records.append({'frame':i,'phase':phase,'release_lift_start':release_lift_start,'timeline_s':timeline.get_current_time(),'command_degrees':commands,'measured_joint_positions':articulation.get_dof_positions().cpu().tolist(),'measured_joint_velocities':articulation.get_dof_velocities().cpu().tolist(),'link6_usd_world':np.array(cache.GetLocalToWorldTransform(link)).T.tolist()})
         records[-1]['validation_external_force_world_N']=applied_force_world_n
+        if controller_diagnostic is not None:records[-1]['controller_diagnostic']=controller_diagnostic
         records[-1]['render_time_s']=render_time_s
         if a.synchronized_capture:records[-1]['physics_time_s']=physics_time_s
         records[-1]['validation_contact_normal_forces_N']=contact_view.get_normal_contact_force_matrix(1/120).cpu().tolist()
@@ -482,6 +489,11 @@ try:
 except Exception:
     traceback.print_exc()
     (a.output/'error.txt').write_text(traceback.format_exc())
+    if 'records' in locals():
+        (a.output/'failed_diagnostics.json').write_text(json.dumps({
+            'status':'failed_partial_capture','error':traceback.format_exc(),
+            'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
+            'frames':records},indent=2))
     raise
 finally:
     app.close(exit_code=1 if sys.exc_info()[0] is not None else 0)

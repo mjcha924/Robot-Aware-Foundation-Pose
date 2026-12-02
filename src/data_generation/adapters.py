@@ -4,6 +4,7 @@ OMY retains the physically validated controller. Franka has asset and actuation
 qualification tools; task capture must not be silently routed through OMY.
 """
 from pathlib import Path
+import math
 from .plan import SCENARIOS
 
 
@@ -15,7 +16,10 @@ class OmyAdapter:
         c=self.config; s=c['objects'][episode['object']]; repeat=episode['repeat']
         # Object-relative differences distinguish physical repeats beyond seed.
         dx=.003*repeat; dy=-.002*repeat
-        x=.22+dx; y=-.16+dy
+        origin=s.get('diversity_target_xy_m',[.22,-.16]) if 'design' in episode else [.22,-.16]
+        if not isinstance(origin,list) or len(origin)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) for v in origin):
+            raise ValueError('Expected finite diversity_target_xy_m coordinates')
+        x,y=origin[0]+dx,origin[1]+dy
         if episode['scenario']=='grasp_transport':x+=.002;y+=.002
         if episode['scenario']=='release_retreat':x+=.003;y-=.004
         eye=c['camera']['eye']; z=s['rest_root_z_m']

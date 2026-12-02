@@ -156,6 +156,19 @@ class CoverageTests(unittest.TestCase):
 
 
 class PlacementTests(unittest.TestCase):
+    def test_object_workspace_override_is_opt_in_and_finite(self):
+        from data_generation.adapters import OmyAdapter
+        config=json.loads((ROOT/'configs/generation/omy_diversity_capture.json').read_text())
+        plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
+        e=next(e for e in plan['episodes'] if e['object']=='cylinder' and e['scenario']=='grasp_transport')
+        adapter=OmyAdapter(config);cmd=adapter.capture_command(e,Path('out/raw'),Path('light.json'))
+        self.assertAlmostEqual(float(cmd[cmd.index('--target-y')+1]),-.208)
+        legacy={k:v for k,v in e.items() if k!='design'}
+        legacy_command=adapter.capture_command(legacy,Path('out/raw'),Path('light.json'))
+        self.assertAlmostEqual(float(legacy_command[legacy_command.index('--target-y')+1]),-.158)
+        config['objects']['cylinder']['diversity_target_xy_m']=[.22,float('nan')]
+        with self.assertRaises(ValueError):adapter.capture_command(e,Path('out/raw'),Path('light.json'))
+
     def test_speculative_contact_does_not_trigger_release(self):
         from data_generation.placement import placement_target,has_table_support
         event=dict(point_count=3,impulse_norm_sum_Ns=0.,actors=['/World/Target/mesh','/World/PackingTable/top'])
