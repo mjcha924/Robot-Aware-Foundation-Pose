@@ -66,5 +66,27 @@ for obj in ['box','cylinder']:
      commanded_dwell_mean_angular_speed_deg_s=float(angular[dwell].mean()),commanded_dwell_stationary_fraction=float(np.mean((speeds[dwell]<.001)&(angular[dwell]<1.))),
      object=obj,source=str(root.relative_to(repo)),travel_frames=travel,carry_phase_frames=phase_frames.tolist(),speed_m_s=speeds.tolist(),angular_speed_deg_s=angular.tolist()))
 write(evidence/'pause_profile_measurements.json',dict(scope='Measured target speed during carry; dwell boundaries are defined in the versioned motion recipe.',captures=dwells))
+# Summarize the original accepted reports; never rerun or rewrite their gates.
+qualification=[]
+for root in [*(repo/path for path in selected.values()),fr]:
+ status=read(root/'status.json');delivery=read(root/'delivery_audit.json')
+ geometry=read(root/'geometry/report.json');jacobian=read(root/'raw/control_jacobian_audit.json')
+ if not all([status['accepted'],delivery['passed'],geometry['passed'],jacobian['passed']]):
+  raise ValueError('Unqualified source in gallery: '+str(root))
+ if len(status['stages'])!=11:raise ValueError('Expected eleven-stage diversity source')
+ qualification.append(dict(episode_id=status['episode_id'],source=str(root.relative_to(repo)),
+  selected_frames=delivery['frames'],passed_stages=len(status['stages']),
+  minimum_target_mask_iou=min(r['target_mask_iou'] for r in geometry['frames']),
+  maximum_robot_depth_p95_m=max(r['robot_audit_depth_p95_m'] for r in geometry['frames'] if r['robot_audit_depth_p95_m'] is not None),
+  maximum_target_depth_p95_m=max(r['target_object_depth_p95_m'] for r in geometry['frames'] if r['target_object_depth_p95_m'] is not None),
+  target_depth_evaluable_frames=sum(r['target_object_depth_p95_m'] is not None for r in geometry['frames']),
+  fk_max_translation_m=delivery['fk_max_translation_m'],fk_max_rotation_deg=delivery['fk_max_rotation_deg'],
+  controller_jacobian_samples=jacobian['checked_frames'],
+  controller_linear_max_absolute_error=max(r['linear_max_absolute_error'] for r in jacobian['frames']),
+  controller_angular_max_absolute_error=max(r['angular_max_absolute_error'] for r in jacobian['frames']),
+  reader_privileged_access_blocked=delivery['reader_privileged_access_blocked']))
+write(evidence/'qualification_summary.json',dict(passed=True,sequence_count=len(qualification),
+ selected_frames=sum(r['selected_frames'] for r in qualification),captures=qualification,
+ scope='Aggregated original acceptance reports. Geometry/FK cover selected frames; numerical controller Jacobians are sampled. Depth maxima are maxima of per-frame interior-pixel p95, not maximum pixel errors. No tracking-accuracy or arm self-collision certification.'))
 write(evidence/'additional_media_sources.json',dict(files=copy_records,note='Original videos and reports copied byte-for-byte; GIFs are 4 fps previews and charts are measured-data figures.'))
 print('Additional media and evidence prepared',flush=True)
