@@ -209,6 +209,17 @@ class PlacementTests(unittest.TestCase):
 
 
 class CohortDeliveryTests(unittest.TestCase):
+    def test_accepted_sample_cannot_claim_another_capture_configuration(self):
+        from audit_generation_diversity import audit
+        plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'plan.json').write_text(json.dumps(plan))
+            (root/'capture_config.json').write_text('{"workspace": [0.22, -0.21]}')
+            e=plan['episodes'][0];attempt=root/e['episode_id'];(attempt/'sample').mkdir(parents=True)
+            (attempt/'episode.json').write_text(json.dumps(e));(attempt/'status.json').write_text('{"accepted": true}')
+            (attempt/'sample/generation.json').write_text('{"capture_config_sha256": "different configuration"}')
+            with self.assertRaisesRegex(ValueError,'configuration does not match'):audit([root])
+
     def test_identity_change_cannot_modify_source_manifest_or_reports(self):
         from deliver_generation_cohort import copy_sample
         with tempfile.TemporaryDirectory() as tmp:

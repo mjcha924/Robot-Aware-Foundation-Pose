@@ -78,6 +78,8 @@ For future dataset splitting, keep context variants, lighting variants, repeats 
 
 Parent IDs alone are insufficient to establish independence: B and C may reuse similar full controller paths despite separate captures. The audit therefore also supplies a conservative family index grouped by robot, object, and motion profile across conditions and repeats, plus an explicit deduplicated sample list. Use broader family/context holdouts for subsequent evaluation; the current parent grouping primarily protects against context/lighting sibling leakage.
 
+The audit and cohort index also retain each capture-configuration hash and check it against the accepted sample's provenance. Parent groups deliberately remain conservative across a workspace correction; they do not certify identical physical settings. When combining runs, the last accepted attempt for a logical episode becomes the selected cohort sample, while earlier attempts remain in the evidence ledger. Inspect configuration hashes and actual starting poses when comparing different qualifications.
+
 ## How lighting fits
 
 Lighting remains a separate axis: baseline, weak diffuse, and directional side lighting. A recorded-state replay changes illumination while preserving measured robot/object poses and camera geometry. This is useful for separating appearance sensitivity from motion sensitivity. It does not create another physical motion trial, and lighting derivatives require their own image/geometry checks and training-acceptance decision.

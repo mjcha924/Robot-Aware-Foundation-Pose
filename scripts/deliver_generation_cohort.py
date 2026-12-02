@@ -63,6 +63,7 @@ def deliver(runs,output):
         payload[identifier]=proof
         entry=dict(sequence_id=identifier,path=identifier,source=str(source),
             parent_group_id=a['parent_group_id'],factors=a['factors'],
+            capture_config_sha256=a['capture_config_sha256'],
             frames=a['measured']['selected_frames'],split='train',role='development',
             payload_identical=True,delivery_passed=True)
         entries.append(entry);print(identifier,entry['frames'],'frames; unique ID and delivery verified',flush=True)

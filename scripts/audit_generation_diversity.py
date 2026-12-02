@@ -70,6 +70,9 @@ def audit(runs):
     planned={};attempts=[]
     for run in runs:
         run=Path(run);plan=read(run/'plan.json')
+        capture_hash=None
+        if (run/'capture_config.json').exists():
+            capture_hash=hashlib.sha256(json.dumps(read(run/'capture_config.json'),sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
         for episode in plan['episodes']:
             planned[(episode['parent_group_id'],episode['episode_id'])]=episode
         for path in sorted(run.glob('*/episode.json')):
@@ -78,9 +81,12 @@ def audit(runs):
             interruption=read(root/'interruption.json') if (root/'interruption.json').exists() else {}
             accepted=status.get('accepted') is True
             if accepted:
+                if capture_hash is not None and read(root/'sample/generation.json')['capture_config_sha256']!=capture_hash:
+                    raise ValueError('Accepted sample capture configuration does not match its run')
                 for report,key in [('delivery_audit.json','passed'),('sample/validation/acceptance.json','technical_pass'),('sample/validation/expansion_acceptance.json','passed')]:
                     if read(root/report).get(key) is not True:raise ValueError('Inconsistent accepted status: '+str(root))
             entry=dict(episode_id=episode['episode_id'],plan_sha256=plan['plan_sha256'],
+                capture_config_sha256=capture_hash,
                 parent_group_id=episode['parent_group_id'],source=str(root),accepted=accepted,
                 factors=factors(episode),error=status.get('error') or interruption.get('reason'),
                 failed_stages=[s['name'] for s in status.get('stages',[]) if s['returncode']!=0])
@@ -136,11 +142,11 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'coverage.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     with (args.output/'captures.csv').open('w',newline='') as stream:
-        fields=['episode_id',*FACTORS,'accepted','selected_for_coverage','parent_group_id','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','error']
+        fields=['episode_id',*FACTORS,'accepted','selected_for_coverage','parent_group_id','capture_config_sha256','selected_frames','duration_s','object_path_m','effector_path_m','object_carry_path_m','object_carry_net_m','error']
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
         for a in report['attempt_details']:
             m=a.get('measured',{})
-            row={k:a[k] for k in ['episode_id','accepted','selected_for_coverage','parent_group_id','error']};row.update(a['factors'])
+            row={k:a[k] for k in ['episode_id','accepted','selected_for_coverage','parent_group_id','capture_config_sha256','error']};row.update(a['factors'])
             row.update({k:m.get(k) for k in ['selected_frames','duration_s']})
             row.update(object_path_m=m.get('object',{}).get('path_m'),effector_path_m=m.get('effector',{}).get('path_m'),
                        object_carry_path_m=(m.get('object_carry') or {}).get('path_m'),object_carry_net_m=(m.get('object_carry') or {}).get('net_m'))
