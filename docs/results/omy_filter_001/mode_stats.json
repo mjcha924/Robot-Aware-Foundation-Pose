@@ -1,0 +1,77 @@
+{
+ "note": "TRAIN only, GT poses; validation/test never read",
+ "effector_link": "link6",
+ "label_rule": "Per consecutive frame pair (k-1, k) of every train sequence, with world object pose O and world effector pose E (link6):\n  static residual   r_S = displacement of O_k vs O_{k-1}\n  attached residual r_A = displacement of O_k vs E_k E_{k-1}^-1 O_{k-1}\n(displacement = mean distance of 512 CAD surface points). Mode label: attached if r_A < r_S and the two models differ by\n>= 0.5 mm (otherwise undetermined, the previous label is kept; sequences start static). Reports, split by gripper closed\n/ open (TRAIN calibration threshold): mode transition rates per frame (for the IMM switching matrix) and the residual of\nthe matching model per mode (for process noise Q: per-axis translation std mm, rotation std deg).",
+ "transitions": {
+  "closed": {
+   "counts": [
+    [
+     12036,
+     56
+    ],
+    [
+     33,
+     7650
+    ]
+   ],
+   "p_static_to_attached": 0.004631161098246774,
+   "p_attached_to_static": 0.004295197188598204
+  },
+  "open": {
+   "counts": [
+    [
+     7563,
+     18
+    ],
+    [
+     29,
+     99
+    ]
+   ],
+   "p_static_to_attached": 0.002374356944994064,
+   "p_attached_to_static": 0.2265625
+  }
+ },
+ "label_counts": {
+  "closed": {
+   "static": 4987,
+   "attached": 5603,
+   "undetermined_kept": 9185
+  },
+  "open": {
+   "static": 6005,
+   "attached": 90,
+   "undetermined_kept": 1614
+  }
+ },
+ "process_static": {
+  "frames": 19661,
+  "rot_std_deg": [
+   0.46494084255470064,
+   1.1468572566024056,
+   0.05986302180122159
+  ],
+  "trans_std_mm": [
+   0.1491980595673887,
+   0.07181887206643048,
+   0.39437336819428015
+  ],
+  "rot_p99_deg": 2.8533784476580504,
+  "trans_p99_mm": 1.212682468508147
+ },
+ "process_attached": {
+  "frames": 7823,
+  "rot_std_deg": [
+   0.5250016963330261,
+   1.4213579554006268,
+   0.427316551196141
+  ],
+  "trans_std_mm": [
+   0.22575665314470292,
+   0.22101777316472546,
+   0.5919220406740981
+  ],
+  "rot_p99_deg": 4.226808017510794,
+  "trans_p99_mm": 1.990753699241418
+ }
+}
