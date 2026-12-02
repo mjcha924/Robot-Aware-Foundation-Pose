@@ -21,7 +21,8 @@ GATE = ROOT/'outputs/omy_frame_gate_002/eval'
 ROLL = Path('/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eval')
 FP = Path('/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_expansion_eval_5080_001')
 FAMILIES = {'none': [f'geometry-none-s{s}' for s in (42, 43, 44)], 'P': [f'geometry-P-s{s}' for s in (42, 43, 44)],
-            'M': [f'geometry-M-s{s}' for s in (42, 43, 44)], 'FoundationPose': ['foundationpose']}
+            'M': [f'geometry-M-s{s}' for s in (42, 43, 44)], 'FoundationPose': ['foundationpose'],
+            'frame': [f'geometry-frame-s{s}' for s in (42, 43, 44)], 'constant': [f'geometry-constant-s{s}' for s in (42, 43, 44)]}
 POLICIES = ('hide-hold', 'hide-carry')
 VISIBLE_SCEN = ('grasp_transport', 'partial_occlusion', 'relative_motion', 'release_retreat')
 
@@ -29,26 +30,36 @@ VISIBLE_SCEN = ('grasp_transport', 'partial_occlusion', 'relative_motion', 'rele
 def static_dir(init, model):
     if model == 'foundationpose':
         return FP/('oracle' if init == 'oracle' else 'registered-r2')/'baselines/visual'
-    if model.startswith('geometry-none'):
+    if model.split('-')[1] in ('none', 'frame', 'constant'):
         return GATE/init/'learned'/model
     return ROLL/init/'learned'/model
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=ROOT/'outputs/omy_hidden_policy_001')
+    p.add_argument('--root', type=Path, action='append', help='policy-run roots, searched in order (default: omy_hidden_policy_001)')
+    p.add_argument('--families', default='none,P,M,FoundationPose')
+    p.add_argument('--compare', action='append', default=[], help='paired comparison A:B (family A minus family B, same seed and policy)')
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
+    roots = a.root or [ROOT/'outputs/omy_hidden_policy_001']
+    families = {k: FAMILIES[k] for k in a.families.split(',')}
+
+    def policy_dir(init, pol, model):
+        for r in roots:
+            if (r/'eval'/init/pol/model).is_dir():
+                return r/'eval'/init/pol/model
+        return roots[0]/'eval'/init/pol/model
     man = json.loads((DATASET/'dataset_manifest.json').read_text())['sequences']
     val = sorted(s for s, m in man.items() if m['split'] == 'validation')
     scen = {s: man[s]['scenario'] for s in val}
     truths = {s: Truth(DATASET, s) for s in val}
     rows, missing, identity_fail, flag = {}, [], [], defaultdict(lambda: np.zeros(4, int))
     for init in ('oracle', 'registered'):
-        for fam, models in FAMILIES.items():
+        for fam, models in families.items():
             for model in models:
                 for pol in ('static',) + POLICIES:
-                    base = static_dir(init, model) if pol == 'static' else a.root/'eval'/init/pol/model
+                    base = static_dir(init, model) if pol == 'static' else policy_dir(init, pol, model)
                     for s in val:
                         f = base/s
                         if not (f/'summary.json').is_file():
@@ -80,7 +91,7 @@ def main():
         out += [f'## {init} init: clip-macro surface error mm', '',
                 '| model | policy | all | ' + ' | '.join(scen_names) + ' | rot deg | trans mm | ADD-S mm | lost_final50 | clean/rec/spin/lost | hidden frames | attached-hold frames |',
                 '|---|---|' + '---:|'*(len(scen_names)+5) + '---|---:|---:|']
-        for fam, models in FAMILIES.items():
+        for fam, models in families.items():
             for model in models:
                 for pol in ('static',) + POLICIES:
                     rs = [rows.get((init, model, pol, s)) for s in val]
@@ -96,7 +107,7 @@ def main():
         out += ['', f'### {init}: paired policy − static (mm; negative = better) and success criteria', '',
                 '| family | policy | all [per seed] | full_occlusion [per seed] | worst visible-scenario change | rot deg [per seed] | criterion 1 (full_occl better, all seeds) | criterion 2 (no visible scenario worse > 0.5 mm) |',
                 '|---|---|---|---|---:|---|---|---|']
-        for fam, models in FAMILIES.items():
+        for fam, models in families.items():
             for pol in POLICIES:
                 if any((init, m, q, s) not in rows for m in models for q in ('static', pol) for s in val):
                     out.append(f'| {fam} | {pol} | incomplete |'); continue
@@ -108,6 +119,22 @@ def main():
                 fmt = lambda v: f"{np.mean(v):+.2f} [{'/'.join(f'{x:+.2f}' for x in v)}]"
                 out.append(f'| {fam} | {pol} | {fmt(d_all)} | {fmt(d_full)} | {worst:+.2f} | {fmt(d_rot)} | {"yes" if c1 else "no"} | {"yes" if c2 else "no"} |')
                 result['criteria'][f'{init}/{fam}/{pol}'] = dict(all=d_all, full_occlusion=d_full, rot=d_rot, worst_visible=worst, c1=c1, c2=c2)
+        if a.compare:
+            out += ['', f'### {init}: paired family comparison A − B (same seed, same policy; mm, negative = A better)', '',
+                    '| A − B | policy | all [per seed] | partial_occlusion [per seed] | full_occlusion [per seed] | worst visible-scenario change | rot deg [per seed] | A better (all seeds lower, no visible scenario worse > 0.5) |',
+                    '|---|---|---|---|---|---:|---|---|']
+            for pair in a.compare:
+                fa, fb = pair.split(':')
+                for pol in ('static',) + POLICIES:
+                    ms = list(zip(FAMILIES[fa], FAMILIES[fb]))
+                    if any((init, m, pol, s) not in rows for x in ms for m in x for s in val):
+                        out.append(f'| {fa} − {fb} | {pol} | incomplete |'); continue
+                    d = lambda key='mean_mm', sub=None: [mean(init, x, pol, key, sub)-mean(init, y, pol, key, sub) for x, y in ms]
+                    worst = max(v for c in VISIBLE_SCEN for v in d(sub=(c,)))
+                    better = all(v < 0 for v in d()) and worst <= .5
+                    fmt = lambda v: f"{np.mean(v):+.2f} [{'/'.join(f'{x:+.2f}' for x in v)}]"
+                    out.append(f"| {fa} − {fb} | {pol} | {fmt(d())} | {fmt(d(sub=('partial_occlusion',)))} | {fmt(d(sub=('full_occlusion',)))} | {worst:+.2f} | {fmt(d('rot_deg'))} | {'yes' if better else 'no'} |")
+                    result.setdefault('compare', {})[f'{init}/{fa}-{fb}/{pol}'] = dict(all=d(), partial=d(sub=('partial_occlusion',)), full=d(sub=('full_occlusion',)), worst_visible=worst, rot=d('rot_deg'), better=better)
         out.append('')
     out += ['## Runtime hidden flag vs GT label (visible/amodal < 0.1), all frames of all runs', '',
             '| init | policy | flagged & hidden | flagged & visible | missed hidden | visible & not flagged |', '|---|---|---:|---:|---:|---:|']
