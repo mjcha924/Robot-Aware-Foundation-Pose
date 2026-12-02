@@ -51,7 +51,7 @@
 | 12-01 | [OMY_POINT_TRANSFORMER_RESULTS.md](OMY_POINT_TRANSFORMER_RESULTS.md) | PT vs PN2(3 seed): 향상 없음 | point_transformer_001 |
 | 12-01 | [OMY_POINT_TRANSFORMER_SEEDS_RESULTS.md](OMY_POINT_TRANSFORMER_SEEDS_RESULTS.md) | 8 seed에서도 차이 없음, 오차는 완전 가림에서 발생 | point_transformer_002_seeds |
 | 12-01 | [OMY_OCCLUSION_POLICY_RESULTS.md](OMY_OCCLUSION_POLICY_RESULTS.md) | 학습 없는 가림 정책으로 6.36 → 2.65 mm, 새 실패(lost trap) | occlusion_policy_001 |
-| 12-02 | [OMY_FUSION_ABLATION_RESULTS.md](OMY_FUSION_ABLATION_RESULTS.md) | fusion·학습 방식 9 arm 선별(hide-hold): concat이 surface·회전 모두 개선, joint·late는 악화 | fusion_ablation_001 |
+| 12-02 | [OMY_FUSION_ABLATION_RESULTS.md](OMY_FUSION_ABLATION_RESULTS.md) | fusion·학습 방식 9 arm: 8 seed 확인에서 개선 없음(concat·film·bicross p ≥ 0.24), joint·late는 악화 | fusion_ablation_001, 002_confirm |
 
 원자료는 `docs/results/omy_<이름>/`에 있고, checkpoint·데이터는 Git 밖에 있다. `results/omy_expansion_fp_check_20261130_001/`(등록 보고서와 visual 추적 출력)은 어느 문서에서도 참조하지 않는다. 출처 확인이 필요하다.
 

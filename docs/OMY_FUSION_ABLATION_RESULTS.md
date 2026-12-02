@@ -10,7 +10,35 @@ checkpoint와 rollout은 Git 밖에 있다(`$RAFP_WORK/outputs/omy_fusion_ablati
 - 03:01 → 10:19 (7.3 시간).
 - 학습 36/36 완료, 평가 152/152 완료. 실패 0, 재시도 0, 제외한 seed나 run 없음.
 
-## 결론 (선별 단계, 주 비교 = hide-hold · oracle · val16 · seed 42–45)
+## 최종 결론 (2단계, seed 42–49)
+
+**2단계에서 확인된 개선은 없다.** 1단계에서 PROMISING이던 concat, film, bicross 모두 8 seed를 합치면 p ≥ 0.24다.
+이 데이터·학습 budget에서 기존 cross-attention 융합을 바꿀 근거는 없다.
+
+| arm (hide-hold, oracle) | Δ surface mm | 개선 seed | p | Δ rot ° | 개선 seed | p |
+|---|---:|---:|---:|---:|---:|---:|
+| concat | +0.58 | 5/8 | 0.84 | +0.10 | 6/8 | 0.86 |
+| film | −0.12 | 4/8 | 0.27 | −0.24 | 6/8 | 0.24 |
+| bicross | +0.05 | 3/8 | 0.70 | −0.04 | 6/8 | 0.94 |
+
+- reference는 8 seed 평균 1.53 mm / 3.46°다. Holm 보정 p는 6개 모두 1.0이다.
+- **concat**: seed 46–49에서 이득이 재현되지 않았다(Δ surface +0.07, +0.31, +5.28, −0.32).
+  - seed 48의 +5.28 mm는 `box_release_retreat_03` 한 clip이 lost된 결과다(reference 1.15 → 95.6 mm, 최종 219 mm).
+  - 계획대로 이 seed와 clip을 제외하지 않았다. 이 clip을 빼더라도 seed 46·47은 악화다.
+  - one-step val은 8 seed 모두 reference보다 낮다(평균 2.90 vs 3.06 mm). joint와 같이, one-step val의 개선이 rollout 개선으로 이어지지 않는다.
+- **film**: 보이는 frame만 보면 8 seed 중 7개가 개선이다(surface −0.085 mm, 회전 −0.37°, 각각 p = 0.016). 이 지표는 판정 기준이 아니고, 크기도 0.1 mm 미만이다.
+- 2단계 실행: 10:30 → 13:09. 학습 12/12, 평가 56/56 완료, 실패 0.
+- 원자료: [results/omy_fusion_ablation_002_confirm/](results/omy_fusion_ablation_002_confirm/)(분석 `scripts/analyze_fusion_confirm.py`).
+- 계획은 유의수준을 정하지 않았다. 관례대로 0.05를 썼지만, 어느 기준을 써도 결론은 같다.
+
+### 해석
+
+- 1단계의 4 seed "전부 개선"은 우연으로도 1/16 확률로 나온다. arm 9개 × 지표 2개를 보면 몇 개는 나올 수 있는 수준이었다. 2단계가 그 역할을 했다.
+- 확실하게 남는 결과는 악화 쪽이다.
+  - late(출력 단계 보정)와 joint(공동 self-attention)는 4 seed 모두 크게 나쁘다.
+  - 학습 방식 변경(freeze-heads, branch-dropout, aux-proximity, rotation-loss)도 hide-hold에서 이득이 없다.
+
+## 1단계 선별 결과 (seed 42–45, 주 비교 = hide-hold · oracle · val16)
 
 | arm | surface mm | Δ surface (seed별) | rot ° | Δ rot (seed별) | 판정 (surface / rot) |
 |---|---:|---|---:|---|---|
@@ -55,9 +83,10 @@ sign-flip p는 4 seed에서 최소 0.125라 판정에 쓰지 않았다(`results.
 - 모든 비교가 같은 val16(16 clip)이다. 2단계도 같은 val16이라 독립 검증이 아니다. 최종 확인은 Test16 계획(`OMY_TEST16_FINAL_PLAN.md`)을 따라야 한다.
 - 각 arm의 hyperparameter(film MLP 크기, aux weight 0.1, rotation weight 0.5, dropout 0.25)는 한 값만 시험했다. "효과 없음"은 그 값에서의 결과다.
 
-## 다음 단계 (계획에 정한 대로)
+## 다음 단계 제안
 
-PROMISING arm(concat, film, bicross)만 2단계 확인에 들어간다.
-- seed 46–49로 새로 학습한다. reference checkpoint와 static rollout은 이미 있다.
-- 8 seed를 합쳐 hide-hold·oracle에서 sign-flip p로 판정한다(최소 p 0.0078).
-- 설정은 `configs/omy_fusion_ablation_002_confirm.json`이다. 코드, arm, hyperparameter는 1단계와 같다.
+- 융합 구조 비교는 여기서 닫고, 기존 cross-attention을 유지한다.
+- 남은 오차는 hide-hold에서도 relative_motion 회전(약 10°)과 grasp_transport(2.6 mm)에 몰려 있다. 다음 비교 대상으로 적절하다.
+  - robot 표현 바꾸기: state MLP, link token, rendered-robot CNN
+  - 학습 perturbation 분포 바꾸기
+- 결과가 val16 안에서만 나왔으므로, 구조를 확정할 때는 Test16 계획을 따른다.

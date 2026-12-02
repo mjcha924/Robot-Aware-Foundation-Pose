@@ -1,0 +1,415 @@
+{
+ "jobs": {
+  "eval/hide-hold/oracle/reference/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 535.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__reference__s46.log"
+  },
+  "eval/hide-hold/registered/reference/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 545.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__reference__s46.log"
+  },
+  "eval/hide-hold/oracle/reference/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 544.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__reference__s47.log"
+  },
+  "train/concat/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 610.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__concat__s46.log"
+  },
+  "eval/hide-hold/registered/reference/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 517.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__reference__s47.log"
+  },
+  "eval/hide-hold/oracle/reference/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 528.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__reference__s48.log"
+  },
+  "eval/hide-hold/registered/reference/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 532.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__reference__s48.log"
+  },
+  "train/film/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 601.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__film__s46.log"
+  },
+  "eval/hide-hold/oracle/reference/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 522.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__reference__s49.log"
+  },
+  "eval/hide-hold/registered/reference/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__reference__s49.log"
+  },
+  "eval/static/oracle/concat/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 545.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__concat__s46.log"
+  },
+  "train/bicross/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 637.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__bicross__s46.log"
+  },
+  "eval/static/registered/concat/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 535.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__concat__s46.log"
+  },
+  "eval/hide-hold/oracle/concat/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 524.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__concat__s46.log"
+  },
+  "eval/hide-hold/registered/concat/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 523.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__concat__s46.log"
+  },
+  "train/concat/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 605.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__concat__s47.log"
+  },
+  "eval/static/oracle/film/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 524.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__film__s46.log"
+  },
+  "eval/static/registered/film/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 535.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__film__s46.log"
+  },
+  "eval/hide-hold/oracle/film/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 515.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__film__s46.log"
+  },
+  "train/film/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 599.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__film__s47.log"
+  },
+  "eval/hide-hold/registered/film/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 521.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__film__s46.log"
+  },
+  "eval/static/oracle/bicross/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 533.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__bicross__s46.log"
+  },
+  "eval/static/registered/bicross/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 537.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__bicross__s46.log"
+  },
+  "train/bicross/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 643.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__bicross__s47.log"
+  },
+  "eval/hide-hold/oracle/bicross/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 527.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__bicross__s46.log"
+  },
+  "eval/hide-hold/registered/bicross/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 527.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__bicross__s46.log"
+  },
+  "eval/static/oracle/concat/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 539.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__concat__s47.log"
+  },
+  "eval/static/registered/concat/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 542.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__concat__s47.log"
+  },
+  "train/concat/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 608.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__concat__s48.log"
+  },
+  "eval/hide-hold/oracle/concat/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 527.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__concat__s47.log"
+  },
+  "eval/hide-hold/registered/concat/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 526.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__concat__s47.log"
+  },
+  "eval/static/oracle/film/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 527.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__film__s47.log"
+  },
+  "eval/static/registered/film/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 531.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__film__s47.log"
+  },
+  "eval/hide-hold/oracle/film/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 511.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__film__s47.log"
+  },
+  "train/film/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 599.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__film__s48.log"
+  },
+  "eval/hide-hold/registered/film/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 530.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__film__s47.log"
+  },
+  "eval/static/oracle/bicross/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 543.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__bicross__s47.log"
+  },
+  "eval/static/registered/bicross/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 546.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__bicross__s47.log"
+  },
+  "train/bicross/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 642.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__bicross__s48.log"
+  },
+  "eval/hide-hold/oracle/bicross/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 526.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__bicross__s47.log"
+  },
+  "eval/hide-hold/registered/bicross/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 525.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__bicross__s47.log"
+  },
+  "eval/static/oracle/concat/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 541.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__concat__s48.log"
+  },
+  "train/concat/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 610.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__concat__s49.log"
+  },
+  "eval/static/registered/concat/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 539.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__concat__s48.log"
+  },
+  "eval/hide-hold/oracle/concat/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 519.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__concat__s48.log"
+  },
+  "eval/hide-hold/registered/concat/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 526.8,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__concat__s48.log"
+  },
+  "train/film/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 601.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__film__s49.log"
+  },
+  "eval/static/oracle/film/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 526.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__film__s48.log"
+  },
+  "eval/static/registered/film/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 535.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__film__s48.log"
+  },
+  "eval/hide-hold/oracle/film/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 516.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__film__s48.log"
+  },
+  "train/bicross/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 642.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/train__bicross__s49.log"
+  },
+  "eval/hide-hold/registered/film/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 528.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__film__s48.log"
+  },
+  "eval/static/oracle/bicross/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 535.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__bicross__s48.log"
+  },
+  "eval/static/registered/bicross/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 534.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__bicross__s48.log"
+  },
+  "eval/hide-hold/oracle/bicross/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 435.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__bicross__s48.log"
+  },
+  "eval/hide-hold/registered/bicross/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 432.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__bicross__s48.log"
+  },
+  "eval/static/oracle/concat/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 448.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__concat__s49.log"
+  },
+  "eval/static/registered/concat/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 449.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__concat__s49.log"
+  },
+  "eval/hide-hold/oracle/concat/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 436.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__concat__s49.log"
+  },
+  "eval/hide-hold/registered/concat/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 434.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__concat__s49.log"
+  },
+  "eval/static/oracle/film/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 439.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__film__s49.log"
+  },
+  "eval/static/registered/film/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 445.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__film__s49.log"
+  },
+  "eval/hide-hold/oracle/film/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 430.7,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__film__s49.log"
+  },
+  "eval/hide-hold/registered/film/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 433.6,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__film__s49.log"
+  },
+  "eval/static/oracle/bicross/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 445.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__oracle__bicross__s49.log"
+  },
+  "eval/static/registered/bicross/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 446.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__static__registered__bicross__s49.log"
+  },
+  "eval/hide-hold/oracle/bicross/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 401.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__oracle__bicross__s49.log"
+  },
+  "eval/hide-hold/registered/bicross/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 395.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/logs/eval__hide-hold__registered__bicross__s49.log"
+  }
+ },
+ "code_commit": "1f1849b05e8c7fdceb1f70b4eef7f6cb51cc0fc6",
+ "started": "2026-12-02T10:30:09",
+ "finished": "2026-12-02T13:09:57"
+}
