@@ -111,6 +111,25 @@ def plot_jacobian(before,after,destination):
                 scope='Separate short diagnostic probes; different states. Physical capture acceptance is assessed independently.')
 
 
+def plot_drive_tracking(before,after,destination):
+    fig,axes=plt.subplots(1,2,figsize=(12,4.5));evidence=[]
+    for root,label,color in [(before,'Previous drive/IK settings','#bd4d3a'),(after,'Retuned drive/IK settings','#16876d')]:
+        rows=[r for r in read(root/'raw/diagnostics.json')['frames'] if r.get('controller_diagnostic',{}).get('phase_before_step') in ('carry','place')]
+        times=np.array([r['physics_time_s'] for r in rows]);times-=times[0]
+        errors=np.array([np.linalg.norm(np.asarray(r['controller_diagnostic']['target_world_m'])-r['controller_diagnostic']['measured_control_point_before_step_m']) for r in rows])
+        actual=np.array([r['controller_diagnostic']['joint_positions_before_step'][4] for r in rows])
+        targets=np.radians([r['command_degrees'][4] for r in rows])
+        axes[0].plot(times,errors*1000,color=color,label=label)
+        axes[1].plot(times,np.degrees(actual),color=color,label=label+' measured')
+        axes[1].plot(times,np.degrees(targets),color=color,linestyle='--',linewidth=.8,label=label+' target')
+        evidence.append(dict(source=str(root),frames=len(rows),median_position_error_m=float(np.median(errors)),p95_position_error_m=float(np.percentile(errors,95)),maximum_position_error_m=float(errors.max())))
+    axes[0].set(ylabel='Control-point position error (mm)',title='Measured transport and placement tracking')
+    axes[1].set(ylabel='Joint 5 angle (degrees)',title='Wrist target versus measured joint state')
+    for ax in axes:ax.set_xlabel('Time from carry start (s)');ax.grid(alpha=.2);ax.legend(fontsize=8)
+    fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
+    return dict(captures=evidence,scope='Same recipe, seed posture, and workspace; combined stiffness, damping, and outer-loop gain change. Durations differ because placement completes only in the qualified retry.')
+
+
 def prepare(runs,output,baseline=None):
     report=audit(runs)
     output.mkdir(parents=True,exist_ok=False);media=output/'media';media.mkdir();evidence=output/'evidence';evidence.mkdir()

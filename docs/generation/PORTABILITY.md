@@ -43,6 +43,10 @@ physical or dataset correctness.
   Coupled or mimic joints must have measured states; FK does not invent them.
 - Current task captures use a fixed-base arm, a rigid target, a table, and known
   scene paths such as `/World/Robot`, `/World/Target`, and `/World/sensor`.
+- The OMY asset disables robot self-collisions. Target contact and table support
+  are checked, but the current acceptance contract does not certify arm
+  self-collision clearance. Qualifying a new arm also requires inspecting its
+  collision filtering and authored collision shapes.
 - Current packaging and qualification use a fixed pinhole camera, 640 × 480
   images, 30 Hz observations, and a 120 Hz physics configuration. These are
   explicit constraints, not a claim that arbitrary sensors are already supported.

@@ -38,6 +38,8 @@ The current [visual bridge](https://github.com/mjcha924/Robot-Aware-Foundation-P
 
 Background props are authored under `/World/Background/DiversityContext`, with static collision geometry. The geometry auditor includes them in the observed scene and removes the background for the target's amodal reference. Their settings are exported with the capture scene. A USD test verifies that context construction preserves the support transform and dimensions.
 
+The OMY asset's robot self-collisions remain disabled. The acceptance checks validate target interaction, support, measured geometry, and observations; they do not certify arm self-collision clearance. Asset collision filtering is part of the remaining robot-specific qualification scope, alongside controller tuning.
+
 ## What changes in the motion?
 
 The versioned recipes change drive-controller targets rather than simply choosing a new random seed. The object still moves through simulated contact; there is no attachment or object teleport during manipulation.
