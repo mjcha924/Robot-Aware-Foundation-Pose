@@ -44,7 +44,8 @@
       "diversity_target_xy_m": [
         0.22,
         -0.21
-      ]
+      ],
+      "diversity_gripper_max_torque_Nm": 1.0
     },
     "asymmetric": {
       "asset": "011_banana.usd",

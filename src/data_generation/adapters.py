@@ -54,6 +54,8 @@ class OmyAdapter:
             cmd+=['--design-config',output.parent/'design.json','--ik-gain',c.get('diversity_ik_gain',1.)]
             if 'diversity_arm_stiffness' in c:
                 cmd+=['--arm-stiffness',c['diversity_arm_stiffness'],'--arm-damping',c['diversity_arm_damping']]
+            if 'diversity_gripper_max_torque_Nm' in s:
+                cmd+=['--gripper-max-torque',s['diversity_gripper_max_torque_Nm']]
             if 'diversity_start_joint_positions_rad' in c:
                 cmd+=['--start-joints-rad',*c['diversity_start_joint_positions_rad'],
                       '--preposition-frames',c['diversity_preposition_frames']]

@@ -19,6 +19,7 @@ p.add_argument('--start-joints-rad',type=float,nargs=6,help='Bent-arm seed reach
 p.add_argument('--preposition-frames',type=int,default=0)
 p.add_argument('--arm-stiffness',type=float,default=120.,help='USD angular drive stiffness, torque per degree')
 p.add_argument('--arm-damping',type=float,default=12.,help='USD angular drive damping, torque per degree/second')
+p.add_argument('--gripper-max-torque',type=float,default=30.,help='Maximum torque of the actuated gripper joint in Nm')
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
@@ -86,6 +87,7 @@ p.add_argument('--disturbance-frames',type=int,default=6)
 a=p.parse_args()
 import math
 if any(not math.isfinite(v) or v<=0 for v in (a.arm_stiffness,a.arm_damping)):p.error('Arm stiffness and damping must be positive and finite')
+if not math.isfinite(a.gripper_max_torque) or not 0<a.gripper_max_torque<=30:p.error('Gripper maximum torque must lie in (0, 30] Nm')
 if not 0<a.ik_gain<=5:p.error('--ik-gain must be finite and in (0, 5]')
 if bool(a.start_joints_rad)!=(a.preposition_frames>0):p.error('Supply a start pose and positive preposition duration together')
 if a.start_joints_rad and not a.design_config:p.error('Preposition requires an explicit versioned design')
@@ -280,6 +282,7 @@ try:
                       'target_collider':a.collision_approximation,'mass_source':'explicit_simulation_assumption_not_measured_real_object'}
     physics_metadata['solver_position_iterations']=a.solver_position_iterations
     physics_metadata['solver_velocity_iterations']=4
+    physics_metadata['gripper_max_torque_Nm']=a.gripper_max_torque
     physics_metadata['inertia_layout']='9 column-major entries, at COM, expressed in rigid-body frame'
     physics_metadata['com_frame']='principal_axes_frame_relative_to_rigid_body_root; xyz + quaternion xyzw'
     offset=None
@@ -434,7 +437,7 @@ try:
             finger_drive=UsdPhysics.DriveAPI.Apply(joints['rh_r1_joint'],'angular')
             finger_drive.CreateStiffnessAttr(100)
             finger_drive.CreateDampingAttr(4)
-            finger_drive.CreateMaxForceAttr(30)
+            finger_drive.CreateMaxForceAttr(a.gripper_max_torque)
             closure=a.occlusion_gripper_close*min(i/60,1) if a.occlusion_probe else a.gripper_close*((min((i-phase_start)/close_ramp,1) if phase=='close' else int(phase in ('lift','carry','place'))) if a.grasp_probe else s)
             if a.grasp_probe and phase in ('release','retreat'):
                 progress=1 if phase=='retreat' or a.release_ramp_frames<=0 else min((i-phase_start)/a.release_ramp_frames,1)
