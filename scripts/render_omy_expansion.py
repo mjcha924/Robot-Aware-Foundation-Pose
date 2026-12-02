@@ -14,6 +14,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--scene',type=Path,required=True)
 p.add_argument('--lighting-config',type=Path,help='Explicit episode-constant light overrides')
 p.add_argument('--design-config',type=Path,help='Versioned context and motion recipe')
+p.add_argument('--ik-gain',type=float,default=1.,help='Outer-loop IK gain; joint increments and motor force limits remain bounded')
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
@@ -79,6 +80,7 @@ p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0
 p.add_argument('--disturbance-start-frame',type=int,default=360)
 p.add_argument('--disturbance-frames',type=int,default=6)
 a=p.parse_args()
+if not 0<a.ik_gain<=5:p.error('--ik-gain must be finite and in (0, 5]')
 design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
@@ -408,7 +410,7 @@ try:
                     requested_orientation_world=rdes.tolist(),body_pose_before_step=pose.tolist(),
                     body_com_local=com.tolist(),control_offset_local=offset.tolist(),
                     controlled_link_path='/World/Robot/OMY/link6',active_joint_names=names)
-            delta=jac.T@np.linalg.solve(jac@jac.T+0.01*np.eye(6),error)
+            delta=a.ik_gain*(jac.T@np.linalg.solve(jac@jac.T+0.01*np.eye(6),error))
             command=np.clip(q[:6]+np.clip(delta,-0.025,0.025),articulation.get_dof_limits().cpu().numpy()[0,:6,0],articulation.get_dof_limits().cpu().numpy()[0,:6,1])
             commands=np.rad2deg(command).tolist()
         for name, value in zip(names,commands):

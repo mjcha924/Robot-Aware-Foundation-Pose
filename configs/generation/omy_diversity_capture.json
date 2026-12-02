@@ -185,5 +185,6 @@
     "clearance_trigger": "two frames with no robot/target contact and continuing table support"
   },
   "additional_acceptance_policy": "configs/omy_tracking/postflight_acceptance.json",
-  "diversity_workspace_note": "Opt-in v2 cylinder origin moves 50 mm away from the robot base. The long marker contacted the fixed base after wide-arc placement at the original origin; original acceptance thresholds remain unchanged. Each configured motion still requires qualification."
+  "diversity_workspace_note": "Opt-in v2 cylinder origin moves 50 mm away from the robot base. The long marker contacted the fixed base after wide-arc placement at the original origin; original acceptance thresholds remain unchanged. Each configured motion still requires qualification.",
+  "diversity_ik_gain": 3.0
 }

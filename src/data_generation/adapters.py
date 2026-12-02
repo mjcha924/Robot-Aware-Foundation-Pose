@@ -51,7 +51,7 @@ class OmyAdapter:
                   '--lift-distance',s['lift_distance_m'],'--approach-clearance',.08,
                   '--approach-offset-x',-.08,'--retreat-y',.12,'--retreat-tail-frames',150]
         if 'design' in episode:
-            cmd+=['--design-config',output.parent/'design.json']
+            cmd+=['--design-config',output.parent/'design.json','--ik-gain',c.get('diversity_ik_gain',1.)]
         return list(map(str,cmd))
 
     def select_interval(self, episode, records):
