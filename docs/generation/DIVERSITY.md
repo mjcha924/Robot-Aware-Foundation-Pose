@@ -60,6 +60,8 @@ The changed motions exposed a placement assumption in the original controller: s
 
 The cylinder trials exposed a second controller limitation: repeatedly lowering the previous command allowed it to accumulate far below the measured tool when descent lagged. A failed trial requested a control-point height near 0.61 m while the measured control point remained near 1.04 m. The shared [feedback rule](../../src/data_generation/placement_feedback.py) now limits downward command lead to 10 mm relative to measured tool height, reducing that lead as the object approaches table support. It retains the original 3 mm penetration safeguard and support-impulse requirement. Both native adapters use this rule only for opt-in diversity captures; legacy control remains unchanged. Unit tests alone do not qualify its physical behavior.
 
+The bound alone did not fix trajectory tracking. A short simulator probe then identified a **Jacobian reference-point error**: the PhysX link Jacobian is evaluated at its centre of mass, but the controller treated it as the rigid-body origin when shifting to the gripper control point. The measured OMY reference offset was about 103 mm. The [shared point conversion](../../src/data_generation/control.py) uses the body's measured COM offset before applying the control-point offset. Both v2 adapters use it. An additional [numerical Jacobian audit](../../scripts/audit_control_jacobian.py) compares recorded controller Jacobians against finite-difference FK at up to nine sampled states in each capture. This is an eleventh v2 runner stage, alongside the existing all-frame FK and geometry checks. Recorded poses in earlier datasets remain simulator measurements; correcting control does not relabel those observations.
+
 ## Experimental design and counting
 
 The OMY v2 plan contains 2 objects × 3 conditions × 3 motion profiles × 3 contexts = **54 planned physical captures**, with three lighting targets per capture. This is a target matrix, not a completed dataset count. Context siblings share one physical-recipe parent group: 18 recipe groups in that plan. Lighting derivatives inherit the same group. Neither 162 planned videos nor thousands of frames are 162 independent motion trials.
@@ -115,7 +117,7 @@ python scripts/deliver_generation_cohort.py outputs/my_fresh_diversity_run \
   --output outputs/my_fresh_diversity_dataset
 ```
 
-Use the configured Isaac environment for simulation and a Python environment with NumPy for the audit. Outputs must be fresh directories. Every accepted sample must still pass capture, behavior, FK, geometry, packaging, technical, scenario, video, overlay, and delivery stages. An attractive video, a completed capture, or a passing unit test alone is not acceptance.
+Use the configured Isaac environment for simulation and a Python environment with NumPy for the audit. Outputs must be fresh directories. Every accepted v2 sample must pass capture, behavior, FK, control-point Jacobian, geometry, packaging, technical, scenario, video, overlay, and delivery stages. An attractive video, a completed capture, or a passing unit test alone is not acceptance.
 
 Use `--episode ID` instead of `--episode-file` for a single capture. The saved selection balances all factor pairs within each object, while the full plan still contains 54 context/motion combinations. Whether the selected cells have actually passed is reported separately in the measured results.
 

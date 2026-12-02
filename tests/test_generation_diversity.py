@@ -156,6 +156,36 @@ class CoverageTests(unittest.TestCase):
 
 
 class PlacementTests(unittest.TestCase):
+    def test_controller_audit_rejects_a_wrong_reference_point(self):
+        from audit_control_jacobian import audit
+        inventory={'base_link':'/base','joints':[{'path':'/joint','type':'revolute',
+            'relationships':{'physics:body0':['/base'],'physics:body1':['/link']},
+            'attributes':{'physics:axis':'Z','physics:localPos0':[0,0,0],'physics:localPos1':[0,0,0],
+                          'physics:localRot0':[1,0,0,0],'physics:localRot1':[1,0,0,0]}}]}
+        rows=[]
+        for i,q in enumerate((0.,.6)):
+            rows.append({'frame':i,'T_world_robot_base':np.eye(4).tolist(),'controller_diagnostic':{
+                'joint_positions_before_step':[q],'controlled_link_path':'/link','control_offset_local':[.2,0,0],
+                'active_joint_names':['joint'],'measured_control_point_before_step_m':[.2*np.cos(q),.2*np.sin(q),0],
+                'jacobian_world':[[-.2*np.sin(q)],[.2*np.cos(q)],[0],[0],[0],[1]]}})
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'inventory.json').write_text(json.dumps(inventory))
+            data={'joint_names':['joint'],'frames':rows};(root/'diagnostics.json').write_text(json.dumps(data))
+            self.assertTrue(audit(root,root/'inventory.json')['passed'])
+            rows[0]['controller_diagnostic']['jacobian_world'][0][0]+=.1
+            (root/'diagnostics.json').write_text(json.dumps(data))
+            self.assertFalse(audit(root,root/'inventory.json')['passed'])
+
+    def test_com_jacobian_shift_uses_point_difference(self):
+        from data_generation.control import point_jacobian
+        j=np.array([[0],[.1],[0],[0],[0],[1.]])
+        result=point_jacobian(j,np.eye(3),[.1,0,0],[.2,0,0])
+        np.testing.assert_allclose(result[:,0],[0,.2,0,0,0,1])
+        # A prismatic column is unchanged by changing the control point.
+        j=np.c_[j,[1.,0,0,0,0,0]]
+        np.testing.assert_allclose(point_jacobian(j,np.eye(3),[.1,0,0],[.2,0,0])[:,1],j[:,1])
+        with self.assertRaises(ValueError):point_jacobian(j,np.eye(3)*2,[0,0,0],[0,0,0])
+
     def test_measured_feedback_bounds_accumulated_descent_error(self):
         from data_generation.placement_feedback import feedback_placement_target
         target,supported=feedback_placement_target(1.001,1.,.61,1.04,[],.002)

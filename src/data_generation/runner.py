@@ -90,6 +90,10 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         inventory=robot_args[robot_args.index('--inventory')+1]
         stage('fk',[py,'scripts/audit_omy_all_link_fk.py',raw,'--inventory',inventory])
         require_report(raw/'all_link_fk_audit.json','passed')
+        if 'design' in episode:
+            stage('control_jacobian',[py,'scripts/audit_control_jacobian.py',raw,'--inventory',inventory,
+                                     '--output',raw/'control_jacobian_audit.json'])
+            require_report(raw/'control_jacobian_audit.json','passed')
         start,stop=adapter.select_interval(episode,records)
         stage('geometry',[py,'scripts/audit_omy_exported_geometry.py',raw,'--model',obj['model'],
                           '--start',start,'--stop',stop,'--output',geometry,*robot_args])

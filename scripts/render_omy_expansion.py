@@ -83,6 +83,7 @@ design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
     from data_generation.placement_feedback import feedback_placement_target
+    from data_generation.control import point_jacobian
     design=validate_design(json.loads(a.design_config.read_text()))
     params=design['parameters']
     a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
@@ -398,7 +399,15 @@ try:
                 phase='retreat';phase_start=i
             jac=articulation.get_jacobians().cpu().numpy()[0,idx-1,:,:6].copy()
             skew=np.array([[0,-rotated[2],rotated[1]],[rotated[2],0,-rotated[0]],[-rotated[1],rotated[0],0]])
-            jac[:3]-=skew@jac[3:]
+            if design:
+                com=articulation.get_coms().cpu().numpy()[0,idx]
+                jac=point_jacobian(jac,rotation,com[:3],offset)
+            else:jac[:3]-=skew@jac[3:]
+            if controller_diagnostic is not None:
+                controller_diagnostic.update(jacobian_world=jac.tolist(),joint_positions_before_step=q.tolist(),
+                    requested_orientation_world=rdes.tolist(),body_pose_before_step=pose.tolist(),
+                    body_com_local=com.tolist(),control_offset_local=offset.tolist(),
+                    controlled_link_path='/World/Robot/OMY/link6',active_joint_names=names)
             delta=jac.T@np.linalg.solve(jac@jac.T+0.01*np.eye(6),error)
             command=np.clip(q[:6]+np.clip(delta,-0.025,0.025),articulation.get_dof_limits().cpu().numpy()[0,:6,0],articulation.get_dof_limits().cpu().numpy()[0,:6,1])
             commands=np.rad2deg(command).tolist()

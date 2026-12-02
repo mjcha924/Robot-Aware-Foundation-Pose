@@ -39,6 +39,7 @@ def main():
     if a.design_config:
         from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
         from data_generation.placement_feedback import feedback_placement_target
+        from data_generation.control import point_jacobian
         design=validate_design(json.loads(a.design_config.read_text()))
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
@@ -162,6 +163,7 @@ def main():
         offset=np.array([0,0,.1034]);carry=np.array([.06,.04]);lift=.12
         if design:lift=design['parameters']['lift_m']
         for frame in range(a.frames):
+            controller_diagnostic=None
             elapsed=frame-phase_start
             if view is not None and phase!='settle':
                 q=view.get_dof_positions().cpu().numpy()[0]
@@ -216,7 +218,16 @@ def main():
                 converged=converged+1 if np.linalg.norm(error[:3])<.005 and np.linalg.norm(error[3:])<.06 else 0
                 jac=view.get_jacobians().cpu().numpy()[0,hand_index-1,:,:][:,arm_indices].copy()
                 skew=np.array([[0,-rotated[2],rotated[1]],[rotated[2],0,-rotated[0]],[-rotated[1],rotated[0],0]])
-                jac[:3]-=skew@jac[3:]
+                if design:
+                    com=view.get_coms().cpu().numpy()[0,hand_index]
+                    jac=point_jacobian(jac,rotation,com[:3],offset)
+                    controller_diagnostic=dict(phase_before_step=phase,target_world_m=desired.tolist(),
+                        measured_control_point_before_step_m=(body[:3]+rotated).tolist(),
+                        joint_positions_before_step=q.tolist(),requested_orientation_world=rdes.tolist(),
+                        body_pose_before_step=body.tolist(),body_com_local=com.tolist(),
+                        control_offset_local=offset.tolist(),controlled_link_path=robot_path+'/panda_hand',
+                        active_joint_names=arm_names,jacobian_world=jac.tolist())
+                else:jac[:3]-=skew@jac[3:]
                 delta=jac.T@np.linalg.solve(jac@jac.T+.01*np.eye(6),error)
                 command=np.clip(q[arm_indices]+np.clip(a.ik_gain*delta,-.025,.025),limits[arm_indices,0],limits[arm_indices,1])
                 for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
@@ -254,6 +265,7 @@ def main():
                  'T_world_effector':effector.tolist(),'target_usd_world':world('/World/Target').tolist(),
                  'validation_contact_events':list(contact_events)}
             if phase!='settle':row['controller_error_translation_m']=float(np.linalg.norm(error[:3]))
+            if controller_diagnostic is not None:row['controller_diagnostic']=controller_diagnostic
             records.append(row)
             record_stream.write(json.dumps(row)+'\n')
             if frame%120==0:record_stream.flush()
