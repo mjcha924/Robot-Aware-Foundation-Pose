@@ -465,6 +465,9 @@ try:
                 physics_metadata['computed_body_com_xyz_quat_xyzw']=target_view.get_coms().cpu().tolist()
                 physics_metadata['computed_body_inertia_kg_m2']=target_view.get_inertias().cpu().tolist()
             physics_metadata['effective_dof_limits_rad']=articulation.get_dof_limits().cpu().tolist()
+            if design:
+                physics_metadata['effective_dof_stiffnesses']=articulation.get_dof_stiffnesses().cpu().tolist()
+                physics_metadata['effective_dof_dampings']=articulation.get_dof_dampings().cpu().tolist()
             if articulation.count != 1:
                 raise RuntimeError('Expected exactly one OMY articulation')
         pixels=rgb.get_data(do_array_copy=True)
@@ -486,6 +489,9 @@ try:
         records.append({'frame':i,'phase':phase,'release_lift_start':release_lift_start,'timeline_s':timeline.get_current_time(),'command_degrees':commands,'measured_joint_positions':articulation.get_dof_positions().cpu().tolist(),'measured_joint_velocities':articulation.get_dof_velocities().cpu().tolist(),'link6_usd_world':np.array(cache.GetLocalToWorldTransform(link)).T.tolist()})
         records[-1]['validation_external_force_world_N']=applied_force_world_n
         if controller_diagnostic is not None:records[-1]['controller_diagnostic']=controller_diagnostic
+        if design:
+            records[-1]['measured_drive_position_targets_rad']=articulation.get_dof_position_targets().cpu().tolist()
+            records[-1]['measured_projected_joint_forces_Nm']=articulation.get_dof_projected_joint_forces().cpu().tolist()
         records[-1]['render_time_s']=render_time_s
         if a.synchronized_capture:records[-1]['physics_time_s']=physics_time_s
         records[-1]['validation_contact_normal_forces_N']=contact_view.get_normal_contact_force_matrix(1/120).cpu().tolist()
@@ -499,6 +505,9 @@ try:
             progress={'frame':i,'phase':phase,'wall_seconds':time.monotonic()-capture_wall_start}
             if controller_diagnostic is not None:
                 progress['position_error_m']=float(np.linalg.norm(np.asarray(controller_diagnostic['target_world_m'])-controller_diagnostic['measured_control_point_before_step_m']))
+                progress['controller']=controller_diagnostic
+                progress['measured_drive_position_targets_rad']=records[-1]['measured_drive_position_targets_rad']
+                progress['measured_joint_positions']=records[-1]['measured_joint_positions']
             (a.output/'progress.json').write_text(json.dumps(progress,indent=2)+'\n')
         if i in (0,a.frames//2,a.frames-1): cv2.imwrite(str(a.output/f'frame_{i:04d}.png'),cv2.cvtColor(pixels[:,:,:3],cv2.COLOR_RGB2BGR))
         if a.stop_after_retreat and phase=='retreat' and i-phase_start>=a.retreat_tail_frames:

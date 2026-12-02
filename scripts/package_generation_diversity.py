@@ -67,7 +67,7 @@ def plot_support(before,after,model,destination):
 def plot_workspace(before,after,destination):
     """Compare actual final renders and robot-contact evidence, without retouching."""
     fig,axes=plt.subplots(1,2,figsize=(12.8,5.6));evidence=[]
-    for ax,root,label in zip(axes,(before,after),('Original cylinder workspace — rejected','Cylinder origin shifted 50 mm — retry')):
+    for ax,root,label in zip(axes,(before,after),('Original workspace/controller — rejected','Corrected controller + 50 mm workspace shift')):
         rows=read(root/'raw/diagnostics.json')['frames'];last=rows[-1]['frame']
         contacts=sum(e['point_count']>0 and any(a.startswith('/World/Robot/') for a in e['actors']) for r in rows[-30:] for e in r['validation_contact_events'])
         path=root/'raw/rgb'/f'{last:06d}.png';ax.imshow(Image.open(path));ax.axis('off')
@@ -79,7 +79,7 @@ def plot_workspace(before,after,destination):
 
 def plot_placement_feedback(before,after,destination):
     fig,axes=plt.subplots(1,2,figsize=(12,4.5));evidence=[]
-    for root,label,color in [(before,'Previous controller','#bd4d3a'),(after,'Measured feedback','#16876d')]:
+    for root,label,color in [(before,'Previous controller','#bd4d3a'),(after,'Corrected controller','#16876d')]:
         rows=[r for r in read(root/'raw/diagnostics.json')['frames'] if r.get('controller_diagnostic',{}).get('phase_before_step')=='place']
         d=[r['controller_diagnostic'] for r in rows];times=np.array([r['physics_time_s'] for r in rows]);times-=times[0]
         desired=np.array([r['target_world_m'] for r in d]);actual=np.array([r['measured_control_point_before_step_m'] for r in d])
@@ -94,6 +94,21 @@ def plot_placement_feedback(before,after,destination):
     for ax in axes:ax.set_xlabel('Time in placement phase (s)');ax.grid(alpha=.2);ax.legend(fontsize=8)
     fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
     return evidence
+
+
+def plot_jacobian(before,after,destination):
+    """Independent numerical probes, not a physical task-success comparison."""
+    original=read(before);corrected=read(after)
+    old=float(original['max_absolute_difference'])
+    new=max(r['linear_max_absolute_error'] for r in corrected['frames'])
+    fig,ax=plt.subplots(figsize=(8,4.5))
+    ax.bar(['Original reference point','COM-aware point conversion'],[old,new],color=['#bd4d3a','#16876d'])
+    ax.set_yscale('log');ax.axhline(corrected['tolerance'],color='#555',linestyle='--',label='Numerical acceptance tolerance')
+    for i,value in enumerate([old,new]):ax.text(i,value*1.3,f'{value:.2e}',ha='center')
+    ax.set(ylabel='Maximum linear Jacobian entry error (m/rad)',title='Controller Jacobian versus finite-difference FK',ylim=(1e-7,1))
+    ax.legend();ax.grid(axis='y',alpha=.2);fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
+    return dict(before=str(before),after=str(after),original_maximum_error=old,corrected_maximum_error=new,
+                scope='Separate short diagnostic probes; different states. Physical capture acceptance is assessed independently.')
 
 
 def prepare(runs,output,baseline=None):
