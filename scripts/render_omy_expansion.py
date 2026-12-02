@@ -82,6 +82,7 @@ a=p.parse_args()
 design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
+    from data_generation.placement import placement_target
     design=validate_design(json.loads(a.design_config.read_text()))
     params=design['parameters']
     a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
@@ -332,9 +333,12 @@ try:
                 target_transform=np.array(UsdGeom.XformCache().GetLocalToWorldTransform(target_root)).T
                 bottom=(target_points@target_transform[:3,:3].T+target_transform[:3,3])[:,2].min()
                 if place_z is None:place_z=grasp_z+a.lift_distance
-                place_z-=min(max(bottom-0.99455,0)*0.15,0.002 if a.pilot_timing else 0.001)
+                if design:
+                    place_z,table_contact=placement_target(bottom,.9940513388652052,place_z,contact_events,.002 if a.pilot_timing else .001)
+                else:
+                    place_z-=min(max(bottom-0.99455,0)*0.15,0.002 if a.pilot_timing else 0.001)
+                    table_contact=any(e['point_count']>0 and any(actor.startswith('/World/PackingTable/') for actor in e['actors']) for e in contact_events)
                 z=place_z
-                table_contact=any(e['point_count']>0 and any(actor.startswith('/World/PackingTable/') for actor in e['actors']) for e in contact_events)
                 support_frames=support_frames+1 if abs(bottom-0.99405)<0.003 and table_contact else 0
             desired=np.array([a.target_x+a.grasp_offset_x,a.target_y+a.grasp_offset_y,z])
             if phase in ('approach','descend'):

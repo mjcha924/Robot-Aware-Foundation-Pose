@@ -46,6 +46,8 @@ These are **requested controller values**, not claims about achieved target moti
 
 A uses the same profile names to vary its noncontact sweep direction, extent, height, and timing. Its target object should remain stationary. The OMY sweep keeps a clear beginning and at least two seconds of clear recovery at the end. C varies placement destinations and retreat directions while retaining support and release safeguards. Robot-specific adapters translate the shared recipes into their native controller geometry; a recipe name does not imply identical joint motion on two robots.
 
+The changed motions exposed a placement assumption in the original controller: speculative table-contact points can exist with **zero contact impulse** while the gripper still supports the object. The new opt-in controller closes the small hovering gap with a bounded preload and requires measured table/target support impulse before opening. Excessive penetration stops the attempt. Both B and C diversity captures must now pass **both** grasp and supported-release behavior checks, even when the requested clip is B. The existing behavior validator and its thresholds are unchanged; the controller and runner were tightened to meet them.
+
 ## Experimental design and counting
 
 The OMY v2 plan contains 2 objects × 3 conditions × 3 motion profiles × 3 contexts = **54 planned physical captures**, with three lighting targets per capture. This is a target matrix, not a completed dataset count. Context siblings share one physical-recipe parent group: 18 recipe groups in that plan. Lighting derivatives inherit the same group. Neither 162 planned videos nor thousands of frames are 162 independent motion trials.

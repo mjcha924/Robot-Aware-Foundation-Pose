@@ -71,13 +71,14 @@ def audit(runs):
         for path in sorted(run.glob('*/episode.json')):
             root=path.parent;episode=read(path)
             status=read(root/'status.json') if (root/'status.json').exists() else {'accepted':False,'error':'incomplete'}
+            interruption=read(root/'interruption.json') if (root/'interruption.json').exists() else {}
             accepted=status.get('accepted') is True
             if accepted:
                 for report,key in [('delivery_audit.json','passed'),('sample/validation/acceptance.json','technical_pass'),('sample/validation/expansion_acceptance.json','passed')]:
                     if read(root/report).get(key) is not True:raise ValueError('Inconsistent accepted status: '+str(root))
             entry=dict(episode_id=episode['episode_id'],plan_sha256=plan['plan_sha256'],
                 parent_group_id=episode['parent_group_id'],source=str(root),accepted=accepted,
-                factors=factors(episode),error=status.get('error'),
+                factors=factors(episode),error=status.get('error') or interruption.get('reason'),
                 failed_stages=[s['name'] for s in status.get('stages',[]) if s['returncode']!=0])
             if accepted:entry['measured']=measurements(root)
             attempts.append(entry)

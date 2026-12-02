@@ -38,6 +38,7 @@ def main():
     design=None
     if a.design_config:
         from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
+        from data_generation.placement import placement_target
         design=validate_design(json.loads(a.design_config.read_text()))
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
@@ -46,7 +47,7 @@ def main():
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
     sources=['scripts/qualify_franka_tasks.py','scripts/robot_kinematics.py',
              'scripts/robot_usd_inventory.py','scripts/check_omy_task_behavior.py',
-             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py','src/data_generation/diversity.py']
+             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py','src/data_generation/diversity.py','src/data_generation/placement.py']
     source_hashes={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in sources}
     from isaacsim import SimulationApp
     app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':SYNC_APP_ARGS})
@@ -182,9 +183,12 @@ def main():
                 if phase=='place':
                     gap=bottom(world('/World/Target'))-table
                     if place_z is None:place_z=a.grasp_height+lift
-                    place_z-=min(max(gap-.0005,0)*.15,.0015)
+                    if design:
+                        place_z,supported=placement_target(gap+table,table,place_z,contact_events,.0015)
+                    else:
+                        place_z-=min(max(gap-.0005,0)*.15,.0015)
+                        supported=any(e['point_count']>0 and any(x.startswith('/World/PackingTable/') for x in e['actors']) for e in contact_events)
                     desired[2]=place_z
-                    supported=any(e['point_count']>0 and any(x.startswith('/World/PackingTable/') for x in e['actors']) for e in contact_events)
                     support_frames=support_frames+1 if abs(gap)<.003 and supported else 0
                 if phase=='release':desired[2]=place_z
                 if phase=='retreat':

@@ -84,6 +84,8 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         task=SCENARIOS[episode['scenario']]
         if behavior.get(task,{}).get('behavior_pass') is not True or behavior.get('no_deep_table_penetration') is not True:
             raise ValueError('Measured physical behavior failed; capture retained')
+        if 'design' in episode and task in ('B','C') and any(behavior.get(t,{}).get('behavior_pass') is not True for t in ('B','C')):
+            raise ValueError('Diversity manipulation requires both a valid grasp and supported release; capture retained')
         robot_args=adapter.geometry_arguments(raw)
         inventory=robot_args[robot_args.index('--inventory')+1]
         stage('fk',[py,'scripts/audit_omy_all_link_fk.py',raw,'--inventory',inventory])

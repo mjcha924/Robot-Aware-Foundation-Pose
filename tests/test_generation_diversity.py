@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -123,6 +124,46 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(sum(r['attempted'] for r in report['coverage']['context']),1)
             (path/'status.json').write_text(json.dumps({'accepted':True}))
             with self.assertRaises(FileNotFoundError):audit([root])
+
+
+class PlacementTests(unittest.TestCase):
+    def test_speculative_contact_does_not_trigger_release(self):
+        from data_generation.placement import placement_target,has_table_support
+        event=dict(point_count=3,impulse_norm_sum_Ns=0.,actors=['/World/Target/mesh','/World/PackingTable/top'])
+        target,supported=placement_target(1.000324,1.,1.075,[event],.002)
+        self.assertFalse(supported);self.assertLess(target,1.075)
+        self.assertFalse(has_table_support([event]))
+        event['impulse_norm_sum_Ns']=.0003
+        target,supported=placement_target(.99985,1.,1.075,[event],.002)
+        self.assertTrue(supported);self.assertAlmostEqual(target,1.075)
+        event['actors'][0]='/World/Robot/finger'
+        self.assertFalse(has_table_support([event]))
+
+    def test_preload_is_bounded_and_deep_penetration_fails(self):
+        from data_generation.placement import placement_target
+        z,supported=placement_target(1.1,1.,1.2,[],.002)
+        self.assertAlmostEqual(z,1.198);self.assertFalse(supported)
+        for bottom in (.996,float('nan')):
+            with self.assertRaises(ValueError):placement_target(bottom,1.,1.2,[],.002)
+
+    def test_grasp_clip_cannot_accept_an_unsupported_release(self):
+        from data_generation.runner import run_episode
+        plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
+        episode=next(e for e in plan['episodes'] if e['scenario']=='grasp_transport')
+        config=json.loads((ROOT/'configs/omy_tracking/pilot_capture.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/'attempt'
+            def fake_run(command,**kwargs):
+                from types import SimpleNamespace
+                if command[1]=='scripts/render_omy_expansion.py':
+                    raw=output/'raw';raw.mkdir();(raw/'diagnostics.json').write_text('{"frames": []}')
+                elif command[1]=='scripts/check_omy_task_behavior.py':
+                    (output/'raw/task_behavior.json').write_text(json.dumps({'B':{'behavior_pass':True},'C':{'behavior_pass':False},'no_deep_table_penetration':True}))
+                else:self.fail('Unsupported release reached later validation')
+                return SimpleNamespace(returncode=0)
+            with patch('data_generation.runner.subprocess.run',side_effect=fake_run):
+                result=run_episode(ROOT,output,episode,config,plan['plan_sha256'])
+            self.assertFalse(result['accepted']);self.assertIn('supported release',result['error'])
 
 
 if __name__=='__main__':unittest.main()
