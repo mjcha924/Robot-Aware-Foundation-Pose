@@ -64,6 +64,38 @@ def plot_support(before,after,model,destination):
     fig.tight_layout();fig.savefig(destination,dpi=150);plt.close(fig)
 
 
+def plot_workspace(before,after,destination):
+    """Compare actual final renders and robot-contact evidence, without retouching."""
+    fig,axes=plt.subplots(1,2,figsize=(12.8,5.6));evidence=[]
+    for ax,root,label in zip(axes,(before,after),('Original cylinder workspace — rejected','Cylinder origin shifted 50 mm — retry')):
+        rows=read(root/'raw/diagnostics.json')['frames'];last=rows[-1]['frame']
+        contacts=sum(e['point_count']>0 and any(a.startswith('/World/Robot/') for a in e['actors']) for r in rows[-30:] for e in r['validation_contact_events'])
+        path=root/'raw/rgb'/f'{last:06d}.png';ax.imshow(Image.open(path));ax.axis('off')
+        ax.set_title(f'{label}\nFinal 30 frames: {contacts} robot-contact records',fontsize=11)
+        evidence.append(dict(source=str(path),sha256=sha(path),final_30_frame_robot_contact_records=contacts))
+    fig.tight_layout();fig.savefig(destination,dpi=120);plt.close(fig)
+    return evidence
+
+
+def plot_placement_feedback(before,after,destination):
+    fig,axes=plt.subplots(1,2,figsize=(12,4.5));evidence=[]
+    for root,label,color in [(before,'Previous controller','#bd4d3a'),(after,'Measured feedback','#16876d')]:
+        rows=[r for r in read(root/'raw/diagnostics.json')['frames'] if r.get('controller_diagnostic',{}).get('phase_before_step')=='place']
+        d=[r['controller_diagnostic'] for r in rows];times=np.array([r['physics_time_s'] for r in rows]);times-=times[0]
+        desired=np.array([r['target_world_m'] for r in d]);actual=np.array([r['measured_control_point_before_step_m'] for r in d])
+        table=read(root/'raw/task_behavior.json')['table_height_m'];gap=np.array([r['object_bottom_before_step_m'] for r in d])-table
+        axes[0].plot(times,(desired[:,2]-actual[:,2])*1000,label=label,color=color)
+        axes[1].plot(times,gap*1000,label=label,color=color)
+        evidence.append(dict(source=str(root),placement_frames=len(rows),minimum_command_minus_measured_z_m=float((desired[:,2]-actual[:,2]).min()),
+            maximum_horizontal_tracking_error_m=float(np.linalg.norm(desired[:,:2]-actual[:,:2],axis=1).max()),minimum_visual_clearance_m=float(gap.min())))
+    axes[0].axhline(-10,color='#555',linestyle='--',linewidth=.8,label='10 mm descent lead bound')
+    axes[0].set(ylabel='Command height minus measured tool height (mm)',title='Prevent descent-command accumulation')
+    axes[1].axhline(0,color='#555',linewidth=.8);axes[1].set(ylabel='Visual object bottom above table (mm)',title='Measured approach to support')
+    for ax in axes:ax.set_xlabel('Time in placement phase (s)');ax.grid(alpha=.2);ax.legend(fontsize=8)
+    fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
+    return evidence
+
+
 def prepare(runs,output,baseline=None):
     report=audit(runs)
     output.mkdir(parents=True,exist_ok=False);media=output/'media';media.mkdir();evidence=output/'evidence';evidence.mkdir()

@@ -156,6 +156,25 @@ class CoverageTests(unittest.TestCase):
 
 
 class PlacementTests(unittest.TestCase):
+    def test_measured_feedback_bounds_accumulated_descent_error(self):
+        from data_generation.placement_feedback import feedback_placement_target
+        target,supported=feedback_placement_target(1.001,1.,.61,1.04,[],.002)
+        self.assertAlmostEqual(target,1.039425);self.assertFalse(supported)
+        target,_=feedback_placement_target(.999,1.,.61,1.04,[],.002)
+        self.assertGreater(target,1.04)
+        with self.assertRaises(ValueError):feedback_placement_target(1.,1.,1.,float('nan'),[],.002)
+
+    def test_lagged_descent_converges_without_command_windup(self):
+        from data_generation.placement_feedback import feedback_placement_target
+        measured=command=1.2;bottoms=[]
+        for _ in range(500):
+            bottom=measured-.024;bottoms.append(bottom)
+            command,_=feedback_placement_target(bottom,1.,command,measured,[],.002)
+            self.assertGreaterEqual(command,measured-.01-1e-12)
+            measured+=.1*(command-measured)
+        self.assertGreater(min(bottoms),.9998)
+        self.assertLess(bottoms[-1],1.00001)
+
     def test_object_workspace_override_is_opt_in_and_finite(self):
         from data_generation.adapters import OmyAdapter
         config=json.loads((ROOT/'configs/generation/omy_diversity_capture.json').read_text())

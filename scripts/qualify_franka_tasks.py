@@ -38,7 +38,7 @@ def main():
     design=None
     if a.design_config:
         from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
-        from data_generation.placement import placement_target
+        from data_generation.placement_feedback import feedback_placement_target
         design=validate_design(json.loads(a.design_config.read_text()))
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
@@ -184,7 +184,7 @@ def main():
                     gap=bottom(world('/World/Target'))-table
                     if place_z is None:place_z=a.grasp_height+lift
                     if design:
-                        place_z,supported=placement_target(gap+table,table,place_z,contact_events,.0015)
+                        place_z,supported=feedback_placement_target(gap+table,table,place_z,float((body[:3]+rotated)[2]),contact_events,.0015)
                     else:
                         place_z-=min(max(gap-.0005,0)*.15,.0015)
                         supported=any(e['point_count']>0 and any(x.startswith('/World/PackingTable/') for x in e['actors']) for e in contact_events)

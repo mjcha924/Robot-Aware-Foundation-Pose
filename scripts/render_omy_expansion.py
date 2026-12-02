@@ -82,7 +82,7 @@ a=p.parse_args()
 design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
-    from data_generation.placement import placement_target
+    from data_generation.placement_feedback import feedback_placement_target
     design=validate_design(json.loads(a.design_config.read_text()))
     params=design['parameters']
     a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
@@ -335,7 +335,8 @@ try:
                 bottom=(target_points@target_transform[:3,:3].T+target_transform[:3,3])[:,2].min()
                 if place_z is None:place_z=grasp_z+a.lift_distance
                 if design:
-                    place_z,table_contact=placement_target(bottom,.9940513388652052,place_z,contact_events,.002 if a.pilot_timing else .001)
+                    measured_tcp_z=float((pose[:3]+rotation@offset)[2])
+                    place_z,table_contact=feedback_placement_target(bottom,.9940513388652052,place_z,measured_tcp_z,contact_events,.002 if a.pilot_timing else .001)
                 else:
                     place_z-=min(max(bottom-0.99455,0)*0.15,0.002 if a.pilot_timing else 0.001)
                     table_contact=any(e['point_count']>0 and any(actor.startswith('/World/PackingTable/') for actor in e['actors']) for e in contact_events)
