@@ -15,6 +15,13 @@ from data_generation.adapters import get_adapter
 
 
 class DiversityTests(unittest.TestCase):
+    def test_manipulation_selection_excludes_preposition_warmup(self):
+        from data_generation.adapters import OmyAdapter
+        rows=[{'phase':phase} for phase,count in [('preposition',120),('approach',15),('descend',60),('close',75),('lift',75),('carry',210),('place',93),('release',45),('retreat',151)] for _ in range(count)]
+        adapter=OmyAdapter({})
+        self.assertEqual(adapter.select_interval({'scenario':'grasp_transport','design':{}},rows),(120,len(rows)))
+        self.assertEqual(adapter.select_interval({'scenario':'grasp_transport'},rows),(75,len(rows)))
+
     def test_preposition_bounds_and_invalid_goal(self):
         from data_generation.control import preposition_target
         start=np.zeros(6);goal=np.array([-.84,.13,1.95,-.5,1.57,-.73])

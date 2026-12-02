@@ -67,6 +67,9 @@ class OmyAdapter:
                 for name in ('descend','close','carry','retreat')}
         if not all(phases.values()):raise ValueError('Missing manipulation phases')
         start=max(1,phases['descend'][0]-60) if episode['scenario']=='grasp_transport' else phases['carry'][-1]-29
+        if 'design' in episode and episode['scenario']=='grasp_transport':
+            warmup=[i for i,r in enumerate(records) if r['phase']=='preposition']
+            if warmup:start=max(start,warmup[-1]+1)
         if start<1:raise ValueError('Missing measured preceding state')
         return start,len(records)
 
