@@ -13,5 +13,7 @@
   "lighting_replays": {
     "side": "outputs/generation_diversity_lighting_001",
     "weak": "outputs/generation_diversity_lighting_002"
-  }
+  },
+  "gripper_before": "outputs/generation_diversity_013/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+  "drive_after": "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk"
 }

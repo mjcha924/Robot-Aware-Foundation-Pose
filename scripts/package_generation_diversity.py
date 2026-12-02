@@ -130,6 +130,24 @@ def plot_drive_tracking(before,after,destination):
     return dict(captures=evidence,scope='Same recipe, seed posture, and workspace; combined stiffness, damping, and outer-loop gain change. Durations differ because placement completes only in the qualified retry.')
 
 
+def plot_gripper_closure(before,after,destination):
+    fig,axes=plt.subplots(1,2,figsize=(12,4.5));evidence=[]
+    for root,label,color in [(before,'30 Nm gripper limit','#bd4d3a'),(after,'1 Nm gripper limit','#16876d')]:
+        rows=[r for r in read(root/'raw/diagnostics.json')['frames'] if r['phase']=='close']
+        times=np.array([r['physics_time_s'] for r in rows]);times-=times[0]
+        xy=np.array([r['target_usd_world'] for r in rows])[:,:2,3]
+        distance=np.linalg.norm(xy-xy[0],axis=1)
+        impulses=np.array([sum(e['impulse_norm_sum_Ns'] for e in r['validation_contact_events'] if any('/gripper/' in a for a in e['actors'])) for r in rows])
+        axes[0].plot(times,distance*1000,label=label,color=color)
+        axes[1].plot(times,impulses,label=label,color=color)
+        evidence.append(dict(source=str(root),closing_frames=len(rows),maximum_horizontal_displacement_m=float(distance.max()),maximum_frame_finger_contact_impulse_Ns=float(impulses.max())))
+    axes[0].set(ylabel='Object XY displacement from closure start (mm)',title='Reject ejection before the carry begins')
+    axes[1].set(ylabel='Summed finger/target impulse per frame (N·s)',title='Measured contact during closure')
+    for ax in axes:ax.set_xlabel('Time in closure phase (s)');ax.grid(alpha=.2);ax.legend(fontsize=8)
+    fig.tight_layout();fig.savefig(destination,dpi=140);plt.close(fig)
+    return dict(captures=evidence,scope='Same cylinder recipe, seed, grasp geometry, arm settings and friction; only the configured gripper torque limit changes. Complete physical acceptance is checked separately.')
+
+
 def prepare(runs,output,baseline=None):
     report=audit(runs)
     output.mkdir(parents=True,exist_ok=False);media=output/'media';media.mkdir();evidence=output/'evidence';evidence.mkdir()

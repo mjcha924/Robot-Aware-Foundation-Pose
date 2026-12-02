@@ -10,7 +10,7 @@ import imageio_ffmpeg
 repo=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--inputs',type=Path,required=True);args=p.parse_args()
 inputs=json.loads(args.inputs.read_text())
-from package_generation_diversity import plot_support,plot_workspace,plot_placement_feedback,plot_jacobian,plot_drive_tracking
+from package_generation_diversity import plot_support,plot_workspace,plot_placement_feedback,plot_jacobian,plot_drive_tracking,plot_gripper_closure
 from package_generation_release import sha,write
 from audit_generation_diversity import read
 out=repo/inputs['gallery'];media=out/'media';evidence=out/'evidence'
@@ -43,8 +43,9 @@ plot_support(before,after,repo/inputs['support_model'],media/'support_correction
 workspace=plot_workspace(repo/inputs['workspace_before'],repo/selected['omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop'],media/'workspace_clearance.png')
 feedback=plot_placement_feedback(repo/inputs['feedback_before'],repo/selected['omy_cylinder_grasp_transport_00_pause_reverse_desk'],media/'placement_feedback.png')
 jac=plot_jacobian(repo/inputs['jacobian_before'],repo/inputs['jacobian_after'],media/'jacobian_correction.png')
-drive=plot_drive_tracking(repo/inputs['drive_before'],repo/selected['omy_cylinder_grasp_transport_00_pause_reverse_desk'],media/'drive_tracking.png')
-write(evidence/'controller_corrections.json',dict(workspace=workspace,feedback=feedback,jacobian=jac,drive=drive))
+drive=plot_drive_tracking(repo/inputs['drive_before'],repo/inputs['drive_after'],media/'drive_tracking.png')
+gripper=plot_gripper_closure(repo/inputs['gripper_before'],repo/selected['omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop'],media/'gripper_closure.png')
+write(evidence/'controller_corrections.json',dict(workspace=workspace,feedback=feedback,jacobian=jac,drive=drive,gripper=gripper))
 # Measure commanded dwell using recorded phase-before-step; no claim that its name proves a pause.
 dwells=[]
 for obj in ['box','cylinder']:
