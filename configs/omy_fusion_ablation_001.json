@@ -1,0 +1,40 @@
+{
+ "experiment_id": "omy_fusion_ablation_001",
+ "design": "docs/OMY_FUSION_ABLATION_PLAN.md",
+ "output_root": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001",
+ "base_plan": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001/resolved_plan.json",
+ "base_plan_note": "data, caches, initial poses, val16 list, training budget and evaluation settings are those of omy_point_transformer_001 (unchanged)",
+ "seeds": [42, 43, 44, 45],
+ "inits": ["oracle", "registered"],
+ "arms": {
+  "film": ["--fusion", "film"],
+  "concat": ["--fusion", "concat"],
+  "joint": ["--fusion", "joint"],
+  "bicross": ["--fusion", "bicross"],
+  "late": ["--fusion", "late"],
+  "freeze-heads": ["--freeze-heads"],
+  "branch-dropout": ["--branch-dropout", "0.25"],
+  "aux-proximity": ["--aux-weight", "0.1"],
+  "rotation-loss": ["--rotation-weight", "0.5"]
+ },
+ "reference": {
+  "name": "reference = pointnet2, cross_attention, no training option",
+  "roots": {"42": "omy_point_transformer_001", "43": "omy_point_transformer_001", "44": "omy_point_transformer_001", "45": "omy_point_transformer_002_seeds"},
+  "checkpoint": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/{root}/training/geometry-pointnet2-s{seed}/best.pt",
+  "static_eval": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_combined_8seeds/eval/{init}/learned/geometry-pointnet2-s{seed}",
+  "reproduction_check": "new code, seed 42, 1 epoch: train 0.004227068004090581 / val 0.0038173516383176614 m, identical to the stored reference metrics.jsonl epoch 0"
+ },
+ "policies": {
+  "static": [],
+  "hide-hold": ["--policy", "hide-hold", "--policy-calibration", "docs/results/omy_policy_001/calibration.json"]
+ },
+ "policy_note": "hide-hold and its TRAIN-only calibration are taken unchanged from feat/omy-hidden-policy (omy_policy_001)",
+ "fixed_hyperparameters": {
+  "branch_dropout": "p = 0.25 per sample, separate torch.Generator(seed + 0x42445231)",
+  "aux_proximity": "weight 0.1 x smoothL1(beta 5 mm) on min robot-surface-to-object distance (m) at the target pose, clamped at 1 diameter",
+  "rotation_loss": "0.5 x diameter x geodesic angle (rad), min over declared symmetries",
+  "fusion": "see FUSION_DESCRIPTION in src/robot_conditioned_pose/model.py; all keep the shared residual alpha (init 0.01)"
+ },
+ "selection": "best.pt = minimum one-step validation surface error (unchanged; the ablation loss terms are not used for selection)",
+ "test16": "not opened"
+}

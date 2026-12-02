@@ -28,6 +28,12 @@ if __name__ == '__main__':
                    help='Geometry fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md); none = legacy F=V+alpha*C')
     p.add_argument('--point-encoder', choices=['pointnet2', 'point_transformer_local'], default='pointnet2',
                    help='Point encoder (docs/OMY_POINT_TRANSFORMER_DESIGN.md); pointnet2 = legacy')
+    p.add_argument('--fusion', choices=['cross_attention', 'film', 'concat', 'joint', 'bicross', 'late'], default='cross_attention',
+                   help='Fusion ablation (docs/OMY_FUSION_ABLATION_PLAN.md); cross_attention = legacy')
+    p.add_argument('--freeze-heads', action='store_true', help='Train only the geometry branch/fusion; pretrained heads stay fixed')
+    p.add_argument('--branch-dropout', type=float, default=0., help='Per-sample probability of dropping the geometry contribution (training only)')
+    p.add_argument('--rotation-weight', type=float, default=0., help='Adds weight*diameter*geodesic rotation angle to the training loss')
+    p.add_argument('--aux-weight', type=float, default=0., help='Adds an auxiliary robot-object proximity head and loss (training only)')
     p.add_argument('--no-tensorboard', dest='tensorboard', action='store_false',
                    help='Do not write <output>/tensorboard event files (logging only)')
     from robot_conditioned_pose.trainer import run

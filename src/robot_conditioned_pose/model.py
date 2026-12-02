@@ -180,9 +180,37 @@ def gate_architecture(fusion_gate='none', hidden=128):
                 gate_init='last Linear weight=0 bias=0 -> g=0.5', multiplier='m = 2*sigmoid(u)', g0=.5)
 
 
-def architecture(fusion_gate='none', hidden=128, point_encoder='pointnet2', dim=512, counts=(128, 32)):
-    """Architecture metadata stored in checkpoints (gate + point encoder)."""
-    return dict(gate_architecture(fusion_gate, hidden), **encoder_architecture(point_encoder, dim, counts))
+# Fusion ablation (docs/OMY_FUSION_ABLATION_PLAN.md). 'cross_attention' is the legacy fusion and adds
+# no metadata, so legacy and point-encoder checkpoints keep exactly their stored architecture dict.
+FUSIONS = ('cross_attention', 'film', 'concat', 'joint', 'bicross', 'late')
+FUSION_VERSION = 'fusion-ablation-v1'
+FUSION_INIT_SEED_OFFSET = 0x46555331
+FUSION_DESCRIPTION = {
+    'film': 'extra = (1+gamma)*LN(V) + beta, (gamma,beta) = MLP(mean_tokens(C)) - LN(V)',
+    'concat': 'extra = MLP([LN(V), mean_tokens(C)]) per visual token',
+    'joint': 'extra = TransformerEncoderLayer(pre-norm, 4 heads, ff 512, dropout 0)([LN(V)+e_v; C+e_c])[:V] - LN(V)',
+    'bicross': 'C2 = LN(C + MHA(C, LN(V), LN(V))); extra = MHA_legacy(LN(V), C2, C2)',
+    'late': 'fused = V; trans/rot outputs += alpha*MLP([mean LN(V), mean C]) (output-level fusion)',
+}
+
+
+def fusion_architecture(fusion='cross_attention', aux_head=False):
+    if fusion not in FUSIONS:
+        raise ValueError('unknown fusion: ' + repr(fusion))
+    meta = {}
+    if fusion != 'cross_attention':
+        meta.update(fusion=fusion, fusion_version=FUSION_VERSION, fusion_rule=FUSION_DESCRIPTION[fusion],
+                    fusion_init='legacy modules built first (same RNG stream); fusion layers from torch.initial_seed()+0x46555331 in a forked RNG')
+    if aux_head:
+        meta.update(aux_head='proximity-v1', aux_rule='MLP(mean_tokens(fused)) -> min distance (m) robot surface to object at the target pose; training-only output')
+    return meta
+
+
+def architecture(fusion_gate='none', hidden=128, point_encoder='pointnet2', dim=512, counts=(128, 32),
+                 fusion='cross_attention', aux_head=False):
+    """Architecture metadata stored in checkpoints (gate + point encoder [+ fusion ablation])."""
+    return dict(gate_architecture(fusion_gate, hidden), **encoder_architecture(point_encoder, dim, counts),
+                **fusion_architecture(fusion, aux_head))
 
 
 def checkpoint_architecture(saved):
@@ -204,7 +232,8 @@ def checkpoint_architecture(saved):
     if arch['point_encoder'] not in POINT_ENCODERS:
         raise ValueError('unknown point encoder in checkpoint: ' + repr(arch['point_encoder']))
     expected = architecture(arch['fusion_gate'], point_encoder=arch['point_encoder'],
-                            dim=arch.get('point_dim', 512), counts=arch.get('point_counts', (128, 32)))
+                            dim=arch.get('point_dim', 512), counts=arch.get('point_counts', (128, 32)),
+                            fusion=arch.get('fusion', 'cross_attention'), aux_head='aux_head' in arch)
     if arch != expected:
         raise ValueError('checkpoint architecture metadata does not match this code: ' + repr(arch))
     return arch
@@ -253,7 +282,7 @@ def select_cad_rows(points):
 
 class RobotConditionedRefiner(nn.Module):
     def __init__(self, upstream, dim=512, counts=(128, 32), mode='motion', fusion_gate='none',
-                 point_encoder='pointnet2'):
+                 point_encoder='pointnet2', fusion='cross_attention', aux_head=False):
         super().__init__()
         if mode not in MODES:
             raise ValueError(mode)
@@ -263,6 +292,10 @@ class RobotConditionedRefiner(nn.Module):
             raise ValueError('unknown point encoder: ' + repr(point_encoder))
         if fusion_gate != 'none' and mode not in GEOMETRY_MODES:
             raise ValueError('fusion gate is defined for geometry modes only')
+        if fusion not in FUSIONS:
+            raise ValueError('unknown fusion: ' + repr(fusion))
+        if fusion != 'cross_attention' and fusion_gate != 'none':
+            raise ValueError('fusion ablation is defined with fusion_gate none only')
         self.upstream, self.mode, self.fusion_gate = upstream, mode, fusion_gate
         self.point_encoder = point_encoder
         # The pointnet2 encoder is always constructed first so the global RNG stream (shared
@@ -289,6 +322,31 @@ class RobotConditionedRefiner(nn.Module):
             with torch.random.fork_rng(devices=devices):
                 torch.manual_seed(int(torch.initial_seed()) % 2**63)
                 self.gate = FrameGate(dim, constant=fusion_gate == 'constant')
+        self.fusion, self.dim = fusion, dim
+        if fusion != 'cross_attention' or aux_head:
+            # Built after every legacy module, in a forked RNG: legacy initial tensors and the global
+            # RNG stream (DataLoader shuffle, head dropout) are identical to the reference arm.
+            devices = [torch.cuda.current_device()] if torch.cuda.is_available() else []
+            with torch.random.fork_rng(devices=devices):
+                torch.manual_seed((int(torch.initial_seed()) + FUSION_INIT_SEED_OFFSET) % 2**63)
+                if fusion == 'film':
+                    self.film = nn.Sequential(nn.Linear(dim, dim), nn.GELU(), nn.Linear(dim, 2*dim))
+                elif fusion == 'concat':
+                    self.concat = nn.Sequential(nn.Linear(2*dim, dim), nn.GELU(), nn.Linear(dim, dim))
+                elif fusion == 'joint':
+                    self.joint = nn.TransformerEncoderLayer(dim, 4, dim_feedforward=dim, dropout=0, batch_first=True, norm_first=True)
+                    self.type_embedding = nn.Parameter(torch.zeros(2, dim))
+                elif fusion == 'bicross':
+                    self.back_attention = nn.MultiheadAttention(dim, 4, batch_first=True, dropout=0)
+                    self.back_norm = nn.LayerNorm(dim)
+                elif fusion == 'late':
+                    self.late = nn.Sequential(nn.Linear(2*dim, dim), nn.GELU(), nn.Linear(dim, 6))
+                if aux_head:
+                    self.aux = nn.Sequential(nn.Linear(dim, dim // 4), nn.GELU(), nn.Linear(dim // 4, 1))
+            if fusion in ('film', 'concat', 'joint', 'late'):
+                del self.attention   # constructed only to keep the legacy RNG stream; unused by these fusions
+        self.aux_head = aux_head
+        self.branch_dropout, self.branch_generator = 0., None   # training-only option (trainer sets it)
         self.gate_override = None   # inference-only raw g in [0,1]; never stored as architecture
         self.gate_log = None        # list -> per-call detached diagnostics
         for name in ('encodeA', 'encodeAB'):
@@ -326,8 +384,36 @@ class RobotConditionedRefiner(nn.Module):
                 if need is not None and points.shape[1] != need:
                     raise ValueError(f'{self.mode} needs {need} CAD rows, got {points.shape[1]}')
             robot = self.robot_norm(self.robot_encoder(points))
-            extra, _ = self.attention(self.visual_norm(visual), robot, robot, need_weights=False)
-            if self.fusion_gate == 'none' and self.gate_override is None:
+            normed = self.visual_norm(visual)
+            keep = None
+            if self.training and self.branch_dropout > 0:
+                # per-sample branch dropout from a separate generator (global RNG stream untouched)
+                keep = (torch.rand(len(visual), generator=self.branch_generator) >= self.branch_dropout).to(visual)[:, None, None]
+            if self.fusion == 'cross_attention':
+                extra, _ = self.attention(normed, robot, robot, need_weights=False)
+            elif self.fusion == 'film':
+                gamma, beta = self.film(robot.mean(1)).chunk(2, -1)
+                extra = gamma[:, None] * normed + beta[:, None]
+            elif self.fusion == 'concat':
+                pooled = robot.mean(1, keepdim=True).expand(-1, visual.shape[1], -1)
+                extra = self.concat(torch.cat((normed, pooled), -1))
+            elif self.fusion == 'joint':
+                tokens = torch.cat((normed + self.type_embedding[0], robot + self.type_embedding[1]), 1)
+                extra = self.joint(tokens)[:, :visual.shape[1]] - normed
+            elif self.fusion == 'bicross':
+                back, _ = self.back_attention(robot, normed, normed, need_weights=False)
+                robot2 = self.back_norm(robot + back)
+                extra, _ = self.attention(normed, robot2, robot2, need_weights=False)
+            elif self.fusion == 'late':
+                delta = self.residual_scale * self.late(torch.cat((normed.mean(1), robot.mean(1)), -1))
+                if keep is not None:
+                    delta = delta * keep[:, 0]
+                extra = None
+            if keep is not None and extra is not None:
+                extra = extra * keep
+            if extra is None:
+                fused, g = visual, None
+            elif self.fusion_gate == 'none' and self.gate_override is None:
                 fused = visual + self.residual_scale * extra
                 g = None
             else:
@@ -337,7 +423,7 @@ class RobotConditionedRefiner(nn.Module):
                 if self.gate_override is not None:
                     g = torch.full_like(g, float(self.gate_override))
                 fused = visual + self.residual_scale * (2*g)[:, :, None] * extra
-            if self.gate_log is not None:
+            if self.gate_log is not None and extra is not None:
                 with torch.no_grad():
                     m = torch.ones((len(visual), 1), device=visual.device) if g is None else 2*g
                     contrib = (self.residual_scale * m[:, :, None] * extra).flatten(1).norm(dim=1)
@@ -346,8 +432,14 @@ class RobotConditionedRefiner(nn.Module):
                                               m=m.detach().flatten().cpu().tolist(), alpha=float(self.residual_scale),
                                               residual_ratio=ratio.detach().cpu().tolist(),
                                               override=self.gate_override))
-        return {'trans': self.upstream.trans_head(fused).mean(1),
-                'rot': self.upstream.rot_head(fused).mean(1)}
+        out = {'trans': self.upstream.trans_head(fused).mean(1),
+               'rot': self.upstream.rot_head(fused).mean(1)}
+        if self.fusion == 'late' and self.mode != 'visual' and not bypass:
+            out['trans'] = out['trans'] + delta[:, :3]
+            out['rot'] = out['rot'] + delta[:, 3:]
+        if self.aux_head:
+            out['aux'] = self.aux(fused.mean(1))[:, 0]
+        return out
 
     def forward(self, a, b, points, bypass=False):
         return self.forward_tokens(self.encode_visual(a, b), points, bypass)

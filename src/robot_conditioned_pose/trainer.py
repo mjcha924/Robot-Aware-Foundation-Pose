@@ -34,10 +34,52 @@ def device_batch(batch, device):
             for k, value in batch.items()}
 
 
-def batch_loss(model, b, cfg):
+def batch_loss(model, b, cfg, options=None, parts=None):
+    """Surface loss (the selection metric). options (training only) adds the ablation terms:
+    rotation_weight * diameter * geodesic angle (min over declared symmetries), and
+    aux_weight * smoothL1(aux prediction, robot-object proximity at the target pose) in metres."""
     output = model.forward_tokens(b['visual'], b['points'])
     pose = decode_pose(output, b['hypothesis'], b['diameter'], cfg)
-    return pose_loss(pose, b['target'], b['cad'], b['symmetries'])
+    surface = pose_loss(pose, b['target'], b['cad'], b['symmetries'])
+    loss = surface
+    if parts is not None:
+        parts['surface'] = parts.get('surface', 0.) + surface.item() * len(pose)
+    if options and options.get('rotation_weight', 0) > 0:
+        rot = torch.stack([rotation_angle(p[:3, :3], g, s) for p, g, s in zip(pose, b['target'], b['symmetries'])])
+        term = options['rotation_weight'] * (b['diameter'] * rot).mean()
+        loss = loss + term
+        if parts is not None:
+            parts['rotation_deg'] = parts.get('rotation_deg', 0.) + float(torch.rad2deg(rot.detach()).sum())
+    if options and options.get('aux_weight', 0) > 0:
+        target = robot_object_proximity(b['points'], b['hypothesis'], b['target'], b['cad'], b['diameter'])
+        term = options['aux_weight'] * nn.functional.smooth_l1_loss(output['aux'], target, beta=.005)
+        loss = loss + term
+        if parts is not None:
+            parts['aux_abs_m'] = parts.get('aux_abs_m', 0.) + float((output['aux'].detach() - target).abs().sum())
+    return loss
+
+
+def rotation_angle(predicted, target, symmetries):
+    """Geodesic angle (rad) between predicted rotation and the nearest symmetry-equivalent target.
+    Chordal form 2*asin(|R1-R2|_F / (2*sqrt(2))) is differentiable at 0 with the eps."""
+    equivalent = (target[None] @ symmetries)[:, :3, :3]
+    chord = torch.sqrt(((predicted[None] - equivalent) ** 2).sum((-1, -2)) + 1e-12)
+    return (2 * torch.asin((chord / (2 * 2 ** .5)).clamp(max=1.))).min()
+
+
+@torch.no_grad()
+def robot_object_proximity(points, hypothesis, target, cad, diameter, clamp=1.):
+    """Training label from the cache only: min distance (m) between the robot rows and the CAD
+    points at the TARGET pose, both in the hypothesis frame; clamped at `clamp` diameters."""
+    out = []
+    for pts, h, g, c, d in zip(points, hypothesis, target, cad, diameter):
+        robot = pts[pts[:, 9] == 1, :3] * d
+        if not len(robot):
+            raise ValueError('proximity label needs robot rows')
+        rel = torch.linalg.inv(h) @ g
+        obj = c @ rel[:3, :3].T + rel[:3, 3]
+        out.append(torch.cdist(robot[None], obj[None])[0].min().clamp(max=clamp * d))
+    return torch.stack(out).float()
 
 
 def numpy_state():
@@ -101,9 +143,20 @@ def run(args):
     base.load_state_dict(torch.load(Path(args.train) / 'heads.pt', weights_only=True, map_location='cpu'), strict=True)
     fusion_gate = getattr(args, 'fusion_gate', 'none')
     point_encoder = getattr(args, 'point_encoder', 'pointnet2')
-    arch = architecture(fusion_gate, point_encoder=point_encoder)
+    fusion = getattr(args, 'fusion', 'cross_attention')
+    options = dict(freeze_heads=bool(getattr(args, 'freeze_heads', False)), branch_dropout=float(getattr(args, 'branch_dropout', 0.)),
+                   rotation_weight=float(getattr(args, 'rotation_weight', 0.)), aux_weight=float(getattr(args, 'aux_weight', 0.)))
+    if not 0 <= options['branch_dropout'] < 1 or options['rotation_weight'] < 0 or options['aux_weight'] < 0:
+        raise ValueError('invalid training ablation option')
+    if any(options.values()) and args.mode not in ('geometry',):
+        raise ValueError('training ablation options are defined for geometry mode only')
+    arch = architecture(fusion_gate, point_encoder=point_encoder, fusion=fusion, aux_head=options['aux_weight'] > 0)
     model = RobotConditionedRefiner(base, mode=args.mode, fusion_gate=fusion_gate,
-                                    point_encoder=point_encoder).to(args.device)
+                                    point_encoder=point_encoder, fusion=fusion,
+                                    aux_head=options['aux_weight'] > 0).to(args.device)
+    if options['branch_dropout']:
+        model.branch_dropout = options['branch_dropout']
+        model.branch_generator = torch.Generator().manual_seed(args.seed + 0x42445231)
     gate_params = list(model.gate.parameters()) if fusion_gate != 'none' else []
     head_params = list(base.trans_head.parameters()) + list(base.rot_head.parameters())
     head_ids = {id(p) for p in head_params}
@@ -155,18 +208,19 @@ def run(args):
     step = start * len(train_loader)
     for epoch in range(start, args.epochs):
         model.train()
-        model.set_head_training(epoch >= args.warmup_epochs)
+        model.set_head_training(epoch >= args.warmup_epochs and not options['freeze_heads'])
         if args.mode == 'visual' and epoch < args.warmup_epochs:
             raise ValueError('visual mode requires warmup_epochs=0')
         if args.device.startswith('cuda'):
             torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize()
         epoch_start = time.perf_counter()
-        total, train_gate, gate_grad = 0., [], []
+        total, train_gate, gate_grad, parts = 0., [], [], {}
         model.gate_log = train_gate if fusion_gate != 'none' else None
         for raw in train_loader:
             b = device_batch(raw, args.device)
             opt.zero_grad(set_to_none=True)
-            loss = batch_loss(model, b, cfg)
+            # the legacy call signature is kept for the reference arm (no ablation term)
+            loss = batch_loss(model, b, cfg, options, parts) if any(options.values()) else batch_loss(model, b, cfg)
             if not torch.isfinite(loss):
                 raise RuntimeError('non-finite training loss')
             loss.backward()
@@ -175,7 +229,7 @@ def run(args):
                     torch.linalg.vector_norm(q.grad) if q.grad is not None else q.new_zeros(()) for q in gate_params]))))
             nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             opt.step()
-            total += loss.item() * len(b['visual'])
+            total += loss.item() * len(b['visual'])  # total objective (= surface when no ablation term)
             if writer is not None:
                 writer.add_scalar('step/train_batch_surface_error_mm', loss.item() * 1000, step)
             step += 1
@@ -198,6 +252,10 @@ def run(args):
                       alpha=float(model.residual_scale.detach()), fusion_gate=fusion_gate, point_encoder=point_encoder,
                       val_gate=gate_summary(val_gate), train_gate=gate_summary(train_gate), mix_counts=mix_counts,
                       optimizer_steps=step)
+        if any(options.values()):
+            record.update(training_options=options, train_objective=total / len(train),
+                          train_surface_error_m=parts['surface'] / len(train),
+                          **{f'train_{k}_mean': v / len(train) for k, v in parts.items() if k != 'surface'})
         if gate_params:
             record['gate_grad_norm_mean'] = float(np.mean(gate_grad))
             record['gate_param_norm'] = float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(q.detach()) for q in gate_params])))
@@ -225,7 +283,7 @@ def run(args):
                 writer.add_scalar('gate/param_norm', record['gate_param_norm'], epoch)
             writer.flush()
         ckpt = dict(model=model.state_dict(), optimizer=opt.state_dict(), epoch=epoch, best=best,
-                    mode=args.mode, cfg=cfg, provenance=train.manifest, architecture=arch,
+                    mode=args.mode, cfg=cfg, provenance=train.manifest, architecture=arch, training_options=options,
                     rng_numpy=numpy_state(), rng_python=random.getstate(),
                     **(dict(mix_rng_state=sampler.rng.bit_generator.state, mix=dict(banks=[str(b) for b in (getattr(args, 'mix_bank', None) or [])],
                                                                                    fraction=getattr(args, 'mix_fraction', 0.), seed=getattr(args, 'mix_seed', 0)))
