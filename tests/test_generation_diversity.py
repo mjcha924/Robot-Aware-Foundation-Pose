@@ -1,0 +1,128 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts')]
+from data_generation.diversity import MOTIONS,CONTEXTS,design_spec,validate_design,displacement,sweep_coverage,apply_context
+from data_generation.plan import build_plan
+from data_generation.adapters import get_adapter
+
+
+class DiversityTests(unittest.TestCase):
+    def test_contexts_share_recipe_groups_but_motions_do_not(self):
+        config=json.loads((ROOT/'configs/generation/omy_diversity.json').read_text())
+        plan=build_plan(config)
+        self.assertEqual(plan['planned_capture_count'],54)
+        self.assertEqual(plan['independent_episode_count'],18)
+        self.assertEqual(plan,build_plan(config))
+        for obj in config['objects']:
+            for scenario in config['scenarios']:
+                parents=[]
+                for motion in MOTIONS:
+                    episodes=[e for e in plan['episodes'] if e['object']==obj and e['scenario']==scenario and e['design']['motion']==motion]
+                    self.assertEqual(len({e['physics_seed'] for e in episodes}),1)
+                    self.assertEqual(len({e['parent_group_id'] for e in episodes}),1)
+                    self.assertEqual(len({e['variants'][0]['appearance_seed'] for e in episodes}),3)
+                    parents.append(episodes[0]['parent_group_id'])
+                self.assertEqual(len(set(parents)),3)
+        for key,value in [('contexts',[]),('motions',['unknown']),('version',3),('split','test')]:
+            bad=copy.deepcopy(config);bad[key]=value
+            with self.assertRaises(ValueError):build_plan(bad)
+
+    def test_paths_have_distinct_range_arc_and_actual_reversal(self):
+        paths={}
+        for motion in MOTIONS:
+            spec=design_spec('workbench',motion)
+            path=np.array([displacement(t,spec)[0] for t in np.linspace(0,1,401)])
+            np.testing.assert_allclose(path[0],[0,0],atol=1e-12)
+            np.testing.assert_allclose(path[-1],spec['parameters']['carry_xy_m'],atol=1e-12)
+            paths[motion]=path
+        length=lambda path:np.linalg.norm(np.diff(path,axis=0),axis=1).sum()
+        self.assertGreater(length(paths['wide_arc']),2*length(paths['compact']))
+        self.assertGreater(length(paths['pause_reverse']),1.5*np.linalg.norm(paths['pause_reverse'][-1]))
+        spec=design_spec('desk','pause_reverse')
+        self.assertEqual(displacement(.36,spec),displacement(.49,spec))
+        self.assertLess(displacement(.65,spec)[1],displacement(.5,spec)[1])
+        spec['parameters']['lift_m']=10
+        with self.assertRaises(ValueError):validate_design(spec)
+
+    def test_occlusion_profiles_end_clear_and_include_recovery(self):
+        for motion in MOTIONS:
+            spec=design_spec('workbench',motion);cycle=spec['parameters']['occlusion_cycle_frames']
+            weights=np.array([sweep_coverage(i/cycle,spec) for i in range(240)])
+            self.assertEqual(weights[0],0)
+            self.assertEqual(weights.max(),1)
+            self.assertTrue(np.all(weights[-60:]==0))
+            self.assertTrue(np.all((weights>=0)&(weights<=1)))
+
+    def test_both_adapters_pass_design_and_keep_legacy_opt_in(self):
+        for robot,config_path in [('omy','configs/omy_tracking/pilot_capture.json'),('franka_panda','configs/generation/franka_capture.json')]:
+            config=json.loads((ROOT/config_path).read_text())
+            plan=build_plan(json.loads((ROOT/f'configs/generation/{"omy" if robot=="omy" else "franka"}_diversity.json').read_text()))
+            adapter=get_adapter(robot,config);episode=plan['episodes'][0]
+            adapter.validate_episode(episode)
+            command=adapter.capture_command(episode,Path('/tmp/episode/raw'),Path('/tmp/episode/light.json'))
+            self.assertEqual(command[command.index('--design-config')+1],'/tmp/episode/design.json')
+            del episode['design']
+            self.assertNotIn('--design-config',adapter.capture_command(episode,Path('/tmp/raw'),Path('/tmp/light.json')))
+
+    def test_contexts_preserve_support_geometry_and_use_background_namespace(self):
+        try:from pxr import Usd,UsdGeom,Gf,UsdPhysics
+        except ImportError:self.skipTest('USD Python not installed')
+        for context in CONTEXTS:
+            stage=Usd.Stage.CreateInMemory()
+            table=UsdGeom.Cube.Define(stage,'/World/PackingTable')
+            table.CreateSizeAttr(1.);table.AddTranslateOp().Set(Gf.Vec3d(0,0,.5))
+            before=np.array(UsdGeom.XformCache().GetLocalToWorldTransform(table.GetPrim()))
+            result=apply_context(stage,design_spec(context,'compact'))
+            np.testing.assert_array_equal(before,np.array(UsdGeom.XformCache().GetLocalToWorldTransform(table.GetPrim())))
+            self.assertEqual(table.GetSizeAttr().Get(),1.)
+            self.assertFalse(result['support_geometry_changed'])
+            self.assertEqual(len(result['added_props']),{'workbench':0,'desk':4,'shelf_backdrop':23}[context])
+            for prop in result['added_props']:
+                self.assertTrue(prop['path'].startswith('/World/Background/'))
+                self.assertTrue(stage.GetPrimAtPath(prop['path']).HasAPI(UsdPhysics.CollisionAPI))
+            if context!='workbench':
+                # Regression for initially placing almost all props outside the
+                # fixed OMY camera. Projection is necessary, not proof of visibility.
+                eye=np.array([.6,-.6,2.5]);forward=np.array([.1,-.08,1.2])-eye
+                forward/=np.linalg.norm(forward);right=np.cross(forward,[0,0,1]);right/=np.linalg.norm(right)
+                down=np.cross(forward,right);rotation=np.stack([right,down,forward])
+                points=np.array([p['position_m'] for p in result['added_props']]);camera=(points-eye)@rotation.T
+                uv=733*camera[:,:2]/camera[:,2:]+[320,240]
+                visible=(camera[:,2]>0)&(uv[:,0]>=0)&(uv[:,0]<640)&(uv[:,1]>=0)&(uv[:,1]<480)
+                self.assertGreaterEqual(int(visible.sum()),int(np.ceil(2*len(points)/3)))
+
+
+class CoverageTests(unittest.TestCase):
+    def test_reversal_is_distinct_from_endpoint_and_bad_clock_rejected(self):
+        from audit_generation_diversity import motion_metrics
+        poses=np.repeat(np.eye(4)[None],4,axis=0);poses[:,0,3]=[0,.1,.05,.15]
+        result=motion_metrics(poses,[0,1,2,3])
+        self.assertAlmostEqual(result['path_m'],.25)
+        self.assertAlmostEqual(result['net_m'],.15)
+        self.assertAlmostEqual(result['max_speed_m_s'],.1)
+        self.assertIsNone(motion_metrics([],[]))
+        with self.assertRaises(ValueError):motion_metrics(poses,[0,1,1,3])
+
+    def test_failed_and_unattempted_cells_are_not_counted_as_accepted(self):
+        from audit_generation_diversity import audit
+        plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'plan.json').write_text(json.dumps(plan))
+            episode=plan['episodes'][0];path=root/episode['episode_id'];path.mkdir()
+            (path/'episode.json').write_text(json.dumps(episode))
+            (path/'status.json').write_text(json.dumps({'accepted':False,'error':'bad physics'}))
+            report=audit([root]);self.assertEqual(report['planned_captures'],54)
+            self.assertEqual(report['attempts'],1);self.assertEqual(report['accepted_unique_captures'],0)
+            self.assertEqual(sum(r['attempted'] for r in report['coverage']['context']),1)
+            (path/'status.json').write_text(json.dumps({'accepted':True}))
+            with self.assertRaises(FileNotFoundError):audit([root])
+
+
+if __name__=='__main__':unittest.main()

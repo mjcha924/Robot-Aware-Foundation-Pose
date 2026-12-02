@@ -53,6 +53,7 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
     obj=capture_config['objects'][episode['object']]
     lighting=output/'lighting.json';write_json(lighting,episode['variants'][0]['lighting'])
     write_json(output/'episode.json',episode)
+    if 'design' in episode:write_json(output/'design.json',episode['design'])
     status={'episode_id':episode['episode_id'],'plan_sha256':plan_hash,'accepted':False,
             'parent_group_id':episode['parent_group_id'],'split':episode['split'],
             'role':episode['role'],'stages':[], 'appearance_variants_generated':0}
@@ -135,14 +136,15 @@ def execute(repo, output, plan, capture_config, episode_ids):
         write_json(output/'capture_config.json',capture_config)
         write_json(output/'preflight.json',environment)
         sources={}
-        for directory in ('scripts','src/data_generation','configs/omy_tracking'):
+        for directory in ('scripts','src/data_generation','configs/omy_tracking','configs/generation'):
             for p in sorted((repo/directory).rglob('*')):
                 if p.is_file() and p.suffix in ('.py','.json'):
                     sources[str(p.relative_to(repo))]=hashlib.sha256(p.read_bytes()).hexdigest()
         write_json(output/'source_hashes.json',sources)
         results=[run_episode(repo,output/e['episode_id'],e,capture_config,plan['plan_sha256'],lock.fileno()) for e in selected]
         summary={'accepted':sum(r['accepted'] for r in results),'attempted':len(results),
-                 'planned_independent_episodes':len(plan['episodes']),'results':results,
+                 'planned_independent_episodes':plan['independent_episode_count'],
+                 'planned_capture_count':len(plan['episodes']),'results':results,
                  'lighting_replay_complete':False,'role':'development'}
         write_json(output/'summary.json',summary)
         return summary

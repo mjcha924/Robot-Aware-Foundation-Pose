@@ -12,6 +12,7 @@ def fingerprint(value):
 
 
 def build_plan(config):
+    if config.get('version')==2:return build_diversity_plan(config)
     required = {'version','role','robot','objects','scenarios','repetitions','seed','split','lighting'}
     if set(config)!=required or config['version']!=1:
         raise ValueError('Unknown or missing generation plan fields')
@@ -57,3 +58,30 @@ def build_plan(config):
 
 def load_plan(path):
     return build_plan(json.loads(Path(path).read_text()))
+
+
+def build_diversity_plan(config):
+    from .diversity import CONTEXTS,MOTIONS,design_spec
+    base=dict(config)
+    contexts=base.pop('contexts',None);motions=base.pop('motions',None)
+    for values,supported in ((contexts,CONTEXTS),(motions,MOTIONS)):
+        if not isinstance(values,list) or not values or len(values)!=len(set(values)) or not set(values)<=set(supported):
+            raise ValueError('Invalid diversity factors')
+    base['version']=1;original=build_plan(base)
+    episodes=[]
+    for source in original['episodes']:
+        for motion in motions:
+            physical_id=source['episode_id']+'_'+motion
+            seed=int(fingerprint([config['seed'],physical_id,MOTIONS[motion]])[:8],16)
+            parent=f'{seed:08x}_{physical_id}'
+            for context in contexts:
+                episode=dict(source,episode_id=physical_id+'_'+context,physics_seed=seed,
+                    parent_group_id=parent,design=design_spec(context,motion))
+                episode['variants']=[dict(v,variant_id=episode['episode_id']+f'_{i:02d}',parent_group_id=parent,
+                    appearance_seed=int(fingerprint([parent,context,i])[:8],16)) for i,v in enumerate(source['variants'])]
+                episodes.append(episode)
+    return dict(schema_version=2,plan_sha256=fingerprint({'configuration':config,'recipes':MOTIONS,'context_version':2}),
+        configuration=config,episodes=episodes,status='planned_not_generated',planned_capture_count=len(episodes),
+        independent_episode_count=len({e['parent_group_id'] for e in episodes}),
+        video_target_count=sum(len(e['variants']) for e in episodes),
+        counting_note='Context variants share a physical-recipe group; neither renders nor frames establish statistical independence.')

@@ -13,6 +13,7 @@ from isaacsim import SimulationApp
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--scene',type=Path,required=True)
 p.add_argument('--lighting-config',type=Path,help='Explicit episode-constant light overrides')
+p.add_argument('--design-config',type=Path,help='Versioned context and motion recipe')
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
 p.add_argument('--output',type=Path,required=True)
@@ -78,6 +79,15 @@ p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0
 p.add_argument('--disturbance-start-frame',type=int,default=360)
 p.add_argument('--disturbance-frames',type=int,default=6)
 a=p.parse_args()
+design=None
+if a.design_config:
+    from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
+    design=validate_design(json.loads(a.design_config.read_text()))
+    params=design['parameters']
+    a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
+    a.lift_distance=params['lift_m'];a.retreat_x,a.retreat_y=params['retreat_xy_m']
+    a.occlusion_amplitude,a.occlusion_sweep_y=params['sweep_xy_m']
+    a.occlusion_clearance_rise=params['clearance_m'];a.occlusion_cycle_frames=params['occlusion_cycle_frames']
 if any(a.disturbance_force_world_n) and not a.occlusion_probe:
     p.error('Physical disturbance currently supported only for free-object occlusion probes')
 if a.disturbance_start_frame < 1 or a.disturbance_frames < 1:
@@ -108,6 +118,8 @@ try:
     from pxr import UsdPhysics, PhysxSchema, UsdGeom, Usd, Gf, UsdShade
     omni.usd.get_context().open_stage(str(a.scene.resolve()))
     stage=omni.usd.get_context().get_stage()
+    context_settings=apply_context(stage,design) if design else None
+    if design:shutil.copy2(a.design_config,a.output/'design_config.json')
     lighting_variant=None
     if a.lighting_config:
         import sys
@@ -205,6 +217,7 @@ try:
                              'inputs':{attr.GetName():str(attr.Get()) for attr in prim.GetAttributes() if attr.GetName().startswith('inputs:') and attr.Get() is not None},
                              'T_world_light':np.array(light_cache.GetLocalToWorldTransform(prim)).T.tolist()})
     render_settings={'auto_exposure':False,'renderer':'RaytracedLighting','resolution':[640,480],
+                     'design':design,'context':context_settings,
                      'lighting':lighting,'replicator_subframes':2 if a.synchronized_capture else 1,'lighting_variant':lighting_variant,
                      'synchronized_capture':a.synchronized_capture,
                      'timestamp_clock':'physics' if a.synchronized_capture else 'timeline',
@@ -270,6 +283,7 @@ try:
     close_ramp=60
     lift_frames=75 if a.pilot_timing else 210
     carry_frames=(75 if a.pilot_timing else 180)+a.carry_hold_frames
+    if design:carry_frames=design['parameters']['carry_frames']
     release_frames=45 if a.pilot_timing else 90
     for i in range(a.frames):
         # Small reversible joint sweep from authored straight posture.
@@ -333,6 +347,10 @@ try:
             elif a.carry_probe and phase in ('place','release','retreat'):
                 carry_progress=1
             desired[:2]+=carry_progress*np.array([a.carry_x,a.carry_y])
+            if design and phase in ('carry','place','release','retreat'):
+                desired[:2]-=carry_progress*np.array([a.carry_x,a.carry_y])
+                xy,carry_progress=displacement((i-phase_start)/params['travel_frames'] if phase=='carry' else 1,design)
+                desired[:2]+=xy
             if phase=='retreat':
                 progress=min((i-phase_start)/45,1)
                 desired[:2]+=progress*progress*(3-2*progress)*np.array([a.retreat_x,a.retreat_y])
@@ -341,6 +359,7 @@ try:
                 progress=max(0,i-a.occlusion_preroll)/a.occlusion_cycle_frames
                 ramp=np.clip((progress-.125)/.25,0,1) if progress<.5 else 1-np.clip((progress-.625)/.25,0,1)
                 coverage=ramp*ramp*(3-2*ramp)
+                if design:coverage=sweep_coverage(progress,design)
                 desired=np.array([a.occlusion_centre_x+a.occlusion_amplitude*(1-coverage),a.occlusion_y+a.occlusion_sweep_y*(1-coverage),a.occlusion_z+a.occlusion_clearance_rise*(1-coverage)])
             pitch_progress=carry_progress
             if a.place_return_pitch:

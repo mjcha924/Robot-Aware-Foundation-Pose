@@ -1,0 +1,95 @@
+# Scenario diversity: design, rationale, and evidence
+
+The pipeline now varies **what the robot does and where it is seen**, with an explicit experimental design. The previous implementation established physical capture, synchronized RGB-D, robot portability, lighting replay, and acceptance gates. It still repeated a narrow set of paths in one workstation. This update addresses that limitation with versioned motion recipes and procedural scene contexts, then measures the coverage of the samples that actually pass validation.
+
+The objective is to reduce identifiable shortcuts and broaden the situations available for training and analysis. More scenarios alone do **not** prove that a dataset or a model is unbiased. Generalization still needs evaluation on independent trajectories, contexts, objects, and robots.
+
+## Why keep the three conditions?
+
+The three conditions vary the **relationship between robot motion and object motion**. That relationship is central to a robot-aware pose tracker: the robot can be a useful motion cue, an occluder, or a cue that has stopped being valid.
+
+| Condition | Physical context | Why generate it? | Required evidence |
+| --- | --- | --- | --- |
+| A: noncontact occlusion | The object stays on the table while the robot crosses its viewing ray | Prevent a shortcut that treats nearby robot motion, or closed fingers, as proof that the object is being carried; include disappearance and recovery of visual evidence | No robot–target contact or significant object drift; measured visibility reduction; clear recovery interval |
+| B: grasp and transport | Contact changes from free object to physical grasp, then lift and carry | Provide examples where robot motion becomes informative; vary travel direction, distance, speed, curvature, and rotation instead of learning one repeated trajectory | Bilateral contact, sufficient clearance and displacement, bounded object-to-gripper slip, synchronized observations |
+| C: placement, release, retreat | The object becomes table-supported and stays behind as the robot leaves | Teach/evaluate when a previously useful carry assumption must stop; separate robot departure from object motion | Support before release, stable final object, contact clearance and robot retreat |
+
+B captures include the full manipulation sequence, whereas C selects its later release portion from a separate capture. They are not disjoint semantic classes at every frame. Phase and contact labels are privileged analysis/supervision; they are not inference inputs.
+
+The rationale is grounded in the repository's [motion-baseline experiment plan](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/b249a69a219461b1ba2541d5923e8910675d4eed/docs/OMY_MOTION_BASELINE_EXPERIMENTS.md) and [hidden-policy plan](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_HIDDEN_POLICY_PLAN.md). Those documents identify the mismatch between always assuming a rigid grasp and the noncontact/pregrasp/postrelease intervals. Applying that finding to generation is a design inference, not a new tracker result.
+
+## Why these environment contexts?
+
+Each context can be combined with every motion recipe and every condition. Its identity is recorded independently of the task label.
+
+| Context | What physically changes in the scene | Reason for inclusion | Scope |
+| --- | --- | --- | --- |
+| Workbench | Preserves the original workstation | Reference context for comparing the new motions against earlier data | Existing camera, robot mounting, and table geometry |
+| Desk | Wood-colored support material; static monitor, stand, keyboard, notebook | Adds recognizable desk clutter, edges, colors, and background depth that can compete with the target's visual evidence | Props stay outside the intended manipulation area; no keyboard or notebook interaction |
+| Shelf backdrop | Three shelves, uprights, and colored books behind the workspace; neutral support material | Adds repeated vertical/horizontal structures and dense background objects, motivated by the request for bookshelf-like contexts | **Not in-shelf manipulation:** no shelf reach, insertion, retrieval, or narrow-clearance grasp is claimed |
+
+These are procedural context variants of one validated workstation, not three independently modeled rooms. Props are simple geometric proxies, not photorealistic scanned furniture. The robot base, support height, camera calibration, and target model remain fixed within a configuration. Changing those factors is valuable future work, but requires new reachability, collision, calibration, and physical qualification. The current change avoids representing a background swap as a new manipulation task.
+
+Background props are authored under `/World/Background/DiversityContext`, with static collision geometry. The geometry auditor includes them in the observed scene and removes the background for the target's amodal reference. Their settings are exported with the capture scene. A USD test verifies that context construction preserves the support transform and dimensions.
+
+## What changes in the motion?
+
+The versioned recipes change drive-controller targets rather than simply choosing a new random seed. The object still moves through simulated contact; there is no attachment or object teleport during manipulation.
+
+| Profile | Requested XY carry displacement | Lift | Yaw change | Shape and timing | Reason |
+| --- | --- | --- | --- | --- | --- |
+| Compact | +45, −40 mm | 100 mm | +30° | Straight carry over 60 frames | Shorter motion and a different direction from the original carry |
+| Wide arc | +90, +55 mm | 160 mm | −60° | Curved path with 40 mm lateral bend over 90 frames | Larger workspace and orientation coverage; nonlinear image motion |
+| Pause/reverse | −55, +65 mm | 130 mm | +45° | Curved path; advance, pause, reverse, advance over 120 frames | Break constant-speed and monotonic-motion assumptions; separate path length from endpoint displacement |
+
+These are **requested controller values**, not claims about achieved target motion. The coverage report measures object and effector trajectories, including range, path length, displacement, peak sampled speed, rotation, and stationary duration. Measured carry statistics are separate from the full selected interval, so approach and retreat do not inflate the reported object transport.
+
+A uses the same profile names to vary its noncontact sweep direction, extent, height, and timing. Its target object should remain stationary. The OMY sweep keeps a clear beginning and at least two seconds of clear recovery at the end. C varies placement destinations and retreat directions while retaining support and release safeguards. Robot-specific adapters translate the shared recipes into their native controller geometry; a recipe name does not imply identical joint motion on two robots.
+
+## Experimental design and counting
+
+The OMY v2 plan contains 2 objects × 3 conditions × 3 motion profiles × 3 contexts = **54 planned physical captures**, with three lighting targets per capture. This is a target matrix, not a completed dataset count. Context siblings share one physical-recipe parent group: 18 recipe groups in that plan. Lighting derivatives inherit the same group. Neither 162 planned videos nor thousands of frames are 162 independent motion trials.
+
+The first box batch uses a balanced nine-cell design: each context appears with each condition, and motion profiles rotate across those pairs. Each profile therefore occurs once per condition and once per context. This avoids assigning one environment exclusively to one condition. It is **pairwise coverage, not the full 27-cell three-factor design**; three-way interactions remain confounded. Three cylinder probes deliberately target the same control families, but do not form a balanced cylinder cohort.
+
+| Context | A | B | C |
+| --- | --- | --- | --- |
+| Workbench | Compact | Wide arc | Pause/reverse |
+| Desk | Wide arc | Pause/reverse | Compact |
+| Shelf backdrop | Pause/reverse | Compact | Wide arc |
+
+The [failure analysis](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_FAILURE_ANALYSIS.md) found particular weaknesses involving cylinders and low/full visibility on development and validation data. That motivates including cylinders rather than demonstrating only boxes. Object symmetry remains part of the evaluation contract; adding cylinders is not a reason to change the metric after observing failures.
+
+The new audit reports planned, attempted, and accepted counts for individual factors and factor pairs, and preserves rejected attempts with their failure reasons. Failed wide motions must not silently disappear into an apparently balanced accepted cohort. Repeated attempts are deduplicated for coverage. Identical quantized state traces are flagged; absence of an exact match does not establish absence of near-duplicates.
+
+For future dataset splitting, keep context variants, lighting variants, repeats of the same physical recipe, and retries together. Current output is explicitly development/train data. Existing published pilot/expansion deliveries and their splits are not rewritten.
+
+## How lighting fits
+
+Lighting remains a separate axis: baseline, weak diffuse, and directional side lighting. A recorded-state replay changes illumination while preserving measured robot/object poses and camera geometry. This is useful for separating appearance sensitivity from motion sensitivity. It does not create another physical motion trial, and lighting derivatives require their own image/geometry checks and training-acceptance decision.
+
+The prior [OMY lighting evidence](README.md#lighting-change-appearance-while-holding-the-physical-state-fixed) and [Franka gallery](franka-20261202/README.md) remain available. A plan listing three lighting variants does not mean all three have been rendered for each new context. Actual generated counts belong in the accompanying coverage/media report.
+
+## What would demonstrate less biased model behavior?
+
+The current change improves the generator's controllable coverage and its accounting. It does not provide a new trained-model accuracy claim. The repository's [expansion evaluation](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_EXPANSION_EVAL_RESULTS.md) shows why lower one-step training loss is insufficient: rollout behavior can still worsen. Its [robot-state controls](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_ROBOT_TRAINING_CONTROLS_RESULTS.md) also motivate testing whether models actually use valid robot information rather than correlated scene cues.
+
+A subsequent evaluation should hold out whole physical-recipe groups and contexts, use matched initialization, and macro-average per sequence and per A/B/C condition. Report low/full-visibility and reappearance intervals separately, retain geometry-only/visual-only baselines, and use controls for wrong or shuffled robot observations. Compare across several training seeds. Do not select generator settings using the existing held-out test set.
+
+Remaining coverage gaps include unseen rooms, camera viewpoints, mounting arrangements, object placements and materials, independently varied speed/height/range, realistic sensor noise, moving clutter, full-occlusion durations, contact perturbations, and shelf interactions. The three motion profiles bundle several factors, so they cannot isolate the causal effect of speed versus direction. Cross-robot transfer and real-world accuracy also remain separate experiments.
+
+## Reproducing and inspecting the change
+
+Configuration: [OMY design](../../configs/generation/omy_diversity.json), [Franka design](../../configs/generation/franka_diversity.json). Implementation: [recipes and contexts](../../src/data_generation/diversity.py), [plan builder](../../src/data_generation/plan.py), [coverage audit](../../scripts/audit_generation_diversity.py). V1 plans retain their original episode IDs and default controller paths. Both adapters accept a v2 design; GPU acceptance must be established per robot, object, and recipe.
+
+```bash
+python3 scripts/run_generation.py --plan configs/generation/omy_diversity.json --mode plan
+OMNI_KIT_ACCEPT_EULA=YES python3 scripts/run_generation.py \
+  --plan configs/generation/omy_diversity.json --mode capture \
+  --episode omy_box_grasp_transport_00_pause_reverse_desk \
+  --output outputs/my_fresh_diversity_run
+python scripts/audit_generation_diversity.py outputs/my_fresh_diversity_run \
+  --output outputs/my_fresh_diversity_audit
+```
+
+Use the configured Isaac environment for simulation and a Python environment with NumPy for the audit. Outputs must be fresh directories. Every accepted sample must still pass capture, behavior, FK, geometry, packaging, technical, scenario, video, overlay, and delivery stages. An attractive video, a completed capture, or a passing unit test alone is not acceptance.

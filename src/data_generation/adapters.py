@@ -46,6 +46,8 @@ class OmyAdapter:
                   '--release-ramp-frames',30,'--release-open-angle',.02,
                   '--lift-distance',s['lift_distance_m'],'--approach-clearance',.08,
                   '--approach-offset-x',-.08,'--retreat-y',.12,'--retreat-tail-frames',150]
+        if 'design' in episode:
+            cmd+=['--design-config',output.parent/'design.json']
         return list(map(str,cmd))
 
     def select_interval(self, episode, records):
@@ -73,6 +75,9 @@ class OmyAdapter:
     def validate_episode(self, episode):
         if episode['robot']!='omy' or episode['object'] not in self.config['objects']:
             raise ValueError('Episode does not match the OMY capture configuration')
+        if 'design' in episode:
+            from .diversity import validate_design
+            validate_design(episode['design'])
 
 
 class FrankaPandaAdapter(OmyAdapter):
@@ -88,17 +93,22 @@ class FrankaPandaAdapter(OmyAdapter):
             raise ValueError('Native Franka capture currently supports the box only')
         if self.config.get('robot')!='franka_panda':
             raise ValueError('Explicit Franka capture configuration required')
+        if 'design' in episode:
+            from .diversity import validate_design
+            validate_design(episode['design'])
 
     def capture_command(self, episode, output, lighting_file):
         self.validate_episode(episode)
         c=self.config;obj=c['objects'][episode['object']];repeat=episode['repeat']
         release=episode['scenario']=='release_retreat'
-        return list(map(str,[c['python'],'scripts/qualify_franka_tasks.py',
+        cmd=[c['python'],'scripts/qualify_franka_tasks.py',
             '--asset',c['asset'],'--scene',c['scene'],'--model',obj['model'],
             '--output',output,'--scenario',episode['scenario'],
             '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
             '--lighting-config',lighting_file,'--target-xy',.45+.003*repeat+.003*release,-.10-.002*repeat-.004*release,
-            '--occlusion-offset',c.get('occlusion_offset_m',.035)]))
+            '--occlusion-offset',c.get('occlusion_offset_m',.035)]
+        if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
+        return list(map(str,cmd))
 
     def geometry_arguments(self, raw):
         return ['--robot-model',self.config['robot_model'],'--inventory',raw/'joint_inventory.json']

@@ -32,8 +32,13 @@ def main():
     p.add_argument('--scenario',choices=['partial_occlusion','grasp_transport','release_retreat'],default='grasp_transport')
     p.add_argument('--appearance-seed',type=int,default=7100)
     p.add_argument('--lighting-config',type=Path)
+    p.add_argument('--design-config',type=Path)
     p.add_argument('--occlusion-offset',type=float,default=.035)
     a=p.parse_args()
+    design=None
+    if a.design_config:
+        from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
+        design=validate_design(json.loads(a.design_config.read_text()))
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
     gpu_lock=acquire_gpu_lock(REPO)
@@ -41,7 +46,7 @@ def main():
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
     sources=['scripts/qualify_franka_tasks.py','scripts/robot_kinematics.py',
              'scripts/robot_usd_inventory.py','scripts/check_omy_task_behavior.py',
-             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py']
+             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py','src/data_generation/diversity.py']
     source_hashes={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in sources}
     from isaacsim import SimulationApp
     app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':SYNC_APP_ARGS})
@@ -64,6 +69,8 @@ def main():
         carb.settings.get_settings().set_bool('/rtx/post/histogram/enabled',False)
         rep.orchestrator.set_capture_on_play(False);rep.set_global_seed(a.appearance_seed)
         context=omni.usd.get_context();context.open_stage(str(a.scene.resolve()));stage=context.get_stage()
+        context_settings=apply_context(stage,design) if design else None
+        if design:shutil.copy2(a.design_config,a.output/'design_config.json')
         lighting=apply_lighting(stage,json.loads(a.lighting_config.read_text()) if a.lighting_config else {'name':'baseline','lights':[]})
         # OMY is composed through the workstation's reference; a local RemovePrim
         # cannot erase that weaker-layer prim. Deactivation masks its composition.
@@ -152,6 +159,7 @@ def main():
                           'inertia_layout':'9 column-major entries, at COM, expressed in rigid-body frame',
                           'com_frame':'principal_axes_frame_relative_to_rigid_body_root; xyz + quaternion xyzw'}
         offset=np.array([0,0,.1034]);carry=np.array([.06,.04]);lift=.12
+        if design:lift=design['parameters']['lift_m']
         for frame in range(a.frames):
             elapsed=frame-phase_start
             if view is not None and phase!='settle':
@@ -167,6 +175,10 @@ def main():
                 elif phase in ('carry','place','release','retreat'):
                     progress=smooth(elapsed/90) if phase=='carry' else 1.
                     desired[:2]+=progress*carry;desired[2]=a.grasp_height+lift
+                    if design:
+                        desired[:2]-=progress*carry
+                        xy,progress=displacement(elapsed/design['parameters']['travel_frames'] if phase=='carry' else 1,design)
+                        desired[:2]+=xy
                 if phase=='place':
                     gap=bottom(world('/World/Target'))-table
                     if place_z is None:place_z=a.grasp_height+lift
@@ -178,6 +190,9 @@ def main():
                 if phase=='retreat':
                     desired[2]=place_z+.17*smooth(elapsed/60)
                     desired[1]+=.12*smooth(elapsed/90)
+                    if design:
+                        desired[1]-=.12*smooth(elapsed/90)
+                        desired[:2]+=np.array(design['parameters']['retreat_xy_m'])*smooth(elapsed/90)
                 if a.scenario=='partial_occlusion':
                     # Sweep across the viewing ray above the stationary box.
                     # The native joint drives follow this target; no body poses are set.
@@ -186,7 +201,13 @@ def main():
                     side=np.array([-ray[1],ray[0],0.]);side/=np.linalg.norm(side)
                     amount=0. if phase=='approach' else smooth((elapsed-60)/60)*(1-smooth((elapsed-180)/60))
                     desired=centre+.14*ray+side*(.12+amount*(a.occlusion_offset-.12))
-                rdes=(Rotation.from_euler('z',a.grasp_yaw+25*progress,degrees=True)*Rotation.from_euler('x',180,degrees=True)).as_matrix()
+                    if design:
+                        amount=0. if phase=='approach' else sweep_coverage(elapsed/design['parameters']['occlusion_cycle_frames'],design)
+                        distance=np.linalg.norm(design['parameters']['sweep_xy_m'])
+                        desired=centre+.14*ray+side*(distance+amount*(a.occlusion_offset-distance))
+                        desired[2]+=design['parameters']['clearance_m']*(1-amount)
+                yaw=design['parameters']['yaw_deg'] if design else 25
+                rdes=(Rotation.from_euler('z',a.grasp_yaw+yaw*progress,degrees=True)*Rotation.from_euler('x',180,degrees=True)).as_matrix()
                 error=np.r_[desired-(body[:3]+rotated),Rotation.from_matrix(rdes@rotation.T).as_rotvec()]
                 converged=converged+1 if np.linalg.norm(error[:3])<.005 and np.linalg.norm(error[3:])<.06 else 0
                 jac=view.get_jacobians().cpu().numpy()[0,hand_index-1,:,:][:,arm_indices].copy()
@@ -246,7 +267,7 @@ def main():
             elif phase=='descend' and elapsed>=90 and converged>=15:next_phase='close'
             elif phase=='close' and elapsed>=74:next_phase='lift'
             elif phase=='lift' and elapsed>=89:next_phase='carry'
-            elif phase=='carry' and elapsed>=149:next_phase='place'
+            elif phase=='carry' and elapsed>=(design['parameters']['carry_frames']-1 if design else 149):next_phase='place'
             elif phase=='place' and support_frames>=30:next_phase='release'
             elif phase=='release' and elapsed>=59:next_phase='retreat'
             elif phase=='retreat' and elapsed>=179:break
@@ -257,7 +278,7 @@ def main():
                      'joint_names':names,'frames':records,'contact_body_order':list(tree.links),
                      'physics_metadata':physics_metadata,
                      'robot_contract':{'robot':'franka_panda','table_height_m':table,'finger_contact_links':['panda_leftfinger','panda_rightfinger']},
-                     'render_settings':{'resolution':[640,480],'synchronized_capture':True,'timestamp_clock':'physics','lighting':lighting,'appearance_seed':a.appearance_seed}}
+                     'render_settings':{'resolution':[640,480],'synchronized_capture':True,'timestamp_clock':'physics','lighting':lighting,'appearance_seed':a.appearance_seed,'design':design,'context':context_settings}}
         (a.output/'diagnostics.json').write_text(json.dumps(diagnostics))
         record_stream.close()
         provenance={'attachment_used':False,'physics_state_directly_set_during_episode':False,
