@@ -14,6 +14,7 @@ import argparse
 import json
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -88,8 +89,11 @@ def main():
             print(j['id'], ' '.join(j['cmds'][0]))
         return
 
+    lock = threading.Lock()
+
     def save():
-        tmp = status_file.with_suffix('.tmp'); tmp.write_text(json.dumps(status, indent=1)); tmp.replace(status_file)
+        with lock:  # workers share one status file
+            tmp = status_file.with_suffix('.tmp'); tmp.write_text(json.dumps(status, indent=1)); tmp.replace(status_file)
 
     def run(job):
         log = out/'logs'/(job['id'].replace('/', '__')+'.log')
@@ -98,8 +102,11 @@ def main():
         code = 0
         with log.open('a') as f:
             for c in job['cmds']:
-                if (Path(c[c.index('--output')+1])/'summary.json').is_file():
+                dest = Path(c[c.index('--output')+1])
+                if (dest/'summary.json').is_file():
                     continue
+                if dest.exists():  # partial output of an interrupted clip: keep it aside, never overwrite
+                    dest.rename(dest.with_name(dest.name+'.partial-'+time.strftime('%Y%m%d-%H%M%S')))
                 code = subprocess.run(c, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
                 if code:
                     break
