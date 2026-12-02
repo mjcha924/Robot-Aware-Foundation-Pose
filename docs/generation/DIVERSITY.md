@@ -25,10 +25,12 @@ Each context can be combined with every motion recipe and every condition. Its i
 | Context | What physically changes in the scene | Reason for inclusion | Scope |
 | --- | --- | --- | --- |
 | Workbench | Preserves the original workstation | Reference context for comparing the new motions against earlier data | Existing camera, robot mounting, and table geometry |
-| Desk | Wood-colored support material; static monitor, stand, keyboard, notebook | Adds recognizable desk clutter, edges, colors, and background depth that can compete with the target's visual evidence | Props stay outside the intended manipulation area; no keyboard or notebook interaction |
+| Desk | Wood-colored support material; static monitor, stand, keyboard, notebook | Varies local tabletop appearance and full-frame clutter for context/registration diagnostics | Props stay outside the intended manipulation area; no keyboard or notebook interaction |
 | Shelf backdrop | Three shelves, uprights, and colored books behind the workspace; neutral support material | Adds repeated vertical/horizontal structures and dense background objects, motivated by the request for bookshelf-like contexts | **Not in-shelf manipulation:** no shelf reach, insertion, retrieval, or narrow-clearance grasp is claimed |
 
 These are procedural context variants of one validated workstation, not three independently modeled rooms. Props are simple geometric proxies, not photorealistic scanned furniture. The robot base, support height, camera calibration, and target model remain fixed within a configuration. Changing those factors is valuable future work, but requires new reachability, collision, calibration, and physical qualification. The current change avoids representing a background swap as a new manipulation task.
+
+The current [visual bridge](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/src/robot_conditioned_pose/upstream.py) builds crops around the object-pose hypothesis, using object diameter and a crop ratio. Distant props may therefore never reach the pose refiner. This limits the inference we can make from attractive full-frame environment differences. Local tabletop appearance, illumination, robot/object occlusion, and motion are more direct variations of its inputs. Audit the actual crops/features before claiming that background props improve tracking; context variety here is an experimental factor, not an established model benefit.
 
 Background props are authored under `/World/Background/DiversityContext`, with static collision geometry. The geometry auditor includes them in the observed scene and removes the background for the target's amodal reference. Their settings are exported with the capture scene. A USD test verifies that context construction preserves the support transform and dimensions.
 
@@ -56,7 +58,7 @@ The changed motions exposed a placement assumption in the original controller: s
 
 The OMY v2 plan contains 2 objects × 3 conditions × 3 motion profiles × 3 contexts = **54 planned physical captures**, with three lighting targets per capture. This is a target matrix, not a completed dataset count. Context siblings share one physical-recipe parent group: 18 recipe groups in that plan. Lighting derivatives inherit the same group. Neither 162 planned videos nor thousands of frames are 162 independent motion trials.
 
-The first box batch uses a balanced nine-cell design: each context appears with each condition, and motion profiles rotate across those pairs. Each profile therefore occurs once per condition and once per context. This avoids assigning one environment exclusively to one condition. It is **pairwise coverage, not the full 27-cell three-factor design**; three-way interactions remain confounded. Three cylinder probes deliberately target the same control families, but do not form a balanced cylinder cohort.
+The selected batch uses the same balanced nine-cell design for each object, for 18 target captures: each context appears with each condition, and motion profiles rotate across those pairs. Each profile therefore occurs once per condition and once per context within each object. This avoids assigning one environment exclusively to one condition. It is **pairwise coverage, not the full 27-cell three-factor design per object**; three-way interactions remain confounded. Actual accepted coverage is reported separately from this selection target.
 
 | Context | A | B | C |
 | --- | --- | --- | --- |
@@ -64,7 +66,7 @@ The first box batch uses a balanced nine-cell design: each context appears with 
 | Desk | Wide arc | Pause/reverse | Compact |
 | Shelf backdrop | Pause/reverse | Compact | Wide arc |
 
-The [failure analysis](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_FAILURE_ANALYSIS.md) found particular weaknesses involving cylinders and low/full visibility on development and validation data. That motivates including cylinders rather than demonstrating only boxes. Object symmetry remains part of the evaluation contract; adding cylinders is not a reason to change the metric after observing failures.
+The box provides a controlled reference against earlier qualification. The [failure analysis](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/468fb568d8323c333e109f34ea42210f92d84012/docs/OMY_FAILURE_ANALYSIS.md) found particular weaknesses involving cylinders and low/full visibility on development and validation data. That motivates the cylinder as the second object. This is a focused coverage design, not a representative sample of all object types. Object symmetry remains part of the evaluation contract; adding cylinders is not a reason to change the metric after observing failures.
 
 The new audit reports planned, attempted, and accepted counts for individual factors and factor pairs, and preserves rejected attempts with their failure reasons. Failed wide motions must not silently disappear into an apparently balanced accepted cohort. Repeated attempts are deduplicated for coverage. Identical quantized state traces are flagged; absence of an exact match does not establish absence of near-duplicates.
 
@@ -98,8 +100,12 @@ OMNI_KIT_ACCEPT_EULA=YES python3 scripts/run_generation.py \
   --output outputs/my_fresh_diversity_run
 python scripts/audit_generation_diversity.py outputs/my_fresh_diversity_run \
   --output outputs/my_fresh_diversity_audit
+python scripts/deliver_generation_cohort.py outputs/my_fresh_diversity_run \
+  --output outputs/my_fresh_diversity_dataset
 ```
 
 Use the configured Isaac environment for simulation and a Python environment with NumPy for the audit. Outputs must be fresh directories. Every accepted sample must still pass capture, behavior, FK, geometry, packaging, technical, scenario, video, overlay, and delivery stages. An attractive video, a completed capture, or a passing unit test alone is not acceptance.
 
 Use `--episode ID` instead of `--episode-file` for a single capture. The saved selection balances all factor pairs within each object, while the full plan still contains 54 context/motion combinations. Whether the selected cells have actually passed is reported separately in the measured results.
+
+The final delivery step is required for collection use: per-attempt staging packages historically use the generic sequence ID `sample`. The [cohort delivery tool](../../scripts/deliver_generation_cohort.py) deduplicates accepted attempts and assigns each delivered manifest its unique episode ID. It verifies byte-identical observations, labels, models, and original acceptance reports, then repeats the read-only delivery checks (all-frame FK/calibration, video decoding, and reader isolation). Only the manifest's sequence ID changes. `cohort.json`, `splits.json`, and per-file checksums record the handoff; all new samples remain development/train data. Do not concatenate the original staging manifests into a dataset with duplicate IDs.

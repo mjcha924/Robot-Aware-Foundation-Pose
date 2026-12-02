@@ -195,4 +195,31 @@ class PlacementTests(unittest.TestCase):
             self.assertFalse(result['accepted']);self.assertIn('supported release',result['error'])
 
 
+class CohortDeliveryTests(unittest.TestCase):
+    def test_identity_change_cannot_modify_source_manifest_or_reports(self):
+        from deliver_generation_cohort import copy_sample
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/'source';source.mkdir();(source/'rgb').mkdir();(source/'validation').mkdir()
+            manifest={'sequence_id':'sample','frame_count':1,'camera':{'K':[[1,0,0],[0,1,0],[0,0,1]]}}
+            (source/'manifest.json').write_text(json.dumps(manifest))
+            (source/'rgb/000000.png').write_bytes(b'original pixel payload')
+            (source/'validation/acceptance.json').write_text('{"technical_pass": true}')
+            original=(source/'manifest.json').read_bytes()
+            target=Path(tmp)/'unique_episode';proof=copy_sample(source,target,'unique_episode')
+            self.assertEqual((source/'manifest.json').read_bytes(),original)
+            self.assertEqual(json.loads((target/'manifest.json').read_text()),dict(manifest,sequence_id='unique_episode'))
+            self.assertEqual((target/'rgb/000000.png').read_bytes(),(source/'rgb/000000.png').read_bytes())
+            self.assertNotEqual((target/'manifest.json').stat().st_ino,(source/'manifest.json').stat().st_ino)
+            (target/'validation/acceptance.json').write_text('changed copy')
+            self.assertEqual((source/'validation/acceptance.json').read_text(),'{"technical_pass": true}')
+            self.assertEqual(proof['manifest_changed_fields'],['sequence_id'])
+
+    def test_identity_path_traversal_rejected_before_creation(self):
+        from deliver_generation_cohort import copy_sample
+        with tempfile.TemporaryDirectory() as tmp:
+            for identifier in ('../escape','.',''):
+                with self.assertRaises(ValueError):copy_sample(Path(tmp),Path(tmp)/'output',identifier)
+            self.assertFalse((Path(tmp)/'output').exists())
+
+
 if __name__=='__main__':unittest.main()

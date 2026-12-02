@@ -9,7 +9,7 @@ from audit_generation_diversity import audit,read
 from package_generation_release import REPO,archive_one,sha,write
 
 
-def prepare(runs,output,tag,include):
+def prepare(runs,output,tag,include,cohort=None):
     groups=defaultdict(list);metadata=[]
     for run in runs:
         run=run.resolve()
@@ -31,6 +31,26 @@ def prepare(runs,output,tag,include):
         if not path.exists():raise FileNotFoundError(path)
         groups[f'supplement-{i+1:02d}']=[path.resolve().relative_to(REPO)]
     report=audit(runs)
+    delivery=None
+    if cohort is not None:
+        cohort=cohort.resolve();delivery=read(cohort/'cohort.json')
+        if delivery.get('passed') is not True:raise ValueError('Cohort delivery did not pass')
+        expected={a['episode_id'] for a in report['attempt_details'] if a['selected_for_coverage']}
+        actual={e['sequence_id'] for e in delivery['samples']}
+        if actual!=expected or len(actual)!=len(delivery['samples']):
+            raise ValueError('Cohort must contain exactly the deduplicated accepted captures')
+        for entry in delivery['samples']:
+            identifier=entry['sequence_id']
+            if Path(identifier).name!=identifier or entry['path']!=identifier:
+                raise ValueError('Invalid cohort sample path')
+            sample=cohort/identifier
+            if read(sample/'manifest.json')['sequence_id']!=identifier:
+                raise ValueError('Delivered sequence identity mismatch')
+            if read(sample/'validation/cohort_delivery.json').get('passed') is not True:
+                raise ValueError('Sample delivery did not pass')
+            factors=entry['factors'];key='dataset-'+'-'.join(factors[k] for k in ('robot','object','scenario'))
+            groups[key].append(sample.relative_to(REPO))
+        groups['dataset-index']=[p.relative_to(REPO) for p in cohort.iterdir() if p.is_file()]
     output.mkdir(parents=True,exist_ok=False)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures=[pool.submit(archive_one,output,name,paths) for name,paths in groups.items()]
@@ -42,6 +62,10 @@ def prepare(runs,output,tag,include):
         extraction='Extract archives at repository root; outputs/... paths are retained. See the gallery README for dependencies and scope.',
         omitted='Installed/downloaded simulator dependencies, earlier releases, private feedback, weights, and unrelated work. Rejected attempts include diagnostic evidence but not their complete RGB-D imagery.',
         interpretation='Physical recipe groups are accounting units. Supplement archives are explicitly separate evidence/replays; they do not add to the accepted sample counts.')
+    if delivery is not None:
+        catalog['dataset_delivery']={k:delivery[k] for k in ('sequence_count','frame_count','passed','manifest_changes')}
+        catalog['dataset_delivery']['root']=str(cohort.relative_to(REPO))
+        catalog['dataset_delivery']['instructions']='Use dataset-* archives for uniquely identified training samples and their index. Other capture archives preserve the original qualification staging/provenance, not additional sequences.'
     write(output/'release_catalog.json',catalog)
     write(output/'coverage.json',report)
     files=sorted(p for p in output.iterdir() if p.is_file())
@@ -53,4 +77,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('runs',type=Path,nargs='+')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--release-tag',required=True)
     p.add_argument('--include',type=Path,action='append',default=[])
-    a=p.parse_args();print(json.dumps(prepare(a.runs,a.output,a.release_tag,a.include),indent=2))
+    p.add_argument('--cohort',type=Path,help='Verified unique-ID delivery produced by deliver_generation_cohort.py')
+    a=p.parse_args();print(json.dumps(prepare(a.runs,a.output,a.release_tag,a.include,a.cohort),indent=2))

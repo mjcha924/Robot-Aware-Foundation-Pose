@@ -1,0 +1,81 @@
+"""Deliver accepted samples with unique IDs and byte-verified observation payloads.
+
+Per-attempt samples remain immutable. This is development/train delivery, not a
+new validation/test split or a tracking-accuracy claim.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+
+from audit_generation_diversity import audit,read
+from audit_omy_expansion_delivery import audit as audit_sample
+from package_generation_release import sha,write
+
+
+def copy_sample(source,destination,identifier):
+    if not identifier or Path(identifier).name!=identifier or identifier in ('.','..'):
+        raise ValueError('Invalid sequence identity')
+    if (source/'validation/cohort_delivery.json').exists():raise ValueError('Expected an original per-attempt sample')
+    destination.mkdir(parents=True,exist_ok=False)
+    original=read(source/'manifest.json');hashes={}
+    for path in sorted(source.rglob('*')):
+        if path.is_symlink():raise ValueError('Unexpected source symlink')
+        if not path.is_file():continue
+        relative=path.relative_to(source);target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        # Mutable metadata/reports get their own inode. Observations, models and
+        # encoded videos are immutable and can share storage safely.
+        immutable=relative.parts[0] in ('rgb','depth','masks','mesh','robot') or path.suffix=='.mp4'
+        if immutable:
+            try:os.link(path,target)
+            except OSError:shutil.copy2(path,target)
+        else:shutil.copy2(path,target)
+        if sha(path)!=sha(target):raise ValueError('Copy mismatch: '+str(relative))
+        hashes[str(relative)]=sha(path)
+    delivered=dict(original,sequence_id=identifier)
+    write(destination/'manifest.json',delivered)
+    if sha(source/'manifest.json')!=hashes['manifest.json']:
+        raise ValueError('Source manifest changed during delivery')
+    return dict(source_manifest_sha256=hashes.pop('manifest.json'),
+        delivered_manifest_sha256=sha(destination/'manifest.json'),
+        unchanged_files=hashes,manifest_changed_fields=['sequence_id'])
+
+
+def deliver(runs,output):
+    coverage=audit(runs);chosen=[a for a in coverage['attempt_details'] if a['selected_for_coverage']]
+    if not chosen:raise ValueError('No accepted samples')
+    if len({a['episode_id'] for a in chosen})!=len(chosen):
+        raise ValueError('Distinct physical parents reuse episode IDs; deliver them as separate named cohorts')
+    for a in chosen:
+        e=read(Path(a['source'])/'episode.json')
+        if e['role']!='development' or e['split']!='train':raise ValueError('Only development/train delivery is supported')
+    output.mkdir(parents=True,exist_ok=False);entries=[];payload={}
+    for a in chosen:
+        identifier=a['episode_id'];source=Path(a['source'])/'sample';target=output/identifier
+        proof=copy_sample(source,target,identifier)
+        report=audit_sample(target)
+        if report.get('passed') is not True:raise ValueError('Delivered sample failed: '+identifier)
+        # The original acceptance reports are preserved byte-for-byte. Only the
+        # sequence identity changes; all camera, physics, truth and sensor data
+        # remain covered by their original reports plus this delivery audit.
+        write(target/'validation/cohort_delivery.json',report)
+        payload[identifier]=proof
+        entry=dict(sequence_id=identifier,path=identifier,source=str(source),
+            parent_group_id=a['parent_group_id'],factors=a['factors'],
+            frames=a['measured']['selected_frames'],split='train',role='development',
+            payload_identical=True,delivery_passed=True)
+        entries.append(entry);print(identifier,entry['frames'],'frames; unique ID and delivery verified',flush=True)
+    report=dict(passed=True,role='development',samples=entries,sequence_count=len(entries),
+        frame_count=sum(e['frames'] for e in entries),
+        original_acceptance_reports_preserved=True,manifest_changes=['sequence_id'],
+        note='New unique sequence identities for collection use. All observations/labels/models are byte-identical to accepted sources; no resimulation or relabeling. Training accuracy and held-out generalization remain unevaluated.')
+    write(output/'cohort.json',report);write(output/'payload_checksums.json',payload)
+    write(output/'splits.json',{'train':[e['sequence_id'] for e in entries],'validation':[],'test':[]})
+    return report
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('runs',type=Path,nargs='+');p.add_argument('--output',type=Path,required=True)
+    a=p.parse_args();r=deliver(a.runs,a.output)
+    print(json.dumps({k:r[k] for k in ('passed','sequence_count','frame_count')},indent=2))
