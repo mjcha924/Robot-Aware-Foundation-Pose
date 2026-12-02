@@ -228,6 +228,17 @@ class PlacementTests(unittest.TestCase):
 
 
 class CohortDeliveryTests(unittest.TestCase):
+    def test_release_partition_keeps_every_file_once_within_budget(self):
+        from package_diversity_release import partition_roots
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'data').mkdir()
+            for i in range(5):(root/'data'/str(i)).write_bytes(b'x'*1000)
+            with patch('package_diversity_release.REPO',root):
+                parts=partition_roots([Path('data'),Path('data/0')],limit=6500)
+                self.assertEqual([len(p) for p in parts],[2,2,1])
+                self.assertEqual(len({p for part in parts for p in part}),5)
+                with self.assertRaises(ValueError):partition_roots([Path('data')],limit=3000)
+
     def test_accepted_sample_cannot_claim_another_capture_configuration(self):
         from audit_generation_diversity import audit
         plan=build_plan(json.loads((ROOT/'configs/generation/omy_diversity.json').read_text()))

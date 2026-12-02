@@ -9,6 +9,25 @@ from audit_generation_diversity import audit,read
 from package_generation_release import REPO,archive_one,sha,write
 
 
+def partition_roots(roots,limit=1_500_000_000):
+    """Bound each asset conservatively before compression, at file boundaries."""
+    files={}
+    for root in roots:
+        path=REPO/root
+        if path.is_symlink():raise ValueError('Unexpected release symlink')
+        for item in sorted(path.rglob('*')) if path.is_dir() else [path]:
+            if item.is_symlink():raise ValueError('Unexpected release symlink')
+            if item.is_file():files[item.relative_to(REPO)]=item.stat().st_size+2048
+    if not files:raise ValueError('Empty release group')
+    parts=[];current=[];size=0
+    for path,estimate in sorted(files.items()):
+        if estimate>limit:raise ValueError('Single file exceeds release partition budget: '+str(path))
+        if current and size+estimate>limit:parts.append(current);current=[];size=0
+        current.append(path);size+=estimate
+    if current:parts.append(current)
+    return parts
+
+
 def prepare(runs,output,tag,include,cohort=None):
     groups=defaultdict(list);metadata=[]
     for run in runs:
@@ -52,13 +71,18 @@ def prepare(runs,output,tag,include,cohort=None):
             groups[key].append(sample.relative_to(REPO))
         groups['dataset-index']=[p.relative_to(REPO) for p in cohort.iterdir() if p.is_file()]
     output.mkdir(parents=True,exist_ok=False)
+    partitions={}
+    for name,paths in groups.items():
+        parts=partition_roots(paths)
+        for i,part in enumerate(parts):partitions[name if len(parts)==1 else f'{name}-part-{i+1:02d}']=part
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        futures=[pool.submit(archive_one,output,name,paths) for name,paths in groups.items()]
+        futures=[pool.submit(archive_one,output,name,paths) for name,paths in partitions.items()]
         archives=[f.result() for f in futures]
     for entry in archives:
         entry['url']=f'https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/{tag}/{entry["name"]}'
     summary={k:report[k] for k in ('planned_captures','attempts','accepted_unique_captures','accepted_physical_recipe_groups','selected_frames','selected_seconds')}
     catalog=dict(release_tag=tag,role='development qualification',summary=summary,archives=archives,
+        partition_policy='Groups are split at file boundaries using at most 1.5 GB of file sizes plus conservative tar overhead per part; compressed assets must also pass the existing 2 GiB limit. Extract every part of a group.',
         extraction='Extract archives at repository root; outputs/... paths are retained. See the gallery README for dependencies and scope.',
         omitted='Installed/downloaded simulator dependencies, earlier releases, private feedback, weights, and unrelated work. Rejected attempts include diagnostic evidence but not their complete RGB-D imagery.',
         interpretation='Physical recipe groups are accounting units. Supplement archives are explicitly separate evidence/replays; they do not add to the accepted sample counts.')
