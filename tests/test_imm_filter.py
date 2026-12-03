@@ -64,3 +64,29 @@ def test_explicit_R_matches_table_R():
     a.predict(np.eye(4), False); b.predict(np.eye(4), False)
     assert np.allclose(a.update(z, .5), b.update(z, .5, R=p.R(.5)))
     assert np.allclose(a.mu, b.mu)
+
+
+def bias_params(a=.99, sb_t=5., sv_t=.3):
+    from robot_conditioned_pose.imm_filter import BiasParams
+    n = 2
+    return BiasParams(dict(bins=[0, .85], a_rot=[0, a], a_trans=[0, a], s_b_rot_deg=[0, 3.], s_b_trans_mm=[0, sb_t],
+                           s_v_rot_deg=[.5, .5], s_v_trans_mm=[sv_t, sv_t]))
+
+
+def test_bias_filter_holds_pose_against_persistent_hidden_pull():
+    from robot_conditioned_pose.imm_filter import IMMBiasFilter
+    T0 = np.eye(4); z = pose(t=(.004, 0, 0))     # 4 mm persistent offset while hidden
+    fb, fp = IMMBiasFilter(params(), bias_params(), T0), IMMFilter(params(), T0)
+    for _ in range(60):
+        fb.predict(np.eye(4), False); fp.predict(np.eye(4), False)
+        ob = fb.update(z, .95); op = fp.update(z, .95)
+    assert ob[0, 3] < .5*op[0, 3]       # plain filter is pulled toward z; the bias absorbs most of it
+
+
+def test_bias_filter_follows_visible_measurements():
+    from robot_conditioned_pose.imm_filter import IMMBiasFilter
+    T0 = np.eye(4); z = pose(t=(.004, 0, 0))
+    fb = IMMBiasFilter(params(), bias_params(), T0)
+    for _ in range(30):
+        fb.predict(np.eye(4), False); out = fb.update(z, 0.)
+    assert abs(out[0, 3]-.004) < 5e-4

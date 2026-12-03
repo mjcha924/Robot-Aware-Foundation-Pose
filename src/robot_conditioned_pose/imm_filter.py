@@ -112,3 +112,83 @@ class IMMFilter:
 
     def output(self):
         return self.x[int(np.argmax(self.mu))].copy()
+
+
+class BiasParams:
+    """Stage-3c AR(1) measurement-bias tables per h bin (scripts/fit_bias_params.py); isotropic rot / trans."""
+    def __init__(self, bias):
+        self.bins = np.asarray(bias['bins'], float)
+        self.a = dict(rot=np.asarray(bias['a_rot'], float), trans=np.asarray(bias['a_trans'], float))
+        self.sb2 = dict(rot=np.radians(np.asarray(bias['s_b_rot_deg'], float))**2, trans=(np.asarray(bias['s_b_trans_mm'], float)/1000)**2)
+        self.sv2 = dict(rot=np.radians(np.asarray(bias['s_v_rot_deg'], float))**2, trans=(np.asarray(bias['s_v_trans_mm'], float)/1000)**2)
+
+    def k(self, h):
+        return min(max(int(np.searchsorted(self.bins, h, side='right'))-1, 0), len(self.bins)-1)
+
+    def vec(self, table, h):
+        k = self.k(h)
+        return np.r_[[table['rot'][k]]*3, [table['trans'][k]]*3]
+
+
+class IMMBiasFilter:
+    """IMM over [pose error (6), measurement bias b (6)] (docs/OMY_BIAS_FILTER_PLAN.md).
+
+    z boxminus x = xi + b + v. Bias: b_k = a(h_k) b_{k-1} + w, Var(w) = max(sb2(h_k) - a^2 sb2(h_{k-1}), (1-a^2) sb2(h_k)).
+    Pose prediction, switching and Q as IMMFilter. Bias propagation is applied in update(), where h_k is known.
+    """
+    def __init__(self, params, bias, T0_world, h0=0.0):
+        self.p, self.bp = params, bias
+        P0 = np.zeros((12, 12)); P0[:6, :6] = params.R(h0); P0[6:, 6:] = np.diag(bias.vec(bias.sb2, h0))
+        self.x = [T0_world.copy(), T0_world.copy()]
+        self.b = [np.zeros(6), np.zeros(6)]
+        self.P = [P0.copy(), P0.copy()]
+        self.mu = np.array([1.0, 0.0])
+        self.h_prev = h0
+        self.prior = None
+
+    def predict(self, M_effector, closed):
+        Pi = self.p.switch['closed' if closed else 'open']
+        c = self.mu @ Pi
+        xs, bs, Ps = [], [], []
+        for j in (STATIC, HELD):
+            w = Pi[:, j]*self.mu/max(c[j], 1e-300)
+            ref = self.x[int(np.argmax(w))]
+            d = [np.r_[boxminus(self.x[i], ref), self.b[i]] for i in (STATIC, HELD)]
+            mean = sum(w[i]*d[i] for i in (STATIC, HELD))
+            xm = boxplus(ref, mean[:6]); bm = mean[6:].copy()
+            Pm = sum(w[i]*(self.P[i]+np.outer(d[i]-mean, d[i]-mean)) for i in (STATIC, HELD))
+            if j == HELD:
+                F = np.eye(12); F[3:6, 3:6] = M_effector[:3, :3]
+                xm = M_effector @ xm; Pm = F @ Pm @ F.T
+            Pm = Pm.copy(); Pm[:6, :6] += self.p.Q(j, xm[:3, :3])
+            xs.append(xm); bs.append(bm); Ps.append(Pm)
+        self.x, self.b, self.P, self.mu = xs, bs, Ps, c/c.sum()
+        self.prior = (int(np.argmax(self.mu)), [x.copy() for x in xs])
+        return xs[int(np.argmax(self.mu))]
+
+    def update(self, z_world, h):
+        a = self.bp.vec(self.bp.a, h)
+        sb2, sb2_prev = self.bp.vec(self.bp.sb2, h), self.bp.vec(self.bp.sb2, self.h_prev)
+        qb = np.maximum(sb2-a**2*sb2_prev, (1-a**2)*sb2)
+        Rv = np.diag(self.bp.vec(self.bp.sv2, h))
+        F = np.eye(12); F[6:, 6:] = np.diag(a)
+        H = np.hstack([np.eye(6), np.eye(6)])
+        lik = np.zeros(2)
+        for j in (STATIC, HELD):
+            self.b[j] = a*self.b[j]
+            P = F @ self.P[j] @ F.T; P[6:, 6:] += np.diag(qb)
+            nu = boxminus(z_world, self.x[j])-self.b[j]
+            S = H @ P @ H.T+Rv; Si = np.linalg.inv(S); K = P @ H.T @ Si
+            dx = K @ nu
+            self.x[j] = boxplus(self.x[j], dx[:6]); self.b[j] = self.b[j]+dx[6:]
+            P = (np.eye(12)-K @ H) @ P
+            self.P[j] = (P+P.T)/2
+            lik[j] = np.exp(-.5*nu @ Si @ nu)/np.sqrt(np.linalg.det(2*np.pi*S))
+        post = self.mu*lik
+        if post.sum() > 0 and np.all(np.isfinite(post)):
+            self.mu = post/post.sum()
+        self.h_prev = h
+        return self.output()
+
+    def output(self):
+        return self.x[int(np.argmax(self.mu))].copy()
