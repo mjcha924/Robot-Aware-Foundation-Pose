@@ -1,0 +1,20 @@
+FA_START 2026-12-03T08:52:01-08:00 edcebd5d4280fd24057e2dce566c5f7c7aa7d1e2
+0 training jobs (0 to run), 16 evaluation jobs, workers 3, commit edcebd5d
+eval/hide-carry/oracle/reference/s42 completed 456s
+eval/hide-carry/oracle/reference/s43 completed 456s
+eval/hide-carry/registered/reference/s42 completed 456s
+eval/hide-carry/registered/reference/s44 completed 458s
+eval/hide-carry/registered/reference/s43 completed 458s
+eval/hide-carry/oracle/reference/s44 completed 458s
+eval/hide-carry/oracle/reference/s45 completed 441s
+eval/hide-carry/oracle/reference/s46 completed 447s
+eval/hide-carry/registered/reference/s45 completed 447s
+eval/hide-carry/registered/reference/s46 completed 431s
+eval/hide-carry/registered/reference/s47 completed 435s
+eval/hide-carry/oracle/reference/s47 completed 436s
+eval/hide-carry/oracle/reference/s48 completed 433s
+eval/hide-carry/oracle/reference/s49 completed 441s
+eval/hide-carry/registered/reference/s48 completed 441s
+eval/hide-carry/registered/reference/s49 completed 357s
+finished: training 0 ok / 0 failed; evaluation 16 ok / 0 failed
+FA_EXIT 0 2026-12-03T09:34:58-08:00

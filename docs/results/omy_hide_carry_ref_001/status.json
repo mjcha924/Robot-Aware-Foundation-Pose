@@ -1,0 +1,103 @@
+{
+ "jobs": {
+  "eval/hide-carry/oracle/reference/s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 456.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s42.log"
+  },
+  "eval/hide-carry/registered/reference/s42": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 456.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s42.log"
+  },
+  "eval/hide-carry/oracle/reference/s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 456.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s43.log"
+  },
+  "eval/hide-carry/registered/reference/s43": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 458.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s43.log"
+  },
+  "eval/hide-carry/oracle/reference/s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 458.3,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s44.log"
+  },
+  "eval/hide-carry/registered/reference/s44": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 458.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s44.log"
+  },
+  "eval/hide-carry/oracle/reference/s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 441.1,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s45.log"
+  },
+  "eval/hide-carry/registered/reference/s45": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 447.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s45.log"
+  },
+  "eval/hide-carry/oracle/reference/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 447.2,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s46.log"
+  },
+  "eval/hide-carry/registered/reference/s46": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 430.9,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s46.log"
+  },
+  "eval/hide-carry/oracle/reference/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 436.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s47.log"
+  },
+  "eval/hide-carry/registered/reference/s47": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 435.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s47.log"
+  },
+  "eval/hide-carry/oracle/reference/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 433.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s48.log"
+  },
+  "eval/hide-carry/registered/reference/s48": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 441.5,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s48.log"
+  },
+  "eval/hide-carry/oracle/reference/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 441.0,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__oracle__reference__s49.log"
+  },
+  "eval/hide-carry/registered/reference/s49": {
+   "state": "completed",
+   "exit_code": 0,
+   "seconds": 357.4,
+   "log": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001/logs/eval__hide-carry__registered__reference__s49.log"
+  }
+ },
+ "code_commit": "edcebd5d4280fd24057e2dce566c5f7c7aa7d1e2",
+ "started": "2026-12-03T08:52:01",
+ "finished": "2026-12-03T09:34:58"
+}
