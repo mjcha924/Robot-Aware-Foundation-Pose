@@ -121,6 +121,8 @@ The audit and cohort index also retain each capture-configuration hash and check
 
 ## How lighting fits
 
+The original accepted cohort uses one reference camera per robot. The subsequent [camera viewpoint extension](CAMERAS.md) adds explicit fixed-view planning, camera-relative occlusion paths, and requested-versus-recorded extrinsic checks. Its qualification results must be counted separately from this release.
+
 Lighting remains a separate axis: baseline, weak diffuse, and directional side lighting. A recorded-state replay changes illumination while preserving measured robot/object poses and camera geometry. This is useful for separating appearance sensitivity from motion sensitivity. It does not create another physical motion trial, and lighting derivatives require their own image/geometry checks and training-acceptance decision.
 
 The prior [OMY lighting evidence](README.md#lighting-change-appearance-while-holding-the-physical-state-fixed) and [Franka gallery](franka-20261202/README.md) remain available. A plan listing three lighting variants does not mean all three have been rendered for each new context. Actual generated counts belong in the accompanying coverage/media report.

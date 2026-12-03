@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-FACTORS=('robot','object','scenario','context','motion')
+FACTORS=('robot','object','scenario','context','motion','viewpoint')
 
 
 def read(path):return json.loads(Path(path).read_text())
@@ -20,7 +20,8 @@ def read(path):return json.loads(Path(path).read_text())
 def factors(episode):
     return {**{k:episode[k] for k in ('robot','object','scenario')},
             'context':episode.get('design',{}).get('context','workbench'),
-            'motion':episode.get('design',{}).get('motion','legacy')}
+            'motion':episode.get('design',{}).get('motion','legacy'),
+            'viewpoint':episode.get('camera_view',{}).get('name','baseline')}
 
 
 def motion_metrics(poses,times):
@@ -83,6 +84,8 @@ def audit(runs):
             interruption=read(root/'interruption.json') if (root/'interruption.json').exists() else {}
             accepted=status.get('accepted') is True
             if accepted:
+                if 'camera_view' in episode and read(root/'raw/camera_view_audit.json').get('passed') is not True:
+                    raise ValueError('Accepted sample failed requested-camera verification')
                 if capture_hash is not None and read(root/'sample/generation.json')['capture_config_sha256']!=capture_hash:
                     raise ValueError('Accepted sample capture configuration does not match its run')
                 for report,key in [('delivery_audit.json','passed'),('sample/validation/acceptance.json','technical_pass'),('sample/validation/expansion_acceptance.json','passed')]:
@@ -128,7 +131,7 @@ def audit(runs):
         coverage=tables,physical_recipe_groups=dict(groups),
         exact_quantized_duplicate_traces=[v for v in duplicates.values() if len(v)>1],attempt_details=attempts,
         interpretation=['Counts are clips, not frames; retries are deduplicated by physical parent and episode ID even when plan ordering or lighting targets change.',
-            'Context/lighting siblings share recipe groups and must share any future split.',
+            'Camera/context/lighting siblings share recipe groups and must share any future split.',
             'Physical recipe groups are bookkeeping units, not evidence of statistical independence.',
             'Conservative motion families group robot/object/profile across conditions and repeats; B/C can reuse similar controller paths despite different parent IDs.',
             'Failure/rejection gaps may introduce selection bias; inspect attempted versus accepted cells.',

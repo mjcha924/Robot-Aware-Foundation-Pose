@@ -12,6 +12,7 @@ def fingerprint(value):
 
 
 def build_plan(config):
+    if config.get('version')==3:return build_viewpoint_plan(config)
     if config.get('version')==2:return build_diversity_plan(config)
     required = {'version','role','robot','objects','scenarios','repetitions','seed','split','lighting'}
     if set(config)!=required or config['version']!=1:
@@ -85,3 +86,24 @@ def build_diversity_plan(config):
         independent_episode_count=len({e['parent_group_id'] for e in episodes}),
         video_target_count=sum(len(e['variants']) for e in episodes),
         counting_note='Context variants share a physical-recipe group; neither renders nor frames establish statistical independence.')
+
+
+def build_viewpoint_plan(config):
+    from .cameras import VIEWPOINTS,view_spec
+    base=dict(config);views=base.pop('viewpoints',None);base['version']=2
+    if not isinstance(views,list) or not views or any(not isinstance(v,str) for v in views) or len(set(views))!=len(views) or not set(views)<=set(VIEWPOINTS):
+        raise ValueError('Expected unique, known camera viewpoints')
+    original=build_diversity_plan(base)
+    episodes=[]
+    for source in original['episodes']:
+        for view in views:
+            identifier=source['episode_id']+'_view_'+view
+            episode=dict(source,episode_id=identifier,camera_view=view_spec(view))
+            # Matched seeds isolate viewpoint as far as simulation permits. These
+            # are fresh physical executions, not claims of identical trajectories.
+            episode['variants']=[dict(v,variant_id=identifier+f'_{i:02d}') for i,v in enumerate(source['variants'])]
+            episodes.append(episode)
+    return dict(original,schema_version=3,configuration=config,episodes=episodes,
+        plan_sha256=fingerprint({'configuration':config,'base_plan_sha256':original['plan_sha256'],'camera_recipes':VIEWPOINTS}),
+        planned_capture_count=len(episodes),video_target_count=sum(len(e['variants']) for e in episodes),
+        counting_note='Viewpoints and contexts share conservative physical-recipe groups and splits. Each view requires its own physical and image qualification; planned views are not accepted data.')

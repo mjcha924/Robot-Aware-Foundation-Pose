@@ -109,6 +109,9 @@ if a.disturbance_start_frame < 1 or a.disturbance_frames < 1:
 if not 0 <= a.gripper_close <= 1.10:
     p.error('--gripper-close must lie in [0, 1.10] radians')
 if bool(a.camera_eye) != bool(a.camera_look):p.error('Supply both camera eye and look positions')
+if a.camera_eye:
+    from data_generation.cameras import validate_camera
+    validate_camera(a.camera_eye,a.camera_look)
 a.output.mkdir(parents=True,exist_ok=False)
 import shutil,hashlib,time
 shutil.copy2(__file__,a.output/'generator_snapshot.py')

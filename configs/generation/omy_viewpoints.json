@@ -1,0 +1,74 @@
+{
+  "version": 3,
+  "role": "development",
+  "robot": "omy",
+  "objects": [
+    "box",
+    "cylinder"
+  ],
+  "scenarios": [
+    "partial_occlusion",
+    "grasp_transport",
+    "release_retreat"
+  ],
+  "repetitions": 1,
+  "seed": 8100,
+  "split": "train",
+  "lighting": [
+    {
+      "name": "baseline",
+      "lights": []
+    },
+    {
+      "name": "weak_diffuse",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 250,
+          "temperature_k": 5000
+        }
+      ]
+    },
+    {
+      "name": "side",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 1500,
+          "temperature_k": 4500,
+          "rotate_xyz_deg": [
+            0,
+            35,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "contexts": [
+    "workbench",
+    "desk",
+    "shelf_backdrop"
+  ],
+  "motions": [
+    "compact",
+    "wide_arc",
+    "pause_reverse"
+  ],
+  "viewpoints": [
+    "baseline",
+    "overhead",
+    "oblique_left",
+    "oblique_right"
+  ]
+}

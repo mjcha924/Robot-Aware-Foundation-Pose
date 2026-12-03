@@ -12,6 +12,10 @@ class OmyAdapter:
     def __init__(self, config):
         self.config=config
 
+    def camera_parameters(self, episode):
+        from .cameras import resolve_camera
+        return resolve_camera(self.config['camera'],episode.get('camera_view'))
+
     def capture_command(self, episode, output, lighting_file):
         c=self.config; s=c['objects'][episode['object']]; repeat=episode['repeat']
         # Object-relative differences distinguish physical repeats beyond seed.
@@ -22,7 +26,8 @@ class OmyAdapter:
         x,y=origin[0]+dx,origin[1]+dy
         if episode['scenario']=='grasp_transport':x+=.002;y+=.002
         if episode['scenario']=='release_retreat':x+=.003;y-=.004
-        eye=c['camera']['eye']; z=s['rest_root_z_m']
+        camera=self.camera_parameters(episode)
+        eye=camera['eye']; z=s['rest_root_z_m']
         cmd=[c['python'],'scripts/render_omy_expansion.py','--scene',c['scene'],
              '--output',str(output),'--frames','540','--export-observations',
              '--upright-target','--upright-axis',s['upright_axis'],'--upright-angle',s['upright_angle_deg'],
@@ -30,7 +35,7 @@ class OmyAdapter:
              '--target-usd','https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Props/YCB/Axis_Aligned/'+s['asset'],
              '--target-mass',s['mass_kg'],'--collision-approximation',s['collision'],
              '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
-             '--lighting-config',str(lighting_file),'--camera-eye',*eye,'--camera-look',*c['camera']['look'],'--no-gif']
+             '--lighting-config',str(lighting_file),'--camera-eye',*eye,'--camera-look',*camera['look'],'--no-gif']
         cmd+=['--synchronized-capture']
         if episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
@@ -92,6 +97,7 @@ class OmyAdapter:
         if 'design' in episode:
             from .diversity import validate_design
             validate_design(episode['design'])
+        self.camera_parameters(episode)
 
 
 class FrankaPandaAdapter(OmyAdapter):
@@ -102,6 +108,11 @@ class FrankaPandaAdapter(OmyAdapter):
     hand_link='panda_hand'
     finger_links=('panda_leftfinger','panda_rightfinger')
 
+    def camera_parameters(self, episode):
+        from .cameras import resolve_camera
+        base=self.config.get('camera',{'eye':[.9,-.9,2.6],'look':[.25,0.,1.25]})
+        return resolve_camera(base,episode.get('camera_view'))
+
     def validate_episode(self, episode):
         if episode['robot']!='franka_panda' or episode['object']!='box':
             raise ValueError('Native Franka capture currently supports the box only')
@@ -110,6 +121,7 @@ class FrankaPandaAdapter(OmyAdapter):
         if 'design' in episode:
             from .diversity import validate_design
             validate_design(episode['design'])
+        self.camera_parameters(episode)
 
     def capture_command(self, episode, output, lighting_file):
         self.validate_episode(episode)
@@ -122,6 +134,9 @@ class FrankaPandaAdapter(OmyAdapter):
             '--lighting-config',lighting_file,'--target-xy',.45+.003*repeat+.003*release,-.10-.002*repeat-.004*release,
             '--occlusion-offset',c.get('occlusion_offset_m',.035)]
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
+        if 'camera_view' in episode or 'camera' in c:
+            camera=self.camera_parameters(episode)
+            cmd+=['--camera-eye',*camera['eye'],'--camera-look',*camera['look']]
         return list(map(str,cmd))
 
     def geometry_arguments(self, raw):

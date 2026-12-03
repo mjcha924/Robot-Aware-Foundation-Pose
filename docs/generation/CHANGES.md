@@ -3,6 +3,10 @@
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
+## December 3: fixed-camera viewpoint extension
+
+[Camera design and qualification](CAMERAS.md) adds version 3 plans with baseline, overhead, and two lower oblique views for OMY and Franka. Native capture uses the selected camera, noncontact sweeps follow its viewing ray, and every recorded camera pose must match the request. Coverage includes viewpoint and preserves conservative split grouping. Sparse matched-state previews screen visibility before full capture qualification; they are not new accepted data.
+
 ## December 2–3: scenario diversity and controller qualification
 
 [Accepted cohort, videos and measured results](diversity-20261202/README.md) accompany this update.

@@ -34,7 +34,11 @@ def main():
     p.add_argument('--lighting-config',type=Path)
     p.add_argument('--design-config',type=Path)
     p.add_argument('--occlusion-offset',type=float,default=.035)
+    p.add_argument('--camera-eye',type=float,nargs=3,default=[.9,-.9,2.6])
+    p.add_argument('--camera-look',type=float,nargs=3,default=[.25,0.,1.25])
     a=p.parse_args()
+    from data_generation.cameras import validate_camera
+    validate_camera(a.camera_eye,a.camera_look)
     design=None
     if a.design_config:
         from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
@@ -48,7 +52,7 @@ def main():
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
     sources=['scripts/qualify_franka_tasks.py','scripts/robot_kinematics.py',
              'scripts/robot_usd_inventory.py','scripts/check_omy_task_behavior.py',
-             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py','src/data_generation/diversity.py','src/data_generation/placement.py']
+             'src/data_generation/capture.py','src/data_generation/gpu.py','src/data_generation/lighting.py','src/data_generation/diversity.py','src/data_generation/placement.py','src/data_generation/cameras.py']
     source_hashes={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in sources}
     from isaacsim import SimulationApp
     app=SimulationApp({'headless':True,'renderer':'RaytracedLighting','extra_args':SYNC_APP_ARGS})
@@ -141,7 +145,7 @@ def main():
         inventory=inventory_from_stage(stage,robot_path,robot_path+'/panda_link0')
         (a.output/'joint_inventory.json').write_text(json.dumps(inventory,indent=2))
         camera=UsdGeom.Camera(stage.GetPrimAtPath('/World/sensor'))
-        UsdGeom.Xformable(camera).MakeMatrixXform().Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(.9,-.9,2.6),Gf.Vec3d(.25,0,1.25),Gf.Vec3d(0,0,1)).GetInverse())
+        UsdGeom.Xformable(camera).MakeMatrixXform().Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(*a.camera_eye),Gf.Vec3d(*a.camera_look),Gf.Vec3d(0,0,1)).GetInverse())
         fx=640*camera.GetFocalLengthAttr().Get()/camera.GetHorizontalApertureAttr().Get()
         (a.output/'camera.json').write_text(json.dumps({'K':[[fx,0,320],[0,fx,240],[0,0,1]],'resolution':[640,480]}))
         rep.modify.semantics([('class','target_object')],input_prims=['/World/Target'],mode='replace')
@@ -203,7 +207,7 @@ def main():
                     # Sweep across the viewing ray above the stationary box.
                     # The native joint drives follow this target; no body poses are set.
                     centre=np.array([*a.target_xy,1.04])
-                    ray=np.array([.9,-.9,2.6])-centre
+                    ray=np.array(a.camera_eye)-centre
                     side=np.array([-ray[1],ray[0],0.]);side/=np.linalg.norm(side)
                     amount=0. if phase=='approach' else smooth((elapsed-60)/60)*(1-smooth((elapsed-180)/60))
                     desired=centre+.14*ray+side*(.12+amount*(a.occlusion_offset-.12))

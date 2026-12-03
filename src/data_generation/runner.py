@@ -53,6 +53,8 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
     obj=capture_config['objects'][episode['object']]
     lighting=output/'lighting.json';write_json(lighting,episode['variants'][0]['lighting'])
     write_json(output/'episode.json',episode)
+    if 'camera_view' in episode:
+        write_json(output/'camera_view.json',{'recipe':episode['camera_view'],'resolved':adapter.camera_parameters(episode)})
     if 'design' in episode:write_json(output/'design.json',episode['design'])
     status={'episode_id':episode['episode_id'],'plan_sha256':plan_hash,'accepted':False,
             'parent_group_id':episode['parent_group_id'],'split':episode['split'],
@@ -79,6 +81,11 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         stage('capture',adapter.capture_command(episode,raw,lighting))
         if (raw/'error.txt').exists():raise RuntimeError('Capture recorded an error')
         records=json.loads((raw/'diagnostics.json').read_text())['frames']
+        if 'camera_view' in episode:
+            from .cameras import audit_camera_recording
+            write_json(raw/'camera_view_audit.json',audit_camera_recording(adapter.camera_parameters(episode),records))
+            require_report(raw/'camera_view_audit.json','passed')
+            status['camera_view_passed']=True
         stage('behavior',[py,'scripts/check_omy_task_behavior.py',raw,obj['model']])
         behavior=json.loads((raw/'task_behavior.json').read_text())
         task=SCENARIOS[episode['scenario']]
