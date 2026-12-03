@@ -1,0 +1,201 @@
+{
+  "account": "mjcha924",
+  "branch": "feat/data-generation-pipeline-v1",
+  "artifact_commit": "afca430b94c48222d8c2f928cf74fa1847f9fe13",
+  "release_tag": "data-generation-cameras-20261203",
+  "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203",
+  "published_at": "2026-12-03T09:08:32Z",
+  "verified_at": "2026-12-03T09:08:34.168255+00:00",
+  "all_uploaded_assets_verified": true,
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 2569,
+      "sha256": "638dcd38ec3101be8d7d3eb4062300918d3303c574d7184c7ebb4368b2295080",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/SHA256SUMS"
+    },
+    {
+      "name": "coverage.json",
+      "bytes": 59636,
+      "sha256": "d05b5cd704815f577a47212d10e70a21329be6815981c8fc73a64ea63e322d1d",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/coverage.json"
+    },
+    {
+      "name": "dataset-franka_panda-box-grasp_transport.files.json",
+      "bytes": 638893,
+      "sha256": "68f41bc55157d15f0cedf57767617ac5e859e8847d729774eba6ecb3f207452b",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-franka_panda-box-grasp_transport.files.json"
+    },
+    {
+      "name": "dataset-franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 259209973,
+      "sha256": "30c807e046712d7d2736c0ac022d69618fa50f68bbfe5ca3415c526a96a6bbf8",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-franka_panda-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "dataset-index.files.json",
+      "bytes": 594,
+      "sha256": "face2be73e2ce7b2c6c481959c078ae7e1215e0826fef36d47de5057798c739b",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-index.files.json"
+    },
+    {
+      "name": "dataset-index.tar.gz",
+      "bytes": 310995,
+      "sha256": "3b03db8fab5028e1313bcee7da4477f0f2a2e7a1eb31cd2658a013f7ea931ad7",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-index.tar.gz"
+    },
+    {
+      "name": "dataset-omy-box-grasp_transport.files.json",
+      "bytes": 981557,
+      "sha256": "0936689b1c9ebe890f041f1266ac880cdbfcd27cf1b374849aab87ae8fbc68ab",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-grasp_transport.files.json"
+    },
+    {
+      "name": "dataset-omy-box-grasp_transport.tar.gz",
+      "bytes": 372538671,
+      "sha256": "925ce8493e4c22129bffd3f8212b65376106026319df444fb6c83849118676e2",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "dataset-omy-box-partial_occlusion.files.json",
+      "bytes": 373850,
+      "sha256": "e35549215414a69ed4381250a898664fd8954dfc3955ef533e956125b42a5fdc",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-partial_occlusion.files.json"
+    },
+    {
+      "name": "dataset-omy-box-partial_occlusion.tar.gz",
+      "bytes": 145747463,
+      "sha256": "44a34ca2460e8e8f693791492abd5cc3e6d7cf010bfa96f992065bbb66b3d1a8",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "dataset-omy-box-release_retreat.files.json",
+      "bytes": 230835,
+      "sha256": "4ab663c4c3cc4f5b6e186d217a467b69f0bcfaa9939fdd7c428dc580dd319172",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-release_retreat.files.json"
+    },
+    {
+      "name": "dataset-omy-box-release_retreat.tar.gz",
+      "bytes": 104049760,
+      "sha256": "5ca653cad739ece2af9ce192d4187c0298b10e45b3359e3ed03f62237785414a",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/dataset-omy-box-release_retreat.tar.gz"
+    },
+    {
+      "name": "franka_panda-box-grasp_transport.files.json",
+      "bytes": 1798936,
+      "sha256": "d111796d26a17363de3aca92d19cabe27638bef95a0c1c24decde9f006435d58",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/franka_panda-box-grasp_transport.files.json"
+    },
+    {
+      "name": "franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 389982506,
+      "sha256": "dfb9c5b6f364f737c6f0f7d85ee8cdbbb22fb050c8fd4c323bed366388e910d6",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/franka_panda-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "omy-box-grasp_transport.files.json",
+      "bytes": 2446777,
+      "sha256": "0a1e85a6cf6a0ea69b98b66cf415d964e96c82ad791482479feb589b16ab9c7c",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-grasp_transport.files.json"
+    },
+    {
+      "name": "omy-box-grasp_transport.tar.gz",
+      "bytes": 464656899,
+      "sha256": "5a55b27c49b67181179d47cb6889177f2163c28a7495ab5b05bd3418e93e58db",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "omy-box-partial_occlusion.files.json",
+      "bytes": 1296769,
+      "sha256": "76a1cf904c876b4e33422e4e56bb71c3dd8ffbc957f2893c984f3f9a01c60679",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-partial_occlusion.files.json"
+    },
+    {
+      "name": "omy-box-partial_occlusion.tar.gz",
+      "bytes": 309355748,
+      "sha256": "d0a7756059deb23594ad1ad226675767b2272abbb792954720e8a87691006886",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "omy-box-release_retreat.files.json",
+      "bytes": 873463,
+      "sha256": "c2bcbd0711081a9129b4335798e2679bec5bf41c70a22c9a6b226506dd9b4acd",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-release_retreat.files.json"
+    },
+    {
+      "name": "omy-box-release_retreat.tar.gz",
+      "bytes": 238908652,
+      "sha256": "7bc994e2d41b75672870cc7cf4d854725d44bb41307b78bf32248dc28278b794",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/omy-box-release_retreat.tar.gz"
+    },
+    {
+      "name": "release_catalog.json",
+      "bytes": 7331,
+      "sha256": "60e9d1faccc720984c07f7ea7b1f9b322147036a449457f22c445f7fce74103b",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/release_catalog.json"
+    },
+    {
+      "name": "run-evidence.files.json",
+      "bytes": 68858,
+      "sha256": "c19cbca2fe5cf4f0a84a45bdc4033cd640478049bd9b1a778fde2d9409c45180",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/run-evidence.files.json"
+    },
+    {
+      "name": "run-evidence.tar.gz",
+      "bytes": 28526950,
+      "sha256": "33c86e66af005e7b1e11f47f608185636823ac4775e0335329487adc47481831",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/run-evidence.tar.gz"
+    },
+    {
+      "name": "supplement-01.files.json",
+      "bytes": 44848,
+      "sha256": "03f53f8bee8a5182095c9379cf021120223cb747d8e489fa7a7057b4c38a94a8",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/supplement-01.files.json"
+    },
+    {
+      "name": "supplement-01.tar.gz",
+      "bytes": 29906006,
+      "sha256": "e56560d924be7534d31b75061ea1eb0b98c588568947f51d060de2a951787624",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/supplement-01.tar.gz"
+    },
+    {
+      "name": "supplement-02.files.json",
+      "bytes": 2707,
+      "sha256": "6c1cdd841139fad7206ee2711514403e2ed483223870d0d6545e8c8d845dd395",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/supplement-02.files.json"
+    },
+    {
+      "name": "supplement-02.tar.gz",
+      "bytes": 3592433,
+      "sha256": "d2046254caa83f039daf1b58fba2518f589071a154c4a1c800cbe3f856cd5c89",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-ed4915f110fe60ba1a89/supplement-02.tar.gz"
+    }
+  ]
+}
