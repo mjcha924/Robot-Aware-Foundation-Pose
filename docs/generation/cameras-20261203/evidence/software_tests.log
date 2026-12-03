@@ -1,0 +1,17 @@
+......................Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+[register()] Welcome
+[register()] valid too small, return
+[guess_translation()] mask is all zero
+.......s.........s.....................ss...........ssss.........................................................................................................
+----------------------------------------------------------------------
+Ran 183 tests in 2.328s
+
+OK (skipped=8)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5080" (15 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/a09/.cache/warp/1.19.0
+Module Utils 626efea load on device 'cuda:0' took 2.51 ms  (cached)

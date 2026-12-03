@@ -1,0 +1,69 @@
+{
+  "episode_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+  "plan_sha256": "c5aa94e1b857d8eee051db922e3d1b943dcd010dd7cf3a10537c2481fad7f508",
+  "accepted": true,
+  "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 149.15152085399313
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3709536690003006
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.4708987900085049
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3184867209929507
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 64.85528124500706
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.36471726499439683
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 3.3291622120013926
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.26424058400152717
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.3646315100049833
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.4651417249988299
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 0.9163312960008625
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "camera_view_passed": true,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_003/omy_box_release_retreat_00_compact_workbench_view_oblique_mid/sample",
+  "wall_seconds": 221.999213210991
+}

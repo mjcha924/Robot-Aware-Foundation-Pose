@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "frames": 240,
+  "fk_max_translation_m": 4.824399712887321e-07,
+  "fk_max_rotation_deg": 8.911300351678095e-05,
+  "reader_privileged_access_blocked": true,
+  "reader_indices": [
+    0,
+    120,
+    239
+  ],
+  "all_frame_observation_fk_audited": true,
+  "fixed_camera_all_frames": true,
+  "videos": {
+    "review.mp4": {
+      "frames": 240,
+      "fps": 30.0
+    },
+    "validation/geometry_overlay.mp4": {
+      "frames": 240,
+      "fps": 30.0
+    }
+  }
+}

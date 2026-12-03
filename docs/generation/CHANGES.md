@@ -1,11 +1,13 @@
 # Pipeline changes and lighting examples
 
+Completed camera pilot: **6 accepted sequences / 2,954 frames**. See the [camera gallery and qualification matrix](cameras-20261203/README.md).
+
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
 ## December 3: fixed-camera viewpoint extension
 
-[Camera design and qualification](CAMERAS.md) adds version 3 plans with baseline, overhead, and two lower oblique views for OMY and Franka. Native capture uses the selected camera, noncontact sweeps follow its viewing ray, and every recorded camera pose must match the request. Coverage includes viewpoint and preserves conservative split grouping. Sparse matched-state previews screen visibility before full capture qualification; they are not new accepted data.
+[Camera design and qualification](CAMERAS.md) adds version 3 plans with baseline, overhead, and two lower oblique views for OMY and Franka, followed by a targeted middle-angle OMY release view. Six new sequences pass all gates, including all three OMY conditions and a native Franka trial. Native capture uses the selected camera, noncontact sweeps follow its viewing ray, and every recorded camera pose must match the request. Coverage includes viewpoint and preserves conservative split grouping. Sparse matched-state previews screen visibility before full capture qualification; they are not new accepted data.
 
 ## December 2–3: scenario diversity and controller qualification
 

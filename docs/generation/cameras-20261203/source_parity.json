@@ -1,0 +1,30 @@
+{
+  "scope": "Recorded repository source/configuration hashes; installed simulator and referenced USD dependencies are separate prerequisites.",
+  "runs": [
+    {
+      "run": "outputs/generation_camera_omy_002",
+      "recorded_files": 129,
+      "matching_commits": [
+        "b6a0c2a017707c33f42b62f3da2d6b9adf469fbc",
+        "00556ec3c2fa706e76216dee63074d75d0696ecf"
+      ],
+      "all_recorded_hashes_matched": true
+    },
+    {
+      "run": "outputs/generation_camera_franka_001",
+      "recorded_files": 130,
+      "matching_commits": [
+        "00556ec3c2fa706e76216dee63074d75d0696ecf"
+      ],
+      "all_recorded_hashes_matched": true
+    },
+    {
+      "run": "outputs/generation_camera_omy_003",
+      "recorded_files": 131,
+      "matching_commits": [
+        "cdf59a26c649bba0d04c941e45747280b48fa0a0"
+      ],
+      "all_recorded_hashes_matched": true
+    }
+  ]
+}

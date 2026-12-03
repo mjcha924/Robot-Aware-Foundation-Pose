@@ -1,0 +1,105 @@
+{
+  "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+  "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+  "robot": "omy",
+  "object": "box",
+  "scenario": "partial_occlusion",
+  "repeat": 0,
+  "physics_seed": 2351862705,
+  "split": "train",
+  "role": "development",
+  "variants": [
+    {
+      "variant_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right_00",
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "split": "train",
+      "appearance_seed": 340030856,
+      "lighting": {
+        "name": "baseline",
+        "lights": []
+      },
+      "kind": "physical_capture"
+    },
+    {
+      "variant_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right_01",
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "split": "train",
+      "appearance_seed": 3676539734,
+      "lighting": {
+        "name": "weak_diffuse",
+        "lights": [
+          {
+            "path": "/World/Fill",
+            "intensity": 500,
+            "temperature_k": 5000
+          },
+          {
+            "path": "/World/Key",
+            "intensity": 250,
+            "temperature_k": 5000
+          }
+        ]
+      },
+      "kind": "state_replay"
+    },
+    {
+      "variant_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right_02",
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "split": "train",
+      "appearance_seed": 1146573513,
+      "lighting": {
+        "name": "side",
+        "lights": [
+          {
+            "path": "/World/Fill",
+            "intensity": 500,
+            "temperature_k": 5000
+          },
+          {
+            "path": "/World/Key",
+            "intensity": 1500,
+            "temperature_k": 4500,
+            "rotate_xyz_deg": [
+              0,
+              35,
+              0
+            ]
+          }
+        ]
+      },
+      "kind": "state_replay"
+    }
+  ],
+  "design": {
+    "version": 2,
+    "context": "workbench",
+    "motion": "compact",
+    "parameters": {
+      "carry_xy_m": [
+        0.045,
+        -0.04
+      ],
+      "yaw_deg": 30.0,
+      "lift_m": 0.1,
+      "bend_m": 0.0,
+      "travel_frames": 60,
+      "carry_frames": 150,
+      "occlusion_cycle_frames": 120,
+      "sweep_xy_m": [
+        -0.07,
+        0.035
+      ],
+      "clearance_m": 0.08,
+      "retreat_xy_m": [
+        0.0,
+        0.12
+      ]
+    }
+  },
+  "camera_view": {
+    "version": 1,
+    "name": "oblique_right",
+    "azimuth_offset_deg": 35.0,
+    "elevation_deg": 45.0
+  }
+}

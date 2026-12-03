@@ -1,0 +1,148 @@
+{
+  "release_tag": "data-generation-cameras-20261203",
+  "role": "development qualification",
+  "summary": {
+    "planned_captures": 325,
+    "attempts": 12,
+    "accepted_unique_captures": 6,
+    "accepted_physical_recipe_groups": 4,
+    "selected_frames": 2954,
+    "selected_seconds": 98.46666666666667
+  },
+  "archives": [
+    {
+      "name": "omy-box-grasp_transport.tar.gz",
+      "bytes": 464656899,
+      "sha256": "5a55b27c49b67181179d47cb6889177f2163c28a7495ab5b05bd3418e93e58db",
+      "file_count": 10212,
+      "expanded_file_bytes": 1038218160,
+      "file_manifest": "omy-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-partial_occlusion.tar.gz",
+      "bytes": 309355748,
+      "sha256": "d0a7756059deb23594ad1ad226675767b2272abbb792954720e8a87691006886",
+      "file_count": 5340,
+      "expanded_file_bytes": 637907922,
+      "file_manifest": "omy-box-partial_occlusion.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-partial_occlusion.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 389982506,
+      "sha256": "dfb9c5b6f364f737c6f0f7d85ee8cdbbb22fb050c8fd4c323bed366388e910d6",
+      "file_count": 7230,
+      "expanded_file_bytes": 660384152,
+      "file_manifest": "franka_panda-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/franka_panda-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-release_retreat.tar.gz",
+      "bytes": 238908652,
+      "sha256": "7bc994e2d41b75672870cc7cf4d854725d44bb41307b78bf32248dc28278b794",
+      "file_count": 3652,
+      "expanded_file_bytes": 417310906,
+      "file_manifest": "omy-box-release_retreat.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-release_retreat.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "run-evidence.tar.gz",
+      "bytes": 28526950,
+      "sha256": "33c86e66af005e7b1e11f47f608185636823ac4775e0335329487adc47481831",
+      "file_count": 291,
+      "expanded_file_bytes": 152515394,
+      "file_manifest": "run-evidence.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/run-evidence.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-01.tar.gz",
+      "bytes": 29906006,
+      "sha256": "e56560d924be7534d31b75061ea1eb0b98c588568947f51d060de2a951787624",
+      "file_count": 171,
+      "expanded_file_bytes": 30225700,
+      "file_manifest": "supplement-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/supplement-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-02.tar.gz",
+      "bytes": 3592433,
+      "sha256": "d2046254caa83f039daf1b58fba2518f589071a154c4a1c800cbe3f856cd5c89",
+      "file_count": 12,
+      "expanded_file_bytes": 3601896,
+      "file_manifest": "supplement-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/supplement-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-grasp_transport.tar.gz",
+      "bytes": 372538671,
+      "sha256": "925ce8493e4c22129bffd3f8212b65376106026319df444fb6c83849118676e2",
+      "file_count": 4056,
+      "expanded_file_bytes": 560685169,
+      "file_manifest": "dataset-omy-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-partial_occlusion.tar.gz",
+      "bytes": 145747463,
+      "sha256": "44a34ca2460e8e8f693791492abd5cc3e6d7cf010bfa96f992065bbb66b3d1a8",
+      "file_count": 1518,
+      "expanded_file_bytes": 325851186,
+      "file_manifest": "dataset-omy-box-partial_occlusion.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-partial_occlusion.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 259209973,
+      "sha256": "30c807e046712d7d2736c0ac022d69618fa50f68bbfe5ca3415c526a96a6bbf8",
+      "file_count": 2571,
+      "expanded_file_bytes": 272463418,
+      "file_manifest": "dataset-franka_panda-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-franka_panda-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-release_retreat.tar.gz",
+      "bytes": 104049760,
+      "sha256": "5ca653cad739ece2af9ce192d4187c0298b10e45b3359e3ed03f62237785414a",
+      "file_count": 951,
+      "expanded_file_bytes": 182661381,
+      "file_manifest": "dataset-omy-box-release_retreat.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-release_retreat.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-index.tar.gz",
+      "bytes": 310995,
+      "sha256": "3b03db8fab5028e1313bcee7da4477f0f2a2e7a1eb31cd2658a013f7ea931ad7",
+      "file_count": 3,
+      "expanded_file_bytes": 861718,
+      "file_manifest": "dataset-index.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-index.tar.gz",
+      "contents_verified": true
+    }
+  ],
+  "partition_policy": "Groups are split at file boundaries using at most 1.5 GB of file sizes plus conservative tar overhead per part; compressed assets must also pass the existing 2 GiB limit. Extract every part of a group.",
+  "extraction": "Extract archives at repository root; outputs/... paths are retained. See the gallery README for dependencies and scope.",
+  "omitted": "Installed/downloaded simulator dependencies, earlier releases, private feedback, weights, and unrelated work. Rejected attempts include diagnostic evidence but not their complete RGB-D imagery.",
+  "interpretation": "Physical recipe groups are accounting units. Supplement archives are explicitly separate evidence/replays; they do not add to the accepted sample counts.",
+  "dataset_delivery": {
+    "sequence_count": 6,
+    "frame_count": 2954,
+    "passed": true,
+    "manifest_changes": [
+      "sequence_id"
+    ],
+    "root": "outputs/generation_camera_dataset_20261203",
+    "instructions": "Use dataset-* archives for uniquely identified training samples and their index. Other capture archives preserve the original qualification staging/provenance, not additional sequences."
+  }
+}

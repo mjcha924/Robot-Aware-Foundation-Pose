@@ -1,0 +1,10 @@
+{
+  "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+  "accepted": false,
+  "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [],
+  "error": "Worker terminated during geometry validation; raw capture complete but no geometry report. Not accepted. A fresh capture is scheduled.",
+  "interrupted": true
+}

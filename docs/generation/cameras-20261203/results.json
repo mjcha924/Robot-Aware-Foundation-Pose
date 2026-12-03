@@ -114,5 +114,2106 @@
       "visible_fraction": 0.3973305954825462,
       "image": "outputs/generation_camera_preview_004/franka_panda_box_grasp_transport_00_compact_desk/oblique_right_000729.png"
     }
-  ]
+  ],
+  "coverage": {
+    "schema_version": 1,
+    "scope": "Development coverage, not training accuracy or proof of unbiasedness",
+    "planned_captures": 325,
+    "attempts": 12,
+    "accepted_attempts": 6,
+    "planned_render_targets": 975,
+    "accepted_baseline_videos": 6,
+    "lighting_replays_in_this_report": 0,
+    "accepted_unique_captures": 6,
+    "accepted_physical_recipe_groups": 4,
+    "selected_samples": [
+      "outputs/generation_camera_franka_001/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "outputs/generation_camera_omy_003/omy_box_release_retreat_00_compact_workbench_view_oblique_mid"
+    ],
+    "conservative_motion_families": {
+      "omy / box / compact": [
+        "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+        "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_overhead",
+        "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+        "outputs/generation_camera_omy_003/omy_box_release_retreat_00_compact_workbench_view_oblique_mid"
+      ],
+      "franka_panda / box / compact": [
+        "outputs/generation_camera_franka_001/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right"
+      ]
+    },
+    "selected_frames": 2954,
+    "selected_seconds": 98.46666666666667,
+    "coverage": {
+      "robot": [
+        {
+          "values": {
+            "robot": "franka_panda"
+          },
+          "planned": 108,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "omy"
+          },
+          "planned": 217,
+          "attempted": 10,
+          "accepted": 5
+        }
+      ],
+      "object": [
+        {
+          "values": {
+            "object": "box"
+          },
+          "planned": 217,
+          "attempted": 11,
+          "accepted": 6
+        },
+        {
+          "values": {
+            "object": "cylinder"
+          },
+          "planned": 108,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "scenario": [
+        {
+          "values": {
+            "scenario": "grasp_transport"
+          },
+          "planned": 108,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion"
+          },
+          "planned": 108,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "scenario": "release_retreat"
+          },
+          "planned": 109,
+          "attempted": 4,
+          "accepted": 1
+        }
+      ],
+      "context": [
+        {
+          "values": {
+            "context": "desk"
+          },
+          "planned": 108,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop"
+          },
+          "planned": 108,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "workbench"
+          },
+          "planned": 109,
+          "attempted": 10,
+          "accepted": 5
+        }
+      ],
+      "motion": [
+        {
+          "values": {
+            "motion": "compact"
+          },
+          "planned": 109,
+          "attempted": 11,
+          "accepted": 6
+        },
+        {
+          "values": {
+            "motion": "pause_reverse"
+          },
+          "planned": 108,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "wide_arc"
+          },
+          "planned": 108,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "viewpoint": [
+        {
+          "values": {
+            "viewpoint": "baseline"
+          },
+          "planned": 81,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "viewpoint": "oblique_left"
+          },
+          "planned": 81,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "viewpoint": "oblique_right"
+          },
+          "planned": 81,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "viewpoint": "overhead"
+          },
+          "planned": 81,
+          "attempted": 3,
+          "accepted": 1
+        }
+      ],
+      "robot x object": [
+        {
+          "values": {
+            "robot": "franka_panda",
+            "object": "box"
+          },
+          "planned": 108,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "object": "box"
+          },
+          "planned": 109,
+          "attempted": 10,
+          "accepted": 5
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "object": "cylinder"
+          },
+          "planned": 108,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "robot x scenario": [
+        {
+          "values": {
+            "robot": "franka_panda",
+            "scenario": "grasp_transport"
+          },
+          "planned": 36,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "scenario": "partial_occlusion"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "scenario": "release_retreat"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "scenario": "grasp_transport"
+          },
+          "planned": 72,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "scenario": "partial_occlusion"
+          },
+          "planned": 72,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "scenario": "release_retreat"
+          },
+          "planned": 73,
+          "attempted": 4,
+          "accepted": 1
+        }
+      ],
+      "robot x context": [
+        {
+          "values": {
+            "robot": "franka_panda",
+            "context": "desk"
+          },
+          "planned": 36,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "context": "shelf_backdrop"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "context": "workbench"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "context": "desk"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "context": "shelf_backdrop"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "context": "workbench"
+          },
+          "planned": 73,
+          "attempted": 10,
+          "accepted": 5
+        }
+      ],
+      "robot x motion": [
+        {
+          "values": {
+            "robot": "franka_panda",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "motion": "compact"
+          },
+          "planned": 73,
+          "attempted": 10,
+          "accepted": 5
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "motion": "pause_reverse"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "motion": "wide_arc"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "robot x viewpoint": [
+        {
+          "values": {
+            "robot": "franka_panda",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "franka_panda",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "viewpoint": "baseline"
+          },
+          "planned": 54,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 54,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 54,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "robot": "omy",
+            "viewpoint": "overhead"
+          },
+          "planned": 54,
+          "attempted": 3,
+          "accepted": 1
+        }
+      ],
+      "object x scenario": [
+        {
+          "values": {
+            "object": "box",
+            "scenario": "grasp_transport"
+          },
+          "planned": 72,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "object": "box",
+            "scenario": "partial_occlusion"
+          },
+          "planned": 72,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "object": "box",
+            "scenario": "release_retreat"
+          },
+          "planned": 73,
+          "attempted": 4,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "scenario": "grasp_transport"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "scenario": "partial_occlusion"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "scenario": "release_retreat"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "object x context": [
+        {
+          "values": {
+            "object": "box",
+            "context": "desk"
+          },
+          "planned": 72,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "object": "box",
+            "context": "shelf_backdrop"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "box",
+            "context": "workbench"
+          },
+          "planned": 73,
+          "attempted": 10,
+          "accepted": 5
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "context": "desk"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "context": "shelf_backdrop"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "context": "workbench"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "object x motion": [
+        {
+          "values": {
+            "object": "box",
+            "motion": "compact"
+          },
+          "planned": 73,
+          "attempted": 11,
+          "accepted": 6
+        },
+        {
+          "values": {
+            "object": "box",
+            "motion": "pause_reverse"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "box",
+            "motion": "wide_arc"
+          },
+          "planned": 72,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "object x viewpoint": [
+        {
+          "values": {
+            "object": "box",
+            "viewpoint": "baseline"
+          },
+          "planned": 54,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "box",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 54,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "object": "box",
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "object": "box",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 54,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "object": "box",
+            "viewpoint": "overhead"
+          },
+          "planned": 54,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "object": "cylinder",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "scenario x context": [
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "context": "desk"
+          },
+          "planned": 36,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "context": "shelf_backdrop"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "context": "workbench"
+          },
+          "planned": 36,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "context": "desk"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "context": "shelf_backdrop"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "context": "workbench"
+          },
+          "planned": 36,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "context": "desk"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "context": "shelf_backdrop"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "context": "workbench"
+          },
+          "planned": 37,
+          "attempted": 4,
+          "accepted": 1
+        }
+      ],
+      "scenario x motion": [
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "motion": "compact"
+          },
+          "planned": 37,
+          "attempted": 4,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "scenario x viewpoint": [
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 2,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "scenario": "grasp_transport",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "partial_occlusion",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "scenario": "release_retreat",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 0
+        }
+      ],
+      "context x motion": [
+        {
+          "values": {
+            "context": "desk",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "context": "desk",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "desk",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "motion": "compact"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "motion": "compact"
+          },
+          "planned": 37,
+          "attempted": 10,
+          "accepted": 5
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "motion": "pause_reverse"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "motion": "wide_arc"
+          },
+          "planned": 36,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ],
+      "context x viewpoint": [
+        {
+          "values": {
+            "context": "desk",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "desk",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "desk",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "context": "desk",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "shelf_backdrop",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 3,
+          "accepted": 2
+        },
+        {
+          "values": {
+            "context": "workbench",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 3,
+          "accepted": 1
+        }
+      ],
+      "motion x viewpoint": [
+        {
+          "values": {
+            "motion": "compact",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "compact",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "motion": "compact",
+            "viewpoint": "oblique_mid"
+          },
+          "planned": 1,
+          "attempted": 1,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "motion": "compact",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 4,
+          "accepted": 3
+        },
+        {
+          "values": {
+            "motion": "compact",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 3,
+          "accepted": 1
+        },
+        {
+          "values": {
+            "motion": "pause_reverse",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "pause_reverse",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "pause_reverse",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "pause_reverse",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "wide_arc",
+            "viewpoint": "baseline"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "wide_arc",
+            "viewpoint": "oblique_left"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "wide_arc",
+            "viewpoint": "oblique_right"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        },
+        {
+          "values": {
+            "motion": "wide_arc",
+            "viewpoint": "overhead"
+          },
+          "planned": 27,
+          "attempted": 0,
+          "accepted": 0
+        }
+      ]
+    },
+    "physical_recipe_groups": {
+      "ceead960_omy_box_grasp_transport_00_compact": [
+        "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+        "omy_box_grasp_transport_00_compact_workbench_view_overhead"
+      ],
+      "8c2e93b1_omy_box_partial_occlusion_00_compact": [
+        "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right"
+      ],
+      "cd87cc88_franka_panda_box_grasp_transport_00_compact": [
+        "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right"
+      ],
+      "eb1be1e8_omy_box_release_retreat_00_compact": [
+        "omy_box_release_retreat_00_compact_workbench_view_oblique_mid"
+      ]
+    },
+    "exact_quantized_duplicate_traces": [
+      [
+        "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+        "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_overhead"
+      ]
+    ],
+    "attempt_details": [
+      {
+        "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+        "source": "outputs/generation_camera_omy_001/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "partial_occlusion",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_left"
+        },
+        "error": "Worker terminated during geometry validation; raw capture complete but no geometry report. Not accepted. A fresh capture is scheduled.",
+        "failed_stages": [],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_overhead",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+        "source": "outputs/generation_camera_omy_001/omy_box_partial_occlusion_00_compact_workbench_view_overhead",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "partial_occlusion",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "overhead"
+        },
+        "error": "RuntimeError: Stage scenario failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_001/omy_box_partial_occlusion_00_compact_workbench_view_overhead/logs/scenario.log",
+        "failed_stages": [
+          "scenario"
+        ],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_left",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_left",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "grasp_transport",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_left"
+        },
+        "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_left/logs/technical.log",
+        "failed_stages": [
+          "technical"
+        ],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+        "accepted": true,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "grasp_transport",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_right"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.2883026534946633,
+            "net_m": 0.05811010764817349,
+            "max_backward_excursion_along_net_axis_m": 0.015264631403701899,
+            "xyz_range_m": [
+              0.05361907184123993,
+              0.052987128496170044,
+              0.10313594341278076
+            ],
+            "max_speed_m_s": 0.09951029254362385,
+            "rotation_path_deg": 79.29954018049438,
+            "rotation_net_deg": 29.99861809346757,
+            "stationary_time_fraction": 0.6858006042296074,
+            "sampled_duration_s": 22.066666666666666
+          },
+          "object_carry": {
+            "path_m": 0.07469259202823232,
+            "net_m": 0.0743646899383966,
+            "max_backward_excursion_along_net_axis_m": 4.460521774996007e-07,
+            "xyz_range_m": [
+              0.0529189258813858,
+              0.052137866616249084,
+              0.004091024398803711
+            ],
+            "max_speed_m_s": 0.05595590089701351,
+            "rotation_path_deg": 39.12208179926132,
+            "rotation_net_deg": 38.89900462790441,
+            "stationary_time_fraction": 0.5906040268456375,
+            "sampled_duration_s": 4.966666666666665
+          },
+          "object_release_retreat": {
+            "path_m": 0.002764611467683021,
+            "net_m": 0.001977035146980581,
+            "max_backward_excursion_along_net_axis_m": 0.00023035613380879057,
+            "xyz_range_m": [
+              0.0017895698547363281,
+              0.0010526329278945923,
+              5.459785461425781e-05
+            ],
+            "max_speed_m_s": 0.02523743194473147,
+            "rotation_path_deg": 3.631878019863158,
+            "rotation_net_deg": 1.5038573540561044,
+            "stationary_time_fraction": 0.9641025641025645,
+            "sampled_duration_s": 6.5
+          },
+          "effector": {
+            "path_m": 0.7408396509283233,
+            "net_m": 0.21176965006657478,
+            "max_backward_excursion_along_net_axis_m": 0.059176808265963415,
+            "xyz_range_m": [
+              0.14015966609993052,
+              0.12696110715220776,
+              0.15486280064836921
+            ],
+            "max_speed_m_s": 0.40927335804784704,
+            "rotation_path_deg": 83.68885657278558,
+            "rotation_net_deg": 29.949941140789903,
+            "stationary_time_fraction": 0.4078549848942598,
+            "sampled_duration_s": 22.066666666666666
+          },
+          "effector_carry": {
+            "path_m": 0.06886664696338944,
+            "net_m": 0.06857856310077703,
+            "max_backward_excursion_along_net_axis_m": 5.614120673902434e-07,
+            "xyz_range_m": [
+              0.04909004406108805,
+              0.04788542845226898,
+              0.002203658833037414
+            ],
+            "max_speed_m_s": 0.05138905027406769,
+            "rotation_path_deg": 39.10334179508863,
+            "rotation_net_deg": 38.90387972898301,
+            "stationary_time_fraction": 0.5906040268456375,
+            "sampled_duration_s": 4.966666666666665
+          },
+          "effector_release_retreat": {
+            "path_m": 0.24196660396314146,
+            "net_m": 0.17242987784804836,
+            "max_backward_excursion_along_net_axis_m": 3.708043300006472e-05,
+            "xyz_range_m": [
+              0.013376014659702451,
+              0.11958598159400367,
+              0.12736599271645255
+            ],
+            "max_speed_m_s": 0.37091344890504263,
+            "rotation_path_deg": 10.105026239227527,
+            "rotation_net_deg": 0.11947425437259836,
+            "stationary_time_fraction": 0.6256410256410256,
+            "sampled_duration_s": 6.5
+          },
+          "quantized_trace_sha256": "3c228403196d28e80082e7e0d89e4be3ed02ee286b2934d42bb034ac70ef4838",
+          "selected_frames": 663,
+          "duration_s": 22.1,
+          "visibility": {
+            "minimum": 0.4607201309328969,
+            "full_frames": 0,
+            "low_frames": 0,
+            "partial_frames": 423,
+            "clear_frames": 240
+          }
+        },
+        "selected_for_coverage": true
+      },
+      {
+        "episode_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_overhead",
+        "accepted": true,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "grasp_transport",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "overhead"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.2883026534946633,
+            "net_m": 0.05811010764817349,
+            "max_backward_excursion_along_net_axis_m": 0.015264631403701899,
+            "xyz_range_m": [
+              0.05361907184123993,
+              0.052987128496170044,
+              0.10313594341278076
+            ],
+            "max_speed_m_s": 0.09951029254362385,
+            "rotation_path_deg": 79.29954018049438,
+            "rotation_net_deg": 29.99861809346757,
+            "stationary_time_fraction": 0.6858006042296074,
+            "sampled_duration_s": 22.066666666666666
+          },
+          "object_carry": {
+            "path_m": 0.07469259202823232,
+            "net_m": 0.0743646899383966,
+            "max_backward_excursion_along_net_axis_m": 4.460521774996007e-07,
+            "xyz_range_m": [
+              0.0529189258813858,
+              0.052137866616249084,
+              0.004091024398803711
+            ],
+            "max_speed_m_s": 0.05595590089701351,
+            "rotation_path_deg": 39.12208179926132,
+            "rotation_net_deg": 38.89900462790441,
+            "stationary_time_fraction": 0.5906040268456375,
+            "sampled_duration_s": 4.966666666666665
+          },
+          "object_release_retreat": {
+            "path_m": 0.002764611467683021,
+            "net_m": 0.001977035146980581,
+            "max_backward_excursion_along_net_axis_m": 0.00023035613380879057,
+            "xyz_range_m": [
+              0.0017895698547363281,
+              0.0010526329278945923,
+              5.459785461425781e-05
+            ],
+            "max_speed_m_s": 0.02523743194473147,
+            "rotation_path_deg": 3.631878019863158,
+            "rotation_net_deg": 1.5038573540561044,
+            "stationary_time_fraction": 0.9641025641025645,
+            "sampled_duration_s": 6.5
+          },
+          "effector": {
+            "path_m": 0.7408396509283233,
+            "net_m": 0.21176965006657478,
+            "max_backward_excursion_along_net_axis_m": 0.059176808265963415,
+            "xyz_range_m": [
+              0.14015966609993052,
+              0.12696110715220776,
+              0.15486280064836921
+            ],
+            "max_speed_m_s": 0.40927335804784704,
+            "rotation_path_deg": 83.68885657278558,
+            "rotation_net_deg": 29.949941140789903,
+            "stationary_time_fraction": 0.4078549848942598,
+            "sampled_duration_s": 22.066666666666666
+          },
+          "effector_carry": {
+            "path_m": 0.06886664696338944,
+            "net_m": 0.06857856310077703,
+            "max_backward_excursion_along_net_axis_m": 5.614120673902434e-07,
+            "xyz_range_m": [
+              0.04909004406108805,
+              0.04788542845226898,
+              0.002203658833037414
+            ],
+            "max_speed_m_s": 0.05138905027406769,
+            "rotation_path_deg": 39.10334179508863,
+            "rotation_net_deg": 38.90387972898301,
+            "stationary_time_fraction": 0.5906040268456375,
+            "sampled_duration_s": 4.966666666666665
+          },
+          "effector_release_retreat": {
+            "path_m": 0.24196660396314146,
+            "net_m": 0.17242987784804836,
+            "max_backward_excursion_along_net_axis_m": 3.708043300006472e-05,
+            "xyz_range_m": [
+              0.013376014659702451,
+              0.11958598159400367,
+              0.12736599271645255
+            ],
+            "max_speed_m_s": 0.37091344890504263,
+            "rotation_path_deg": 10.105026239227527,
+            "rotation_net_deg": 0.11947425437259836,
+            "stationary_time_fraction": 0.6256410256410256,
+            "sampled_duration_s": 6.5
+          },
+          "quantized_trace_sha256": "3c228403196d28e80082e7e0d89e4be3ed02ee286b2934d42bb034ac70ef4838",
+          "selected_frames": 663,
+          "duration_s": 22.1,
+          "visibility": {
+            "minimum": 0.0,
+            "full_frames": 307,
+            "low_frames": 58,
+            "partial_frames": 132,
+            "clear_frames": 166
+          }
+        },
+        "selected_for_coverage": true
+      },
+      {
+        "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+        "accepted": true,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "partial_occlusion",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_left"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.0,
+            "net_m": 0.0,
+            "max_backward_excursion_along_net_axis_m": null,
+            "xyz_range_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_speed_m_s": 0.0,
+            "rotation_path_deg": 0.0,
+            "rotation_net_deg": 0.0,
+            "stationary_time_fraction": 1.0,
+            "sampled_duration_s": 7.966666666666665
+          },
+          "object_carry": null,
+          "object_release_retreat": null,
+          "effector": {
+            "path_m": 0.22456874461977264,
+            "net_m": 1.419694716622501e-07,
+            "max_backward_excursion_along_net_axis_m": 0.03561150035666532,
+            "xyz_range_m": [
+              0.06944793302452779,
+              0.03457543953427922,
+              0.08100791850676758
+            ],
+            "max_speed_m_s": 0.16805496030813874,
+            "rotation_path_deg": 0.6288949385810371,
+            "rotation_net_deg": 5.656854459289532e-05,
+            "stationary_time_fraction": 0.7322175732217573,
+            "sampled_duration_s": 7.966666666666665
+          },
+          "effector_carry": null,
+          "effector_release_retreat": null,
+          "quantized_trace_sha256": "c1d34fbff5bbbe8438e487b794dcb41aa79bd5e12c5ffb6c9f7e93e551b78fb0",
+          "selected_frames": 240,
+          "duration_s": 8.0,
+          "visibility": {
+            "minimum": 0.2980225988700565,
+            "full_frames": 0,
+            "low_frames": 31,
+            "partial_frames": 32,
+            "clear_frames": 177
+          }
+        },
+        "selected_for_coverage": true
+      },
+      {
+        "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+        "accepted": true,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "partial_occlusion",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_right"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.0,
+            "net_m": 0.0,
+            "max_backward_excursion_along_net_axis_m": null,
+            "xyz_range_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_speed_m_s": 0.0,
+            "rotation_path_deg": 0.0,
+            "rotation_net_deg": 0.0,
+            "stationary_time_fraction": 1.0,
+            "sampled_duration_s": 7.966666666666665
+          },
+          "object_carry": null,
+          "object_release_retreat": null,
+          "effector": {
+            "path_m": 0.22470568918619332,
+            "net_m": 2.6813780327982823e-07,
+            "max_backward_excursion_along_net_axis_m": 0.0970542781762336,
+            "xyz_range_m": [
+              0.06938950561103743,
+              0.03469129450953798,
+              0.08111267053010285
+            ],
+            "max_speed_m_s": 0.16807421617587998,
+            "rotation_path_deg": 0.6131322070280165,
+            "rotation_net_deg": 1.5272767283331427e-05,
+            "stationary_time_fraction": 0.7322175732217573,
+            "sampled_duration_s": 7.966666666666665
+          },
+          "effector_carry": null,
+          "effector_release_retreat": null,
+          "quantized_trace_sha256": "240c5fd35b68ea2d0a8d1fc13023a693db4ccbc9de7781dbf2f14a6f3e7fd71b",
+          "selected_frames": 240,
+          "duration_s": 8.0,
+          "visibility": {
+            "minimum": 0.2346185397867104,
+            "full_frames": 0,
+            "low_frames": 39,
+            "partial_frames": 22,
+            "clear_frames": 179
+          }
+        },
+        "selected_for_coverage": true
+      },
+      {
+        "episode_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_left",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_oblique_left",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "release_retreat",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_left"
+        },
+        "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_oblique_left/logs/technical.log",
+        "failed_stages": [
+          "technical"
+        ],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_right",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_oblique_right",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "release_retreat",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_right"
+        },
+        "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_oblique_right/logs/technical.log",
+        "failed_stages": [
+          "technical"
+        ],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "omy_box_release_retreat_00_compact_workbench_view_overhead",
+        "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+        "source": "outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_overhead",
+        "accepted": false,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "release_retreat",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "overhead"
+        },
+        "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_overhead/logs/technical.log",
+        "failed_stages": [
+          "technical"
+        ],
+        "selected_for_coverage": false
+      },
+      {
+        "episode_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+        "plan_sha256": "64945dbe68511de4fd58a345ac3e18029dd1482b46c2b994cb50d9bd99cb6545",
+        "capture_config_sha256": "4a3f355edb82a252696bf9110ce54bd21cc17a13b5470f6be3460d93cbdfb956",
+        "parent_group_id": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+        "source": "outputs/generation_camera_franka_001/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+        "accepted": true,
+        "factors": {
+          "robot": "franka_panda",
+          "object": "box",
+          "scenario": "grasp_transport",
+          "context": "desk",
+          "motion": "compact",
+          "viewpoint": "oblique_right"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.30006178441502096,
+            "net_m": 0.059153180305220425,
+            "max_backward_excursion_along_net_axis_m": 0.002833673932188725,
+            "xyz_range_m": [
+              0.06963956356048584,
+              0.0407896563410759,
+              0.10519957542419434
+            ],
+            "max_speed_m_s": 0.06605331969594426,
+            "rotation_path_deg": 43.77180517410568,
+            "rotation_net_deg": 30.049215519854698,
+            "stationary_time_fraction": 0.638196915776987,
+            "sampled_duration_s": 28.099999999999998
+          },
+          "object_carry": {
+            "path_m": 0.07172080183754788,
+            "net_m": 0.06027703829411356,
+            "max_backward_excursion_along_net_axis_m": 0.0016765365649367286,
+            "xyz_range_m": [
+              0.0453716516494751,
+              0.04040028899908066,
+              0.00623476505279541
+            ],
+            "max_speed_m_s": 0.043251868701727605,
+            "rotation_path_deg": 30.59133214114253,
+            "rotation_net_deg": 30.03287610557531,
+            "stationary_time_fraction": 0.1275167785234905,
+            "sampled_duration_s": 4.966666666666669
+          },
+          "object_release_retreat": {
+            "path_m": 0.0022518886073261118,
+            "net_m": 0.0015588670873261413,
+            "max_backward_excursion_along_net_axis_m": 0.0002896186407381435,
+            "xyz_range_m": [
+              0.0015036165714263916,
+              0.0010691136121749878,
+              7.104873657226562e-05
+            ],
+            "max_speed_m_s": 0.020682318655732466,
+            "rotation_path_deg": 2.9227648613677424,
+            "rotation_net_deg": 2.016752033394489,
+            "stationary_time_fraction": 0.9748953974895402,
+            "sampled_duration_s": 7.9666666666666615
+          },
+          "effector": {
+            "path_m": 0.7787939118758913,
+            "net_m": 0.0488625021724419,
+            "max_backward_excursion_along_net_axis_m": 0.06992222354511027,
+            "xyz_range_m": [
+              0.06729884103240374,
+              0.11990525478689175,
+              0.20385118537340174
+            ],
+            "max_speed_m_s": 0.09370390300885956,
+            "rotation_path_deg": 118.85041537466107,
+            "rotation_net_deg": 29.433052799529758,
+            "stationary_time_fraction": 0.0,
+            "sampled_duration_s": 28.099999999999998
+          },
+          "effector_carry": {
+            "path_m": 0.07101841391038637,
+            "net_m": 0.06015595146594774,
+            "max_backward_excursion_along_net_axis_m": 0.0013155875315865526,
+            "xyz_range_m": [
+              0.04511048466577777,
+              0.03993248673072476,
+              0.006213117440763805
+            ],
+            "max_speed_m_s": 0.04313394672306337,
+            "rotation_path_deg": 34.550595795120955,
+            "rotation_net_deg": 30.03340619638823,
+            "stationary_time_fraction": 0.0,
+            "sampled_duration_s": 4.966666666666669
+          },
+          "effector_release_retreat": {
+            "path_m": 0.22708688349987544,
+            "net_m": 0.20782368840935644,
+            "max_backward_excursion_along_net_axis_m": 0.00030193751955109004,
+            "xyz_range_m": [
+              0.034839672934839416,
+              0.11968014398979103,
+              0.17034705834543717
+            ],
+            "max_speed_m_s": 0.09370390300885956,
+            "rotation_path_deg": 30.6299533104452,
+            "rotation_net_deg": 0.10006813828361456,
+            "stationary_time_fraction": 0.0,
+            "sampled_duration_s": 7.9666666666666615
+          },
+          "quantized_trace_sha256": "a242a20db8ac78b05dc05f29bd01dc2ca68c76851ae2bcdcf01853d2bb5c30a5",
+          "selected_frames": 844,
+          "duration_s": 28.133333333333333,
+          "visibility": {
+            "minimum": 0.3925233644859813,
+            "full_frames": 0,
+            "low_frames": 0,
+            "partial_frames": 528,
+            "clear_frames": 316
+          }
+        },
+        "selected_for_coverage": true
+      },
+      {
+        "episode_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+        "plan_sha256": "c5aa94e1b857d8eee051db922e3d1b943dcd010dd7cf3a10537c2481fad7f508",
+        "capture_config_sha256": "4cba34c0135efe2f3d2e8abf56d53a5f4df0d234958d025218e779ca1acaf97b",
+        "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+        "source": "outputs/generation_camera_omy_003/omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+        "accepted": true,
+        "factors": {
+          "robot": "omy",
+          "object": "box",
+          "scenario": "release_retreat",
+          "context": "workbench",
+          "motion": "compact",
+          "viewpoint": "oblique_mid"
+        },
+        "error": null,
+        "failed_stages": [],
+        "measured": {
+          "object": {
+            "path_m": 0.10863506771627328,
+            "net_m": 0.1041352180415884,
+            "max_backward_excursion_along_net_axis_m": 4.946924994785051e-05,
+            "xyz_range_m": [
+              0.009362637996673584,
+              0.013223126530647278,
+              0.10320639610290527
+            ],
+            "max_speed_m_s": 0.06935810011313193,
+            "rotation_path_deg": 31.051023052859737,
+            "rotation_net_deg": 27.279656778979238,
+            "stationary_time_fraction": 0.7260726072607265,
+            "sampled_duration_s": 10.100000000000001
+          },
+          "object_carry": {
+            "path_m": 8.24706745126588e-06,
+            "net_m": 2.2500259981366246e-07,
+            "max_backward_excursion_along_net_axis_m": 5.111901171205139e-07,
+            "xyz_range_m": [
+              4.470348358154297e-07,
+              4.76837158203125e-07,
+              8.344650268554688e-07
+            ],
+            "max_speed_m_s": 2.1991206186261593e-05,
+            "rotation_path_deg": 0.00517733592409814,
+            "rotation_net_deg": 8.500087411141001e-05,
+            "stationary_time_fraction": 1.0,
+            "sampled_duration_s": 0.9666666666666686
+          },
+          "object_release_retreat": {
+            "path_m": 0.004731927165117307,
+            "net_m": 0.0019009688192976005,
+            "max_backward_excursion_along_net_axis_m": 0.0003042097165991194,
+            "xyz_range_m": [
+              0.0016230642795562744,
+              0.0017791688442230225,
+              0.0013644695281982422
+            ],
+            "max_speed_m_s": 0.05695688488886156,
+            "rotation_path_deg": 5.301800446562635,
+            "rotation_net_deg": 2.5487186668189863,
+            "stationary_time_fraction": 0.9538461538461542,
+            "sampled_duration_s": 6.5
+          },
+          "effector": {
+            "path_m": 0.34072388986832036,
+            "net_m": 0.12925692846811773,
+            "max_backward_excursion_along_net_axis_m": 0.011002732838923255,
+            "xyz_range_m": [
+              0.01304515441852927,
+              0.12697924078362827,
+              0.12588300107887207
+            ],
+            "max_speed_m_s": 0.3725734646363824,
+            "rotation_path_deg": 35.22830792371216,
+            "rotation_net_deg": 24.97326748600166,
+            "stationary_time_fraction": 0.5115511551155116,
+            "sampled_duration_s": 10.100000000000001
+          },
+          "effector_carry": {
+            "path_m": 7.849657014745176e-06,
+            "net_m": 2.616280935746994e-07,
+            "max_backward_excursion_along_net_axis_m": 4.1086432525809357e-07,
+            "xyz_range_m": [
+              3.986880667827819e-07,
+              3.666980664673858e-07,
+              5.479182123568904e-07
+            ],
+            "max_speed_m_s": 2.1712927169701757e-05,
+            "rotation_path_deg": 0.0011489957741480888,
+            "rotation_net_deg": 3.1853881696505914e-05,
+            "stationary_time_fraction": 1.0,
+            "sampled_duration_s": 0.9666666666666686
+          },
+          "effector_release_retreat": {
+            "path_m": 0.2404694788544565,
+            "net_m": 0.17152156145954917,
+            "max_backward_excursion_along_net_axis_m": 4.4301356663393326e-05,
+            "xyz_range_m": [
+              0.01261839218184807,
+              0.11967978737994554,
+              0.12588300107887207
+            ],
+            "max_speed_m_s": 0.3725734646363824,
+            "rotation_path_deg": 9.909450244288324,
+            "rotation_net_deg": 0.09977629017759083,
+            "stationary_time_fraction": 0.6256410256410256,
+            "sampled_duration_s": 6.5
+          },
+          "quantized_trace_sha256": "a338e029b5f89e184e40d6e23f4fa0c28138e697f1a11c7df4b12b1f0a2c0d80",
+          "selected_frames": 304,
+          "duration_s": 10.133333333333333,
+          "visibility": {
+            "minimum": 0.4445768772348033,
+            "full_frames": 0,
+            "low_frames": 0,
+            "partial_frames": 155,
+            "clear_frames": 149
+          }
+        },
+        "selected_for_coverage": true
+      }
+    ],
+    "interpretation": [
+      "Counts are clips, not frames; retries are deduplicated by physical parent and episode ID even when plan ordering or lighting targets change.",
+      "Camera/context/lighting siblings share recipe groups and must share any future split.",
+      "Physical recipe groups are bookkeeping units, not evidence of statistical independence.",
+      "Conservative motion families group robot/object/profile across conditions and repeats; B/C can reuse similar controller paths despite different parent IDs.",
+      "Failure/rejection gaps may introduce selection bias; inspect attempted versus accepted cells.",
+      "Metrics use selected intervals. Carry metrics exclude approach/retreat; C may contain only a carry tail.",
+      "Pose differences and rotation path include simulator jitter; stationary threshold is <1 mm/s AND <1 degree/s.",
+      "No exact duplicate does not establish absence of correlated or near-duplicate trajectories."
+    ]
+  }
 }

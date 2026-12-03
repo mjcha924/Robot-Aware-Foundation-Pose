@@ -1,0 +1,49 @@
+{
+  "episode_id": "omy_box_release_retreat_00_compact_workbench_view_overhead",
+  "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+  "accepted": false,
+  "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 192.57259854000586
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3695659730001353
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.480394067009911
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3277287180098938
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 93.5696663169947
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.423318618995836
+    },
+    {
+      "name": "technical",
+      "returncode": 1,
+      "wall_seconds": 3.49751513900992
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "camera_view_passed": true,
+  "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_release_retreat_00_compact_workbench_view_overhead/logs/technical.log",
+  "wall_seconds": 292.3191654330003
+}

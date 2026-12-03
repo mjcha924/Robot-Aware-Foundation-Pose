@@ -1,0 +1,54 @@
+{
+  "episode_id": "omy_box_partial_occlusion_00_compact_workbench_view_overhead",
+  "plan_sha256": "06f1179496a186f90681f9c0ba38590b83b288f98aa34dbc5342de0041d815fa",
+  "accepted": false,
+  "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 140.1571551740053
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.37041926399979275
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.1270094990031794
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3203915049962234
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 63.965834250993794
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.2699290720047429
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 2.9796469639986753
+    },
+    {
+      "name": "scenario",
+      "returncode": 1,
+      "wall_seconds": 0.3202064940123819
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "camera_view_passed": true,
+  "error": "RuntimeError: Stage scenario failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_001/omy_box_partial_occlusion_00_compact_workbench_view_overhead/logs/scenario.log",
+  "wall_seconds": 209.6272984949901
+}

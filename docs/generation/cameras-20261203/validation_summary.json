@@ -1,0 +1,63 @@
+{
+  "software_tests": {
+    "run": 183,
+    "skipped": 8,
+    "passed": true
+  },
+  "isaac_generation_tests": {
+    "run": 54,
+    "skipped": 0,
+    "passed": true
+  },
+  "sequences": [
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "selected_frames": 663,
+      "camera_matrix_max_abs_error": 2.220446049250313e-16,
+      "minimum_target_mask_iou": 0.9984202211690363,
+      "max_per_frame_target_depth_p95_m": 0.00048468971252435544,
+      "max_per_frame_robot_depth_p95_m": 0.0004759292602539045
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "selected_frames": 663,
+      "camera_matrix_max_abs_error": 2.220446049250313e-16,
+      "minimum_target_mask_iou": 1.0,
+      "max_per_frame_target_depth_p95_m": 0.0004919415473937372,
+      "max_per_frame_robot_depth_p95_m": 0.00047633323669431514
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "selected_frames": 240,
+      "camera_matrix_max_abs_error": 2.220446049250313e-16,
+      "minimum_target_mask_iou": 1.0,
+      "max_per_frame_target_depth_p95_m": 0.0004761920928955332,
+      "max_per_frame_robot_depth_p95_m": 0.0004763584136964205
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "selected_frames": 240,
+      "camera_matrix_max_abs_error": 2.220446049250313e-16,
+      "minimum_target_mask_iou": 1.0,
+      "max_per_frame_target_depth_p95_m": 0.00047592082023631963,
+      "max_per_frame_robot_depth_p95_m": 0.000475968742370636
+    },
+    {
+      "sequence_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "selected_frames": 844,
+      "camera_matrix_max_abs_error": 4.440892098500626e-16,
+      "minimum_target_mask_iou": 1.0,
+      "max_per_frame_target_depth_p95_m": 0.000488490104675332,
+      "max_per_frame_robot_depth_p95_m": 0.00047791261672966987
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+      "selected_frames": 304,
+      "camera_matrix_max_abs_error": 2.220446049250313e-16,
+      "minimum_target_mask_iou": 0.9975062344139651,
+      "max_per_frame_target_depth_p95_m": 0.0004852304935455298,
+      "max_per_frame_robot_depth_p95_m": 0.00047639083862294207
+    }
+  ],
+  "note": "Depth metrics are maxima of reported per-frame p95 values, not maximum pixel errors. Camera metric is maximum absolute matrix-entry difference."
+}

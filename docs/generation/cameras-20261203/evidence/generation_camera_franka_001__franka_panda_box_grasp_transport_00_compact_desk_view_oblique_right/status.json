@@ -1,0 +1,69 @@
+{
+  "episode_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+  "plan_sha256": "64945dbe68511de4fd58a345ac3e18029dd1482b46c2b994cb50d9bd99cb6545",
+  "accepted": true,
+  "parent_group_id": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 337.01843265299976
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3823603039927548
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.832858485999168
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.31610188899503555
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 184.53825244199834
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.5147233009920456
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 5.824556677995133
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.26710667498991825
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.8151159470144194
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.9656969560019206
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.7210475070023676
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "camera_view_passed": true,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_franka_001/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right/sample",
+  "wall_seconds": 534.3120832019922
+}

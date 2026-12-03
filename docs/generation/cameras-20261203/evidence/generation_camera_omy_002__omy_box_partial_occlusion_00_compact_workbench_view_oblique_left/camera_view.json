@@ -1,0 +1,23 @@
+{
+  "recipe": {
+    "version": 1,
+    "name": "oblique_left",
+    "azimuth_offset_deg": -35.0,
+    "elevation_deg": 45.0
+  },
+  "resolved": {
+    "eye": [
+      0.2622222647275971,
+      -1.118693379600857,
+      2.251284928076114
+    ],
+    "look": [
+      0.1,
+      -0.08,
+      1.2
+    ],
+    "width": 640,
+    "height": 480,
+    "focal_length_mm": 24
+  }
+}

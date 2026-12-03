@@ -1,0 +1,132 @@
+{
+  "technical_pass": true,
+  "accepted_pilot_sequence": false,
+  "bulk_generation_authorized_by_this_report": false,
+  "checks": {
+    "schema_and_completeness": true,
+    "capture_sync": true,
+    "clip_duration": true,
+    "original_rgb_depth_masks": true,
+    "camera_and_object_overlay": true,
+    "robot_fk_overlay": true,
+    "amodal_visibility": true,
+    "task_behavior": true,
+    "physical_grasp_provenance": true,
+    "textured_object_model_equivalence": true,
+    "inference_truth_boundary": true,
+    "episode_parent_split_integrity": true,
+    "physics_configuration": true,
+    "seed_provenance": true,
+    "finite_states_and_joint_limits": true
+  },
+  "details": {
+    "schema_output": "Validated Isaac export: /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_omy_002/omy_box_grasp_transport_00_compact_workbench_view_oblique_right/sample\n",
+    "visibility": {
+      "range": [
+        0.4607201309328969,
+        1.0
+      ],
+      "clear_frames": 240,
+      "occluded_frames": 50
+    },
+    "geometry": {
+      "frame_count": 663,
+      "minimum_target_iou": 0.9984202211690363
+    },
+    "clip_carry_motion": {
+      "translation_m": 0.0743646990056812,
+      "rotation_deg": 38.8989563089477
+    },
+    "clip_carry_relative_drift": {
+      "translation_m": 7.996845693968302e-05,
+      "rotation_deg": 0.038804952535354854
+    },
+    "reader_note": "Identity caller pose tests loading only; no initialization/tracking accuracy claimed.",
+    "joint_limits": {
+      "passed": true,
+      "tolerance_rad": 0.001,
+      "finite_states": true,
+      "missing_limits": [],
+      "maximum_excess_rad": 0.0,
+      "violation_count": 0,
+      "first_violations": [],
+      "per_joint": {
+        "joint1": {
+          "minimum_rad": -0.8398158550262451,
+          "maximum_rad": -0.2943275570869446,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "joint2": {
+          "minimum_rad": -0.14525265991687775,
+          "maximum_rad": 0.3620704412460327,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "joint3": {
+          "minimum_rad": 1.3311835527420044,
+          "maximum_rad": 2.0452640056610107,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "joint4": {
+          "minimum_rad": -0.7427722215652466,
+          "maximum_rad": 0.07153474539518356,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "joint5": {
+          "minimum_rad": 1.3342909812927246,
+          "maximum_rad": 1.575461745262146,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "joint6": {
+          "minimum_rad": -0.9971700310707092,
+          "maximum_rad": -0.4467908442020416,
+          "lower_limit_rad": -6.283185307179586,
+          "upper_limit_rad": 6.283185307179586,
+          "maximum_excess_rad": 0.0
+        },
+        "rh_l1": {
+          "minimum_rad": -0.0010000132024288177,
+          "maximum_rad": 0.8569179177284241,
+          "lower_limit_rad": -0.0010000736855276483,
+          "upper_limit_rad": 1.100999929960869,
+          "maximum_excess_rad": 0.0
+        },
+        "rh_r1_joint": {
+          "minimum_rad": 8.775736205279827e-06,
+          "maximum_rad": 0.8997970819473267,
+          "lower_limit_rad": -0.0010000736855276483,
+          "upper_limit_rad": 1.100999929960869,
+          "maximum_excess_rad": 0.0
+        },
+        "rh_l2": {
+          "minimum_rad": 0.000334671582095325,
+          "maximum_rad": 0.9186239242553711,
+          "lower_limit_rad": -0.2617993877991494,
+          "upper_limit_rad": 1.3089969389957472,
+          "maximum_excess_rad": 0.0
+        },
+        "rh_r2": {
+          "minimum_rad": -0.003506443928927183,
+          "maximum_rad": 0.9892735481262207,
+          "lower_limit_rad": -0.2617993877991494,
+          "upper_limit_rad": 1.3089969389957472,
+          "maximum_excess_rad": 0.0
+        }
+      },
+      "row_count": 664
+    }
+  },
+  "frame_count": 663,
+  "duration_s": 22.1,
+  "gates_sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89",
+  "note": "Technical sample validation is separate from partner format review and cohort selection."
+}
