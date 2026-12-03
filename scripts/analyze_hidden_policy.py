@@ -22,13 +22,14 @@ ROLL = Path('/home/a09/mj-projects/rafp-rollout/outputs/omy_rollout_cand_001/eva
 FP = Path('/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_expansion_eval_5080_001')
 FAMILIES = {'none': [f'geometry-none-s{s}' for s in (42, 43, 44)], 'P': [f'geometry-P-s{s}' for s in (42, 43, 44)],
             'M': [f'geometry-M-s{s}' for s in (42, 43, 44)], 'FoundationPose': ['foundationpose'],
+            'FoundationPose-r': [f'foundationpose-r{k}' for k in (0, 1, 2)],
             'frame': [f'geometry-frame-s{s}' for s in (42, 43, 44)], 'constant': [f'geometry-constant-s{s}' for s in (42, 43, 44)]}
 POLICIES = ('hide-hold', 'hide-carry')
 VISIBLE_SCEN = ('grasp_transport', 'partial_occlusion', 'relative_motion', 'release_retreat')
 
 
 def static_dir(init, model):
-    if model == 'foundationpose':
+    if model.startswith('foundationpose'):   # foundationpose-r<k>: same refiner, learned-R seed k (stage 3b)
         return FP/('oracle' if init == 'oracle' else 'registered-r2')/'baselines/visual'
     if model.split('-')[1] in ('none', 'frame', 'constant'):
         return GATE/init/'learned'/model

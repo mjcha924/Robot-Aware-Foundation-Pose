@@ -3,7 +3,9 @@ import json, sys
 import numpy as np
 d = json.load(open(sys.argv[1]))
 FAM = dict(none='geometry-none', P='geometry-P', M='geometry-M', frame='geometry-frame', constant='geometry-constant', FoundationPose='foundationpose')
-POL = ['static', 'hide-hold', 'hide-carry', 'imm', 'imm-corr']
+if len(sys.argv) > 2:
+    del FAM['FoundationPose']; FAM['FoundationPose-r'] = 'foundationpose-r'; POL_ARG = sys.argv[2].split(',')
+POL = ['static', 'hide-hold', 'hide-carry', 'imm', 'imm-corr'] if len(sys.argv) < 3 else ['static'] + POL_ARG
 crit = d['criteria']
 for init in ('oracle', 'registered'):
     print(f'\n### {init}: family mean (mm, clip-macro, mean over seeds) / failure clips (sum over seeds) / c1,c2\n')
