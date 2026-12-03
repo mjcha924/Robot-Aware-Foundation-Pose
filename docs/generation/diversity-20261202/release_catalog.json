@@ -1,0 +1,318 @@
+{
+  "release_tag": "data-generation-diversity-20261202",
+  "role": "development qualification",
+  "summary": {
+    "planned_captures": 81,
+    "attempts": 42,
+    "accepted_unique_captures": 19,
+    "accepted_physical_recipe_groups": 19,
+    "selected_frames": 8436,
+    "selected_seconds": 281.2
+  },
+  "archives": [
+    {
+      "name": "omy-box-partial_occlusion-part-01.tar.gz",
+      "bytes": 775788307,
+      "sha256": "98f59904f8c8d7aaa4c94a425ca78815c923452d35948cb55e69c3400e030bba",
+      "file_count": 12430,
+      "expanded_file_bytes": 1474389024,
+      "file_manifest": "omy-box-partial_occlusion-part-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-partial_occlusion-part-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-partial_occlusion-part-02.tar.gz",
+      "bytes": 255188351,
+      "sha256": "024c5f99df2bbfe2e1eea523ba3fa85ace7a81f64c2bf625c0454f8337241e9f",
+      "file_count": 3566,
+      "expanded_file_bytes": 551697489,
+      "file_manifest": "omy-box-partial_occlusion-part-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-partial_occlusion-part-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-grasp_transport-part-01.tar.gz",
+      "bytes": 789470418,
+      "sha256": "d6d480ecaf8b64052a0919d3edbf2fcc1ae0dc131d86f72b8fb2c72e17f3c2b8",
+      "file_count": 15337,
+      "expanded_file_bytes": 1468470825,
+      "file_manifest": "omy-box-grasp_transport-part-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-grasp_transport-part-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-grasp_transport-part-02.tar.gz",
+      "bytes": 765711258,
+      "sha256": "48392f931d9edb49e98db56f87107422f155a01fff4ee4fb19d504641a42476f",
+      "file_count": 13436,
+      "expanded_file_bytes": 1472294838,
+      "file_manifest": "omy-box-grasp_transport-part-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-grasp_transport-part-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-grasp_transport-part-03.tar.gz",
+      "bytes": 347499961,
+      "sha256": "061f2018c5cf7823330a9b69914d602ab6269f8910844cae317decba8b1790b1",
+      "file_count": 5931,
+      "expanded_file_bytes": 734676610,
+      "file_manifest": "omy-box-grasp_transport-part-03.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-grasp_transport-part-03.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-release_retreat-part-01.tar.gz",
+      "bytes": 885639390,
+      "sha256": "2a4eafdc6c9d9a92afc46d7bf7b677ab3d443fe7c31dac322cdfb16fd4ca979a",
+      "file_count": 12983,
+      "expanded_file_bytes": 1468039752,
+      "file_manifest": "omy-box-release_retreat-part-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-release_retreat-part-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-box-release_retreat-part-02.tar.gz",
+      "bytes": 768220238,
+      "sha256": "8c2cb09bc97f43bb2a6a9ecf2d4deab7933f1c157587a220ef3061a160f12d6d",
+      "file_count": 11594,
+      "expanded_file_bytes": 1420978781,
+      "file_manifest": "omy-box-release_retreat-part-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-box-release_retreat-part-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-cylinder-partial_occlusion.tar.gz",
+      "bytes": 642910912,
+      "sha256": "be0d1f8bad9fbcc8d4e64b4756ed587b50f3ce929c0dd64db6b0469d833bf2d1",
+      "file_count": 10668,
+      "expanded_file_bytes": 1310890410,
+      "file_manifest": "omy-cylinder-partial_occlusion.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-cylinder-partial_occlusion.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-cylinder-grasp_transport-part-01.tar.gz",
+      "bytes": 780186163,
+      "sha256": "76bc77c1bd8b6579a503a83399d71f2396c61bc41cda7463bdfb76ddc8eee785",
+      "file_count": 15385,
+      "expanded_file_bytes": 1466857593,
+      "file_manifest": "omy-cylinder-grasp_transport-part-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-cylinder-grasp_transport-part-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-cylinder-grasp_transport-part-02.tar.gz",
+      "bytes": 426118780,
+      "sha256": "be9db751d9617e0333440aa6143c5fe3482f58ffbd0da1db9231556d8449cfa3",
+      "file_count": 6219,
+      "expanded_file_bytes": 809614817,
+      "file_manifest": "omy-cylinder-grasp_transport-part-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-cylinder-grasp_transport-part-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "omy-cylinder-release_retreat.tar.gz",
+      "bytes": 742569969,
+      "sha256": "0174432fa7db641230536664117c549f82e788c830078540023dd68c1d0555e6",
+      "file_count": 11515,
+      "expanded_file_bytes": 1338265619,
+      "file_manifest": "omy-cylinder-release_retreat.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/omy-cylinder-release_retreat.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 413993254,
+      "sha256": "cabc840c9f8b8e149ce1b3c37f17f8af8683a599c06092bca29cafa8b31e35bb",
+      "file_count": 7228,
+      "expanded_file_bytes": 698472267,
+      "file_manifest": "franka_panda-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/franka_panda-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "run-evidence.tar.gz",
+      "bytes": 71261277,
+      "sha256": "7959af452f62988aaaed8dd7ce4469ea46126e3412c408ddd95993e63ad6700a",
+      "file_count": 323,
+      "expanded_file_bytes": 331281186,
+      "file_manifest": "run-evidence.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/run-evidence.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-01.tar.gz",
+      "bytes": 4633170,
+      "sha256": "302ebbdcb954ae6a0927b95958d2967121d4abae68d611e022cd96e318638b21",
+      "file_count": 45,
+      "expanded_file_bytes": 13500346,
+      "file_manifest": "supplement-01.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-01.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-02.tar.gz",
+      "bytes": 47300558,
+      "sha256": "168050c1f362a3f69b0df5784389f48ff323c2c5c8b62ed6f8d8ebaa39ef4ca2",
+      "file_count": 721,
+      "expanded_file_bytes": 48479440,
+      "file_manifest": "supplement-02.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-02.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-03.tar.gz",
+      "bytes": 45357551,
+      "sha256": "69137e904e09dac24f4d5fffcbf6d5fdf989f75189c5035be035b881e2ed041e",
+      "file_count": 721,
+      "expanded_file_bytes": 46536511,
+      "file_manifest": "supplement-03.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-03.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-04.tar.gz",
+      "bytes": 5700452,
+      "sha256": "d488df53eccb6b84963988cdca4f36c39d66817a4e816eb66c907dfaf43df803",
+      "file_count": 3,
+      "expanded_file_bytes": 5704916,
+      "file_manifest": "supplement-04.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-04.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-05.tar.gz",
+      "bytes": 1437990,
+      "sha256": "cbd192e37327431cabde106d936d2d19c39c92c3dc80b4649ce63f0007c6854f",
+      "file_count": 23,
+      "expanded_file_bytes": 1595168,
+      "file_manifest": "supplement-05.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-05.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-06.tar.gz",
+      "bytes": 1436063,
+      "sha256": "d9f000484a22d645d299a81e9bdfafe163f3e23937f73d537f78c0addca5c442",
+      "file_count": 23,
+      "expanded_file_bytes": 1593822,
+      "file_manifest": "supplement-06.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-06.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-07.tar.gz",
+      "bytes": 1442205,
+      "sha256": "17770ee6e2582f2b12c72104d536d5879f6a941109b3a8ccd3880d5ca4487e59",
+      "file_count": 24,
+      "expanded_file_bytes": 1600034,
+      "file_manifest": "supplement-07.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-07.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "supplement-08.tar.gz",
+      "bytes": 256669,
+      "sha256": "8ffa3af9f670615c9b7957cc7091224cb50936144893f336d599bd7e2701cf43",
+      "file_count": 1,
+      "expanded_file_bytes": 256149,
+      "file_manifest": "supplement-08.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/supplement-08.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-grasp_transport.tar.gz",
+      "bytes": 643341378,
+      "sha256": "e2f929892b4f2925ca5b0d741c1339f8fdee50d5d0ee3c644c471e553092c63d",
+      "file_count": 6525,
+      "expanded_file_bytes": 932497626,
+      "file_manifest": "dataset-omy-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-partial_occlusion.tar.gz",
+      "bytes": 228166429,
+      "sha256": "b2bdff47092f354deff3ee52689b9a635c3f604496632dfc232f11d4b0be210d",
+      "file_count": 2274,
+      "expanded_file_bytes": 507238368,
+      "file_manifest": "dataset-omy-box-partial_occlusion.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-box-partial_occlusion.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-cylinder-release_retreat.tar.gz",
+      "bytes": 293130426,
+      "sha256": "f40e4507bcf1c20e6664651e7487ed68575d4517e57e4e0cf7ea9d59a9a8f53b",
+      "file_count": 3000,
+      "expanded_file_bytes": 560147127,
+      "file_manifest": "dataset-omy-cylinder-release_retreat.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-cylinder-release_retreat.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-cylinder-grasp_transport.tar.gz",
+      "bytes": 616740550,
+      "sha256": "873b984121f9fdccf6d0254ce060e83638df19bd4e811e7888ad4a7bbaa6ed9e",
+      "file_count": 6405,
+      "expanded_file_bytes": 892067266,
+      "file_manifest": "dataset-omy-cylinder-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-cylinder-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-box-release_retreat.tar.gz",
+      "bytes": 302482967,
+      "sha256": "ac76a4c0f1a783b5dd3ef81ca6bf8d8e0257e32671b6aa8a1e16810229b3ebe8",
+      "file_count": 2982,
+      "expanded_file_bytes": 582826673,
+      "file_manifest": "dataset-omy-box-release_retreat.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-box-release_retreat.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-omy-cylinder-partial_occlusion.tar.gz",
+      "bytes": 221593284,
+      "sha256": "e9a42c78ae07c59085c7bda36649b6f26cf0665d7a64554ae0c9e1f6741ad94e",
+      "file_count": 2274,
+      "expanded_file_bytes": 486060625,
+      "file_manifest": "dataset-omy-cylinder-partial_occlusion.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-omy-cylinder-partial_occlusion.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 272603395,
+      "sha256": "12cc93051eeab8627c3dabf8a900649d476e316748d40bf726568d32f424ac24",
+      "file_count": 2570,
+      "expanded_file_bytes": 285925218,
+      "file_manifest": "dataset-franka_panda-box-grasp_transport.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-franka_panda-box-grasp_transport.tar.gz",
+      "contents_verified": true
+    },
+    {
+      "name": "dataset-index.tar.gz",
+      "bytes": 896149,
+      "sha256": "38726dd46b0cf8cae3dd8fdceecf11da7dd3df68f604e5ee1740e9a3f65d38c0",
+      "file_count": 3,
+      "expanded_file_bytes": 2462591,
+      "file_manifest": "dataset-index.files.json",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-diversity-20261202/dataset-index.tar.gz",
+      "contents_verified": true
+    }
+  ],
+  "partition_policy": "Groups are split at file boundaries using at most 1.5 GB of file sizes plus conservative tar overhead per part; compressed assets must also pass the existing 2 GiB limit. Extract every part of a group.",
+  "extraction": "Extract archives at repository root; outputs/... paths are retained. See the gallery README for dependencies and scope.",
+  "omitted": "Installed/downloaded simulator dependencies, earlier releases, private feedback, weights, and unrelated work. Rejected attempts include diagnostic evidence but not their complete RGB-D imagery.",
+  "interpretation": "Physical recipe groups are accounting units. Supplement archives are explicitly separate evidence/replays; they do not add to the accepted sample counts.",
+  "dataset_delivery": {
+    "sequence_count": 19,
+    "frame_count": 8436,
+    "passed": true,
+    "manifest_changes": [
+      "sequence_id"
+    ],
+    "root": "outputs/generation_diversity_dataset_20261202",
+    "instructions": "Use dataset-* archives for uniquely identified training samples and their index. Other capture archives preserve the original qualification staging/provenance, not additional sequences."
+  }
+}

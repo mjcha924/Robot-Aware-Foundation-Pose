@@ -5,6 +5,7 @@ See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
 ## December 2–3: scenario diversity and controller qualification
 
+[Accepted cohort, videos and measured results](diversity-20261202/README.md) accompany this update.
 [Overall design and rationale](DIVERSITY.md) explains the experimental choices;
 [rebuilding the evidence](DIVERSITY_BUILD.md) documents the analysis tools.
 
@@ -65,7 +66,7 @@ maximum per-frame depth p95 of 0.4783 mm. The dim condition visibly removes deta
 from the black arm and is an appearance stress condition. These checks establish
 geometric consistency, not improved tracking accuracy or training usefulness.
 
-## Demonstrated scope
+## December 1 demonstrated scope
 
 - OMY box: all three conditions passed end-to-end—partial occlusion,
   grasp/transport, and release/retreat. Other objects/repetitions still require

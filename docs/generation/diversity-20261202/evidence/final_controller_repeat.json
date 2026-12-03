@@ -1,0 +1,245 @@
+{
+  "sources": [
+    "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw",
+    "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw"
+  ],
+  "frames": 844,
+  "scope": "Same physical configuration and seed, repeated before/after the post-capture clip-selection correction. First attempt failed initialization visibility; both passed physical B/C and numerical Jacobian checks. Not a claim about every configuration or bitwise renderer determinism.",
+  "states": {
+    "measured_joint_positions": {
+      "maximum_absolute_difference": 0.0,
+      "exact_equal": true
+    },
+    "target_usd_world": {
+      "maximum_absolute_difference": 0.0,
+      "exact_equal": true
+    },
+    "T_world_effector": {
+      "maximum_absolute_difference": 0.0,
+      "exact_equal": true
+    },
+    "physics_time_s": {
+      "maximum_absolute_difference": 0.0,
+      "exact_equal": true
+    }
+  },
+  "sampled_image_checks": [
+    {
+      "frame": 120,
+      "kind": "rgb",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000120.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000120.png"
+      ],
+      "sha256": [
+        "d2a7834dc56ae0e4ae3a4e0383e02f263166df9b8e4e37d2b741f956cb2977ae",
+        "bee825bbc02b4cb345881ddbfc24f8a416cd73bed611d7817e5237a62df7e49b"
+      ],
+      "pixels_equal": false,
+      "mean_absolute_pixel_difference": 0.4738726128472222,
+      "evidence_paths": [
+        "repeat_examples/0_rgb_000120.png",
+        "repeat_examples/1_rgb_000120.png"
+      ]
+    },
+    {
+      "frame": 120,
+      "kind": "depth",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000120.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000120.png"
+      ],
+      "sha256": [
+        "ff29d14fc85ca43552fccdffd196bbb6aa34d15fc28cc42527b764687b899fb1",
+        "ff29d14fc85ca43552fccdffd196bbb6aa34d15fc28cc42527b764687b899fb1"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_depth_000120.png",
+        "repeat_examples/1_depth_000120.png"
+      ]
+    },
+    {
+      "frame": 120,
+      "kind": "masks",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000120.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000120.png"
+      ],
+      "sha256": [
+        "5967f407d243e1cd19410fa12c234dca212fa4a0a17bfeab90a7ac6b11f147eb",
+        "5967f407d243e1cd19410fa12c234dca212fa4a0a17bfeab90a7ac6b11f147eb"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_masks_000120.png",
+        "repeat_examples/1_masks_000120.png"
+      ]
+    },
+    {
+      "frame": 345,
+      "kind": "rgb",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000345.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000345.png"
+      ],
+      "sha256": [
+        "d2d13ba497eb17459bf9d9c74a19cacc19fcf9a3d6748cf7cb4225cfe72ed129",
+        "9a40aa679f427cbf9fea653a3ed878815427ed56b88184aa2b78f8049ed88acd"
+      ],
+      "pixels_equal": false,
+      "mean_absolute_pixel_difference": 0.4375466579861111,
+      "evidence_paths": [
+        "repeat_examples/0_rgb_000345.png",
+        "repeat_examples/1_rgb_000345.png"
+      ]
+    },
+    {
+      "frame": 345,
+      "kind": "depth",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000345.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000345.png"
+      ],
+      "sha256": [
+        "32fd1527a094f729ac91e494ea3004a92ca195f69be63502723117335488bd80",
+        "32fd1527a094f729ac91e494ea3004a92ca195f69be63502723117335488bd80"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_depth_000345.png",
+        "repeat_examples/1_depth_000345.png"
+      ]
+    },
+    {
+      "frame": 345,
+      "kind": "masks",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000345.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000345.png"
+      ],
+      "sha256": [
+        "6c50d63c435f860e2a9527d99046270c4751009ef5fce37ea676904cb2b757ba",
+        "6c50d63c435f860e2a9527d99046270c4751009ef5fce37ea676904cb2b757ba"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_masks_000345.png",
+        "repeat_examples/1_masks_000345.png"
+      ]
+    },
+    {
+      "frame": 555,
+      "kind": "rgb",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000555.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000555.png"
+      ],
+      "sha256": [
+        "c1508133e7a449a2adc051b311e1001493779cf25805c09ad65b9d31fd9334f7",
+        "5a89695a5fb67e14c011341aaacc857bc652c655875930ac219851ade25fe0f7"
+      ],
+      "pixels_equal": false,
+      "mean_absolute_pixel_difference": 0.4254340277777778,
+      "evidence_paths": [
+        "repeat_examples/0_rgb_000555.png",
+        "repeat_examples/1_rgb_000555.png"
+      ]
+    },
+    {
+      "frame": 555,
+      "kind": "depth",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000555.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000555.png"
+      ],
+      "sha256": [
+        "1bc9398dc4bb2117e774ce6b5d3a86918b304cfd646c0679324aaeeae4bc165c",
+        "1bc9398dc4bb2117e774ce6b5d3a86918b304cfd646c0679324aaeeae4bc165c"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_depth_000555.png",
+        "repeat_examples/1_depth_000555.png"
+      ]
+    },
+    {
+      "frame": 555,
+      "kind": "masks",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000555.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000555.png"
+      ],
+      "sha256": [
+        "65b399791ba1835bd371cd51b4aef262c3ae97d3c877dc6c362400252472f408",
+        "65b399791ba1835bd371cd51b4aef262c3ae97d3c877dc6c362400252472f408"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_masks_000555.png",
+        "repeat_examples/1_masks_000555.png"
+      ]
+    },
+    {
+      "frame": 843,
+      "kind": "rgb",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000843.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/rgb/000843.png"
+      ],
+      "sha256": [
+        "fbcdc5609273f3ae82dfd032dadf0bd7a8d698357c7f4111815bc756266af471",
+        "eb4411655b9223492ab7c60890348fa8f3eaf681c4035f0f902949455581e56d"
+      ],
+      "pixels_equal": false,
+      "mean_absolute_pixel_difference": 0.4504220920138889,
+      "evidence_paths": [
+        "repeat_examples/0_rgb_000843.png",
+        "repeat_examples/1_rgb_000843.png"
+      ]
+    },
+    {
+      "frame": 843,
+      "kind": "depth",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000843.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/depth/000843.png"
+      ],
+      "sha256": [
+        "03e59189a7d1ad508a4ee3d28dbb2a132a341b344749a6ef42a85fb668941be5",
+        "03e59189a7d1ad508a4ee3d28dbb2a132a341b344749a6ef42a85fb668941be5"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_depth_000843.png",
+        "repeat_examples/1_depth_000843.png"
+      ]
+    },
+    {
+      "frame": 843,
+      "kind": "masks",
+      "sources": [
+        "outputs/generation_diversity_011/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000843.png",
+        "outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/masks/000843.png"
+      ],
+      "sha256": [
+        "a0791827582d58fc91917ddf450524ccab271b904f192a4041ed42e539892d2d",
+        "a0791827582d58fc91917ddf450524ccab271b904f192a4041ed42e539892d2d"
+      ],
+      "pixels_equal": true,
+      "mean_absolute_pixel_difference": 0.0,
+      "evidence_paths": [
+        "repeat_examples/0_masks_000843.png",
+        "repeat_examples/1_masks_000843.png"
+      ]
+    }
+  ],
+  "image_evidence_root_in_release": "outputs/generation_diversity_evidence_20261202"
+}

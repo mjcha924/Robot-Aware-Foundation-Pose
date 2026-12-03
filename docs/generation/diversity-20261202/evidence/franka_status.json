@@ -1,0 +1,68 @@
+{
+  "episode_id": "franka_panda_box_grasp_transport_00_compact_desk",
+  "plan_sha256": "c64d9a344c7bd95334be0658a2a1baebaeb461728c0be8bf0cc18b70a2fa3cb3",
+  "accepted": true,
+  "parent_group_id": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 312.17472755600465
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.4163889490009751
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.8320442629919853
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3294575080071809
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 203.89559748600004
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.5202201719948789
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 6.51288241801376
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.32179486998938955
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 1.3792028660100186
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 1.52273115501157
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 2.027051944998675
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/sample",
+  "wall_seconds": 531.0109601669974
+}

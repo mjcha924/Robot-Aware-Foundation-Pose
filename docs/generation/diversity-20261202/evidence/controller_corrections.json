@@ -1,0 +1,79 @@
+{
+  "workspace": [
+    {
+      "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_005/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/raw/rgb/001038.png",
+      "sha256": "d0d1f1b595b8706a6acbaa32789d2d24d393f56dcfb2c90e385eaff5a9297437",
+      "final_30_frame_robot_contact_records": 120,
+      "final_30_frame_positive_robot_contact_impulses": 0,
+      "maximum_robot_contact_impulse_Ns": 0.0,
+      "release_phase_non_gripper_robot_impulse_max_Ns": 0.5373603381734942
+    },
+    {
+      "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/raw/rgb/000849.png",
+      "sha256": "4771dbdb5b6b9041c709c4908df596b4e1d1582d969d1e1573bccf82ae6ad8da",
+      "final_30_frame_robot_contact_records": 0,
+      "final_30_frame_positive_robot_contact_impulses": 0,
+      "maximum_robot_contact_impulse_Ns": 0.0,
+      "release_phase_non_gripper_robot_impulse_max_Ns": 0.0
+    }
+  ],
+  "feedback": [
+    {
+      "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_006/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "placement_frames": 782,
+      "minimum_command_minus_measured_z_m": -0.4292592204090755,
+      "maximum_horizontal_tracking_error_m": 0.18464467619830363,
+      "minimum_visual_clearance_m": -0.0002514389983631071
+    },
+    {
+      "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "placement_frames": 91,
+      "minimum_command_minus_measured_z_m": -0.0009594650133997185,
+      "maximum_horizontal_tracking_error_m": 0.0026228465503389795,
+      "minimum_visual_clearance_m": -5.822880931949381e-05
+    }
+  ],
+  "jacobian": {
+    "before": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_evidence_20261202/jacobian_probe_comparison.json",
+    "after": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_jacobian_probe_003/control_jacobian_audit.json",
+    "original_maximum_error": 0.10308416159719175,
+    "corrected_maximum_error": 5.969665550579619e-07,
+    "scope": "Separate short diagnostic probes; different states. Physical capture acceptance is assessed independently."
+  },
+  "drive": {
+    "captures": [
+      {
+        "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_010/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+        "frames": 1155,
+        "median_position_error_m": 0.0877344541938157,
+        "p95_position_error_m": 0.1896609563927696,
+        "maximum_position_error_m": 0.2123033035149548
+      },
+      {
+        "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_012/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+        "frames": 303,
+        "median_position_error_m": 0.002755285819429337,
+        "p95_position_error_m": 0.00497413792835135,
+        "maximum_position_error_m": 0.007575412392588601
+      }
+    ],
+    "scope": "Same recipe, seed posture, and workspace; combined stiffness, damping, and outer-loop gain change. Durations differ because placement completes only in the qualified retry."
+  },
+  "gripper": {
+    "captures": [
+      {
+        "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_013/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+        "closing_frames": 75,
+        "maximum_horizontal_displacement_m": 0.2870356759605831,
+        "maximum_frame_finger_contact_impulse_Ns": 0.9882412794402413
+      },
+      {
+        "source": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+        "closing_frames": 75,
+        "maximum_horizontal_displacement_m": 0.002932155112303171,
+        "maximum_frame_finger_contact_impulse_Ns": 1.4869225650761873
+      }
+    ],
+    "scope": "Same cylinder recipe, seed, grasp geometry, arm settings and friction; only the configured gripper torque limit changes. Complete physical acceptance is checked separately."
+  }
+}

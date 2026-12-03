@@ -1,0 +1,22 @@
+{
+  "validator_version": 3,
+  "accepted_pilot_sequence": false,
+  "table_height_m": 0.9940513388652052,
+  "minimum_object_bottom_m": 0.9939669094439273,
+  "maximum_object_clearance_m": -3.641916129182299e-05,
+  "phase_frames": {
+    "preposition": 120,
+    "noncontact_preroll": 180,
+    "noncontact_sweep": 240
+  },
+  "contact_substep_records_available": true,
+  "A": {
+    "object_drift_after_settle": {
+      "translation_m": 0.0,
+      "rotation_deg": 0.0
+    },
+    "robot_contact_events": 0,
+    "behavior_pass": true
+  },
+  "no_deep_table_penetration": true
+}

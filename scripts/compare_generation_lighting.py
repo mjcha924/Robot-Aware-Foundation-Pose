@@ -39,7 +39,7 @@ def main():
         ax.imshow(np.asarray(Image.open(path)),interpolation='none');ax.set_title(label,fontsize=17);ax.axis('off')
         sources.append({'label':label,'path':str(path.resolve()),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
     fig.suptitle(f'Same recorded state — frame {a.frame} — original rendered colors',fontsize=17)
-    fig.tight_layout();fig.savefig(a.output/'lighting_comparison.png',dpi=100);plt.close(fig)
+    fig.tight_layout(rect=(0,0,1,.88));fig.savefig(a.output/'lighting_comparison.png',dpi=100);plt.close(fig)
     size=Image.open(paths[0]/expected[0]).size
     writer=imageio_ffmpeg.write_frames(str(a.output/'lighting_comparison.mp4'),(size[0]*len(paths),size[1]),
         fps=30,codec='libx264',pix_fmt_in='rgb24',pix_fmt_out='yuv420p',quality=8,macro_block_size=1)

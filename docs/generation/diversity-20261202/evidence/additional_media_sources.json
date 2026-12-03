@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_grasp_transport_00_compact_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "2aeccd00983713e1847a4e24e63b1d3d95d2cba68e9fb2bdab41fed813e79666"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_compact_workbench_control_jacobian_audit.json",
+      "sha256": "8646ab0221f907b380c62f8772de0bf8baf65907cbd1cf56ae3f98326cee285a"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "0e5b427ac9783cc324019bbd6cd91fd9e3e434c1f536a11c3ade5ef90d4c8736"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_pause_reverse_desk_control_jacobian_audit.json",
+      "sha256": "efdb5bb47319062b971fbf597e566996a422cc4a78b8b0912e1eecf5922fc0a7"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "fb13c342a54194da1bda823c25a91e5cdda3ccc67daaa997b6a0c3b7203e8013"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_wide_arc_desk_control_jacobian_audit.json",
+      "sha256": "dc82a0d4161175a8b46115dec55492ac0a5422d2dc79ad1f84386d12fbd1c80b"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_grasp_transport_00_pause_reverse_desk_control_jacobian_audit.json",
+      "sha256": "05f17c096eb2d3663f5d548ad9db6a032e3c7f1301c11fcc24aa8da957b549a8"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_grasp_transport_00_wide_arc_workbench_control_jacobian_audit.json",
+      "sha256": "f67b32fee54ddaa2af4f51da59f36b8c23232aa746e7022f98b4af54c5d7cd87"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_release_retreat_00_compact_desk_control_jacobian_audit.json",
+      "sha256": "aafc4105a0b494df1e0ce3161ac41bc4a4587038db15126348b9622483c1f91d"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_release_retreat_00_pause_reverse_workbench_control_jacobian_audit.json",
+      "sha256": "cd6323ccefddcfe72eb6553c6b606b6ee86809865de0027cb4daad0c90c671db"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_box_release_retreat_00_wide_arc_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "52c37acae9c7087518187809b18f6a87b73c69361d77811777064f53e710bcf5"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_compact_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "0a8ad7ed66bdb4baeb9e525b0136c4d7c1ea648147d63e5101279a9b4d19301b"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_wide_arc_workbench_control_jacobian_audit.json",
+      "sha256": "4b47c7a367eabfe1a8dac8c1b1d7bda20e6bd66da3b8634e5efc6e99ec6adc72"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_compact_workbench_control_jacobian_audit.json",
+      "sha256": "e27279e8547f3781a6387449e063550b00ad32efe878a18b023488c37e0c9ac3"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop_control_jacobian_audit.json",
+      "sha256": "bb8a2dcc0a7ab71f67f69d054727a54613c716fff9e609e72fee865bcf4f4055"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_wide_arc_desk_control_jacobian_audit.json",
+      "sha256": "83e055e45836b5145aca8d3dbc96df243b53e4d01e51ddf9c734da0484ecede7"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_compact_desk_control_jacobian_audit.json",
+      "sha256": "7ce644f73792ec9d51836e0942d19182b1ecb502d70899e35c3734557ccd69f3"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/raw/control_jacobian_audit.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_pause_reverse_workbench_control_jacobian_audit.json",
+      "sha256": "e45383172c40d07ecf322211bf15a86f8f50d890a949f63c98266d67298507d1"
+    },
+    {
+      "source": "outputs/generation_diversity_lighting_examples_002/lighting_comparison.png",
+      "destination": "media/lighting_comparison.png",
+      "sha256": "d48df9cd4c7c927baadd5da728e1eb871433d2d87eba1af22909c7b7537cba31"
+    },
+    {
+      "source": "outputs/generation_diversity_lighting_examples_002/lighting_comparison.mp4",
+      "destination": "media/lighting_comparison.mp4",
+      "sha256": "446fe276a096cf55972de8c5b220329bc1fab20e0e4a2c6dc2d7a5ac32cb70c7"
+    },
+    {
+      "source": "outputs/generation_diversity_lighting_examples_002/comparison.json",
+      "destination": "evidence/lighting_comparison.json",
+      "sha256": "13e7c39132f9fc073fb92881d13e6ff58d61b49b439285e6fdbbe2c09ba88095"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/sample/review.mp4",
+      "destination": "media/franka_compact_desk.mp4",
+      "sha256": "fe90cbd313a9f3b8953db602c6d45471fca094d6f6fcbb546d2ad863cebb4395"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/franka_compact_desk_overlay.mp4",
+      "sha256": "39d51bf35f4065138161f54ee01500e10894288df3a790169763b6c596cd47ea"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/status.json",
+      "destination": "evidence/franka_status.json",
+      "sha256": "e3c65adae3d444893ed6a2ce9e82a78c33fe2a2f75c505ff33d42068e29acc61"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/raw/task_behavior.json",
+      "destination": "evidence/franka_behavior.json",
+      "sha256": "eba5a8f9330a6b392e5f89c6ed077b7d2350ca062696d73aaf6804734289f836"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/raw/control_jacobian_audit.json",
+      "destination": "evidence/franka_control_jacobian.json",
+      "sha256": "d5fb1d25cfe2ff63cd547f9ff46a28576eb41c50c8cb83930d578c2d992ea810"
+    },
+    {
+      "source": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk/delivery_audit.json",
+      "destination": "evidence/franka_delivery.json",
+      "sha256": "e914ae82805ae25c99675c5fce9c982948f9a41a0aee2dc6fb445d87ce0f9e50"
+    }
+  ],
+  "note": "Original videos and reports copied byte-for-byte; GIFs are 4 fps previews and charts are measured-data figures."
+}

@@ -1,0 +1,29 @@
+{
+  "parent_group_id": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+  "frame_count": 240,
+  "column_order": [
+    "Baseline",
+    "Weak Diffuse",
+    "Side"
+  ],
+  "selected_frame": 120,
+  "sources": [
+    {
+      "label": "Baseline",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/sample/rgb/000120.png",
+      "sha256": "d427ed080b3c58e2c4750b141f223a8aa943c88c78677d64fb98350e2da9f86b"
+    },
+    {
+      "label": "Weak Diffuse",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_lighting_002/rgb/000120.png",
+      "sha256": "5a2947b6f3c8f6be588cf0a8f879815489906fdd4e90b4a3782a3ad5d37fa311"
+    },
+    {
+      "label": "Side",
+      "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_lighting_001/rgb/000120.png",
+      "sha256": "051a2a5786e9add79f50b8b4ffc032ed84c84ba93c99b50f1768328242108e44"
+    }
+  ],
+  "brightness_or_color_adjustment": false,
+  "note": "Figure and video compare existing simulator renders; no new physics episodes or appearance acceptance"
+}

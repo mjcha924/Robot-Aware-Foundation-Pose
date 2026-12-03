@@ -1,0 +1,2805 @@
+{
+  "passed": true,
+  "scope": "Shared generation modules, generation/capture configs, and the listed runner-stage command scripts match the recorded start-of-run hashes at these commits. Analysis/media/release utilities evolved separately during capture; this is not a claim that the entire working tree was frozen.",
+  "runs": [
+    {
+      "run": "generation_diversity_002",
+      "reference_commit": "994754c2d08eef730b375186a6319b2b26c8f4dc",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "344d6fd20ed75fa5bb195ec84cbba876e0970fe91c1fa8b414b5900653955431"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "cc09bcad14be080e71489459c095730ca3a8a0b6bc4d2887be7af4fa288eb395"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "b6ae50004184d28a6faca7a35b539991c93b74bd3fb731def623a3e4314fd8f1"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "3521456399ecd9611bfafbbf76760266b83bf08b3700569b388d512d286df74e"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_003",
+      "reference_commit": "994754c2d08eef730b375186a6319b2b26c8f4dc",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "344d6fd20ed75fa5bb195ec84cbba876e0970fe91c1fa8b414b5900653955431"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "cc09bcad14be080e71489459c095730ca3a8a0b6bc4d2887be7af4fa288eb395"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "b6ae50004184d28a6faca7a35b539991c93b74bd3fb731def623a3e4314fd8f1"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "3521456399ecd9611bfafbbf76760266b83bf08b3700569b388d512d286df74e"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_004",
+      "reference_commit": "2b48843beb66afa8344875241f78f9884080b7a3",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "71b50f9e9b2acf0c1641337beedb2f0548bba274e1a11c24f8fbc943afc64e26"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "8f93e603017412d86541d5949acf6442a15b77ee386b0dc4764f2b4421e5d0a1"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "b6ae50004184d28a6faca7a35b539991c93b74bd3fb731def623a3e4314fd8f1"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "f0282785c0397c6957ac101c8f11ad55d09cb5b7831f265ab9564037a02aeeff"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_005",
+      "reference_commit": "2b48843beb66afa8344875241f78f9884080b7a3",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "71b50f9e9b2acf0c1641337beedb2f0548bba274e1a11c24f8fbc943afc64e26"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "8f93e603017412d86541d5949acf6442a15b77ee386b0dc4764f2b4421e5d0a1"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "b6ae50004184d28a6faca7a35b539991c93b74bd3fb731def623a3e4314fd8f1"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "f0282785c0397c6957ac101c8f11ad55d09cb5b7831f265ab9564037a02aeeff"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_006",
+      "reference_commit": "2d49b321739827f038539c06490914a41e6365e5",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "71b50f9e9b2acf0c1641337beedb2f0548bba274e1a11c24f8fbc943afc64e26"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "2dc3c9c378aa67299eedce39a0f527648f74d4d9d32c8ee14d3e51f23bc28c4e"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "f2bb2ea90933102dd7ea911f50c16df961ff76acc467ee8dcbe884c6869082ae"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "f0282785c0397c6957ac101c8f11ad55d09cb5b7831f265ab9564037a02aeeff"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "d2c906ad5824a7d0386ca23e8364866755c1134b38dbab064cc6736a89102fd8"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_007",
+      "reference_commit": "1ace5473e73eb14d9d3e233b03cc87141e6bdfb1",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d942d4ab73f17f5934d81bb3309ab304fae8aef501843bfeed25d0b436e9c687"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "af7ff155e11ba27e900235c725c045c9204577889a35dbe5a3e606eb55545386"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "f2bb2ea90933102dd7ea911f50c16df961ff76acc467ee8dcbe884c6869082ae"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "f0282785c0397c6957ac101c8f11ad55d09cb5b7831f265ab9564037a02aeeff"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "d2c906ad5824a7d0386ca23e8364866755c1134b38dbab064cc6736a89102fd8"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_008",
+      "reference_commit": "8e20a2fdf7def2f57d038f99ba537c629b9bd300",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "53efee4bd561a045979fb4fc6d8cbaf4a1429b5d574fa5625836ae6ad322fb18"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "f2bb2ea90933102dd7ea911f50c16df961ff76acc467ee8dcbe884c6869082ae"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "93a9699e6fa9e906a9c3e3f200ed65d923b9b8725199aa65189f91041ab7c3cf"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "d2c906ad5824a7d0386ca23e8364866755c1134b38dbab064cc6736a89102fd8"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_009",
+      "reference_commit": "2f4be282d55c91727b0a35e2aa916643d8133ab0",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "51d58b81c245db5e116b754305905e90ece791fd35693e95395b4ba64a0072d9"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a76d33c87132373f33e4501a2e42201314025204a1078087efd247114b6ef9d8"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "93a9699e6fa9e906a9c3e3f200ed65d923b9b8725199aa65189f91041ab7c3cf"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "2702ced9d9b193193be8421b2bc19063826372c7769d87a4f21a821ee22410bc"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_010",
+      "reference_commit": "69c9200de6c2b1d450f6c796da5f002a70b80794",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "86bd019e5fdbe2be655858b8427b02c3cc1fecf0d6ab86009128ff99956522a3"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a5401b5c2876470a4c0132758e80a095151a192fc483b69b0364860e69a855dc"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "27f7c25615d920a1c55283c900ea4d8893d8e242f1851bda4ca8807e7217ea85"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_011",
+      "reference_commit": "fb45c6199ec6a61291adc80b69a055de491ada40",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "03e12be939d82fe987f10f4a6a2b6271c7bf5d7e72a3e87bf65ca5aa624c7e4c"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "7529bd8b4d70117d6cacbb6812f94fe37a4dd591bf90e5a3ff506f89b82d62e9"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "a9f6fcc269167d741b3f9fd5ca589e77e2bce6f4f3d8104888357900b7d635ee"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_012",
+      "reference_commit": "d171ade569cc74c50b8c5e69177c12ef394b6d49",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "03e12be939d82fe987f10f4a6a2b6271c7bf5d7e72a3e87bf65ca5aa624c7e4c"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "fe24400b8b0dd40e42901991c4252c91d8f3d4b38df713defbf0a1c54d71daba"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "a9f6fcc269167d741b3f9fd5ca589e77e2bce6f4f3d8104888357900b7d635ee"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_013",
+      "reference_commit": "d171ade569cc74c50b8c5e69177c12ef394b6d49",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "03e12be939d82fe987f10f4a6a2b6271c7bf5d7e72a3e87bf65ca5aa624c7e4c"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "fe24400b8b0dd40e42901991c4252c91d8f3d4b38df713defbf0a1c54d71daba"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "a9f6fcc269167d741b3f9fd5ca589e77e2bce6f4f3d8104888357900b7d635ee"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_014",
+      "reference_commit": "62d1251b25418b23d77b287c951c635c22cf8d15",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "47430bc1ad647fed096b36fca34f9d54363ef9e8067e65a8f64d3330adf94c69"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a948872358cbdacfc00e3710d7a767b538a96dcfc25121bb0f60101478dea4ec"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "7513687723f0868f50ad8bca24a3cbbda984df0d4cd12013b5984e5f853a714f"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_015",
+      "reference_commit": "62d1251b25418b23d77b287c951c635c22cf8d15",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "47430bc1ad647fed096b36fca34f9d54363ef9e8067e65a8f64d3330adf94c69"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a948872358cbdacfc00e3710d7a767b538a96dcfc25121bb0f60101478dea4ec"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "7513687723f0868f50ad8bca24a3cbbda984df0d4cd12013b5984e5f853a714f"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_016",
+      "reference_commit": "62d1251b25418b23d77b287c951c635c22cf8d15",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "47430bc1ad647fed096b36fca34f9d54363ef9e8067e65a8f64d3330adf94c69"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a948872358cbdacfc00e3710d7a767b538a96dcfc25121bb0f60101478dea4ec"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "7513687723f0868f50ad8bca24a3cbbda984df0d4cd12013b5984e5f853a714f"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_017",
+      "reference_commit": "62d1251b25418b23d77b287c951c635c22cf8d15",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "47430bc1ad647fed096b36fca34f9d54363ef9e8067e65a8f64d3330adf94c69"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a948872358cbdacfc00e3710d7a767b538a96dcfc25121bb0f60101478dea4ec"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "7513687723f0868f50ad8bca24a3cbbda984df0d4cd12013b5984e5f853a714f"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    },
+    {
+      "run": "generation_diversity_franka_001",
+      "reference_commit": "62d1251b25418b23d77b287c951c635c22cf8d15",
+      "matched": true,
+      "files": [
+        {
+          "path": "scripts/audit_control_jacobian.py",
+          "sha256": "fdb40e84c06d5abff71f9ec820ed45ed676929d0d12c4965e081ed1dfaaf472e"
+        },
+        {
+          "path": "scripts/audit_omy_all_link_fk.py",
+          "sha256": "ec6c48f3b1b6f3f0a358f4d75b17a09d3e86922be5cb204a5306440a79c12efa"
+        },
+        {
+          "path": "scripts/audit_omy_expansion_delivery.py",
+          "sha256": "d5f6f4565dcb2920c83d38c155e32baf4af88ebc8c534f72594bca97cd714fa9"
+        },
+        {
+          "path": "scripts/audit_omy_exported_geometry.py",
+          "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+        },
+        {
+          "path": "scripts/check_omy_task_behavior.py",
+          "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+        },
+        {
+          "path": "scripts/encode_omy_review.py",
+          "sha256": "6cd38553868f4bb7a7e829e59e5e843b2a146c6fd9ffb91c64dbf637c7883721"
+        },
+        {
+          "path": "scripts/package_omy_overlay_video.py",
+          "sha256": "2975a5c9d53826ef544c3638110567469e694e3480b9f5aafa319517ac17fba1"
+        },
+        {
+          "path": "scripts/package_omy_sample.py",
+          "sha256": "e3f3b0cbe2961efa5728b90e2b9bbad9b390e0aa0a15a9af4e048d11c57524b8"
+        },
+        {
+          "path": "scripts/qualify_franka_tasks.py",
+          "sha256": "d62669b6009f5527ad751cad253bd5c116572663b0882e8f6c83c8d7840d1762"
+        },
+        {
+          "path": "scripts/render_omy_expansion.py",
+          "sha256": "47430bc1ad647fed096b36fca34f9d54363ef9e8067e65a8f64d3330adf94c69"
+        },
+        {
+          "path": "scripts/validate_omy_expansion.py",
+          "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+        },
+        {
+          "path": "scripts/validate_omy_sample.py",
+          "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+        },
+        {
+          "path": "src/data_generation/__init__.py",
+          "sha256": "287288d51c8a970599794f9718ef2018f7fa9bd9438626bae311b37f3a0fd792"
+        },
+        {
+          "path": "src/data_generation/adapters.py",
+          "sha256": "a948872358cbdacfc00e3710d7a767b538a96dcfc25121bb0f60101478dea4ec"
+        },
+        {
+          "path": "src/data_generation/capture.py",
+          "sha256": "460cc12590db54207ab35c32f6b28ea96c1c40a2dfec7589c9d2e66d8052ec9c"
+        },
+        {
+          "path": "src/data_generation/control.py",
+          "sha256": "adc178991c9651d150a341bd90f1ac21a0bf51aa54d7266d3dcbb1a762541246"
+        },
+        {
+          "path": "src/data_generation/diversity.py",
+          "sha256": "61192aa0ec895d005b1f346fa3f10f296d5baf0779afc46b0d4aeabbd975e2d4"
+        },
+        {
+          "path": "src/data_generation/gpu.py",
+          "sha256": "7e2695cbdf2253fa243c306092fbc00abb3dc7ff78e9d2c32225a9832e580807"
+        },
+        {
+          "path": "src/data_generation/lighting.py",
+          "sha256": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5"
+        },
+        {
+          "path": "src/data_generation/placement.py",
+          "sha256": "23bb2fd8bb5e945676c9b5fad8da9cfd40eb90a96234e52a2c759df70fd57eb2"
+        },
+        {
+          "path": "src/data_generation/placement_feedback.py",
+          "sha256": "496494f9aa13bf5b615c748bc9b8bb3a50bca71ea183c2e682942e16d7068a0c"
+        },
+        {
+          "path": "src/data_generation/plan.py",
+          "sha256": "356c65f286167e8f248e7e5a4342aab31cc37b233e370c5bfc3a161f32eb1372"
+        },
+        {
+          "path": "src/data_generation/replay.py",
+          "sha256": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10"
+        },
+        {
+          "path": "src/data_generation/runner.py",
+          "sha256": "246ca9b00dcb440febabad4fd30df40d800fb30a104398fb2af808acf0cbf631"
+        },
+        {
+          "path": "configs/omy_tracking/acceptance.json",
+          "sha256": "12279e0adcf961569c151f682156db20c80d11739c8ed7b961b6c29b1eafbc30"
+        },
+        {
+          "path": "configs/omy_tracking/assets.json",
+          "sha256": "7fe3d90a72d8c0d5baa2dc9ce734000f2bc57eb7f9874f1f97c88c2a193be8bd"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_90_20261129.json",
+          "sha256": "9c0c12f3404a63df107a0d1e921dcb55b8d912d2eeddde3a900f9146223afe24"
+        },
+        {
+          "path": "configs/omy_tracking/expansion_acceptance.json",
+          "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_capture.json",
+          "sha256": "eabe74bfe7bafb69bbad319e9b1573743e2367eaa177203bf430c72ad6d8c249"
+        },
+        {
+          "path": "configs/omy_tracking/pilot_manifest.json",
+          "sha256": "993dd704fa121623dfdf3d2bc4556d09a79489782a6fc346a2ba3643f8cc068f"
+        },
+        {
+          "path": "configs/omy_tracking/postflight_acceptance.json",
+          "sha256": "68e31026cdb8f0f05aeec97707fe25118605b85b88a858635534e5f40ca16513"
+        },
+        {
+          "path": "configs/omy_tracking/preview.json",
+          "sha256": "23f447301acd9160eafb1d8a06803a1988e94df196db3d3c9a1053f3b22cddb6"
+        },
+        {
+          "path": "configs/omy_tracking/review_decision_20261113.json",
+          "sha256": "102620814e95e5998073ad4014049957c9194a721a74047b103a407bcb5fc258"
+        },
+        {
+          "path": "configs/generation/franka_capture.json",
+          "sha256": "56559d6908cfa8ecea50be37b6e3ee6e5417f72bf561adbee326446e7fe66ec9"
+        },
+        {
+          "path": "configs/generation/franka_diversity.json",
+          "sha256": "fbd886aab69bda6d25f7e37f8d022702d2afb22ac83899d60eeefe0a4b3ec983"
+        },
+        {
+          "path": "configs/generation/franka_panda_qualification.json",
+          "sha256": "2b8b6712cd56cfe5086a1f9d8ca3c7f829acb78008768b15317d0bda57ceb6de"
+        },
+        {
+          "path": "configs/generation/lighting.json",
+          "sha256": "707ab2f1729bb0040019992850fe4ab90808c3f147dc1c41afa317ff782a52be"
+        },
+        {
+          "path": "configs/generation/omy_diversity.json",
+          "sha256": "11842f565af5041eb6e98456c2f2a5c3a086c950fb73b5ea5058cdecdd111fa6"
+        },
+        {
+          "path": "configs/generation/omy_diversity_capture.json",
+          "sha256": "7513687723f0868f50ad8bca24a3cbbda984df0d4cd12013b5984e5f853a714f"
+        },
+        {
+          "path": "configs/generation/omy_diversity_selection.json",
+          "sha256": "6026a9836a9d184f8479ce3fdc247e91c023cd45154333ce2a99934725da6a3a"
+        },
+        {
+          "path": "configs/generation/omy_qualification.json",
+          "sha256": "5d005893b03e8ca718e3e15ad100ab8325077d6e249efd8021d30e30eaf5ddce"
+        }
+      ]
+    }
+  ]
+}

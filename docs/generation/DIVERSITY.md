@@ -4,6 +4,12 @@ The pipeline now varies **what the robot does and where it is seen**, with an ex
 
 The objective is to reduce identifiable shortcuts and broaden the situations available for training and analysis. More scenarios alone do **not** prove that a dataset or a model is unbiased. Generalization still needs evaluation on independent trajectories, contexts, objects, and robots.
 
+## Qualified result
+
+The [December 2–3 gallery](diversity-20261202/README.md) contains **18 accepted OMY captures** across the balanced box/cylinder selection, plus **one new native Franka trial**. The unique-ID delivery has **8,436 selected frames**. All 19 pass eleven stages, including the new numerical control-point Jacobian audit. [Download data and provenance](diversity-20261202/DATA.md).
+
+The gallery reports achieved motion, visibility/frame imbalance, lighting consistency, and failed/corrected controller evidence. The box and cylinder cover all nine selected cells each; the full 54-cell OMY plan remains incomplete. The new Franka result covers compact motion in the desk context, alongside the previously published three-condition box POC. Neither result establishes arbitrary-arm support or an unbiased trained model.
+
 ## How the reusable pipeline fits together
 
 ```mermaid
@@ -85,9 +91,9 @@ The bound alone did not fix trajectory tracking. A short simulator probe then id
 
 The corrected OMY Jacobian exposed a starting-posture problem: from the straight zero-joint pose, local IK settled on a nearly straight-elbow branch approximately 10 mm from the approach target, exceeding the existing 5 mm convergence test. Increasing the gain alone did not resolve it. The diversity configuration therefore specifies a bent-arm seed reached by a 120-frame smooth joint-drive ramp before Cartesian control, with finite-value, joint-limit, and target-slew checks. No physical state is teleported. The posture requires physical qualification for this asset and workspace; it is not a universal setting for other arms.
 
-Actuator tuning is explicit as well. USD angular-drive stiffness and damping use degrees, while the tensor API exposes the converted drive values; see the [OpenUSD drive schema](https://openusd.org/dev/api/class_usd_physics_drive_a_p_i.html). The original 120/12 USD settings become approximately 6,875/688 in radian units. A diagnostic capture showed a wrist joint drifting against its applied target during transport. The candidate diversity configuration uses 60/1 USD settings and outer-loop IK gain 1, retaining the original motor-force and joint-increment bounds. This tuning must pass physical capture checks; a numerical Jacobian check alone cannot qualify actuator tracking. Legacy capture defaults remain unchanged.
+Actuator tuning is explicit as well. USD angular-drive stiffness and damping use degrees, while the tensor API exposes the converted drive values; see the [OpenUSD drive schema](https://openusd.org/dev/api/class_usd_physics_drive_a_p_i.html). The original 120/12 USD settings become approximately 6,875/688 in radian units. A diagnostic capture showed a wrist joint drifting against its applied target during transport. The qualified OMY diversity configuration uses 60/1 USD settings and outer-loop IK gain 1, retaining the original motor-force and joint-increment bounds. All retained OMY captures pass the physical checks with these settings; a numerical Jacobian check alone cannot qualify actuator tracking. Legacy capture defaults remain unchanged.
 
-A narrow-cylinder trial also exposed grasp sensitivity: the marker was ejected during finger closure, before the requested wide arc. The v2 capture configuration makes the actuated gripper torque object-specific. The cylinder candidate uses a 1 Nm maximum in place of the legacy 30 Nm setting, while retaining the same grasp geometry, joint limits, friction, and acceptance thresholds. This is a simulation qualification setting, not a calibrated hardware recommendation. Its grasp and supported release must both pass before delivery.
+A narrow-cylinder trial also exposed grasp sensitivity: the marker was ejected during finger closure, before the requested wide arc. The v2 capture configuration makes the actuated gripper torque object-specific. The selected cylinder configuration uses a 1 Nm maximum in place of the legacy 30 Nm setting, while retaining the same grasp geometry, joint limits, friction, and acceptance thresholds. This is a simulation qualification setting, not a calibrated hardware recommendation. Its retained manipulation captures pass both grasp and supported-release checks before delivery.
 
 ## Experimental design and counting
 

@@ -4,6 +4,25 @@ Research workspace for adding robot end-effector context to
 [FoundationPose](https://github.com/NVlabs/FoundationPose). The unchanged
 pretrained pipeline is preserved as the control for evaluating method changes.
 
+## Synthetic data diversity — December 2–3, 2026
+
+The new pipeline adds compact, wide-arc, and pause/reverse motion across workbench,
+desk, and shelf-backdrop contexts. **18 OMY box/cylinder captures and one new
+Franka trial pass all eleven stages**, delivering **8,436 selected frames**
+with unique sequence IDs. Earlier OMY datasets and splits remain unchanged.
+
+![OMY contexts and three physical conditions](docs/generation/diversity-20261202/media/contexts_conditions.png)
+
+**[Overall pipeline analysis: scenarios, rationale, and limits](docs/generation/DIVERSITY.md)** ·
+[Videos, lighting, measured motion and correctness evidence](docs/generation/diversity-20261202/README.md) ·
+[Verified data downloads](docs/generation/diversity-20261202/DATA.md) ·
+[Detailed changes](docs/generation/CHANGES.md)
+
+The cohort broadens measured coverage and fixes controller/support failures exposed
+by the new motions. Pairwise coverage is balanced; frame counts are not. This is
+development/train data, with no new tracking-accuracy, unbiasedness, or universal
+robot-support claim.
+
 ## Synthetic data pipeline updates — December 1–2, 2026
 
 Both OMY and Franka now pass all three box conditions through the shared runner:

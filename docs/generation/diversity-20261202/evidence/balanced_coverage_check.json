@@ -1,0 +1,438 @@
+{
+  "passed": true,
+  "expected_selection_matches": true,
+  "within_object_pairs": [
+    {
+      "object": "box",
+      "factors": [
+        "context",
+        "scenario"
+      ],
+      "cells": [
+        {
+          "values": [
+            "desk",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "release_retreat"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "release_retreat"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "release_retreat"
+          ],
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "object": "box",
+      "factors": [
+        "context",
+        "motion"
+      ],
+      "cells": [
+        {
+          "values": [
+            "desk",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "wide_arc"
+          ],
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "object": "box",
+      "factors": [
+        "scenario",
+        "motion"
+      ],
+      "cells": [
+        {
+          "values": [
+            "grasp_transport",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "grasp_transport",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "grasp_transport",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "wide_arc"
+          ],
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "object": "cylinder",
+      "factors": [
+        "context",
+        "scenario"
+      ],
+      "cells": [
+        {
+          "values": [
+            "desk",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "release_retreat"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "release_retreat"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "grasp_transport"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "partial_occlusion"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "release_retreat"
+          ],
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "object": "cylinder",
+      "factors": [
+        "context",
+        "motion"
+      ],
+      "cells": [
+        {
+          "values": [
+            "desk",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "desk",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "shelf_backdrop",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "workbench",
+            "wide_arc"
+          ],
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "object": "cylinder",
+      "factors": [
+        "scenario",
+        "motion"
+      ],
+      "cells": [
+        {
+          "values": [
+            "grasp_transport",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "grasp_transport",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "grasp_transport",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "partial_occlusion",
+            "wide_arc"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "compact"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "pause_reverse"
+          ],
+          "accepted": 1
+        },
+        {
+          "values": [
+            "release_retreat",
+            "wide_arc"
+          ],
+          "accepted": 1
+        }
+      ]
+    }
+  ]
+}

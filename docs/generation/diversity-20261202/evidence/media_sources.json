@@ -1,0 +1,455 @@
+{
+  "files": [
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop.mp4",
+      "sha256": "77aa9b5c0960e1fffed0dac7eb4a75b35711e166b6ea2c5abc9a5dbc15b22ec3"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_overlay.mp4",
+      "sha256": "51d752bb40d60ab190a8cb7dc6913aef64132495dcdbb1a6172ae4a8100a32a7"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/status.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_status.json",
+      "sha256": "4ba2349db869bd276c85ac2b4021c1040a5670d5c8a1a690bca39c87fa9f2d57"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_acceptance.json",
+      "sha256": "043086e52ea1fe465cd78ccc47fe061ab2184092a281681ad7d3c170894743e4"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_behavior.json",
+      "sha256": "d9a1bebb6dcad1cc1a614d020d96a5f236165273531c10c6cffe6f3ebe31c94e"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/sample/review.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_wide_arc_desk.mp4",
+      "sha256": "b550711bb1c46e6fb7144aa74af58e145013c5f962eb0f219bfcec2dee7b5ec1"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_wide_arc_desk_overlay.mp4",
+      "sha256": "7f27efba70dfa45c88bb9bf6ad5b8149f7ace7693d294d7e1d4d1dec08cebfda"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/status.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_wide_arc_desk_status.json",
+      "sha256": "0ac909b7ddec77805e67804297a70456add6230e10efa145f75438d99b1b3862"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_wide_arc_desk_acceptance.json",
+      "sha256": "f903af2e17eb7378fecaef5a59b8d23a595a97bdea9652c01f71697140d336a0"
+    },
+    {
+      "source": "outputs/generation_diversity_016/omy_box_partial_occlusion_00_wide_arc_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_wide_arc_desk_behavior.json",
+      "sha256": "ecf9a4bf7456fcca9c71d756a7c08f3b2e72e42d6cdc27f21322a086ecf76f06"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/sample/review.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_compact_workbench.mp4",
+      "sha256": "ded4199125905fedea78ef4aabb9f21cfc7bc6e2d262a2784599913dda54b4a6"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_partial_occlusion_00_compact_workbench_overlay.mp4",
+      "sha256": "b5b29aa657e3855382e4e91e02a3df2a49b223f78ff16ce690b8d141943fbd38"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/status.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_compact_workbench_status.json",
+      "sha256": "e7d6195267d341186ba2be135a9bc45a6ac688f239120040ce78e898300c2d08"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_compact_workbench_acceptance.json",
+      "sha256": "169859abda3daa0244604933b83781a9f808eb16725ce4d08dccf8dd52eb3ff5"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_partial_occlusion_00_compact_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_box_partial_occlusion_00_compact_workbench_behavior.json",
+      "sha256": "ab0df7c081759f6bddf6b6f343471acfb9f6cb1aa757c612e72b7326a02cec4f"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_box_grasp_transport_00_compact_shelf_backdrop.mp4",
+      "sha256": "e1f3b2fdb75d9d2027a3f45bf85fdf3a9bd0d8948a30e51cecf058af5359d0d5"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_grasp_transport_00_compact_shelf_backdrop_overlay.mp4",
+      "sha256": "9ff3d8df45d20ec19be1bac34bcf51ac9b8120d898ca6f91ae60036f2ca1b95a"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/status.json",
+      "destination": "evidence/omy_box_grasp_transport_00_compact_shelf_backdrop_status.json",
+      "sha256": "12324f87c80d55963d65a8880178261a4e5a3cc9aef40d9fdf10f964f7692fd4"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_grasp_transport_00_compact_shelf_backdrop_acceptance.json",
+      "sha256": "3420b34aa6d0b966a060d600b3a8c71301e04da3d0148093ed03adf6582b47bb"
+    },
+    {
+      "source": "outputs/generation_diversity_013/omy_box_grasp_transport_00_compact_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_box_grasp_transport_00_compact_shelf_backdrop_behavior.json",
+      "sha256": "c0781aa5025983c1daaf7e84ba7975fe6b15f631003a53f809aec42d2b8a0b13"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/sample/review.mp4",
+      "destination": "media/omy_box_grasp_transport_00_pause_reverse_desk.mp4",
+      "sha256": "b10bb82f5a387b12ed120f711b1b59445b159fd48c3b481fd86bdfcd4f700a05"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_grasp_transport_00_pause_reverse_desk_overlay.mp4",
+      "sha256": "8363e4446d3ddc87e3a7dcfd53e65ad56f65374c6af3d17ddbf1c0e6a46626fc"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/status.json",
+      "destination": "evidence/omy_box_grasp_transport_00_pause_reverse_desk_status.json",
+      "sha256": "603cc131584c52387f7b45823bd314036984c55e3355b5463afcc7c5c2edc688"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_grasp_transport_00_pause_reverse_desk_acceptance.json",
+      "sha256": "b0ae1de09a0af0ad5b897e36fdfb6fbab7a7edfbfd83936d097397ff656d6f49"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_box_grasp_transport_00_pause_reverse_desk_behavior.json",
+      "sha256": "a2e2a377a87f1f80599b59a597e1e9db27dabeed6c68cf51833dc48642629f66"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/sample/review.mp4",
+      "destination": "media/omy_box_grasp_transport_00_wide_arc_workbench.mp4",
+      "sha256": "278788f5c85351cbbd2cb9542d77d54dbbd64438d036a807e5f73d7e1937e00d"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_grasp_transport_00_wide_arc_workbench_overlay.mp4",
+      "sha256": "6cea879003d362f4f566f467ea15bead3e08eff0186715124fbebb7c099c180e"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/status.json",
+      "destination": "evidence/omy_box_grasp_transport_00_wide_arc_workbench_status.json",
+      "sha256": "aa7a0b8fdbfb547145b8c3a8445236035fb991e0c53110dc9e75a8de122067df"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_grasp_transport_00_wide_arc_workbench_acceptance.json",
+      "sha256": "8998bf1a723086411a479328fa65ffb27234e5d438e1421f1c55f53bbfede368"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_grasp_transport_00_wide_arc_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_box_grasp_transport_00_wide_arc_workbench_behavior.json",
+      "sha256": "7d0ca9b469efca9c045e0f51650af66bd7ccd44be4aa829eedab5c01870b0512"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/sample/review.mp4",
+      "destination": "media/omy_box_release_retreat_00_compact_desk.mp4",
+      "sha256": "ec175e2ba2063a3593e0990acc5e033ee8e1d7e0976137fa0c4c2cb1702731c0"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_release_retreat_00_compact_desk_overlay.mp4",
+      "sha256": "ca7e2f5f0fae61ccd7eafff089641ca87b8c3f60fa6f6c487bd85ff0a3f65387"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/status.json",
+      "destination": "evidence/omy_box_release_retreat_00_compact_desk_status.json",
+      "sha256": "38071adff3703c323a5fb2990308275f002a7df59d101b2eab70e367616528fc"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_release_retreat_00_compact_desk_acceptance.json",
+      "sha256": "d620078b563ada1a61c376a006e8fae8d8b0e1e77b13acf6e56ab2ecdc9b138b"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_compact_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_box_release_retreat_00_compact_desk_behavior.json",
+      "sha256": "d33bd737773c8e799a08211ecd9ef14d3607f7ca4f530ac013506307a1616efa"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/sample/review.mp4",
+      "destination": "media/omy_box_release_retreat_00_pause_reverse_workbench.mp4",
+      "sha256": "efea361f45d94358e98f8292b0d2a00804f741de89fac820d2d6abb03f6b5f28"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_release_retreat_00_pause_reverse_workbench_overlay.mp4",
+      "sha256": "68adced592e2b19844db073bd11d973ea94e84d843ed057866a03513613afc9d"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/status.json",
+      "destination": "evidence/omy_box_release_retreat_00_pause_reverse_workbench_status.json",
+      "sha256": "4929fb2251736d0dfe679c049cf32d7b4a0890a8a29cc95e5ce8d73d4646d373"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_release_retreat_00_pause_reverse_workbench_acceptance.json",
+      "sha256": "71758515fa91331980ddf05ab9138202c74fa7930cd2592ec4cc25983db525cd"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_pause_reverse_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_box_release_retreat_00_pause_reverse_workbench_behavior.json",
+      "sha256": "039c97490e5c8211da009b1dc4a84e930ad3febbb596d034bb40098b81f62bd0"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_box_release_retreat_00_wide_arc_shelf_backdrop.mp4",
+      "sha256": "158c63b686505d839f19549f47a919998a792e52580d94c1f4e219ba9fb0d86a"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_box_release_retreat_00_wide_arc_shelf_backdrop_overlay.mp4",
+      "sha256": "c643caf42973701c406ee02b04720ff947f468dcccb8ae35fd1d812c291e08f4"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/status.json",
+      "destination": "evidence/omy_box_release_retreat_00_wide_arc_shelf_backdrop_status.json",
+      "sha256": "97fb81e427da625c4dee08c62501200fe23be2b68546967c8da08b1a20875ca7"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_box_release_retreat_00_wide_arc_shelf_backdrop_acceptance.json",
+      "sha256": "f76705cdf966b33d8a8fa75e9300fdd497493853bb1c2f28cb471d129a68b989"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_box_release_retreat_00_wide_arc_shelf_backdrop_behavior.json",
+      "sha256": "57c420e270139a84710af851cf5ce6a0d7cdf8462c95045450843681446ce291"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/sample/review.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_compact_workbench.mp4",
+      "sha256": "87f1ebe82b401a6f7d5a78c2281da0c2c45418bfe55dcbd63a2e686401f2f6ab"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_compact_workbench_overlay.mp4",
+      "sha256": "0e1c3e1cf811014500a53d58e9c2b4f5b29164d749a6c6d39cd52e1b11aa414f"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/status.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_compact_workbench_status.json",
+      "sha256": "bc6a06acaff8dd055dec45918fe7a3bd8b43002b12186cfb84abf1b3858dcced"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_compact_workbench_acceptance.json",
+      "sha256": "ce982c18dac5ce009ddec17e2be975bc8fb4ac60bd03f35ea1ab6409da947d3a"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_compact_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_compact_workbench_behavior.json",
+      "sha256": "70b6716482a6db6abecffcf34310ae1d0545cb9e76e555333269116805bfd135"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/sample/review.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_pause_reverse_desk.mp4",
+      "sha256": "279afaeaca5187e6c71680aa0f652d9ed28579d8a566aecf4b41a0ebd5936a47"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_pause_reverse_desk_overlay.mp4",
+      "sha256": "a0c69498ca82ae0e97ab302f0fdf3c8d07fe18f691a3a130fe32762f93fc9c07"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/status.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_pause_reverse_desk_status.json",
+      "sha256": "283f422a0095a0ebcaea38954a518af0e9da6532f524abec6a3c31a0636f55cb"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_pause_reverse_desk_acceptance.json",
+      "sha256": "dccba67f539b8ea0d785a8c936d3943ecf71068a4d786f1f59d4ae7a6c3e311a"
+    },
+    {
+      "source": "outputs/generation_diversity_015/omy_cylinder_grasp_transport_00_pause_reverse_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_pause_reverse_desk_behavior.json",
+      "sha256": "d328f3837d642de3b4a13ec14d64088ea4564a3b98883d321669b82d9dee5776"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop.mp4",
+      "sha256": "7ef4bd4f4781d51f3e4bb828806318f6b6976f732cbb62e72ef0c99c3387938c"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop_overlay.mp4",
+      "sha256": "1c57b353b12246bdb780ad2a2bd8a3b56df12592d97e9799bb304e8181b201ba"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/status.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop_status.json",
+      "sha256": "39ad9111e16059a961a8680a1e3104eeaad05ff1bbdca19bfdc09b6cf4eef0a8"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop_acceptance.json",
+      "sha256": "7d149fcd63a1cbf6e7e53cf4ffdfad72ba1b13b4763ed4968a775368c93c283b"
+    },
+    {
+      "source": "outputs/generation_diversity_014/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop_behavior.json",
+      "sha256": "b75a7faad676223348812dab81deeaa0e847b126e85e0d30596482e0e53e7894"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_compact_shelf_backdrop.mp4",
+      "sha256": "1d0bc9543dda2a7f695097c6c50103a21282f54ca19cd0cda841b19c98cd9104"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_compact_shelf_backdrop_overlay.mp4",
+      "sha256": "85acf1c4a2afc5d375595ae9d48517bb893523f375788e06acfa78e436bf6cd3"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/status.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_compact_shelf_backdrop_status.json",
+      "sha256": "471106860a5788e1c37c18674104c8651641119c6b72530d3dc1ebf506023eef"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_compact_shelf_backdrop_acceptance.json",
+      "sha256": "602a4356feab11163f4ef29e2f850a4845a09e76d592f03aed2c0b89692a589a"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_compact_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_compact_shelf_backdrop_behavior.json",
+      "sha256": "c7cee5eb7a04f3fd9679cbc67fc56785fa692626e69ac3c8489ec322c0498e39"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/sample/review.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_wide_arc_workbench.mp4",
+      "sha256": "ba898db4c11c1ee09a540384278b337f4c415670cf67387d76598f3eb761ec22"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_grasp_transport_00_wide_arc_workbench_overlay.mp4",
+      "sha256": "1c39a2d5c19708796990b912c7341eaf3260b0eb10659e6f9caf54f09082135b"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/status.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_wide_arc_workbench_status.json",
+      "sha256": "91c5fb3b94b43c14147b6f4d3c953c4ac4ff99ecc295d17f613aaa3348dc599f"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_wide_arc_workbench_acceptance.json",
+      "sha256": "495ed46b885891195dfa46b227c6943eb7fcf5bfe5b85e848328e6662954c8a9"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_grasp_transport_00_wide_arc_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_grasp_transport_00_wide_arc_workbench_behavior.json",
+      "sha256": "a8bc852b85c91477f9f86d6c0507517ebbefc1a84f8c78109681162fcd4cbb65"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/review.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop.mp4",
+      "sha256": "6c78bcba093fd89d646de7a118982838ab52c7d1ce91568a505cd1552cf2b1e8"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop_overlay.mp4",
+      "sha256": "d76246b8777b3289f17d44e1b4aa5cf57dbc4e8a7e68eeaa4001150e4ae693f1"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/status.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop_status.json",
+      "sha256": "3dd782d011199c40a3ee689773d74b806d61d2b2e0686e975834373c56557739"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop_acceptance.json",
+      "sha256": "5d40a706cee5a27d057cbe85c7bc181f85cd9c484ffef3bbbacd6ecde89636aa"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop_behavior.json",
+      "sha256": "9eb35068e9858dcfa51c15752266688b063098c1a26f96ad7eb6387447e0a2de"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/sample/review.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_wide_arc_desk.mp4",
+      "sha256": "928922e9cc4747823ed7ef87b8599fb0b03553cf857458bbb39158327d207a74"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_partial_occlusion_00_wide_arc_desk_overlay.mp4",
+      "sha256": "6ef97e25af276eb1398fee5ffa12e98a1a7e02f5e124c92221053086753a7c45"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/status.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_wide_arc_desk_status.json",
+      "sha256": "847d1f26b3db8a554d5044f53b2ab7a9afb4f112f1eb2decd4cabb1a2b9ee6c8"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_wide_arc_desk_acceptance.json",
+      "sha256": "61b6e2e4bc8330b361578f8bf96c04f8ac8eb9ec8a1cab1a635c7fac6df88ecd"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_partial_occlusion_00_wide_arc_desk_behavior.json",
+      "sha256": "27e84ba17733d84f840db4eda210305da0860a761f8cf0fc11049e30403ae134"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/sample/review.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_compact_desk.mp4",
+      "sha256": "a3998ab01f62a688de176c0715b99bc31582008dd4c7695ff91e5087d058a173"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_compact_desk_overlay.mp4",
+      "sha256": "68733f602f293b974f519f450950ac64c271ec605de4b8e5c56cdabfd18fd286"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/status.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_compact_desk_status.json",
+      "sha256": "9deb542146fc0fcf2f7e631889506dd4e4e58ee6603f9ba24b2a59ae5ee808f8"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_compact_desk_acceptance.json",
+      "sha256": "241a2b90ec0fc5899d5f7c518fb574263e4a9a9652fb5b8aeb3e5ee87925a5cf"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_compact_desk/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_compact_desk_behavior.json",
+      "sha256": "983122f7674f47eec70f4dc6cf93e6cd87a2c5b8fda0b03310c41405a7fa6c1b"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/sample/review.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_pause_reverse_workbench.mp4",
+      "sha256": "35d83c6dd084be6fd165cdb7aeac7afc31e0cde07e189d183f6536b9e6b6e35a"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/sample/validation/geometry_overlay.mp4",
+      "destination": "media/omy_cylinder_release_retreat_00_pause_reverse_workbench_overlay.mp4",
+      "sha256": "58b7e3b628744384ef2670bd547804bbdf608fd946f1e564ef2d2be8435ebcf0"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/status.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_pause_reverse_workbench_status.json",
+      "sha256": "9f8abce94c66452fb0b20f08ef7fd2316ef2e44ec41fcde09c2f2332952858c0"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/sample/validation/expansion_acceptance.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_pause_reverse_workbench_acceptance.json",
+      "sha256": "53f16fb97c2a9efb65e88b47386d0a6f5157602cc97a8c484c60ba6274fe9499"
+    },
+    {
+      "source": "outputs/generation_diversity_017/omy_cylinder_release_retreat_00_pause_reverse_workbench/raw/task_behavior.json",
+      "destination": "evidence/omy_cylinder_release_retreat_00_pause_reverse_workbench_behavior.json",
+      "sha256": "6d10e9506e9c4cc996b7ff75d3e4316c9217f33e311080fc757907e0a87c7a4f"
+    }
+  ],
+  "note": "Original RGB videos and validation overlays copied byte-for-byte. Static panels use original RGB. GIFs are 4 fps previews, ordered workbench/desk/shelf where accepted; shorter clips freeze at their final frame."
+}

@@ -1,0 +1,68 @@
+{
+  "episode_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+  "plan_sha256": "62f23ce7667053e9f21d81a2fd48b0806f2e6a74b6eddc87486e5261467a73d7",
+  "accepted": true,
+  "parent_group_id": "d6ed4f65_omy_cylinder_partial_occlusion_00_wide_arc",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 101.98762054101098
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3164208050002344
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.0680507810029667
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.26641589499195106
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 54.51432136799849
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.26430444901052397
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 2.9712252910103416
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.31882803900225554
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.3143852909997804
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.4147458929946879
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 0.8176811140001519
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_017/omy_cylinder_partial_occlusion_00_wide_arc_desk/sample",
+  "wall_seconds": 163.29480651399354
+}

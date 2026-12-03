@@ -1,0 +1,68 @@
+{
+  "episode_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+  "plan_sha256": "62f23ce7667053e9f21d81a2fd48b0806f2e6a74b6eddc87486e5261467a73d7",
+  "accepted": true,
+  "parent_group_id": "56124b76_omy_box_release_retreat_00_wide_arc",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 165.53901800699532
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.36562836899247486
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.5681545460101916
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3156257530063158
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 69.98425479799334
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.4147915179928532
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 3.520406775001902
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.26796544500393793
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.4145729250012664
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.464725386002101
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.0664068589976523
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_017/omy_box_release_retreat_00_wide_arc_shelf_backdrop/sample",
+  "wall_seconds": 243.9953366789996
+}

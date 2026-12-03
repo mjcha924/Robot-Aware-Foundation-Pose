@@ -1,0 +1,113 @@
+{
+  "groups": [
+    {
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "captures": 3,
+      "frames": 720,
+      "mean_sequence_fraction": {
+        "full_frames": 0.0,
+        "low_frames": 0.2111111111111111,
+        "partial_frames": 0.07083333333333333,
+        "clear_frames": 0.7180555555555556
+      },
+      "frame_counts": {
+        "full_frames": 0,
+        "low_frames": 152,
+        "partial_frames": 51,
+        "clear_frames": 517
+      }
+    },
+    {
+      "object": "box",
+      "scenario": "grasp_transport",
+      "captures": 3,
+      "frames": 2137,
+      "mean_sequence_fraction": {
+        "full_frames": 0.0,
+        "low_frames": 0.07956532668808884,
+        "partial_frames": 0.5230609217610964,
+        "clear_frames": 0.3973737515508147
+      },
+      "frame_counts": {
+        "full_frames": 0,
+        "low_frames": 165,
+        "partial_frames": 1127,
+        "clear_frames": 845
+      }
+    },
+    {
+      "object": "box",
+      "scenario": "release_retreat",
+      "captures": 3,
+      "frames": 956,
+      "mean_sequence_fraction": {
+        "full_frames": 0.0,
+        "low_frames": 0.1786384199492442,
+        "partial_frames": 0.28316149891544284,
+        "clear_frames": 0.5382000811353129
+      },
+      "frame_counts": {
+        "full_frames": 0,
+        "low_frames": 166,
+        "partial_frames": 278,
+        "clear_frames": 512
+      }
+    },
+    {
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "captures": 3,
+      "frames": 720,
+      "mean_sequence_fraction": {
+        "full_frames": 0.0,
+        "low_frames": 0.17777777777777778,
+        "partial_frames": 0.1013888888888889,
+        "clear_frames": 0.7208333333333333
+      },
+      "frame_counts": {
+        "full_frames": 0,
+        "low_frames": 128,
+        "partial_frames": 73,
+        "clear_frames": 519
+      }
+    },
+    {
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "captures": 3,
+      "frames": 2097,
+      "mean_sequence_fraction": {
+        "full_frames": 0.023589743589743587,
+        "low_frames": 0.07724554300731586,
+        "partial_frames": 0.6469944230952923,
+        "clear_frames": 0.2521702903076482
+      },
+      "frame_counts": {
+        "full_frames": 46,
+        "low_frames": 161,
+        "partial_frames": 1362,
+        "clear_frames": 528
+      }
+    },
+    {
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "captures": 3,
+      "frames": 962,
+      "mean_sequence_fraction": {
+        "full_frames": 0.06140350877192982,
+        "low_frames": 0.16443931144475607,
+        "partial_frames": 0.3433902874852958,
+        "clear_frames": 0.43076689229801834
+      },
+      "frame_counts": {
+        "full_frames": 56,
+        "low_frames": 155,
+        "partial_frames": 337,
+        "clear_frames": 414
+      }
+    }
+  ],
+  "definition": "Visible object pixels divided by the amodal reference area; mean fractions weight each selected sequence equally."
+}

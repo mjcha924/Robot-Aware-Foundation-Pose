@@ -1,0 +1,68 @@
+{
+  "episode_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+  "plan_sha256": "62f23ce7667053e9f21d81a2fd48b0806f2e6a74b6eddc87486e5261467a73d7",
+  "accepted": true,
+  "parent_group_id": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 137.32900951900228
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.31580818799557164
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.517340760998195
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.26879044900124427
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 117.89392350600974
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.4652359179890482
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 6.037543119004113
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.26729833299759775
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.716676993004512
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.8659543749963632
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.7691394279972883
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_017/omy_box_grasp_transport_00_pause_reverse_desk/sample",
+  "wall_seconds": 267.525068818999
+}

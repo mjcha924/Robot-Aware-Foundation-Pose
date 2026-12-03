@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checked_frames": 9,
+  "available_controller_frames": 420,
+  "finite_difference_step": 1e-06,
+  "tolerance": 0.0001,
+  "frames": [
+    {
+      "frame": 120,
+      "linear_max_absolute_error": 4.7230438582346324e-07,
+      "angular_max_absolute_error": 7.053210904738039e-07,
+      "measured_control_point_fk_error_m": 2.6433684351957957e-07,
+      "passed": true
+    },
+    {
+      "frame": 172,
+      "linear_max_absolute_error": 4.0350909462361084e-07,
+      "angular_max_absolute_error": 1.1873841538750929e-06,
+      "measured_control_point_fk_error_m": 2.5557728696463814e-07,
+      "passed": true
+    },
+    {
+      "frame": 224,
+      "linear_max_absolute_error": 3.1907439050626873e-07,
+      "angular_max_absolute_error": 6.717249988255625e-07,
+      "measured_control_point_fk_error_m": 3.0099591283702097e-07,
+      "passed": true
+    },
+    {
+      "frame": 277,
+      "linear_max_absolute_error": 2.668383971976551e-07,
+      "angular_max_absolute_error": 4.0634566044438214e-07,
+      "measured_control_point_fk_error_m": 2.207577104995481e-07,
+      "passed": true
+    },
+    {
+      "frame": 329,
+      "linear_max_absolute_error": 3.4653996416889044e-07,
+      "angular_max_absolute_error": 5.613683702401784e-07,
+      "measured_control_point_fk_error_m": 1.9751443896718185e-07,
+      "passed": true
+    },
+    {
+      "frame": 381,
+      "linear_max_absolute_error": 3.3282753286734135e-07,
+      "angular_max_absolute_error": 3.576723932585679e-07,
+      "measured_control_point_fk_error_m": 1.2488562210560106e-07,
+      "passed": true
+    },
+    {
+      "frame": 434,
+      "linear_max_absolute_error": 4.3577438522957035e-07,
+      "angular_max_absolute_error": 9.672902079593815e-07,
+      "measured_control_point_fk_error_m": 4.654408192264692e-07,
+      "passed": true
+    },
+    {
+      "frame": 486,
+      "linear_max_absolute_error": 2.4371109169640803e-07,
+      "angular_max_absolute_error": 3.189222396692004e-07,
+      "measured_control_point_fk_error_m": 1.5205672768478242e-07,
+      "passed": true
+    },
+    {
+      "frame": 539,
+      "linear_max_absolute_error": 2.597260588266259e-07,
+      "angular_max_absolute_error": 3.3641531698835186e-07,
+      "measured_control_point_fk_error_m": 1.745182750458892e-07,
+      "passed": true
+    }
+  ],
+  "scope": "Sampled controller linearization and measured point consistency. Existing all-frame FK and geometry gates remain separate; this is not proof of trajectory tracking accuracy."
+}

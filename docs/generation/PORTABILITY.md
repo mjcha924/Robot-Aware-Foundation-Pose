@@ -4,6 +4,8 @@ The pipeline provides reusable infrastructure for robot-aware synthetic data.
 It is not an automatic converter for arbitrary robot arms, and a passing render
 does not establish useful tracking data.
 
+The [new diversity qualification](diversity-20261202/README.md) demonstrates the selected OMY box/cylinder cells and one native Franka compact/desk trial with the additional numerical controller-Jacobian check. The [earlier Franka POC](franka-20261202/README.md) covers all three box conditions. Both remain configuration-specific evidence.
+
 ## What is shared
 
 - Deterministic episode plans, parent groups, development split, and separate

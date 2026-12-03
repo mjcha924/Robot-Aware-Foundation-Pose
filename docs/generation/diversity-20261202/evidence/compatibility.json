@@ -1,0 +1,7 @@
+{
+  "v1_plans_identical": {
+    "generation_omy_qualification_004": true,
+    "generation_franka_qualification_004": true
+  },
+  "all_identical": true
+}

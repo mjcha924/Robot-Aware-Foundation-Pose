@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scenario": "partial_occlusion",
+  "occlusion_tier": "strict",
+  "checks": {
+    "schema_and_completeness": true,
+    "capture_sync": true,
+    "clip_duration": true,
+    "original_rgb_depth_masks": true,
+    "camera_and_object_overlay": true,
+    "robot_fk_overlay": true,
+    "amodal_visibility": true,
+    "task_behavior": true,
+    "physical_grasp_provenance": true,
+    "textured_object_model_equivalence": true,
+    "inference_truth_boundary": true,
+    "episode_parent_split_integrity": true,
+    "physics_configuration": true,
+    "seed_provenance": true,
+    "finite_states_and_joint_limits": true,
+    "two_second_reappearance": true,
+    "partial_only": true,
+    "scenario_task_match": true
+  },
+  "details": {
+    "visibility": {
+      "frames": 240,
+      "duration_s": 8.0,
+      "minimum_visible_fraction": 0.18504901960784315,
+      "full_occlusion_intervals": [],
+      "longest_full_occlusion_s": 0,
+      "final_clear_duration_s": 4.933333333333334,
+      "two_second_final_clear_pass": true,
+      "clear_definition": "visible/amodal >= 0.8; full occlusion requires zero target pixels",
+      "hidden_max_visible_fraction": null,
+      "scope": "Visibility only; not tracking recovery accuracy or technical acceptance"
+    }
+  },
+  "original_technical_pass": true,
+  "note": "For relative_motion only, stationary task A behavior is replaced by explicit externally forced independent-motion criteria; all other technical checks retained."
+}

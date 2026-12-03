@@ -1,6 +1,6 @@
 {
   "gallery": "docs/generation/diversity-20261202",
-  "lighting_comparison": "outputs/generation_diversity_lighting_examples_001",
+  "lighting_comparison": "outputs/generation_diversity_lighting_examples_002",
   "franka_episode": "outputs/generation_diversity_franka_001/franka_panda_box_grasp_transport_00_compact_desk",
   "support_before_raw": "outputs/generation_diversity_003/omy_box_grasp_transport_00_compact_shelf_backdrop/raw",
   "support_after_raw": "outputs/generation_diversity_004/omy_box_grasp_transport_00_compact_shelf_backdrop/raw",

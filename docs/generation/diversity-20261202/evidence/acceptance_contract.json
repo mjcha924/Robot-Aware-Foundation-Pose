@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "03c8b8642eae9dff305aafac37387818276255e5",
+  "validators_and_thresholds_unchanged": true,
+  "files": [
+    {
+      "path": "scripts/check_omy_task_behavior.py",
+      "unchanged": true,
+      "sha256": "a04e65f58a1ce9355fbf82c1832bf026dbce6d7638c9af9bc9260c103e28a46c"
+    },
+    {
+      "path": "scripts/validate_omy_sample.py",
+      "unchanged": true,
+      "sha256": "7f2e4e02f7cd5fb5fcdf2c92da2ec18f521764f72419c31c3cec9382d97219ed"
+    },
+    {
+      "path": "scripts/validate_omy_expansion.py",
+      "unchanged": true,
+      "sha256": "b1a6a447dfd30a9e3275242a97b620f0c760e5bc83cc886c16428f4c478d59de"
+    },
+    {
+      "path": "scripts/audit_omy_exported_geometry.py",
+      "unchanged": true,
+      "sha256": "a00a7ee0d4adaf2b70b717284832c2f61dab942f15a540f45415cf123c726307"
+    },
+    {
+      "path": "configs/omy_tracking/expansion_acceptance.json",
+      "unchanged": true,
+      "sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89"
+    }
+  ],
+  "runner_change": "V2 manipulation attempts additionally require BOTH B and C behavior passes."
+}

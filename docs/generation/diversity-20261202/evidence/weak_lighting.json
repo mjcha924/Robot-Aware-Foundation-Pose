@@ -1,0 +1,43 @@
+{
+  "parent_group_id": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+  "episode_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+  "variant": {
+    "variant_id": "omy_box_partial_occlusion_00_wide_arc_desk_01",
+    "parent_group_id": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+    "split": "train",
+    "appearance_seed": 4034036936,
+    "lighting": {
+      "name": "weak_diffuse",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 250,
+          "temperature_k": 5000
+        }
+      ]
+    },
+    "kind": "state_replay"
+  },
+  "split": "train",
+  "independent_episode_increment": 0,
+  "source_diagnostics_sha256": "4c0ffe70530673ca0f7dc67ca92e828881035796f525574c0633f216a4714799",
+  "lighting": {
+    "name": "weak_diffuse",
+    "config_sha256": "3e58b2670077fb6b7d1c068fc5271429484b94c020f1dce1a740089665474cf3",
+    "constant_within_episode": true
+  },
+  "physics_resimulated": false,
+  "geometry_consistency_passed": true,
+  "appearance_review_passed": false,
+  "accepted_for_training": false,
+  "note": "Raw derivative only; appearance thresholds, portable packaging and feature-cache regeneration remain required",
+  "frame_count": 240,
+  "minimum_target_iou": 1.0,
+  "maximum_depth_p95_m": 0.00047804641723647734,
+  "full_report_in_release": "outputs/generation_diversity_lighting_002/replay_report.json"
+}

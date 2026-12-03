@@ -1,6 +1,6 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
-**Diversity update:** [Overall scenario design and rationale](DIVERSITY.md) explains the new environment contexts, motion profiles, experimental coverage, and remaining bias risks. GPU qualification of the new batch is in progress.
+**December 2–3 diversity update:** [18 accepted OMY scenarios, a new Franka trial, lighting and measured results](diversity-20261202/README.md) · [Overall pipeline analysis and scenario rationale](DIVERSITY.md) · [19-sequence / 8,436-frame data release](diversity-20261202/DATA.md).
 
 **December 2 update:** [Franka now passes all three conditions through the shared runner](franka-20261202/README.md).
 The page below preserves the December 1 snapshot and its scope.

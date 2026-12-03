@@ -1,0 +1,86 @@
+{
+  "validator_version": 3,
+  "accepted_pilot_sequence": false,
+  "table_height_m": 0.9940513388652052,
+  "minimum_object_bottom_m": 0.9939268910761755,
+  "maximum_object_clearance_m": 0.15800842281875482,
+  "phase_frames": {
+    "release": 45,
+    "carry": 195,
+    "retreat": 151,
+    "lift": 75,
+    "close": 75,
+    "approach": 28,
+    "descend": 60,
+    "preposition": 120,
+    "place": 109
+  },
+  "contact_substep_records_available": true,
+  "B": {
+    "hold_frames": [
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357
+    ],
+    "relative_hold_drift": {
+      "translation_m": 1.9256370074961664e-06,
+      "rotation_deg": 0.0013996694182642447
+    },
+    "hold_minimum_clearance_m": 0.15738438926573406,
+    "hold_bilateral_pad_contact": true,
+    "carry_motion": {
+      "translation_m": 0.09299431759902375,
+      "rotation_deg": 65.5791072520895
+    },
+    "carry_relative_drift": {
+      "translation_m": 0.0033773749591078104,
+      "rotation_deg": 1.5904013431267574
+    },
+    "carry_minimum_clearance_m": 0.14126650819970865,
+    "behavior_pass": true
+  },
+  "C": {
+    "release_support_gap_m": -8.56393318467985e-05,
+    "final_support_gap_m": -8.438966697332795e-05,
+    "final_object_drift": {
+      "translation_m": 0.0,
+      "rotation_deg": 0.0
+    },
+    "effector_retreat_m": 0.18867899141882102,
+    "final_robot_contact_events": 0,
+    "behavior_pass": true,
+    "table_support_impulse_before_release": true,
+    "unsupported_placement_relative_drift": {
+      "translation_m": 0.0010112633946999774,
+      "rotation_deg": 2.167636871738592
+    }
+  },
+  "no_deep_table_penetration": true
+}
