@@ -64,12 +64,12 @@ def main():
         (a.output/'videos').mkdir();(a.output/'evidence').mkdir()
         for attempt in coverage['attempt_details']:
             source=Path(attempt['source']);name=source.name
-            target=a.output/'evidence'/name;target.mkdir()
+            target=a.output/'evidence'/(source.parent.name+'__'+name);target.mkdir()
             for filename in ('status.json','episode.json','camera_view.json','raw/camera_view_audit.json','raw/task_behavior.json',
                              'sample/validation/acceptance.json','sample/validation/expansion_acceptance.json','delivery_audit.json'):
                 src=source/filename
                 if src.exists():shutil.copy2(src,target/filename.replace('/','_'))
-            if attempt['accepted']:
+            if attempt['selected_for_coverage']:
                 shutil.copy2(source/'sample/review.mp4',a.output/'videos'/(name+'.mp4'))
     (a.output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     hashes={str(p.relative_to(a.output)):hashlib.sha256(p.read_bytes()).hexdigest()
