@@ -50,7 +50,7 @@ Full table by h group, including rotation: docs/results/omy_learned_r_001/heldou
 - Not shown yet:
   - Whether this improves tracking. Each sample here is an independent single refinement from a perturbed GT start; in
     the filter, errors are correlated over time. The pre-registered filter variants (imm-lr, imm-lr-corr on
-    validation16) have not been run.
+    validation16) had not been run at this point; see part 2.
   - Only 13 held-out sequences, 3 objects, and 272 hidden frames in the held-out part.
 
 # Part 2: learned R inside the IMM filter (validation16) — not adopted
