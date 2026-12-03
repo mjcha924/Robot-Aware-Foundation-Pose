@@ -53,6 +53,7 @@
 | 12-01 | [OMY_OCCLUSION_POLICY_RESULTS.md](OMY_OCCLUSION_POLICY_RESULTS.md) | 학습 없는 가림 정책으로 6.36 → 2.65 mm, 새 실패(lost trap) | occlusion_policy_001 |
 | 12-02 | [OMY_FUSION_ABLATION_RESULTS.md](OMY_FUSION_ABLATION_RESULTS.md) | fusion·학습 방식 9 arm: 8 seed 확인에서 개선 없음(concat·film·bicross p ≥ 0.24), joint·late는 악화 | fusion_ablation_001, 002_confirm |
 | 12-02 | [OMY_ROBOT_REPR_RESULTS.md](OMY_ROBOT_REPR_RESULTS.md) | 로봇 표현 4 arm: 로봇 점은 필요(cad-only HARMFUL), CAD 점·link 요약·전역 vector는 개선 없음 | robot_repr_001 |
+| 12-03 | [OMY_SYMMETRY_REANALYSIS.md](OMY_SYMMETRY_REANALYSIS.md) | 기존 rollout 대칭 고려 재채점: 남은 회전 오차는 cylinder 축 twist, 기준 ADD-S 1.10 mm / 1.08°, ablation 결론 불변 | symmetry_reanalysis_001 |
 
 원자료는 `docs/results/omy_<이름>/`에 있고, checkpoint·데이터는 Git 밖에 있다. `results/omy_expansion_fp_check_20261130_001/`(등록 보고서와 visual 추적 출력)은 어느 문서에서도 참조하지 않는다. 출처 확인이 필요하다.
 
