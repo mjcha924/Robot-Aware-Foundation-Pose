@@ -2,6 +2,8 @@
 
 The December 2–3 diversity release varied motion, workstation context and lighting while keeping one reference camera per robot. That leaves a viewpoint gap: projected arm/object overlap, visible object faces, depth discontinuities and foreshortening depend on camera pose. Version 3 plans add an explicit fixed-camera factor to the existing three physical conditions.
 
+See the [matched-state image gallery and qualification evidence](cameras-20261203/README.md).
+
 ## Design
 
 | View | Definition | Reason |

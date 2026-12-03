@@ -55,13 +55,15 @@ def deliver(runs,output):
         identifier=a['episode_id'];source=Path(a['source'])/'sample';target=output/identifier
         proof=copy_sample(source,target,identifier)
         stages=[s['name'] for s in read(Path(a['source'])/'status.json')['stages']]
-        if 'control_jacobian' in stages:
-            original=Path(a['source'])/'raw/control_jacobian_audit.json'
-            if read(original).get('passed') is not True:raise ValueError('Controller Jacobian audit did not pass')
-            destination=target/'validation/control_jacobian_audit.json'
-            if destination.exists():raise ValueError('Controller audit destination already exists')
+        extra=['control_jacobian_audit.json'] if 'control_jacobian' in stages else []
+        if 'camera_view' in read(Path(a['source'])/'episode.json'):extra.append('camera_view_audit.json')
+        for filename in extra:
+            original=Path(a['source'])/'raw'/filename
+            if read(original).get('passed') is not True:raise ValueError('Additional capture audit did not pass: '+filename)
+            destination=target/'validation'/filename
+            if destination.exists():raise ValueError('Capture audit destination already exists')
             shutil.copy2(original,destination)
-            proof['additional_evidence']=[dict(source=str(original),path=str(destination.relative_to(target)),sha256=sha(destination))]
+            proof.setdefault('additional_evidence',[]).append(dict(source=str(original),path=str(destination.relative_to(target)),sha256=sha(destination)))
         report=audit_sample(target)
         if report.get('passed') is not True:raise ValueError('Delivered sample failed: '+identifier)
         # The original acceptance reports are preserved byte-for-byte. Only the

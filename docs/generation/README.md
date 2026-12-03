@@ -1,5 +1,7 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
+**December 3 camera extension:** [Four-view image comparisons](cameras-20261203/README.md) · [Camera design, calibration checks and pilot scope](CAMERAS.md).
+
 **December 2–3 diversity update:** [18 accepted OMY scenarios, a new Franka trial, lighting and measured results](diversity-20261202/README.md) · [Overall pipeline analysis and scenario rationale](DIVERSITY.md) · [19-sequence / 8,436-frame data release](diversity-20261202/DATA.md).
 
 **December 2 update:** [Franka now passes all three conditions through the shared runner](franka-20261202/README.md).

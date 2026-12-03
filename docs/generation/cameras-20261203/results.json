@@ -1,0 +1,118 @@
+{
+  "preview_rendered_frames": 72,
+  "baseline_reproduction_passed": true,
+  "matched_state_selection": [
+    {
+      "episode_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "view": "baseline",
+      "source_frame": 346,
+      "visible_fraction": 0.18504901960784315,
+      "image": "outputs/generation_camera_preview_004/omy_box_partial_occlusion_00_compact_workbench/baseline_000346.png"
+    },
+    {
+      "episode_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "view": "overhead",
+      "source_frame": 346,
+      "visible_fraction": 0.0,
+      "image": "outputs/generation_camera_preview_004/omy_box_partial_occlusion_00_compact_workbench/overhead_000346.png"
+    },
+    {
+      "episode_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "view": "oblique_left",
+      "source_frame": 346,
+      "visible_fraction": 0.7330508474576272,
+      "image": "outputs/generation_camera_preview_004/omy_box_partial_occlusion_00_compact_workbench/oblique_left_000346.png"
+    },
+    {
+      "episode_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "view": "oblique_right",
+      "source_frame": 346,
+      "visible_fraction": 0.9122231337161608,
+      "image": "outputs/generation_camera_preview_004/omy_box_partial_occlusion_00_compact_workbench/oblique_right_000346.png"
+    },
+    {
+      "episode_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "view": "baseline",
+      "source_frame": 594,
+      "visible_fraction": 0.0015552099533437014,
+      "image": "outputs/generation_camera_preview_004/omy_box_grasp_transport_00_compact_shelf_backdrop/baseline_000594.png"
+    },
+    {
+      "episode_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "view": "overhead",
+      "source_frame": 594,
+      "visible_fraction": 0.0,
+      "image": "outputs/generation_camera_preview_004/omy_box_grasp_transport_00_compact_shelf_backdrop/overhead_000594.png"
+    },
+    {
+      "episode_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "view": "oblique_left",
+      "source_frame": 594,
+      "visible_fraction": 0.6844484629294756,
+      "image": "outputs/generation_camera_preview_004/omy_box_grasp_transport_00_compact_shelf_backdrop/oblique_left_000594.png"
+    },
+    {
+      "episode_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "view": "oblique_right",
+      "source_frame": 594,
+      "visible_fraction": 0.6064516129032258,
+      "image": "outputs/generation_camera_preview_004/omy_box_grasp_transport_00_compact_shelf_backdrop/oblique_right_000594.png"
+    },
+    {
+      "episode_id": "omy_box_release_retreat_00_compact_desk",
+      "view": "baseline",
+      "source_frame": 589,
+      "visible_fraction": 0.004545454545454545,
+      "image": "outputs/generation_camera_preview_004/omy_box_release_retreat_00_compact_desk/baseline_000589.png"
+    },
+    {
+      "episode_id": "omy_box_release_retreat_00_compact_desk",
+      "view": "overhead",
+      "source_frame": 589,
+      "visible_fraction": 0.0,
+      "image": "outputs/generation_camera_preview_004/omy_box_release_retreat_00_compact_desk/overhead_000589.png"
+    },
+    {
+      "episode_id": "omy_box_release_retreat_00_compact_desk",
+      "view": "oblique_left",
+      "source_frame": 589,
+      "visible_fraction": 0.6834532374100719,
+      "image": "outputs/generation_camera_preview_004/omy_box_release_retreat_00_compact_desk/oblique_left_000589.png"
+    },
+    {
+      "episode_id": "omy_box_release_retreat_00_compact_desk",
+      "view": "oblique_right",
+      "source_frame": 589,
+      "visible_fraction": 0.6182965299684543,
+      "image": "outputs/generation_camera_preview_004/omy_box_release_retreat_00_compact_desk/oblique_right_000589.png"
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "view": "baseline",
+      "source_frame": 729,
+      "visible_fraction": 0.5668449197860963,
+      "image": "outputs/generation_camera_preview_004/franka_panda_box_grasp_transport_00_compact_desk/baseline_000729.png"
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "view": "overhead",
+      "source_frame": 729,
+      "visible_fraction": 0.0027624309392265192,
+      "image": "outputs/generation_camera_preview_004/franka_panda_box_grasp_transport_00_compact_desk/overhead_000729.png"
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "view": "oblique_left",
+      "source_frame": 729,
+      "visible_fraction": 0.6925619834710743,
+      "image": "outputs/generation_camera_preview_004/franka_panda_box_grasp_transport_00_compact_desk/oblique_left_000729.png"
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "view": "oblique_right",
+      "source_frame": 729,
+      "visible_fraction": 0.3973305954825462,
+      "image": "outputs/generation_camera_preview_004/franka_panda_box_grasp_transport_00_compact_desk/oblique_right_000729.png"
+    }
+  ]
+}
