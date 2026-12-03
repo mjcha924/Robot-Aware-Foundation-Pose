@@ -92,8 +92,9 @@ class IMMFilter:
         self.prior = (int(np.argmax(self.mu)), [x.copy() for x in xs])
         return xs[int(np.argmax(self.mu))]
 
-    def update(self, z_world, h):
-        R = self.R_of(h)
+    def update(self, z_world, h, R=None):
+        """R: optional full 6x6 measurement covariance (learned R, stage 3b); default R(h) from the parameters."""
+        R = self.R_of(h) if R is None else R
         lik = np.zeros(2)
         for j in (STATIC, HELD):
             nu = boxminus(z_world, self.x[j]); S = self.P[j]+R

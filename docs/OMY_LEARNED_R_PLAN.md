@@ -67,3 +67,16 @@ model (a transfer test; recorded as such).
 ## Not done here
 
 Learning mode probabilities (next step 2), end-to-end differentiable filter training (step 3), any test16 run.
+
+## Addendum (2026-12-03, written after the held-out check, before any validation16 filter run)
+
+- R-model pairing: the geometry checkpoints with seed 42 / 43 / 44 of every family use R-net seed 0 / 1 / 2 of the
+  geometry-none-s42 R model. FoundationPose runs once with each of its own R-net seeds 0 / 1 / 2. So seed spread includes
+  R-net seed spread.
+- Filter parameters: imm-lr uses docs/results/omy_filter_001/params/imm.json and imm-lr-corr uses imm-corr.json (Q,
+  switching, the initial covariance P0 = R(0) and, for -corr, r_scale by the h bin at the start pose). Only the per-frame
+  measurement covariance is replaced by the learned one.
+- Runs: 2 variants x 2 inits x (15 geometry + 3 FoundationPose) = 72, output outputs/omy_learned_r_eval_001. The GPU is
+  shared with another project, so 2 workers; a clip that fails before writing output (e.g. CUDA OOM) is retried up to 3
+  times after a pause. Job order: geometry-none and FoundationPose first.
+- Held-out result (docs/OMY_LEARNED_R_RESULTS.md) is known at this point; criteria above are unchanged.

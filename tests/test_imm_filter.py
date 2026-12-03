@@ -55,3 +55,12 @@ def test_hidden_frames_trust_measurement_less():
     z = pose((.005, 0, 0))
     da = a.update(z, .1)[0, 3]; db = b.update(z, .95)[0, 3]
     assert 0 < db < da < .005
+
+
+def test_explicit_R_matches_table_R():
+    p = params()
+    T0 = np.eye(4); z = boxplus(T0, np.r_[.01, 0, 0, .002, 0, 0])
+    a, b = IMMFilter(p, T0), IMMFilter(p, T0)
+    a.predict(np.eye(4), False); b.predict(np.eye(4), False)
+    assert np.allclose(a.update(z, .5), b.update(z, .5, R=p.R(.5)))
+    assert np.allclose(a.mu, b.mu)
