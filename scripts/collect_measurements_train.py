@@ -45,6 +45,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--iterations', type=int, default=2)
     p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--sequences', type=Path, default=SEQS, help='JSON {name: path} of TRAIN sequences (default: the 86 of omy_rollout_cand_001)')
     p.add_argument('--limit-sequences', type=int, help='smoke test only')
     p.add_argument('--limit-frames', type=int, help='smoke test only')
     a = p.parse_args()
@@ -74,14 +75,14 @@ def main():
             raise ValueError((missing, unexpected))
         assert saved['mode'] in MODES
         model.mode = saved['mode']
-    seqs = json.loads(SEQS.read_text())
+    seqs = json.loads(a.sequences.read_text())
     names = sorted(seqs)[:a.limit_sequences]
     (out/'run.json').write_text(json.dumps(dict(refiner=a.refiner, checkpoint=str(ckpt) if ckpt else None, iterations=a.iterations,
-        seed=a.seed, mixture=MIX, sequences=names, calibration=str(CAL), source_commit=subprocess.check_output(
+        seed=a.seed, mixture=MIX, sequences=names, sequences_file=str(a.sequences), calibration=str(CAL), source_commit=subprocess.check_output(
             ['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(), note='TRAIN only; GT used for start pose and label'), indent=1))
     for si, name in enumerate(names):
         reader = open_sequence(Path(seqs[name]))
-        assert reader.manifest.get('omy_tracking', {}).get('split', 'train') in ('train', 'legacy'), name
+        assert reader.manifest.get('omy_tracking', {}).get('split') in ('train', 'legacy') if a.sequences != SEQS else reader.manifest.get('omy_tracking', {}).get('split', 'train') in ('train', 'legacy'), name
         if model.mode in CAD_INPUT_POINTS:
             reader.set_input_cad_points(CAD_INPUT_POINTS[model.mode])
         diameter = float(mesh_diameter(reader.mesh)); tau = cal['hidden_tau_fraction_of_diameter']*diameter
