@@ -54,7 +54,8 @@ def plot_support(before,after,model,destination):
         selected=rows[max(0,release-45):release+31]
         times=np.array([r['physics_time_s'] for r in selected])-rows[release]['physics_time_s']
         poses=np.array([r['target_usd_world'] for r in selected])
-        gap=np.array([(vertices@t[:3,:3].T+t[:3,3])[:,2].min() for t in poses])-.9940513388652052
+        table_height=read(root/'task_behavior.json')['table_height_m']
+        gap=np.array([(vertices@t[:3,:3].T+t[:3,3])[:,2].min() for t in poses])-table_height
         impulses=[sum(e['impulse_norm_sum_Ns'] for e in r['validation_contact_events'] if any(a.startswith('/World/PackingTable/') for a in e['actors'])) for r in selected]
         axes[0].plot(times,gap*1000,color=color,label=label);axes[1].plot(times,impulses,color=color,label=label)
     axes[0].axhline(0,color='#777',linewidth=.7);axes[0].set(ylabel='Visual object bottom minus table (mm)',title='Near the table does not prove support',ylim=(-.3,3.5))
@@ -69,10 +70,18 @@ def plot_workspace(before,after,destination):
     fig,axes=plt.subplots(1,2,figsize=(12.8,5.6));evidence=[]
     for ax,root,label in zip(axes,(before,after),('Original workspace/controller — rejected','Corrected controller + 50 mm workspace shift')):
         rows=read(root/'raw/diagnostics.json')['frames'];last=rows[-1]['frame']
-        contacts=sum(e['point_count']>0 and any(a.startswith('/World/Robot/') for a in e['actors']) for r in rows[-30:] for e in r['validation_contact_events'])
+        events=[e for r in rows[-30:] for e in r['validation_contact_events']
+                if e['point_count']>0 and any(a.startswith('/World/Robot/') for a in e['actors'])]
+        contacts=len(events);positive=sum(e['impulse_norm_sum_Ns']>1e-8 for e in events)
+        release_impulses=[e['impulse_norm_sum_Ns'] for r in rows if r['phase']=='release'
+                          for e in r['validation_contact_events']
+                          if any(a.startswith('/World/Robot/') and '/gripper/' not in a for a in e['actors'])]
         path=root/'raw/rgb'/f'{last:06d}.png';ax.imshow(Image.open(path));ax.axis('off')
-        ax.set_title(f'{label}\nFinal 30 frames: {contacts} robot-contact records',fontsize=11)
-        evidence.append(dict(source=str(path),sha256=sha(path),final_30_frame_robot_contact_records=contacts))
+        ax.set_title(f'{label}\nFinal 30 frames: {contacts} contact records; {positive} nonzero impulse',fontsize=10)
+        evidence.append(dict(source=str(path),sha256=sha(path),final_30_frame_robot_contact_records=contacts,
+            final_30_frame_positive_robot_contact_impulses=positive,
+            maximum_robot_contact_impulse_Ns=max((e['impulse_norm_sum_Ns'] for e in events),default=0.),
+            release_phase_non_gripper_robot_impulse_max_Ns=max(release_impulses,default=0.)))
     fig.tight_layout();fig.savefig(destination,dpi=120);plt.close(fig)
     return evidence
 
