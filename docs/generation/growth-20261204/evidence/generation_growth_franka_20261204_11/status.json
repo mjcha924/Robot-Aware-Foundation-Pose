@@ -1,0 +1,49 @@
+{
+  "episode_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right",
+  "plan_sha256": "3a7f8b806fe8280469f3f0c648571203a471f6cf443358fe14f561795fa0dddc",
+  "accepted": false,
+  "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 192.90588498800935
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.36769861400534865
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.8198279770003865
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.31844815699150786
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 135.99588648400095
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.41619474200706463
+    },
+    {
+      "name": "technical",
+      "returncode": 1,
+      "wall_seconds": 5.881338153005345
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "camera_view_passed": true,
+  "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_franka_20261204_11/franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right/logs/technical.log",
+  "wall_seconds": 337.84715602100187
+}

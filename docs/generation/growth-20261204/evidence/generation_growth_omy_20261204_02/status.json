@@ -1,0 +1,18 @@
+{
+  "episode_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+  "plan_sha256": "01632d076bb92319decf3189b3ce6bebe3f40d991dbf2e25b8dcbb968e5c7bfb",
+  "accepted": false,
+  "parent_group_id": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 1,
+      "wall_seconds": 0.06418389300233684
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "error": "RuntimeError: Stage capture failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_omy_20261204_02/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right/logs/capture.log",
+  "wall_seconds": 0.06430384200939443
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "run": "outputs/generation_growth_omy_20261204_01",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_02",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_03",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_04",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_05",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_06",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_07",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_08",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_franka_20261204_01",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_franka_20261204_02",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_11",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_12",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_13",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_14",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_15",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_16",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_17",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_omy_20261204_18",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_franka_20261204_11",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  },
+  {
+    "run": "outputs/generation_growth_franka_20261204_12",
+    "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+    "files_verified": 135,
+    "all_match": true
+  }
+]

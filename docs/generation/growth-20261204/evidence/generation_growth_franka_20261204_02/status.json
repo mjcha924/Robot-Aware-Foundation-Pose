@@ -1,0 +1,18 @@
+{
+  "episode_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+  "plan_sha256": "3a7f8b806fe8280469f3f0c648571203a471f6cf443358fe14f561795fa0dddc",
+  "accepted": false,
+  "parent_group_id": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 1,
+      "wall_seconds": 0.11481497500790283
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "error": "RuntimeError: Stage capture failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_franka_20261204_02/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid/logs/capture.log",
+  "wall_seconds": 0.11496236400853377
+}

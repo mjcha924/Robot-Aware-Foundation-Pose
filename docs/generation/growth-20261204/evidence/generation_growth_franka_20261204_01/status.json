@@ -1,0 +1,18 @@
+{
+  "episode_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right",
+  "plan_sha256": "3a7f8b806fe8280469f3f0c648571203a471f6cf443358fe14f561795fa0dddc",
+  "accepted": false,
+  "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 1,
+      "wall_seconds": 0.06402409600559622
+    }
+  ],
+  "appearance_variants_generated": 0,
+  "error": "RuntimeError: Stage capture failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_franka_20261204_01/franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right/logs/capture.log",
+  "wall_seconds": 0.06413300600252114
+}

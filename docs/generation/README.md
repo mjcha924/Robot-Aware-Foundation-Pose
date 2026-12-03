@@ -1,5 +1,7 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
+**December 4 dataset growth:** [9 new accepted sequences / 4,039 frames, analysis and videos](growth-20261204/README.md). The three diversity/camera/growth cohorts now contain **34 sequences / 15,429 frames**, indexed in the [combined collection](growth-20261204/collection_index.json).
+
 **December 3 camera extension:** 6 accepted sequences / 2,954 frames. [Viewpoint comparisons and qualification results](cameras-20261203/README.md) · [Camera design, calibration checks and pilot scope](CAMERAS.md).
 
 **December 2–3 diversity update:** [18 accepted OMY scenarios, a new Franka trial, lighting and measured results](diversity-20261202/README.md) · [Overall pipeline analysis and scenario rationale](DIVERSITY.md) · [19-sequence / 8,436-frame data release](diversity-20261202/DATA.md).

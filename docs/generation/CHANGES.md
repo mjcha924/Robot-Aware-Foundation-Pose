@@ -5,6 +5,12 @@ Completed camera pilot: **6 accepted sequences / 2,954 frames**. See the [camera
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
+## December 4: dataset coverage growth
+
+[New data, rationale and media](growth-20261204/README.md) add **9 accepted sequences / 4,039 frames** from ten physical trials: eight OMY cases across both objects/all three conditions, and one middle-angle native Franka release. The new cases cross cylinder geometry, wider/reversing motions, desk/shelf contexts and camera views. All existing physical, geometry, calibration and acceptance rules remain unchanged. The Franka wide-arc trial passes physics/geometry but is rejected for a 31-second interval above the 30-second duration cap; its evidence is retained and its frames are excluded.
+
+A [portable collection index](growth-20261204/collection_index.json) covers **34 unique sequences / 15,429 frames** across the diversity, camera and growth releases, preserving family grouping and development/train roles. Earlier qualification datasets and lighting derivatives are outside that total. New media include 9 RGB videos, 9 geometry overlays, 9 GIF previews, 9 storyboards and 3 measured-coverage/path figures. This is data/configuration expansion using the existing pipeline, not new model evaluation.
+
 ## December 3: fixed-camera viewpoint extension
 
 [Camera design and qualification](CAMERAS.md) adds version 3 plans with baseline, overhead, and two lower oblique views for OMY and Franka, followed by a targeted middle-angle OMY release view. Six new sequences pass all gates, including all three OMY conditions and a native Franka trial. Native capture uses the selected camera, noncontact sweeps follow its viewing ray, and every recorded camera pose must match the request. Coverage includes viewpoint and preserves conservative split grouping. Sparse matched-state previews screen visibility before full capture qualification; they are not new accepted data.

@@ -1,0 +1,69 @@
+{
+  "episode_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+  "plan_sha256": "3a7f8b806fe8280469f3f0c648571203a471f6cf443358fe14f561795fa0dddc",
+  "accepted": true,
+  "parent_group_id": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 182.12545445599244
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3646835380059201
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.7168494689976797
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.3169158100063214
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 77.73235009500058
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.3663379060017178
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 3.422975116991438
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.21495330199832097
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.4646808079996845
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.6151741679932456
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.1185193679993972
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "camera_view_passed": true,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_franka_20261204_12/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid/sample",
+  "wall_seconds": 268.5804983209964
+}

@@ -1,0 +1,23 @@
+{
+  "recipe": {
+    "version": 1,
+    "name": "overhead",
+    "azimuth_offset_deg": 0.0,
+    "elevation_deg": 80.0
+  },
+  "resolved": {
+    "eye": [
+      0.2789398324501982,
+      -0.26609742574820616,
+      2.6641544605992173
+    ],
+    "look": [
+      0.1,
+      -0.08,
+      1.2
+    ],
+    "width": 640,
+    "height": 480,
+    "focal_length_mm": 24
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "sequence_count": 34,
+  "frame_count": 15429,
+  "samples": [
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "frames": 663,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "shelf_backdrop",
+        "motion": "compact"
+      },
+      "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_compact_workbench",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "workbench",
+        "motion": "compact"
+      },
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+      "frames": 339,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "release_retreat",
+        "context": "shelf_backdrop",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "473dea08_omy_cylinder_release_retreat_00_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "frames": 722,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "51ece051_omy_cylinder_grasp_transport_00_pause_reverse",
+      "conservative_motion_family": "omy/cylinder/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_wide_arc_desk",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "desk",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_pause_reverse_desk",
+      "frames": 736,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_wide_arc_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_wide_arc_workbench",
+      "frames": 738,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "workbench",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "150eba2c_omy_box_grasp_transport_00_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_compact_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_compact_desk",
+      "frames": 304,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "desk",
+        "motion": "compact"
+      },
+      "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_pause_reverse_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_pause_reverse_workbench",
+      "frames": 318,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "workbench",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "e26cd964_omy_box_release_retreat_00_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+      "frames": 334,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "shelf_backdrop",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "56124b76_omy_box_release_retreat_00_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+      "frames": 650,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "grasp_transport",
+        "context": "shelf_backdrop",
+        "motion": "compact"
+      },
+      "parent_group_id": "8280d86e_omy_cylinder_grasp_transport_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_wide_arc_workbench",
+      "frames": 725,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "grasp_transport",
+        "context": "workbench",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_compact_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_compact_workbench",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "partial_occlusion",
+        "context": "workbench",
+        "motion": "compact"
+      },
+      "parent_group_id": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "partial_occlusion",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "127aeeef_omy_cylinder_partial_occlusion_00_pause_reverse",
+      "conservative_motion_family": "omy/cylinder/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_wide_arc_desk",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "partial_occlusion",
+        "context": "desk",
+        "motion": "wide_arc"
+      },
+      "parent_group_id": "d6ed4f65_omy_cylinder_partial_occlusion_00_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_compact_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_compact_desk",
+      "frames": 304,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "release_retreat",
+        "context": "desk",
+        "motion": "compact"
+      },
+      "parent_group_id": "6f508b32_omy_cylinder_release_retreat_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+      "path": "outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_pause_reverse_workbench",
+      "frames": 319,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "release_retreat",
+        "context": "workbench",
+        "motion": "pause_reverse"
+      },
+      "parent_group_id": "2b190270_omy_cylinder_release_retreat_00_pause_reverse",
+      "conservative_motion_family": "omy/cylinder/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "path": "outputs/generation_diversity_dataset_20261202/franka_panda_box_grasp_transport_00_compact_desk",
+      "frames": 844,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "compact"
+      },
+      "parent_group_id": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-diversity-20261202",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-diversity-20261202"
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "path": "outputs/generation_camera_dataset_20261203/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "frames": 663,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "path": "outputs/generation_camera_dataset_20261203/omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "frames": 663,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "ceead960_omy_box_grasp_transport_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "path": "outputs/generation_camera_dataset_20261203/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "oblique_left"
+      },
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "path": "outputs/generation_camera_dataset_20261203/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "path": "outputs/generation_camera_dataset_20261203/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "frames": 844,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+      "path": "outputs/generation_camera_dataset_20261203/omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+      "frames": 304,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "oblique_mid"
+      },
+      "parent_group_id": "eb1be1e8_omy_box_release_retreat_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-cameras-20261203",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-cameras-20261203"
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+      "path": "outputs/generation_growth_dataset_20261204/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "partial_occlusion",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_left"
+      },
+      "parent_group_id": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+      "path": "outputs/generation_growth_dataset_20261204/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "partial_occlusion",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+      "path": "outputs/generation_growth_dataset_20261204/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+      "frames": 725,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "wide_arc",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "path": "outputs/generation_growth_dataset_20261204/omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "frames": 725,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "grasp_transport",
+        "context": "desk",
+        "motion": "wide_arc",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+      "path": "outputs/generation_growth_dataset_20261204/omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+      "frames": 736,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "grasp_transport",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+      "path": "outputs/generation_growth_dataset_20261204/omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+      "frames": 334,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "desk",
+        "motion": "wide_arc",
+        "viewpoint": "oblique_mid"
+      },
+      "parent_group_id": "56124b76_omy_box_release_retreat_00_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+      "path": "outputs/generation_growth_dataset_20261204/omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+      "frames": 304,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "release_retreat",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_mid"
+      },
+      "parent_group_id": "6f508b32_omy_cylinder_release_retreat_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+      "path": "outputs/generation_growth_dataset_20261204/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "partial_occlusion",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse",
+        "viewpoint": "oblique_left"
+      },
+      "parent_group_id": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    },
+    {
+      "sequence_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+      "path": "outputs/generation_growth_dataset_20261204/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+      "frames": 495,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "release_retreat",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_mid"
+      },
+      "parent_group_id": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development",
+      "release_tag": "data-generation-growth-20261204",
+      "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-growth-20261204"
+    }
+  ],
+  "interpretation": "Paths resolve from the repository/extraction root after extracting the dataset-* archives from all three releases. Related families remain train; this index does not create a held-out split or make samples independent."
+}

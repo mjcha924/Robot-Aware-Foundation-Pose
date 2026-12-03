@@ -1,5 +1,7 @@
 # Camera viewpoint coverage
 
+**December 4 follow-up:** [Cross-object, motion and camera expansion](growth-20261204/README.md) adds 9 accepted sequences / 4,039 frames, including cylinder viewpoints and middle-angle native Franka release.
+
 Completed camera pilot: **6 accepted sequences / 2,954 frames**. See the [camera gallery and qualification matrix](cameras-20261203/README.md).
 
 The December 2–3 diversity release varied motion, workstation context and lighting while keeping one reference camera per robot. That leaves a viewpoint gap: projected arm/object overlap, visible object faces, depth discontinuities and foreshortening depend on camera pose. Version 3 plans add an explicit fixed-camera factor to the existing three physical conditions.

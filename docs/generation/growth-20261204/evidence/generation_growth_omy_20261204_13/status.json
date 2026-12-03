@@ -1,0 +1,69 @@
+{
+  "episode_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+  "plan_sha256": "01632d076bb92319decf3189b3ce6bebe3f40d991dbf2e25b8dcbb968e5c7bfb",
+  "accepted": true,
+  "parent_group_id": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+  "split": "train",
+  "role": "development",
+  "stages": [
+    {
+      "name": "capture",
+      "returncode": 0,
+      "wall_seconds": 131.0929212839983
+    },
+    {
+      "name": "behavior",
+      "returncode": 0,
+      "wall_seconds": 0.3173794159956742
+    },
+    {
+      "name": "fk",
+      "returncode": 0,
+      "wall_seconds": 1.4685489240073366
+    },
+    {
+      "name": "control_jacobian",
+      "returncode": 0,
+      "wall_seconds": 0.2657936590112513
+    },
+    {
+      "name": "geometry",
+      "returncode": 0,
+      "wall_seconds": 112.50082417100202
+    },
+    {
+      "name": "package",
+      "returncode": 0,
+      "wall_seconds": 0.41581562798819505
+    },
+    {
+      "name": "technical",
+      "returncode": 0,
+      "wall_seconds": 5.739636024998617
+    },
+    {
+      "name": "scenario",
+      "returncode": 0,
+      "wall_seconds": 0.21415863100264687
+    },
+    {
+      "name": "video",
+      "returncode": 0,
+      "wall_seconds": 0.665521342001739
+    },
+    {
+      "name": "overlay",
+      "returncode": 0,
+      "wall_seconds": 0.8662045480014058
+    },
+    {
+      "name": "delivery",
+      "returncode": 0,
+      "wall_seconds": 1.7207909429998836
+    }
+  ],
+  "appearance_variants_generated": 1,
+  "camera_view_passed": true,
+  "sample": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_omy_20261204_13/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead/sample",
+  "wall_seconds": 255.38855135299673
+}

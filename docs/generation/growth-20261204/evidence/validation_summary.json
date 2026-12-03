@@ -1,0 +1,62 @@
+{
+  "source_commit": "b7901192414960c710ea5b035eb815b760ae7bee",
+  "code_or_threshold_changes": false,
+  "software_suite_rerun": false,
+  "reason": "Only generation plan/selection configurations were added; all selected cases use the unchanged pipeline and per-sequence acceptance checks.",
+  "accepted_sequences": [
+    {
+      "episode_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 240
+    },
+    {
+      "episode_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 240
+    },
+    {
+      "episode_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 725
+    },
+    {
+      "episode_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 725
+    },
+    {
+      "episode_id": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 736
+    },
+    {
+      "episode_id": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 334
+    },
+    {
+      "episode_id": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 304
+    },
+    {
+      "episode_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 240
+    },
+    {
+      "episode_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+      "all_eleven_stages_passed": true,
+      "requested_camera_verified": true,
+      "frames": 495
+    }
+  ]
+}
