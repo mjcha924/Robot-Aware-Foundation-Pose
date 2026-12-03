@@ -6,14 +6,14 @@ The commands below use a Python environment containing NumPy, SciPy, Pillow, Mat
 
 ```bash
 python scripts/audit_generation_diversity.py \
-  outputs/generation_diversity_{002..016} \
+  outputs/generation_diversity_{002..017} \
   --output outputs/diversity_reaudit
 python scripts/deliver_generation_cohort.py \
-  outputs/generation_diversity_{002..016} \
+  outputs/generation_diversity_{002..017} \
   outputs/generation_diversity_franka_001 \
   --output outputs/diversity_redelivery
 python scripts/package_generation_diversity.py \
-  outputs/generation_diversity_{002..016} \
+  outputs/generation_diversity_{002..017} \
   --output outputs/diversity_regallery \
   --baseline outputs/generation_omy_qualification_004
 python3 - <<'PY'
