@@ -1,0 +1,69 @@
+{
+ "experiment_id": "omy_robot_repr_001",
+ "design": "docs/OMY_ROBOT_REPR_PLAN.md",
+ "output_root": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_robot_repr_001",
+ "base_plan": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001/resolved_plan.json",
+ "base_plan_note": "data, caches, initial poses, val16 list, training budget and evaluation settings are those of omy_point_transformer_001 (unchanged)",
+ "seeds": [
+  42,
+  43,
+  44,
+  45
+ ],
+ "inits": [
+  "oracle",
+  "registered"
+ ],
+ "arms": {
+  "cad-only": [
+   "--mode",
+   "cad-only"
+  ],
+  "robot-only": [
+   "--mode",
+   "robot-only"
+  ],
+  "link-tokens": [
+   "--point-encoder",
+   "link_tokens"
+  ],
+  "pointnet-global": [
+   "--point-encoder",
+   "pointnet_global"
+  ]
+ },
+ "reference": {
+  "name": "reference = pointnet2, cross_attention, no training option",
+  "roots": {
+   "42": "omy_point_transformer_001",
+   "43": "omy_point_transformer_001",
+   "44": "omy_point_transformer_001",
+   "45": "omy_point_transformer_002_seeds"
+  },
+  "checkpoint": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/{root}/training/geometry-pointnet2-s{seed}/best.pt",
+  "reproduction_check": "new code, seed 42, 1 epoch: train 0.004227068004090581 / val 0.0038173516383176614 m, identical to the stored reference metrics.jsonl epoch 0",
+  "evals": {
+   "static": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_combined_8seeds/eval/{init}/learned/geometry-pointnet2-s{seed}",
+   "hide-hold": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001/eval/hide-hold/{init}/reference/s{seed}"
+  },
+  "note": "reference = the same pointnet2 checkpoints as omy_fusion_ablation_001; static and hide-hold reference rollouts are reused from omy_point_transformer_combined_8seeds and omy_fusion_ablation_001"
+ },
+ "policies": {
+  "static": [],
+  "hide-hold": [
+   "--policy",
+   "hide-hold",
+   "--policy-calibration",
+   "docs/results/omy_policy_001/calibration.json"
+  ]
+ },
+ "policy_note": "hide-hold and its TRAIN-only calibration are taken unchanged from feat/omy-hidden-policy (omy_policy_001)",
+ "selection": "best.pt = minimum one-step validation surface error (unchanged; the ablation loss terms are not used for selection)",
+ "test16": "not opened",
+ "arm_note": {
+  "cad-only": "existing mode: robot rows dropped (flag), CAD rows through the same pointnet2",
+  "robot-only": "new mode: CAD rows dropped (flag), robot rows through pointnet2; motion channels zeroed as geometry",
+  "link-tokens": "robot rows -> 11 link-summary tokens (centroid, second moments, mean normal -> MLP + link embedding); CAD rows -> pointnet2 (reference init)",
+  "pointnet-global": "vanilla PointNet: shared MLP over all 768 rows, max pool -> 1 token"
+ }
+}

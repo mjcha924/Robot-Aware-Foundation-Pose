@@ -10,7 +10,7 @@ if __name__ == '__main__':
     p.add_argument('--train', required=True)
     p.add_argument('--val', required=True)
     p.add_argument('--output', required=True)
-    p.add_argument('--mode', choices=['visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion'], default='motion')
+    p.add_argument('--mode', choices=['visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion', 'robot-only'], default='motion')
     p.add_argument('--cad-dataset', help='Dataset root with sequence meshes; required for cad-only-768')
     p.add_argument('--device', default='cuda')
     p.add_argument('--epochs', type=int, default=20)
@@ -26,7 +26,7 @@ if __name__ == '__main__':
     p.add_argument('--anchor-log', action='store_true', help='Use the anchor sampler without banks and log anchors (legacy order)')
     p.add_argument('--fusion-gate', choices=['none', 'frame', 'constant'], default='none',
                    help='Geometry fusion gate (docs/OMY_FRAME_GATE_HANDOFF.md); none = legacy F=V+alpha*C')
-    p.add_argument('--point-encoder', choices=['pointnet2', 'point_transformer_local'], default='pointnet2',
+    p.add_argument('--point-encoder', choices=['pointnet2', 'point_transformer_local', 'link_tokens', 'pointnet_global'], default='pointnet2',
                    help='Point encoder (docs/OMY_POINT_TRANSFORMER_DESIGN.md); pointnet2 = legacy')
     p.add_argument('--fusion', choices=['cross_attention', 'film', 'concat', 'joint', 'bicross', 'late'], default='cross_attention',
                    help='Fusion ablation (docs/OMY_FUSION_ABLATION_PLAN.md); cross_attention = legacy')

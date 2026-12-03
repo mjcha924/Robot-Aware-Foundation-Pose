@@ -133,9 +133,61 @@ class PointTransformerEncoder(nn.Module):
         return self.project(features) + self.position(xyz)
 
 
-POINT_ENCODERS = ('pointnet2', 'point_transformer_local')
+# Robot-representation ablation (docs/OMY_ROBOT_REPR_PLAN.md). Robot rows come first, ordered by sorted
+# link name with these per-link counts (omy_sequence: 512 rows over 11 OMY links incl. 'world').
+OMY_LINK_COUNTS = (47,) * 6 + (46,) * 5
+REPR_INIT_SEED_OFFSET = 0x52455052
+
+
+class LinkTokenEncoder(nn.Module):
+    """point_encoder='link_tokens': robot rows -> one token per link from per-link summary statistics
+    (centroid, 6 second moments about the centroid, mean normal; hypothesis frame / diameter) + link embedding;
+    CAD rows -> the pointnet2 RobotEncoder (same module/initialisation as the reference arm)."""
+    def __init__(self, cad_encoder, dim=512, link_counts=OMY_LINK_COUNTS):
+        super().__init__()
+        self.cad_encoder, self.link_counts = cad_encoder, tuple(link_counts)
+        self.mlp = nn.Sequential(nn.Linear(12, 128), nn.GELU(), nn.Linear(128, dim))
+        self.embedding = nn.Parameter(torch.randn(len(self.link_counts), dim) * .02)
+
+    def link_stats(self, points):
+        flag = points[..., 9]
+        n = sum(self.link_counts)
+        if points.shape[1] < n or not bool((flag[:, :n] == 1).all()) or not bool((flag[:, n:] == 0).all()):
+            raise ValueError(f'link_tokens needs {n} leading robot rows followed by CAD rows')
+        stats = []
+        for chunk in points[:, :n].split(self.link_counts, 1):
+            xyz, normal = chunk[..., :3], chunk[..., 3:6]
+            mean = xyz.mean(1)
+            d = xyz - mean[:, None]
+            cov = torch.einsum('bpi,bpj->bij', d, d) / chunk.shape[1]
+            iu = torch.triu_indices(3, 3)
+            stats.append(torch.cat((mean, cov[:, iu[0], iu[1]], normal.mean(1)), -1))
+        return torch.stack(stats, 1)
+
+    def forward(self, points):
+        check_points(points)
+        n = sum(self.link_counts)
+        links = self.mlp(self.link_stats(points)) + self.embedding
+        return torch.cat((links, self.cad_encoder(points[:, n:])), 1)
+
+
+class GlobalPointNet(nn.Module):
+    """point_encoder='pointnet_global': vanilla PointNet (shared per-point MLP over all 11 channels, max pool)
+    -> a single global token; no sampling, grouping or locality."""
+    def __init__(self, dim=512):
+        super().__init__()
+        self.mlp = nn.Sequential(nn.Linear(11, 64), nn.LayerNorm(64), nn.GELU(), nn.Linear(64, 128), nn.GELU(),
+                                 nn.Linear(128, dim))
+
+    def forward(self, points):
+        check_points(points)
+        return self.mlp(points).max(1, keepdim=True).values
+
+
+POINT_ENCODERS = ('pointnet2', 'point_transformer_local', 'link_tokens', 'pointnet_global')
 POINT_ENCODER_VERSION = {'pointnet2': 'pointnet2-ssg-mlp-max-v1',
-                         'point_transformer_local': 'ptv1-local-vector-attention-v1'}
+                         'point_transformer_local': 'ptv1-local-vector-attention-v1',
+                         'link_tokens': 'link-summary-tokens-v1', 'pointnet_global': 'pointnet-global-max-v1'}
 # Seed offset for the encoder-specific layers of point_transformer_local (independent RNG stream).
 PT_INIT_SEED_OFFSET = 0x50547631
 
@@ -149,6 +201,14 @@ def encoder_architecture(point_encoder='pointnet2', dim=512, counts=(128, 32)):
                 point_centers='farthest point sampling, shared with pointnet2')
     if point_encoder == 'pointnet2':
         meta.update(point_relative_xyz='neighbour - centre', point_aggregation='MLP then max over valid neighbours')
+    elif point_encoder == 'link_tokens':
+        meta.update(point_link_counts=list(OMY_LINK_COUNTS),
+                    point_aggregation='robot: per-link [centroid, second moments, mean normal] -> MLP(12,128,dim) + link embedding; '
+                                      'CAD rows: pointnet2 encoder (shared init)',
+                    point_init='pointnet2 built first under the run seed; link layers from torch.initial_seed()+0x52455052 in a forked RNG')
+    elif point_encoder == 'pointnet_global':
+        meta.update(point_aggregation='shared MLP(11,64,128,dim) over all rows, max pool -> 1 token',
+                    point_init='pointnet2 built first under the run seed (unused); global layers from torch.initial_seed()+0x52455052 in a forked RNG')
     else:
         meta.update(point_relative_xyz='centre - neighbour',
                     point_aggregation='vector attention: softmax over neighbours per channel, value + delta',
@@ -157,7 +217,7 @@ def encoder_architecture(point_encoder='pointnet2', dim=512, counts=(128, 32)):
     return meta
 
 
-MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion')
+MODES = ('visual', 'cad-only', 'cad-only-768', 'geometry', 'geometry-random-robot', 'geometry-shuffled-robot', 'motion', 'robot-only')
 # Geometry-channel models (motion channels zeroed); the variants differ only in their robot-row data.
 GEOMETRY_MODES = ('geometry', 'geometry-random-robot', 'geometry-shuffled-robot')
 # Modes whose input CAD rows differ from the cached 256; value = required CAD row count.
@@ -311,6 +371,12 @@ class RobotConditionedRefiner(nn.Module):
             encoder.project.load_state_dict(reference.project.state_dict())
             encoder.position.load_state_dict(reference.position.state_dict())
             self.robot_encoder = encoder
+        elif point_encoder in ('link_tokens', 'pointnet_global'):
+            reference = self.robot_encoder
+            devices = [torch.cuda.current_device()] if torch.cuda.is_available() else []
+            with torch.random.fork_rng(devices=devices):
+                torch.manual_seed((int(torch.initial_seed()) + REPR_INIT_SEED_OFFSET) % 2**63)
+                self.robot_encoder = LinkTokenEncoder(reference, dim) if point_encoder == 'link_tokens' else GlobalPointNet(dim)
         self.visual_norm, self.robot_norm = nn.LayerNorm(dim), nn.LayerNorm(dim)
         self.attention = nn.MultiheadAttention(dim, 4, batch_first=True, dropout=0)
         self.residual_scale = nn.Parameter(torch.tensor(.01))
@@ -375,6 +441,16 @@ class RobotConditionedRefiner(nn.Module):
         if self.mode != 'visual' and not bypass:
             if self.mode in GEOMETRY_MODES:
                 points = points.clone()
+                points[..., 6:9] = 0
+                points[..., 10] = 0
+            elif self.mode == 'robot-only':
+                # Same channels as geometry (motion zeroed); the object CAD rows are absent.
+                flag = points[..., 9]
+                robot_rows = flag == 1
+                counts = robot_rows.sum(1)
+                if (counts == 0).any() or (counts != counts[0]).any():
+                    raise ValueError('robot-only needs the same nonzero robot row count per sample')
+                points = points[robot_rows].reshape(points.shape[0], int(counts[0]), points.shape[-1]).clone()
                 points[..., 6:9] = 0
                 points[..., 10] = 0
             elif self.mode in ('cad-only', 'cad-only-768'):

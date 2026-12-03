@@ -80,13 +80,16 @@ def main():
     ref = {}
     for seed in seeds:
         ck = Path(plan['reference']['checkpoint'].format(seed=seed, root=plan['reference']['roots'][str(seed)]))
-        st = {init: Path(plan['reference']['static_eval'].format(seed=seed, init=init)) for init in inits}
-        if not ck.is_file() or not all(all((st[i]/s/'summary.json').is_file() for s in base['validation_sequences']) for i in inits):
+        # existing reference rollouts to reuse: {policy: template}; legacy plans give only static_eval
+        templates = plan['reference']['evals'] if 'evals' in plan['reference'] else {'static': plan['reference']['static_eval']}
+        st = {(pol, init): Path(tpl.format(seed=seed, init=init)) for pol, tpl in templates.items() for init in inits}
+        if not ck.is_file() or not all(all((d/s/'summary.json').is_file() for s in base['validation_sequences']) for d in st.values()):
             raise SystemExit(f'reference seed {seed} incomplete: {ck}')
         ref[seed] = (ck, st)
     train_jobs = [(arm, seed) for seed in seeds for arm in arms]  # seed-major: all arms get seed 42 first
     todo_train = [j for j in train_jobs if not trained(out/'training'/f'{j[0]}-s{j[1]}', epochs)]
-    n_eval = (len(arms)*len(seeds)*len(inits)*len(policies)) + len(seeds)*len(inits)*(len(policies)-1)
+    n_reused = len(plan['reference'].get('evals', {'static': 0}))
+    n_eval = (len(arms)*len(seeds)*len(inits)*len(policies)) + len(seeds)*len(inits)*(len(policies)-n_reused)
     print(f'{len(train_jobs)} training jobs ({len(todo_train)} to run), {n_eval} evaluation jobs, workers {a.workers}, commit {commit[:8]}')
     if not a.execute:
         print(' '.join(train_cmd(plan, base, arms[0], seeds[0], out/'training'/'X')))
@@ -97,10 +100,10 @@ def main():
     (out/'resolved_plan.json').write_text(json.dumps(dict(plan=plan, base=base, code_commit=commit, reference_checkpoints={s: str(v[0]) for s, v in ref.items()}), indent=1))
     # reference static evaluations: link the existing rollouts (same checkpoints, same settings)
     for seed, (_, st) in ref.items():
-        for init in inits:
-            link = out/'eval'/'static'/init/'reference'/f's{seed}'
+        for (pol, init), target in st.items():
+            link = out/'eval'/pol/init/'reference'/f's{seed}'
             if not link.exists():
-                link.parent.mkdir(parents=True, exist_ok=True); link.symlink_to(st[init].resolve(), target_is_directory=True)
+                link.parent.mkdir(parents=True, exist_ok=True); link.symlink_to(target.resolve(), target_is_directory=True)
     status_file = out/'status.json'
     status = json.loads(status_file.read_text()) if status_file.is_file() else dict(jobs={})
     status.update(code_commit=commit, started=time.strftime('%Y-%m-%dT%H:%M:%S'))
@@ -164,8 +167,15 @@ def main():
         submit_evals(arm, seed, folder/'best.pt')
         return 0
 
+    reused = {pol for (pol, _) in next(iter(ref.values()))[1]}
     for seed, (ck, _) in ref.items():
-        submit_evals('reference', seed, ck, skip_static=True)
+        for policy in policies:   # reference rollouts not reused are evaluated here
+            if policy in reused:
+                continue
+            for init in inits:
+                key = f'eval/{policy}/{init}/reference/s{seed}'
+                with lock:
+                    evals.append(eval_pool.submit(run_eval, key, ck, init, policy, out/'eval'/policy/init/'reference'/f's{seed}'))
     with ThreadPoolExecutor(1) as train_pool:
         train_codes = list(train_pool.map(lambda j: run_train(*j), train_jobs))
     while True:   # evaluations submitted by the last trainings
