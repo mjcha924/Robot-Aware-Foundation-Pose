@@ -10,7 +10,7 @@ Each canonical sample contains RGB-D, masks, calibration/robot observations, pri
 
 Other capture archives preserve accepted simulation provenance. `run-evidence` retains metadata and failed-attempt diagnostics; rejected RGB-D recordings are not packaged as training samples. The supplement archive contains the analysis/media snapshot prepared before publication. These are not additional canonical sequences. Simulator dependencies and installed robot-asset caches are omitted; re-simulation requires the configured Isaac environment and assets.
 
-Every archive is streamed back and verified against its per-file SHA-256 manifest. The release includes `SHA256SUMS`, per-archive file manifests, a catalog and coverage ledger. Remote assets are checked again before publication; the final publication receipt is saved on the branch. Earlier datasets remain unchanged.
+Every archive is streamed back and verified against its per-file SHA-256 manifest. The release includes `SHA256SUMS`, per-archive file manifests, a catalog and coverage ledger. Remote assets are checked again before publication; the [publication receipt](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/feat/data-generation-pipeline-v1/docs/generation/growth-20261204/publication.json) records all 37 verified remote assets and the exact release commit. Earlier datasets remain unchanged.
 
 ## Reproduce the selected physical cases
 
