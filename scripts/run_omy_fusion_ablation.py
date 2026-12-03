@@ -82,7 +82,9 @@ def main():
         ck = Path(plan['reference']['checkpoint'].format(seed=seed, root=plan['reference']['roots'][str(seed)]))
         # existing reference rollouts to reuse: {policy: template}; legacy plans give only static_eval
         templates = plan['reference']['evals'] if 'evals' in plan['reference'] else {'static': plan['reference']['static_eval']}
-        st = {(pol, init): Path(tpl.format(seed=seed, init=init)) for pol, tpl in templates.items() for init in inits}
+        # a template is one string, or {seed: string} when the reused rollouts live in different roots per seed
+        st = {(pol, init): Path((tpl[str(seed)] if isinstance(tpl, dict) else tpl).format(seed=seed, init=init))
+              for pol, tpl in templates.items() for init in inits}
         if not ck.is_file() or not all(all((d/s/'summary.json').is_file() for s in base['validation_sequences']) for d in st.values()):
             raise SystemExit(f'reference seed {seed} incomplete: {ck}')
         ref[seed] = (ck, st)
@@ -92,7 +94,8 @@ def main():
     n_eval = (len(arms)*len(seeds)*len(inits)*len(policies)) + len(seeds)*len(inits)*(len(policies)-n_reused)
     print(f'{len(train_jobs)} training jobs ({len(todo_train)} to run), {n_eval} evaluation jobs, workers {a.workers}, commit {commit[:8]}')
     if not a.execute:
-        print(' '.join(train_cmd(plan, base, arms[0], seeds[0], out/'training'/'X')))
+        if arms:
+            print(' '.join(train_cmd(plan, base, arms[0], seeds[0], out/'training'/'X')))
         print(' '.join(eval_cmds(plan, base, 'CKPT', inits[0], policies[-1], out/'eval'/'X')[0]))
         return
 

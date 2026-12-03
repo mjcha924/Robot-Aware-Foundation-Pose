@@ -1,0 +1,64 @@
+{
+ "experiment_id": "omy_hide_carry_ref_001",
+ "design": "docs/OMY_HIDE_CARRY_REF_PLAN.md",
+ "output_root": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_hide_carry_ref_001",
+ "base_plan": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_point_transformer_001/resolved_plan.json",
+ "base_plan_note": "data, caches, initial poses, val16 list and evaluation settings of omy_point_transformer_001 (unchanged)",
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49
+ ],
+ "inits": [
+  "oracle",
+  "registered"
+ ],
+ "arms": {},
+ "reference": {
+  "name": "reference = pointnet2 geometry checkpoints (same as fusion / robot-repr ablations)",
+  "roots": {
+   "42": "omy_point_transformer_001",
+   "43": "omy_point_transformer_001",
+   "44": "omy_point_transformer_001",
+   "45": "omy_point_transformer_002_seeds",
+   "46": "omy_point_transformer_002_seeds",
+   "47": "omy_point_transformer_002_seeds",
+   "48": "omy_point_transformer_002_seeds",
+   "49": "omy_point_transformer_002_seeds"
+  },
+  "checkpoint": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/{root}/training/geometry-pointnet2-s{seed}/best.pt",
+  "evals": {
+   "hide-hold": {
+    "42": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001/eval/hide-hold/{init}/reference/s{seed}",
+    "43": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001/eval/hide-hold/{init}/reference/s{seed}",
+    "44": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001/eval/hide-hold/{init}/reference/s{seed}",
+    "45": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_001/eval/hide-hold/{init}/reference/s{seed}",
+    "46": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/eval/hide-hold/{init}/reference/s{seed}",
+    "47": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/eval/hide-hold/{init}/reference/s{seed}",
+    "48": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/eval/hide-hold/{init}/reference/s{seed}",
+    "49": "/run/media/mecha/7879f118-9399-4e3f-915b-2e81f5310a1e/home/mech1/rafp-work/outputs/omy_fusion_ablation_002_confirm/eval/hide-hold/{init}/reference/s{seed}"
+   }
+  }
+ },
+ "policies": {
+  "hide-hold": [
+   "--policy",
+   "hide-hold",
+   "--policy-calibration",
+   "docs/results/omy_policy_001/calibration.json"
+  ],
+  "hide-carry": [
+   "--policy",
+   "hide-carry",
+   "--policy-calibration",
+   "docs/results/omy_policy_001/calibration.json"
+  ]
+ },
+ "policy_note": "hide-hold, hide-carry and the TRAIN-only calibration unchanged from feat/omy-hidden-policy (omy_policy_001 = omy_hidden_policy_001 calibration, identical file)",
+ "test16": "not opened"
+}
