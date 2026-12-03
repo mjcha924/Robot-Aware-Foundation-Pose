@@ -21,6 +21,8 @@ Numbers are target visible/amodal area fractions at the selected state. B captur
 
 The sampled screen contains **72 renders from four accepted physical parents and four views**. All baseline masks reproduce the original target masks with IoU 1.0, and the reference camera matrices match their recordings. No sampled target amodal mask touches the image boundary. These checks validate this sparse screen; they do not replace full-sequence exported-model geometry, initialization, or scenario acceptance.
 
+A separate [all-frame target-framing screen](frustum_screen.json) projects the exported target meshes through every recorded state in the original 19-sequence cohort. All target vertices remain inside the image in **33,744 frame/view checks** (8,436 recorded frames × four views), covering both OMY objects and the native Franka box. This CPU calculation checks projection and framing, not robot occlusion, rendered depth agreement, or new physical trajectories.
+
 Full grids:
 
 - [OMY noncontact occlusion](preview/omy_box_partial_occlusion_00_compact_workbench/comparison.png)

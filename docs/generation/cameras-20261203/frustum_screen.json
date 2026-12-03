@@ -1,0 +1,2747 @@
+{
+  "protocol": "recorded_target_mesh_frustum_screen",
+  "accepted_for_training": false,
+  "independent_episode_increment": 0,
+  "source_cohort": "outputs/generation_diversity_dataset_20261202",
+  "samples": [
+    {
+      "sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "frames": 663,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "302c6d0bbe6a757e318b52495587378267a9b2c72a437691cf3d172c1e883e2b",
+      "views": {
+        "baseline": {
+          "frames": 663,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.377924739256319,
+          "minimum_projected_edge_margin_px": 94.13070348314017,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 663,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.450605881873935,
+          "minimum_projected_edge_margin_px": 105.84614279845192,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 663,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3667962568626806,
+          "minimum_projected_edge_margin_px": 106.00453323077096,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 663,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3378788261808718,
+          "minimum_projected_edge_margin_px": 91.07613309649537,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "frames": 240,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "8c4b524520d7774634eec0e300c24b0a094c9ceb34d578157b9563d910b17e89",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5046348156014708,
+          "minimum_projected_edge_margin_px": 122.26699048332688,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5726857422947609,
+          "minimum_projected_edge_margin_px": 147.22429026713291,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4748283647093225,
+          "minimum_projected_edge_margin_px": 124.69219756519192,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4611055045744705,
+          "minimum_projected_edge_margin_px": 117.76277741507812,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+      "frames": 339,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "76aa1298ef46f007edd70eba1292186383deb676f1c3d0db63654edc678b67c8",
+      "views": {
+        "baseline": {
+          "frames": 339,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3967129468785864,
+          "minimum_projected_edge_margin_px": 96.81208345109582,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 339,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4579472257089667,
+          "minimum_projected_edge_margin_px": 121.08822579865154,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 339,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.395491378703994,
+          "minimum_projected_edge_margin_px": 125.31413938822743,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 339,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3394724137601544,
+          "minimum_projected_edge_margin_px": 65.8282377468621,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "frames": 722,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "5b129a7b68d849ea2a0968d499f84dd70b43736b64b2e578c52bb32ffdc11a51",
+      "views": {
+        "baseline": {
+          "frames": 722,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4376815047252645,
+          "minimum_projected_edge_margin_px": 101.54263646388375,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 722,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5003049051039612,
+          "minimum_projected_edge_margin_px": 125.7110407730305,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 722,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3940443618551355,
+          "minimum_projected_edge_margin_px": 97.0610457323582,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 722,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4090005430569121,
+          "minimum_projected_edge_margin_px": 114.23016734962096,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "frames": 240,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "e454bf11c8be550b87b7012ae10f4bc51d8f8d23f25e2e12eb8ea5cfa6678a19",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5046348156014708,
+          "minimum_projected_edge_margin_px": 122.26699048332688,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5726857422947609,
+          "minimum_projected_edge_margin_px": 147.22429026713291,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4748283647093225,
+          "minimum_projected_edge_margin_px": 124.69219756519192,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4611055045744705,
+          "minimum_projected_edge_margin_px": 117.76277741507812,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+      "frames": 240,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "63638a6728155466da9f7618e906fe2bd734809bde864483342593c5cfa4b18e",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5046348156014708,
+          "minimum_projected_edge_margin_px": 122.26699048332688,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5726857422947609,
+          "minimum_projected_edge_margin_px": 147.22429026713291,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4748283647093225,
+          "minimum_projected_edge_margin_px": 124.69219756519192,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4611055045744705,
+          "minimum_projected_edge_margin_px": 117.76277741507812,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+      "frames": 736,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "8100e0a947859c475f906a1257c195a98ae1bf5b7a016287908e5d6f7821b278",
+      "views": {
+        "baseline": {
+          "frames": 736,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3918565688930866,
+          "minimum_projected_edge_margin_px": 122.26033710499411,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 736,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.441631808032011,
+          "minimum_projected_edge_margin_px": 147.2299237236778,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 736,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3839796597676615,
+          "minimum_projected_edge_margin_px": 125.26608297388134,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 736,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3650337225325448,
+          "minimum_projected_edge_margin_px": 117.08958301000433,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_grasp_transport_00_wide_arc_workbench",
+      "frames": 738,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "f11bc86c27be6fc85e94fb7dbfb254e82f198e1f7ae9b61079cbeca9507cb15f",
+      "views": {
+        "baseline": {
+          "frames": 738,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3580332492625107,
+          "minimum_projected_edge_margin_px": 119.4046769322631,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 738,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.404434440632588,
+          "minimum_projected_edge_margin_px": 143.77705899505798,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 738,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3629097596471902,
+          "minimum_projected_edge_margin_px": 125.18177253779385,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 738,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.2959743863146962,
+          "minimum_projected_edge_margin_px": 79.75175133395572,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_compact_desk",
+      "frames": 304,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "59574676c4baeae4a14e0359db70b64348dc8164509860025da541edbc0f9978",
+      "views": {
+        "baseline": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3751120689052194,
+          "minimum_projected_edge_margin_px": 90.72779395349284,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.449054898621778,
+          "minimum_projected_edge_margin_px": 102.21857635439886,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.362282763196881,
+          "minimum_projected_edge_margin_px": 102.55879729217423,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.336124526391495,
+          "minimum_projected_edge_margin_px": 89.81195132895914,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_pause_reverse_workbench",
+      "frames": 318,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "15779b8bcae993a3a3865f2e4f250447c0bae35bf659e748a1c5b27b872abdbd",
+      "views": {
+        "baseline": {
+          "frames": 318,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.419062693490164,
+          "minimum_projected_edge_margin_px": 154.12904437242736,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 318,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4439196789132946,
+          "minimum_projected_edge_margin_px": 173.36354509425013,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 318,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4250024490074287,
+          "minimum_projected_edge_margin_px": 149.13262687192343,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 318,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.395772642233286,
+          "minimum_projected_edge_margin_px": 134.63287925843338,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+      "frames": 334,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "8bee040fb87b007f2076934d6ee04fa2e1b22c0946b85ad70325f53febc805e9",
+      "views": {
+        "baseline": {
+          "frames": 334,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3534798599102398,
+          "minimum_projected_edge_margin_px": 118.00653090864091,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 334,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4011783449436586,
+          "minimum_projected_edge_margin_px": 142.28727028651417,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 334,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3877362408397205,
+          "minimum_projected_edge_margin_px": 143.5316045634541,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 334,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.2938885054443228,
+          "minimum_projected_edge_margin_px": 80.14759120699318,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+      "frames": 650,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "0eda48abf659f2cbf78068afdb471cdcc438dca3a6e52f9b5582e6245714eef7",
+      "views": {
+        "baseline": {
+          "frames": 650,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.399172078229387,
+          "minimum_projected_edge_margin_px": 67.62675456417696,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 650,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4978044744695491,
+          "minimum_projected_edge_margin_px": 89.54817469518673,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 650,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3559989452225203,
+          "minimum_projected_edge_margin_px": 78.27797897994117,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 650,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3638988303734165,
+          "minimum_projected_edge_margin_px": 84.22119584939765,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+      "frames": 725,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "e85b44f0bfd0082006e6c9fbf9f01fc83361d78a2424af8addf1b6c30b0fa971",
+      "views": {
+        "baseline": {
+          "frames": 725,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3962215958228974,
+          "minimum_projected_edge_margin_px": 101.54263646388375,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 725,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4556621044826528,
+          "minimum_projected_edge_margin_px": 125.7110407730305,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 725,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3634329639551774,
+          "minimum_projected_edge_margin_px": 97.0610457323582,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 725,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.347795811914254,
+          "minimum_projected_edge_margin_px": 70.05685612223147,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_compact_workbench",
+      "frames": 240,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "e660f4e003e190300da8cb4abdfaf53e11b14725e987570b33557c43d372da19",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5457743257811505,
+          "minimum_projected_edge_margin_px": 101.51743204443949,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.6339499113547338,
+          "minimum_projected_edge_margin_px": 125.68609992861002,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4771519755844311,
+          "minimum_projected_edge_margin_px": 96.55815214367618,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5086806966580526,
+          "minimum_projected_edge_margin_px": 114.86077719833264,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "frames": 240,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "51b1106d032bd5bd187c5f278bf907f619448ca48df09d96e6843cdd46b99517",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5457743257811505,
+          "minimum_projected_edge_margin_px": 101.51743204443949,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.6339499113547338,
+          "minimum_projected_edge_margin_px": 125.68609992861002,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4771519755844311,
+          "minimum_projected_edge_margin_px": 96.55815214367618,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5086806966580526,
+          "minimum_projected_edge_margin_px": 114.86077719833264,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+      "frames": 240,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "090a3c1e109f9a6af13e0738cb4aba25362c8f1132a2f9b0538013b4c1d9f4aa",
+      "views": {
+        "baseline": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5457743257811505,
+          "minimum_projected_edge_margin_px": 101.51743204443949,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.6339499113547338,
+          "minimum_projected_edge_margin_px": 125.68609992861002,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4771519755844311,
+          "minimum_projected_edge_margin_px": 96.55815214367618,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 240,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5086806966580526,
+          "minimum_projected_edge_margin_px": 114.86077719833264,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_compact_desk",
+      "frames": 304,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "1d092749420d0e8d06caa06fcee8054888aa0e3dc0466a07f2f9cb5ed1ede2ce",
+      "views": {
+        "baseline": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4006745272483394,
+          "minimum_projected_edge_margin_px": 65.93727105342498,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.500498320295498,
+          "minimum_projected_edge_margin_px": 87.70528809328914,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3548667680087618,
+          "minimum_projected_edge_margin_px": 76.27977053812594,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 304,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.3659384848789689,
+          "minimum_projected_edge_margin_px": 83.56610280340885,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+      "frames": 319,
+      "mesh_sha256": "e5fc64ff76ba3aee7d2614a84aa44997913fec1888870d28240ad6b67a4f3701",
+      "frames_sha256": "dfd87d557850c567cfbe7332465c6df8afa7862c1c0115c2bb6bb776f6fafdae",
+      "views": {
+        "baseline": {
+          "frames": 319,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4425242017157374,
+          "minimum_projected_edge_margin_px": 131.0707228474987,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6060511459395262,
+              -0.33630596344635905,
+              0.6
+            ],
+            [
+              0.6931087162517845,
+              -0.6302931917771074,
+              0.3497582019842134,
+              -0.6
+            ],
+            [
+              -0.0,
+              -0.48521387130296845,
+              -0.8743955049605335,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 319,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.4943564355554695,
+          "minimum_projected_edge_margin_px": 155.65697336135804,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.720833064901856,
+              0.6825788374450961,
+              -0.12035706550218797,
+              0.2789398324501982
+            ],
+            [
+              0.6931087162517845,
+              -0.7098819909428999,
+              0.1251713481222755,
+              -0.26609742574820616
+            ],
+            [
+              -0.0,
+              -0.17364817766693047,
+              -0.9848077530122081,
+              2.6641544605992173
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 319,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.421555413532339,
+          "minimum_projected_edge_margin_px": 127.42965059119524,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9880227061770017,
+              0.10911263006332965,
+              -0.10911263006332968,
+              0.2622222647275971
+            ],
+            [
+              0.1543085612617591,
+              -0.6986375555040416,
+              0.6986375555040418,
+              -1.118693379600857
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 319,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.420210211937892,
+          "minimum_projected_edge_margin_px": 127.06984048185109,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.19292105123390788,
+              0.6938232728839541,
+              -0.6938232728839543,
+              1.131535786302849
+            ],
+            [
+              0.9812142824025768,
+              -0.1364157835611336,
+              0.13641578356113365,
+              -0.2828149934708072
+            ],
+            [
+              -0.0,
+              -0.7071067811865477,
+              -0.7071067811865475,
+              2.251284928076114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "sequence_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "frames": 844,
+      "mesh_sha256": "f0ec3c36f43f59d093fe5106ca9c299628382748d0a78066c1d639f239d4e5d1",
+      "frames_sha256": "46d7bc681cc48c0e02825861722115b7f73d47f1dcb321a76824c20076dde365",
+      "views": {
+        "baseline": {
+          "frames": 844,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.609285627349024,
+          "minimum_projected_edge_margin_px": 77.32323408690462,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.8106792283998808,
+              0.4522182175681869,
+              -0.371884218998905,
+              0.9
+            ],
+            [
+              0.5854905538443584,
+              -0.6261483012482588,
+              0.5149166109215607,
+              -0.9
+            ],
+            [
+              -0.0,
+              -0.6351668981798181,
+              -0.7723749163823411,
+              2.6
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "overhead": {
+          "frames": 844,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.7576286458320416,
+          "minimum_projected_edge_margin_px": 113.00586030400308,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.8106792283998808,
+              0.5765956367413358,
+              -0.10166936771627465,
+              0.42770339702361265
+            ],
+            [
+              0.5854905538443584,
+              -0.7983631893341572,
+              0.14077297068407257,
+              -0.24605085741730978
+            ],
+            [
+              -0.0,
+              -0.17364817766693036,
+              -0.984807753012208,
+              2.9713019718371543
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_left": {
+          "frames": 844,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.6643761581937442,
+          "minimum_projected_edge_margin_px": 113.63453857015736,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.9998931325976324,
+              0.010337392903762802,
+              -0.010337392903762803,
+              0.26806827244655307
+            ],
+            [
+              0.014619281244080747,
+              -0.7070312145216455,
+              0.7070312145216456,
+              -1.2357886297950784
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.4859207094308275
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "oblique_right": {
+          "frames": 844,
+          "all_target_vertices_inside": true,
+          "outside_frame_indices": [],
+          "minimum_optical_depth_m": 1.5748799382029404,
+          "minimum_projected_edge_margin_px": 67.2543848434799,
+          "note": "Mesh projection only. Does not measure robot/scene occlusion, image agreement or physical behavior.",
+          "T_world_camera": [
+            [
+              0.3282459618151376,
+              0.6679276115538476,
+              -0.6679276115538477,
+              1.4174411694013813
+            ],
+            [
+              0.9445922869429197,
+              -0.2321049454965843,
+              0.23210494549658436,
+              -0.4056859819943693
+            ],
+            [
+              -0.0,
+              -0.7071067811865476,
+              -0.7071067811865475,
+              2.4859207094308275
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "source_frames": 8436,
+  "frame_view_checks": 33744,
+  "all_target_vertices_inside": true
+}

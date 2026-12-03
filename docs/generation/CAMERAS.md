@@ -17,6 +17,8 @@ The orbit preserves the reference look point and camera-to-look distance. Resolu
 
 The same view is crossed with A (noncontact occlusion), B (grasp/transport), and C (supported release/retreat). For A, the controller uses the selected camera ray when positioning its occlusion sweep. A different camera can change the physical sweep and does not guarantee a valid occlusion interval. B/C retain their world-space motion recipes. Each resulting sequence must pass the existing physical, geometry, visibility, initialization and delivery gates.
 
+Acceptance is specific to the existing occlusion benchmark. It requires at least 15 frames with visible/amodal area ≥0.8 and at least 15 with area ≤0.6, plus task-specific initialization and a two-second clear recovery. A additionally prohibits fully hidden frames because its current scenario is **partial** occlusion. Consequently, an entirely clear manipulation view or a full-occlusion A sequence can have correct physics and geometry yet fail the requested benchmark. Report that reason separately; rejection is not automatically a camera/calibration defect. A future clear-control or full-occlusion cohort would need an explicit protocol and labels, not a silent change to these gates.
+
 ## Implementation and qualification boundary
 
 - [Camera recipes](../../src/data_generation/cameras.py) validate finite, nonsingular poses and resolve robot-relative orbits.
@@ -54,5 +56,7 @@ OMNI_KIT_ACCEPT_EULA=YES python scripts/preview_generation_views.py \
 ```
 
 The screen exports RGB comparisons, sampled visibility/framing measurements, intrinsics, camera extrinsics and target transforms. Its baseline mask/pose reproduction is checked against the accepted source. Sparse previews are **not accepted training sequences**, and pixelwise mask/depth equality is not expected across different viewpoints. Full exported-model geometry validation remains necessary for actual camera captures.
+
+`scripts/screen_generation_camera_frusta.py --cohort <accepted-cohort> --output <new-report.json>` provides a CPU-only all-frame mesh-projection screen before rendering. Keep the original capture configurations available at the cohort's recorded source paths: they define each robot's reference look point and range. This checks whether the target fits the new view, not whether the robot hides it or whether a new controller trajectory is valid.
 
 Broader camera coverage does not establish unbiased tracking or real-world transfer. Later evaluation should hold out camera poses or angular regions and report results per condition and visibility range, with related motion/lighting families kept together. These four fixed views do not cover focal-length changes, camera calibration errors, sensor noise, moving cameras, wrist mounting or all possible azimuths.

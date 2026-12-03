@@ -13,6 +13,17 @@ from data_generation.adapters import get_adapter
 
 
 class CameraTests(unittest.TestCase):
+    def test_mesh_frustum_screen_detects_clipping_and_points_behind_camera(self):
+        from screen_generation_camera_frusta import framing
+        vertices=np.array([[-.1,-.1,0],[.1,-.1,0],[0,.1,0]])
+        poses=np.repeat(np.eye(4)[None],3,axis=0);poses[:,2,3]=2
+        K=[[100,0,50],[0,100,50],[0,0,1]]
+        self.assertTrue(framing(vertices,poses,K,np.eye(4),100,100)['all_target_vertices_inside'])
+        poses[1,0,3]=2;poses[2,2,3]=-2
+        self.assertEqual(framing(vertices,poses,K,np.eye(4),100,100)['outside_frame_indices'],[1,2])
+        vertices[0,0]=np.nan
+        with self.assertRaises(ValueError):framing(vertices,poses,K,np.eye(4),100,100)
+
     def test_requested_camera_must_match_every_recorded_optical_pose(self):
         from data_generation.cameras import audit_camera_recording
         camera={'eye':[.6,-.6,2.5],'look':[.1,-.08,1.2]}
