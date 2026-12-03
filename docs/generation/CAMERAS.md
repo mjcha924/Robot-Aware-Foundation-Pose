@@ -12,6 +12,7 @@ See the [matched-state image gallery and qualification evidence](cameras-2026120
 | Overhead | 80° elevation, reference azimuth | Expose top surfaces and test overlap between the arm, gripper and target; 80° avoids the world-Z look-at singularity |
 | Oblique left | 45° elevation, −35° azimuth relative to the reference | Show different object faces and lateral arm/object overlap |
 | Oblique right | 45° elevation, +35° azimuth relative to the reference | Check the opposite side rather than binding all data to one favorable approach direction |
+| Middle oblique (targeted follow-up) | 60° elevation, +20° azimuth relative to the reference | Test a release view between the heavily occluded overhead view and the clearer lower views, retaining the same initialization and occlusion requirements |
 
 The orbit preserves the reference look point and camera-to-look distance. Resolution and authored intrinsics remain fixed. Left/right name signed world-Z azimuth offsets, not image-space translations. These are fixed external cameras, not wrist cameras or moving-camera sequences. Absolute eye/look coordinates and optical camera poses are recorded so names do not substitute for calibration.
 
@@ -25,10 +26,13 @@ Acceptance is specific to the existing occlusion benchmark. It requires at least
 - [Version 3 planning](../../src/data_generation/plan.py) creates unique camera episode IDs. V1/V2 plans retain their original IDs and behavior.
 - OMY receives resolved camera arguments; native Franka now accepts camera arguments and uses the actual camera eye for its occlusion ray.
 - The runner verifies **every recorded optical camera pose against the requested pose** before accepting a camera episode. This catches an ignored override, an optical/USD coordinate-convention mistake, or unintended camera drift.
+- Fresh captures regenerate RGB, depth and masks, record the camera pose on every frame, and rerun exported-model reprojection and delivery checks for that view. Image-space observations and labels must correspond to the selected camera even when the world-space motion recipe is shared.
 - The coverage audit reports viewpoint alone and crossed with every other factor. Planned cameras and rejected captures do not count as accepted data.
 - Camera siblings retain matched seeds and conservative parent/family groups across contexts, conditions and lighting. Keep these groups together when making splits. Repeated physical runs are not assumed to produce identical trajectories.
 
 The full OMY plan has 216 requested captures (2 objects × 3 conditions × 3 motions × 3 contexts × 4 views); the Franka box plan has 108. These are plans, not delivered counts. The initial OMY camera pilot holds the box, compact motion and workbench fixed and crosses all three conditions with the three added views (9 requested captures). It cannot establish camera coverage for the cylinder, other motions or every environment.
+
+The separate [middle-angle release plan](../../configs/generation/omy_viewpoints_release.json) adds one targeted OMY follow-up after the initial pilot. It does not expand the original four-view matrices silently. Camera recipes that are not selected in a plan do not change that plan's fingerprint.
 
 ## Reproduction
 

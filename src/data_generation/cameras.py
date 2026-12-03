@@ -8,6 +8,7 @@ VIEWPOINTS = {
     'overhead': {'azimuth_offset_deg': 0., 'elevation_deg': 80.},
     'oblique_left': {'azimuth_offset_deg': -35., 'elevation_deg': 45.},
     'oblique_right': {'azimuth_offset_deg': 35., 'elevation_deg': 45.},
+    'oblique_mid': {'azimuth_offset_deg': 20., 'elevation_deg': 60.},
 }
 
 

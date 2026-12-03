@@ -23,6 +23,8 @@ The sampled screen contains **72 renders from four accepted physical parents and
 
 A separate [all-frame target-framing screen](frustum_screen.json) projects the exported target meshes through every recorded state in the original 19-sequence cohort. All target vertices remain inside the image in **33,744 frame/view checks** (8,436 recorded frames × four views), covering both OMY objects and the native Franka box. This CPU calculation checks projection and framing, not robot occlusion, rendered depth agreement, or new physical trajectories.
 
+A targeted fifth candidate, **middle oblique (60° elevation, +20° azimuth)**, addresses the release-view gap exposed by the initial pilot. Its [additional all-frame framing screen](frustum_screen_mid.json) also passes across all 8,436 recorded frames. It is configured in a separate one-case release plan, so the original four-view matrices retain their identities and scope.
+
 Full grids:
 
 - [OMY noncontact occlusion](preview/omy_box_partial_occlusion_00_compact_workbench/comparison.png)
@@ -33,3 +35,5 @@ Full grids:
 The initial physical pilot requests OMY box/compact/workbench A/B/C from the three new views, followed by one native Franka compact/desk trial from the right oblique camera. It holds other factors fixed to expose viewpoint-dependent acceptance gaps. It is not full coverage of both objects, every motion, or every context.
 
 Build the figures with `scripts/build_camera_gallery.py --preview outputs/generation_camera_preview_004 --output <fresh-directory>`. The preview itself is reproducible with `scripts/preview_generation_views.py` and the accepted parent paths recorded in `preview/report.json`. [SHA256SUMS](SHA256SUMS) covers the generated assets. Existing released datasets and splits remain unchanged.
+
+To reproduce the original four-view screen after adding other recipes, explicitly select `--viewpoints baseline overhead oblique_left oblique_right` in the preview or frustum-screen command.

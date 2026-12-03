@@ -43,7 +43,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cohort',type=Path,required=True,help='Accepted cohort with original capture configs still available at its recorded source paths')
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--viewpoints',nargs='+',choices=list(VIEWPOINTS),default=list(VIEWPOINTS))
     a=p.parse_args();cohort=json.loads((a.cohort/'cohort.json').read_text())
+    if len(set(a.viewpoints))!=len(a.viewpoints):p.error('Duplicate viewpoints')
     if cohort.get('passed') is not True:raise ValueError('Expected accepted unique-ID cohort')
     report={'protocol':'recorded_target_mesh_frustum_screen','accepted_for_training':False,
             'independent_episode_increment':0,'source_cohort':str(a.cohort),'samples':[]}
@@ -59,7 +61,7 @@ def main():
         poses=np.asarray([r['T_world_object_gt'] for r in rows])@manifest['mesh']['T_object_mesh']
         result={'sequence_id':entry['sequence_id'],'frames':len(rows),'mesh_sha256':hashlib.sha256(mesh.read_bytes()).hexdigest(),
                 'frames_sha256':hashlib.sha256((sample/'frames.jsonl').read_bytes()).hexdigest(),'views':{}}
-        for name in VIEWPOINTS:
+        for name in a.viewpoints:
             camera=resolve_camera(base,view_spec(name));t=camera_world_matrix(camera['eye'],camera['look'])
             result['views'][name]=dict(framing(vertices,poses,manifest['camera']['K'],t,manifest['image']['width'],manifest['image']['height']),
                                        T_world_camera=t.tolist())

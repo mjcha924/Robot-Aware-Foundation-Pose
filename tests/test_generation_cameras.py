@@ -3,16 +3,23 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts')]
-from data_generation.cameras import camera_world_matrix,resolve_camera,view_spec,validate_camera
+from data_generation.cameras import VIEWPOINTS,camera_world_matrix,resolve_camera,view_spec,validate_camera
 from data_generation.plan import build_plan
 from data_generation.adapters import get_adapter
 
 
 class CameraTests(unittest.TestCase):
+    def test_unused_camera_recipe_does_not_change_existing_plan_identity(self):
+        config=json.loads((ROOT/'configs/generation/omy_viewpoints.json').read_text())
+        before=build_plan(config)
+        with patch.dict(VIEWPOINTS,{'future_candidate':{'azimuth_offset_deg':10.,'elevation_deg':55.}}):
+            self.assertEqual(build_plan(config),before)
+
     def test_mesh_frustum_screen_detects_clipping_and_points_behind_camera(self):
         from screen_generation_camera_frusta import framing
         vertices=np.array([[-.1,-.1,0],[.1,-.1,0],[0,.1,0]])
@@ -39,7 +46,7 @@ class CameraTests(unittest.TestCase):
     def test_optical_basis_projects_look_to_positive_z_and_keeps_orbit_range(self):
         base={'eye':[.6,-.6,2.5],'look':[.1,-.08,1.2]}
         radius=np.linalg.norm(np.subtract(base['eye'],base['look']))
-        for name in ('baseline','overhead','oblique_left','oblique_right'):
+        for name in VIEWPOINTS:
             c=resolve_camera(base,view_spec(name));t=camera_world_matrix(c['eye'],c['look'])
             np.testing.assert_allclose(t[:3,:3].T@t[:3,:3],np.eye(3),atol=1e-12)
             self.assertAlmostEqual(np.linalg.det(t[:3,:3]),1)
@@ -88,7 +95,7 @@ class CameraTests(unittest.TestCase):
     def test_usd_look_at_matches_optical_matrix(self):
         try:from pxr import Gf
         except ImportError:self.skipTest('USD Python not installed')
-        for name in ('baseline','overhead','oblique_left','oblique_right'):
+        for name in VIEWPOINTS:
             c=resolve_camera({'eye':[.6,-.6,2.5],'look':[.1,-.08,1.2]},view_spec(name))
             usd=np.asarray(Gf.Matrix4d().SetLookAt(Gf.Vec3d(*c['eye']),Gf.Vec3d(*c['look']),Gf.Vec3d(0,0,1)).GetInverse()).T
             np.testing.assert_allclose(usd@np.diag([1,-1,-1,1]),camera_world_matrix(c['eye'],c['look']),atol=1e-12)

@@ -104,6 +104,7 @@ def build_viewpoint_plan(config):
             episode['variants']=[dict(v,variant_id=identifier+f'_{i:02d}') for i,v in enumerate(source['variants'])]
             episodes.append(episode)
     return dict(original,schema_version=3,configuration=config,episodes=episodes,
-        plan_sha256=fingerprint({'configuration':config,'base_plan_sha256':original['plan_sha256'],'camera_recipes':VIEWPOINTS}),
+        plan_sha256=fingerprint({'configuration':config,'base_plan_sha256':original['plan_sha256'],
+                                 'camera_recipes':{name:VIEWPOINTS[name] for name in views}}),
         planned_capture_count=len(episodes),video_target_count=sum(len(e['variants']) for e in episodes),
         counting_note='Viewpoints and contexts share conservative physical-recipe groups and splits. Each view requires its own physical and image qualification; planned views are not accepted data.')
