@@ -61,6 +61,8 @@ def main():
             if prim.HasAPI(UsdPhysics.RigidBodyAPI):UsdPhysics.RigidBodyAPI(prim).CreateRigidBodyEnabledAttr(False)
             if prim.IsA(UsdPhysics.Joint):UsdPhysics.Joint(prim).CreateJointEnabledAttr(False)
         lighting=apply_lighting(stage,variant['lighting'])
+        (a.output/'lighting_config.json').write_text(json.dumps(variant['lighting'],indent=2)+'\n')
+        (a.output/'replay_snapshot.py').write_bytes(Path(__file__).read_bytes())
         rep.set_global_seed(variant['appearance_seed'])
         width,height=diagnostics['render_settings']['resolution']
         product=rep.create.render_product('/World/sensor',(width,height))
@@ -95,18 +97,25 @@ def main():
             iou=float((mask&old_mask).sum()/union.sum()) if union.any() else 1.
             depth_error=float(np.percentile(np.abs(depth[overlap]-old_depth[overlap]),95)) if overlap.any() else None
             valid_agreement=float((valid==(old_depth>0)).mean())
+            if index%60==0:
+                (a.output/'progress.json').write_text(json.dumps({'frame':index,'total':len(frames),'lighting':variant['lighting']['name']})+'\n')
             reports.append({'frame_id':f'{index:06d}','source_frame':row['frame'],'timestamp_s':row.get('physics_time_s',row['timeline_s']),
                 'pose_max_abs_error':error,'mask_iou':iou,'depth_p95_m':depth_error,'depth_valid_agreement':valid_agreement,
                 'dark_pixel_fraction':float((rgb.max(axis=2)<5).mean()),
                 'saturated_pixel_fraction':float((rgb.max(axis=2)>250).mean()),
                 'geometry_passed':iou>=.99 and depth_error is not None and depth_error<=.003 and valid_agreement>=.99})
-        report={'parent_group_id':episode['parent_group_id'],'episode_id':episode['episode_id'],
+        report={'schema_version':2,
+                'parent_scene_sha256':hashlib.sha256((raw/'capture_scene.usda').read_bytes()).hexdigest(),
+                'parent_manifest_sha256':hashlib.sha256((sample/'manifest.json').read_bytes()).hexdigest(),
+                'parent_episode_sha256':hashlib.sha256((parent/'episode.json').read_bytes()).hexdigest(),
+                'replay_script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'parent_group_id':episode['parent_group_id'],'episode_id':episode['episode_id'],
                 'variant':variant,'split':episode['split'],'independent_episode_increment':0,
                 'source_diagnostics_sha256':hashlib.sha256((raw/'diagnostics.json').read_bytes()).hexdigest(),
                 'lighting':lighting,'frames':reports,'physics_resimulated':False,
                 'geometry_consistency_passed':bool(reports) and all(r['geometry_passed'] for r in reports),
                 'appearance_review_passed':False,'accepted_for_training':False,
-                'note':'Raw derivative only; appearance thresholds, portable packaging and feature-cache regeneration remain required'}
+                'note':'Unaccepted raw replay. Run deliver_lighting_variant.py for independent geometry, image-quality, temporal, lineage and portable-delivery checks.'}
         (a.output/'replay_report.json').write_text(json.dumps(report,indent=2)+'\n')
         if not report['geometry_consistency_passed']:raise RuntimeError('Replay geometry consistency failed')
     finally:
