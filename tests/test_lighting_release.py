@@ -13,7 +13,7 @@ class LightingGridTests(unittest.TestCase):
             name='p__lighting_'+light;targets.append(dict(sequence_id=name,parent_sequence_id='p',lighting=light));sample=self.root/'dataset'/name;(sample/'validation').mkdir(parents=True)
             self.write(sample/'manifest.json',dict(sequence_id=name,omy_tracking={'accepted':True}));self.write(sample/'validation/lighting_delivery.json',{'passed':True})
             self.write(sample/'delivery_checksums.json',{str(p.relative_to(sample)):sha(p) for p in sample.rglob('*') if p.is_file()})
-            self.samples.append(dict(sequence_id=name,passed=True,frames=2,parent_group_id='g',split='train',role='development',lighting=light))
+            self.samples.append(dict(sequence_id=name,passed=True,frames=2,parent_sequence_id='p',parent_group_id='g',split='train',role='development',lighting=light))
         self.write(self.root/'plan.json',dict(collection_sha256=sha(self.baseline),parent_sequences=1,lighting=['weak_diffuse','side'],targets=targets))
         self.write(self.root/'dataset/cohort.json',{'passed':True,'samples':self.samples})
     def write(self,p,d):p.write_text(json.dumps(d))
@@ -31,6 +31,16 @@ class LightingGridTests(unittest.TestCase):
     def test_extra_payload_cannot_hide_outside_seal(self):
         (self.root/'dataset/p__lighting_side/extra.bin').write_bytes(b'bad')
         with self.assertRaisesRegex(ValueError,'inventory'):collection_index(self.root,self.baseline,'test')
+    def test_nested_checksum_file_cannot_hide_outside_seal(self):
+        self.write(self.root/'dataset/p__lighting_side/validation/delivery_checksums.json',{})
+        with self.assertRaisesRegex(ValueError,'inventory'):collection_index(self.root,self.baseline,'test')
+    def test_parent_or_role_change_is_rejected(self):
+        for key,value in [('parent_sequence_id','other-parent'),('role','evaluation')]:
+            with self.subTest(key=key):
+                original=self.samples[0][key];self.samples[0][key]=value
+                self.write(self.root/'dataset/cohort.json',{'passed':True,'samples':self.samples})
+                with self.assertRaisesRegex(ValueError,'lineage'):collection_index(self.root,self.baseline,'test')
+                self.samples[0][key]=original
     def test_baseline_index_change_rejected(self):
         self.write(self.baseline,{'samples':[]})
         with self.assertRaisesRegex(ValueError,'mismatched'):collection_index(self.root,self.baseline,'test')

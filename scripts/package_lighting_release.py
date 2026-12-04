@@ -17,9 +17,9 @@ def collection_index(root,baseline,tag):
     for entry in entries:samples.append(dict(entry,lighting='baseline',kind='physical_capture',physical_parent_sequence_id=entry['sequence_id']))
     for identifier,entry in actual.items():
         target=expected[identifier];parent=parents[target['parent_sequence_id']];sample=root/'dataset'/identifier
-        if not entry['passed'] or entry['frames']!=parent['frames'] or entry['parent_group_id']!=parent['parent_group_id'] or entry['split']!=parent['split'] or entry['lighting']!=target['lighting']:raise ValueError('Derivative lineage mismatch')
+        if not entry['passed'] or entry['frames']!=parent['frames'] or entry['parent_sequence_id']!=parent['sequence_id'] or entry['parent_group_id']!=parent['parent_group_id'] or entry['split']!=parent['split'] or entry['role']!=parent['role'] or entry['lighting']!=target['lighting']:raise ValueError('Derivative lineage mismatch')
         seal=json.loads((sample/'delivery_checksums.json').read_text())
-        payload={str(p.relative_to(sample)) for p in sample.rglob('*') if p.is_file() and p.name!='delivery_checksums.json'}
+        payload={str(p.relative_to(sample)) for p in sample.rglob('*') if p.is_file() and p!=sample/'delivery_checksums.json'}
         if set(seal)!=payload:raise ValueError('Derivative payload inventory changed')
         for name,h in seal.items():
             if sha(sample/name)!=h:raise ValueError('Derivative payload hash mismatch: '+identifier+'/'+name)
