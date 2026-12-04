@@ -1,0 +1,327 @@
+{
+  "account": "mjcha924",
+  "branch": "feat/data-generation-pipeline-v1",
+  "artifact_commit": "a3f5980e973f6d9db53d0398dc2a6345b90c11ed",
+  "release_tag": "data-generation-lighting-20261204",
+  "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-lighting-20261204",
+  "published_at": "2026-12-04T07:57:45Z",
+  "verified_at": "2026-12-04T07:57:47.280043+00:00",
+  "all_uploaded_assets_verified": true,
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 5139,
+      "sha256": "1a22b4cf1a41e830918e49aac7b3174ea3a205f383e53c6024c213f9232c459f",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/SHA256SUMS"
+    },
+    {
+      "name": "collection_index.json",
+      "bytes": 113357,
+      "sha256": "75313337079c0cedcbf554546896fa2d58731de846712e553e2914c9dec012bc",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/collection_index.json"
+    },
+    {
+      "name": "lighting-franka_panda-box-grasp_transport-side.files.json",
+      "bytes": 1354657,
+      "sha256": "a135039d895b69db13bdf2111fa9a1358962d339fd77f846291efda04c34a1da",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-franka_panda-box-grasp_transport-side.tar.gz",
+      "bytes": 411261074,
+      "sha256": "2cede26ea6cd8f99095c0c390e084dd15c8ba89ec6321dde8b7b11df81e36f7a",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-franka_panda-box-grasp_transport-weak_diffuse.files.json",
+      "bytes": 1395865,
+      "sha256": "1ebf90b5e8f2789d6aacaf8df75ac9804f434a205a2e22c3af145332f92bb9f3",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-franka_panda-box-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 400227018,
+      "sha256": "41027d23895114dcf68fe41db13632da22d45776554f4ddd910952fda2a99431",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-franka_panda-box-release_retreat-side.files.json",
+      "bytes": 413645,
+      "sha256": "a40255eeb7c4fce1e5d5dda6f68928cc6b61b3a7bcdf952757ff0eb7c021bbec",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-franka_panda-box-release_retreat-side.tar.gz",
+      "bytes": 132565284,
+      "sha256": "b9712ba29fd2d3acbe6ef40325ea05f90eff119d7c7db26db8ad5790fa28a859",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-franka_panda-box-release_retreat-weak_diffuse.files.json",
+      "bytes": 425877,
+      "sha256": "0b44d81aa8d72667b670c03e416c1826726b755b7182efc919d3c5652d7032ac",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-franka_panda-box-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 129290338,
+      "sha256": "b798313a24828c3e015f1ddffbac74375e8686332017cd223e1e299fe6caf465",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-franka_panda-box-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-index.files.json",
+      "bytes": 964,
+      "sha256": "3393a37d7387a9a54b10209d857a5b1949bae9313934c23c80de8d58d687c175",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-index.files.json"
+    },
+    {
+      "name": "lighting-index.tar.gz",
+      "bytes": 21417,
+      "sha256": "545a5b0914528571ba3dbf4dfaba5876b49c11eda2d5429752c15a06f5c41f23",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-index.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-side-part-01.files.json",
+      "bytes": 3341014,
+      "sha256": "5be09be46e061c26e3d1892b76333964b0e3dd4a63cddbf8584e98aac8e515da",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-side-part-01.files.json"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-side-part-01.tar.gz",
+      "bytes": 940247949,
+      "sha256": "6cd7559aeecf6ab63e6bcebbd79e9d36877d8a0518816dd3fc36a48b7746f1f8",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-side-part-01.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-side-part-02.files.json",
+      "bytes": 16278,
+      "sha256": "256ab5f4490be7d6593b1e353baf57f9bb8daa126553fd943bbf1391178b86a0",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-side-part-02.files.json"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-side-part-02.tar.gz",
+      "bytes": 19529909,
+      "sha256": "6a53febc3d9b7446bd3dc6dda610d16f5bbfa4c014724111e7fa896d838c2e44",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-side-part-02.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-weak_diffuse-part-01.files.json",
+      "bytes": 3452404,
+      "sha256": "0a1c1afd90dc6647793abcc0a2bc50084fdc7a909030ba8ecbf9194035cf04cb",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-weak_diffuse-part-01.files.json"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-weak_diffuse-part-01.tar.gz",
+      "bytes": 903131277,
+      "sha256": "7164279ec17bf8f97047cc8192e69a84fc887f32ce67b258c02efddddbe968c1",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-weak_diffuse-part-01.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-weak_diffuse-part-02.files.json",
+      "bytes": 7744,
+      "sha256": "138a596b5af539ed2b40d5f3be68989947a5077f8c2513cb41d1171eb905b216",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-weak_diffuse-part-02.files.json"
+    },
+    {
+      "name": "lighting-omy-box-grasp_transport-weak_diffuse-part-02.tar.gz",
+      "bytes": 9765900,
+      "sha256": "c10c8045b88af2d537fd4b4de77750c970866dde98623d383d0a39d98c4f88e7",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-grasp_transport-weak_diffuse-part-02.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-partial_occlusion-side.files.json",
+      "bytes": 1209024,
+      "sha256": "34d860fe943fdfd2c3aab25cbfab25615fa9a525be43970609f2a51fa848b7a0",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-omy-box-partial_occlusion-side.tar.gz",
+      "bytes": 328851114,
+      "sha256": "a59b86f50e7cbc08581d2a033efe462c1120eca7a4a170cb11ad791e23aa0488",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 1245656,
+      "sha256": "e86f87d9e93ee6587eea8493f4f7e05f34078d0ecf811a932f6b19bf686aa7ee",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-omy-box-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 316613782,
+      "sha256": "258e1e7191703bed8613dfb8ecd2a80c13144139cbd65582b64ee50bbcd90922",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-release_retreat-side.files.json",
+      "bytes": 1285510,
+      "sha256": "e8281fa7aaa4128ceebb806e195ae8a8e75d1bac5d56b4aa8f545224677cf4b9",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-omy-box-release_retreat-side.tar.gz",
+      "bytes": 378944767,
+      "sha256": "2a536332aaed0272a6531e040c0832f4130614986cd8a963e5dcf0367db4d49a",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-omy-box-release_retreat-weak_diffuse.files.json",
+      "bytes": 1325494,
+      "sha256": "d9691f778fdc14c997634d0ff42a3ecc2e862a0dd54ed1abd57b9d91106b2803",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-omy-box-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 359820719,
+      "sha256": "dd8378708ce649219f9e39c38631aaa4d4d3785b017d7f412d5e65248ec4db99",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-box-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-grasp_transport-side.files.json",
+      "bytes": 2833203,
+      "sha256": "d87ae01808a12a0c26c3ff15ad2d3c1b2f69d76abe40b2d695a64c8c64102977",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-grasp_transport-side.tar.gz",
+      "bytes": 784768902,
+      "sha256": "74761877ec243b1a3a04594b3f685f037960b5112eb94733c63cafc94af3fe0d",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-grasp_transport-weak_diffuse.files.json",
+      "bytes": 2920059,
+      "sha256": "3247fb21a13100946c51e53d905354270775fb6396129ba76725ab637f2c3045",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 748168275,
+      "sha256": "eb7368736d3f45238eb44eb5ea56fac2e2f65ebfa6ba9c74d4c3f44670c6f07d",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-partial_occlusion-side.files.json",
+      "bytes": 1006140,
+      "sha256": "a63858acb2e7c8e658665dcb749c1045195f8394f07196a9d617df76b47b2fcc",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-partial_occlusion-side.tar.gz",
+      "bytes": 273212939,
+      "sha256": "725c974e0a8b0802848a483106f2b5f7d2921ff7e8e26712c95a0a960613ab95",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 1036668,
+      "sha256": "6395cc08adda2f9918d370459bef3bdf2cd9b9ac2e0a507b2166f1514d700bcd",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 262528066,
+      "sha256": "201a4e2413015f3213aa137559e2fff3bb5ca57cf7e1cb6228a8bf7feb9e1b38",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-release_retreat-side.files.json",
+      "bytes": 1030605,
+      "sha256": "d91577075c7a3c4c0ba1c24e1a64fcd8b579219bdada4bca0636f3265f216569",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-release_retreat-side.tar.gz",
+      "bytes": 299032611,
+      "sha256": "c2fc3d7e9af00a68ee86b1e5ffa0e5de76cffee921813232583784b17a53f55d",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-omy-cylinder-release_retreat-weak_diffuse.files.json",
+      "bytes": 1062373,
+      "sha256": "93253546ad5c508d7def9a003a90d8450b79282ddd1db6e3bcef11fa892ce991",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-omy-cylinder-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 286454465,
+      "sha256": "8846fec7c0c30f1255e786ba622319402567ce025a367a32a16ef4498a2a6e61",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/lighting-omy-cylinder-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "release_catalog.json",
+      "bytes": 12133,
+      "sha256": "5b7f66da0b32c7a6b170b50d046a018a4252c8ab8ddf8f6de9c93f1d0243ce1c",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/release_catalog.json"
+    },
+    {
+      "name": "replay-evidence.files.json",
+      "bytes": 111535,
+      "sha256": "f306a086005d3c9408bc7e064db768c2981434e3295ff3bec77fb5867ea0803c",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/replay-evidence.files.json"
+    },
+    {
+      "name": "replay-evidence.tar.gz",
+      "bytes": 1325038,
+      "sha256": "91c903434b2982ad8f2b856e6dd71fa5e28f4ef5daa9116f3cf67027a7bbc1d5",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/replay-evidence.tar.gz"
+    },
+    {
+      "name": "supplement-01.files.json",
+      "bytes": 14241,
+      "sha256": "309a93d7877aef84a139d88049f0c4bd6f5c962dda4f6a9370d2e5e69de36bed",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/supplement-01.files.json"
+    },
+    {
+      "name": "supplement-01.tar.gz",
+      "bytes": 99408321,
+      "sha256": "2656e43255b28bffa70eaeca348b5a8dd7127286db0269e311960c3e871246cb",
+      "verification": "GitHub reported SHA-256",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/untagged-6642e17bf3c7403df78b/supplement-01.tar.gz"
+    }
+  ]
+}

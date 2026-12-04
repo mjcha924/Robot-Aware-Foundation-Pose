@@ -15,3 +15,11 @@ All examples retain development/train roles and conservative parent/motion-famil
 See the [archive catalog](release_catalog.json), [archive checksums](release_SHA256SUMS), [software tests](evidence/software_tests_release.log), [simulator tests](evidence/isaac_tests.log), [relocated reader checks](evidence/relocated_reader_checks.json) and [media verification](evidence/media_verification.json).
 
 Every archive is streamed back against its per-file SHA-256 manifest. The release includes archive checksums, file manifests, a catalog and the combined index. Uploaded asset digests are checked again before publication; the final receipt is committed on the branch. Earlier physical datasets are unchanged.
+
+## Verified publication
+
+Published as **mjcha924**, with all **45 uploaded assets** checked against their local sizes and SHA-256 digests. The release contains **21 archives**, approximately **6.6 GiB compressed**, plus their file manifests, the combined collection index, catalog and checksums.
+
+[Publication receipt and asset hashes](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/blob/feat/data-generation-pipeline-v1/docs/generation/lighting-20261204/publication.json) · [Branch continuation checkpoint](../LIGHTING_PROGRESS.md).
+
+The release tag preserves artifact commit `a3f5980e973f6d9db53d0398dc2a6345b90c11ed`. The supplement is that reviewed media/documentation snapshot. This publication receipt and continuation note were committed afterward on the branch; accepted data and release assets are unchanged.
