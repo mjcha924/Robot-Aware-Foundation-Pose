@@ -6,6 +6,8 @@ Lighting was previously demonstrated with replay examples, but the published phy
 
 The declared target is baseline, weak diffuse and side lighting for every sequence in the [34-sequence physical collection](growth-20261204/collection_index.json). The two new recipes target **68 derivatives / 30,858 rendered frame views**. Completion requires all targets to pass; planned counts are not delivered counts. Baseline plus both variants would contain **102 sequence variants / 46,287 observation frame views**, still representing **34 physical sequences / 15,429 physical frame timestamps**. Related motions, camera views, contexts and lighting variants share conservative grouping; these numbers do not establish statistical independence.
 
+Applying every recipe to every accepted parent keeps the lighting factor crossed with the existing object, motion, context and camera coverage. Each lighting setting has the same frame-view count; this removes lighting-only coverage gaps within this collection, while retaining the physical collection's existing imbalance and selection limits.
+
 This scope excludes rejected physical captures, earlier v1 qualification sets and unexecuted cells of the larger motion/context/camera plans. It does not claim arbitrary-arm support, every possible lighting condition, a balanced held-out benchmark, tracking accuracy or real-world transfer.
 
 ## How the lighting stage works
