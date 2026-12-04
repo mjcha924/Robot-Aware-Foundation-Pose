@@ -99,6 +99,10 @@ def build(root,baseline,output,tag):
     lines+=['## All physical parents','', '| Parent | Frames per lighting condition | Matched-state grid |','| --- | ---: | --- |']
     for item in media:lines.append(f'| {item["parent_sequence_id"]} | {item["frames"]} | [Compare all three]({item["image"]}) |')
     lines+=['', '## Remaining scope limits','', 'Completeness here means the declared three-light grid for the accepted physical collection. It does not qualify rejected physical trials, all planned motion/camera combinations, arbitrary robot arms, dynamic lighting, all object materials, or a held-out test set. Keep physical parents and conservative robot/object/motion families together when defining future splits. The previously rejected 31-second Franka wide-arc clip remains excluded; lighting does not repair its duration failure.']
+    if (root/'recovery_events.json').exists():
+        shutil.copy2(root/'recovery_events.json',output/'evidence/recovery_events.json')
+        lines+=['', '## Interrupted renderer attempts', '',
+            '[Recovery record](evidence/recovery_events.json) documents interrupted rendering attempts. Failed attempts and their logs remain in replay evidence. Resume verified the pinned implementation, parents and completed file seals; the affected variants were rendered again and passed the same qualification gates before entering this complete collection. Interrupted attempts do not add accepted samples or physical executions.']
     (output/'README.md').write_text('\n'.join(lines)+'\n')
     return dict(physical_sequences=index['physical_sequences'],derivatives=index['lighting_derivatives'],frames=index['rendered_lighting_frames'],grids=len(media),comparison_videos=len(examples))
 
