@@ -1,0 +1,223 @@
+test_custom_colour (test_apply.ApplyOcclusionTests) ... ok
+test_front_mode_needs_object_depth (test_apply.ApplyOcclusionTests) ... ok
+test_front_mode_never_goes_to_zero_or_below (test_apply.ApplyOcclusionTests) ... ok
+test_front_mode_puts_the_block_in_front_of_the_object (test_apply.ApplyOcclusionTests) ... ok
+test_front_mode_reference_ignores_invalid_depth (test_apply.ApplyOcclusionTests) ... ok
+test_inputs_are_not_modified (test_apply.ApplyOcclusionTests) ... ok
+test_rejects_bad_arguments (test_apply.ApplyOcclusionTests) ... ok
+test_rgb_inside_the_block_is_the_colour_and_outside_is_untouched (test_apply.ApplyOcclusionTests) ... ok
+test_zero_mode_clears_depth_inside_the_block_only (test_apply.ApplyOcclusionTests) ... ok
+test_fallback_preserves_all_candidates (test_candidate_policy.CandidatePolicyTests) ... ok
+test_invalid_inputs (test_candidate_policy.CandidatePolicyTests) ... ok
+test_random_is_seeded_without_replacement (test_candidate_policy.CandidatePolicyTests) ... ok
+test_ranked_keeps_best_in_original_order (test_candidate_policy.CandidatePolicyTests) ... ok
+test_screening_resolution_matches_cuda_alignment (test_candidate_policy.CandidatePolicyTests) ... ok
+test_ties_are_deterministic (test_candidate_policy.CandidatePolicyTests) ... ok
+test_completely_hidden_candidate_is_not_a_perfect_match (test_candidate_scoring.CandidateScoringTests) ... ok
+test_empty_overlap_stays_finite (test_candidate_scoring.CandidateScoringTests) ... ok
+test_inconsistent_robot_depth_is_not_trusted (test_candidate_scoring.CandidateScoringTests) ... ok
+test_mismatched_shapes_rejected (test_candidate_scoring.CandidateScoringTests) ... ok
+test_perfect_visible_match (test_candidate_scoring.CandidateScoringTests) ... ok
+test_robot_behind_object_does_not_hide_it (test_candidate_scoring.CandidateScoringTests) ... ok
+test_robot_occlusion_changes_candidate_ranking (test_candidate_scoring.CandidateScoringTests) ... ok
+test_upstream_rejected_registration_clears_filter_trace (test_candidate_scoring.CandidateScoringTests) ... Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+[register()] Welcome
+[register()] valid too small, return
+[guess_translation()] mask is all zero
+ok
+test_zero_robot_depth_equals_geometry_only (test_candidate_scoring.CandidateScoringTests) ... ok
+test_both_native_adapters_use_resolved_camera_and_occlusion_ray (test_generation_cameras.CameraTests) ... ok
+test_mesh_frustum_screen_detects_clipping_and_points_behind_camera (test_generation_cameras.CameraTests) ... ok
+test_optical_basis_projects_look_to_positive_z_and_keeps_orbit_range (test_generation_cameras.CameraTests) ... ok
+test_requested_camera_must_match_every_recorded_optical_pose (test_generation_cameras.CameraTests) ... ok
+test_unused_camera_recipe_does_not_change_existing_plan_identity (test_generation_cameras.CameraTests) ... ok
+test_usd_look_at_matches_optical_matrix (test_generation_cameras.CameraTests) ... skipped 'USD Python not installed'
+test_viewpoint_siblings_keep_seeds_and_split_groups_without_identity_collisions (test_generation_cameras.CameraTests) ... ok
+test_accepted_sample_cannot_claim_another_capture_configuration (test_generation_diversity.CohortDeliveryTests) ... ok
+test_identity_change_cannot_modify_source_manifest_or_reports (test_generation_diversity.CohortDeliveryTests) ... ok
+test_identity_path_traversal_rejected_before_creation (test_generation_diversity.CohortDeliveryTests) ... ok
+test_release_partition_keeps_every_file_once_within_budget (test_generation_diversity.CohortDeliveryTests) ... ok
+test_failed_and_unattempted_cells_are_not_counted_as_accepted (test_generation_diversity.CoverageTests) ... ok
+test_reordering_a_plan_does_not_create_new_capture_coverage (test_generation_diversity.CoverageTests) ... ok
+test_reversal_is_distinct_from_endpoint_and_bad_clock_rejected (test_generation_diversity.CoverageTests) ... ok
+test_both_adapters_pass_design_and_keep_legacy_opt_in (test_generation_diversity.DiversityTests) ... ok
+test_contexts_preserve_support_geometry_and_use_background_namespace (test_generation_diversity.DiversityTests) ... skipped 'USD Python not installed'
+test_contexts_share_recipe_groups_but_motions_do_not (test_generation_diversity.DiversityTests) ... ok
+test_manipulation_selection_excludes_preposition_warmup (test_generation_diversity.DiversityTests) ... ok
+test_occlusion_profiles_end_clear_and_include_recovery (test_generation_diversity.DiversityTests) ... ok
+test_paths_have_distinct_range_arc_and_actual_reversal (test_generation_diversity.DiversityTests) ... ok
+test_preposition_bounds_and_invalid_goal (test_generation_diversity.DiversityTests) ... ok
+test_saved_cohort_balances_pairs_within_each_object (test_generation_diversity.DiversityTests) ... ok
+test_com_jacobian_shift_uses_point_difference (test_generation_diversity.PlacementTests) ... ok
+test_controller_audit_rejects_a_wrong_reference_point (test_generation_diversity.PlacementTests) ... ok
+test_grasp_clip_cannot_accept_an_unsupported_release (test_generation_diversity.PlacementTests) ... ok
+test_lagged_descent_converges_without_command_windup (test_generation_diversity.PlacementTests) ... ok
+test_measured_feedback_bounds_accumulated_descent_error (test_generation_diversity.PlacementTests) ... ok
+test_object_workspace_override_is_opt_in_and_finite (test_generation_diversity.PlacementTests) ... ok
+test_preload_is_bounded_and_deep_penetration_fails (test_generation_diversity.PlacementTests) ... ok
+test_speculative_contact_does_not_trigger_release (test_generation_diversity.PlacementTests) ... ok
+test_physics_image_pair_and_cadence (test_generation_pipeline.CaptureClockTests) ... ok
+test_child_inherits_runner_lock_without_releasing_parent (test_generation_pipeline.GpuSerializationTests) ... ok
+test_replay_and_capture_cannot_take_same_lock (test_generation_pipeline.GpuSerializationTests) ... ok
+test_ambiguous_link_names_are_not_silently_overwritten (test_generation_pipeline.KinematicsTests) ... ok
+test_mixed_chain_and_nonidentity_base (test_generation_pipeline.KinematicsTests) ... ok
+test_rejects_missing_passive_state_and_bad_graph (test_generation_pipeline.KinematicsTests) ... ok
+test_rejects_nonrigid_base_and_nonfinite_position (test_generation_pipeline.KinematicsTests) ... ok
+test_missing_light_fails_before_edit (test_generation_pipeline.LightingTests) ... skipped 'USD Python not installed'
+test_usd_light_overrides_leave_geometry_untouched (test_generation_pipeline.LightingTests) ... skipped 'USD Python not installed'
+test_legacy_fk_entrypoint_preserves_prismatic_displacement (test_generation_pipeline.MixedJointLimitTests) ... ok
+test_metres_are_not_converted_to_radians (test_generation_pipeline.MixedJointLimitTests) ... ok
+test_controller_preserves_release_safeguards (test_generation_pipeline.PlanningTests) ... ok
+test_derivatives_share_split_and_parent (test_generation_pipeline.PlanningTests) ... ok
+test_franka_never_falls_back_to_omy (test_generation_pipeline.PlanningTests) ... ok
+test_franka_selection_requires_complete_sweep_and_measured_preroll (test_generation_pipeline.PlanningTests) ... ok
+test_report_missing_or_false_checks_rejected (test_generation_pipeline.PlanningTests) ... ok
+test_stage_exit_zero_without_artifacts_cannot_accept (test_generation_pipeline.PlanningTests) ... ok
+test_unknown_fields_and_test_split_rejected (test_generation_pipeline.PlanningTests) ... ok
+test_generic_metadata_timing_and_previous_base_without_truth (test_generation_pipeline.ReaderTests) ... ok
+test_surface_motion_uses_previous_base_pose (test_generation_pipeline.ReaderTests) ... ok
+test_bad_pose_rejected_before_mutation (test_generation_pipeline.ReplayTests) ... skipped 'USD Python not installed'
+test_nested_world_poses_preserve_parent_child_geometry (test_generation_pipeline.ReplayTests) ... skipped 'USD Python not installed'
+test_exported_nested_link_meshes_are_body_local_without_duplicates (test_generation_pipeline.UsdInventoryTests) ... skipped 'USD Python not installed'
+test_prismatic_limits_keep_meters_and_root_attachment_is_excluded (test_generation_pipeline.UsdInventoryTests) ... skipped 'USD Python not installed'
+test_mismatched_counts_with_unmatched_names_are_an_error (test_gt_paths.GtPosePathsTests) ... ok
+test_poses_named_after_the_frame_ids_are_matched_by_name (test_gt_paths.GtPosePathsTests) ... ok
+test_poses_named_by_index_are_matched_in_sorted_order (test_gt_paths.GtPosePathsTests) ... ok
+test_black_and_white_frames_rejected (test_lighting_delivery.LightingQualityTests) ... ok
+test_malformed_image_and_empty_episode_rejected (test_lighting_delivery.LightingQualityTests) ... ok
+test_temporal_flicker_rejected_relative_to_parent (test_lighting_delivery.LightingQualityTests) ... ok
+test_valid_change_and_unchanged_images_are_distinguished (test_lighting_delivery.LightingQualityTests) ... ok
+test_visible_dark_target_rejected_but_occluded_target_not_invented (test_lighting_delivery.LightingQualityTests) ... ok
+test_applied_light_mismatch_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_changed_depth_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_changed_parent_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_complete_replay_qualifies_and_records_payload (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_generator_tampering_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_missing_extra_and_changed_mask_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_scene_tampering_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_unaccepted_parent_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_unplanned_variant_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_wrong_frame_identity_rejected (test_lighting_delivery.ReplayIntegrityTests) ... ok
+test_baseline_index_change_rejected (test_lighting_release.LightingGridTests) ... ok
+test_complete_grid_counts_views_without_adding_physics (test_lighting_release.LightingGridTests) ... ok
+test_extra_payload_cannot_hide_outside_seal (test_lighting_release.LightingGridTests) ... ok
+test_missing_derivative_is_not_complete (test_lighting_release.LightingGridTests) ... ok
+test_nested_checksum_file_cannot_hide_outside_seal (test_lighting_release.LightingGridTests) ... ok
+test_parent_or_role_change_is_rejected (test_lighting_release.LightingGridTests) ... ok
+test_sealed_file_change_is_rejected (test_lighting_release.LightingGridTests) ... ok
+test_split_change_is_rejected (test_lighting_release.LightingGridTests) ... ok
+test_matching_depth_is_not_occluded (test_natural_occlusion.OcclusionByDepthTests) ... ok
+test_no_depth_at_all_is_undefined (test_natural_occlusion.OcclusionByDepthTests) ... ok
+test_pixels_clearly_in_front_of_the_model_count_as_occluded (test_natural_occlusion.OcclusionByDepthTests) ... ok
+test_pixels_without_a_depth_reading_are_left_out_of_the_fraction (test_natural_occlusion.OcclusionByDepthTests) ... ok
+test_small_depth_noise_is_tolerated (test_natural_occlusion.OcclusionByDepthTests) ... ok
+test_empty_silhouette_has_no_defined_occlusion (test_natural_occlusion.OcclusionByMaskTests) ... ok
+test_fully_visible_object_is_not_occluded (test_natural_occlusion.OcclusionByMaskTests) ... ok
+test_half_the_silhouette_missing_from_the_mask_is_half_occluded (test_natural_occlusion.OcclusionByMaskTests) ... ok
+test_mask_pixels_outside_the_silhouette_do_not_reduce_the_occlusion (test_natural_occlusion.OcclusionByMaskTests) ... ok
+test_nothing_visible_means_fully_occluded (test_natural_occlusion.OcclusionByMaskTests) ... ok
+test_block_extends_past_the_object_in_the_perpendicular_direction (test_occluder.MakeBlockTests) ... ok
+test_fragmented_mask_is_counted_over_all_fragments (test_occluder.MakeBlockTests) ... ok
+test_hits_target_on_every_side (test_occluder.MakeBlockTests) ... ok
+test_lower_target_gives_a_superset_block (test_occluder.MakeBlockTests) ... ok
+test_object_touching_the_image_border_is_clipped_not_an_error (test_occluder.MakeBlockTests) ... ok
+test_rejects_bad_arguments (test_occluder.MakeBlockTests) ... ok
+test_reported_fraction_is_the_measured_one (test_occluder.MakeBlockTests) ... ok
+test_target_one_means_no_occlusion (test_occluder.MakeBlockTests) ... ok
+test_counts_only_object_pixels (test_occluder.VisibleFractionTests) ... ok
+test_empty_object_mask_is_rejected (test_occluder.VisibleFractionTests) ... ok
+test_fully_visible_when_nothing_occludes (test_occluder.VisibleFractionTests) ... ok
+test_occluder_outside_object_changes_nothing (test_occluder.VisibleFractionTests) ... ok
+test_a_crop_that_misses_the_occluder_is_unchanged (test_oracle_occlusion.BlankOccludedTests) ... ok
+test_blanks_the_occluded_pixels_of_every_present_tensor_on_both_sides (test_oracle_occlusion.BlankOccludedTests) ... ok
+test_follows_a_zoomed_crop (test_oracle_occlusion.BlankOccludedTests) ... ok
+test_missing_optional_tensors_are_left_alone (test_oracle_occlusion.BlankOccludedTests) ... ok
+test_blanks_before_calling_the_original_and_passes_its_arguments_through (test_oracle_occlusion.WrapTransformTests) ... ok
+test_without_an_occluder_the_batch_is_untouched (test_oracle_occlusion.WrapTransformTests) ... ok
+test_a_real_translation_error_is_still_visible (test_pose_eval_metrics.AddSTests) ... ok
+test_half_turn_of_a_symmetric_box_is_nearly_free_under_add_s_but_not_add (test_pose_eval_metrics.AddSTests) ... ok
+test_identical_poses_have_zero_error (test_pose_eval_metrics.AddSTests) ... ok
+test_never_larger_than_add (test_pose_eval_metrics.AddSTests) ... ok
+test_identical_poses_have_zero_error (test_pose_eval_metrics.AddTests) ... ok
+test_pure_translation_error_is_the_translation_distance (test_pose_eval_metrics.AddTests) ... ok
+test_rotation_about_the_centre_moves_points_by_their_radius (test_pose_eval_metrics.AddTests) ... ok
+test_two_points (test_pose_eval_metrics.ModelDiameterTests) ... ok
+test_unit_cube_diameter_is_the_space_diagonal (test_pose_eval_metrics.ModelDiameterTests) ... ok
+test_error_at_or_beyond_the_range_gives_zero (test_pose_eval_report.AddsAucTests) ... ok
+test_failed_calls_count_as_wrong (test_pose_eval_report.AddsAucTests) ... ok
+test_perfect_estimates_give_one (test_pose_eval_report.AddsAucTests) ... ok
+test_single_error_at_half_range (test_pose_eval_report.AddsAucTests) ... ok
+test_a_failed_register_call_is_kept_as_a_failure (test_pose_eval_report.EvaluateRecordsTests) ... ok
+test_errors_against_ground_truth_and_against_the_unoccluded_estimate (test_pose_eval_report.EvaluateRecordsTests) ... ok
+test_frame_without_a_level_zero_record_has_no_shift (test_pose_eval_report.EvaluateRecordsTests) ... ok
+test_counts_half_turns_by_rotation_error (test_pose_eval_report.LevelTableTests) ... ok
+test_error_statistics_ignore_failed_calls_and_are_per_level (test_pose_eval_report.LevelTableTests) ... ok
+test_success_interval_brackets_the_rate (test_pose_eval_report.LevelTableTests) ... ok
+test_success_rate_counts_errors_strictly_below_the_diameter_fraction (test_pose_eval_report.LevelTableTests) ... ok
+test_empty_sample_is_rejected (test_pose_eval_report.WilsonIntervalTests) ... ok
+test_interval_always_brackets_the_observed_rate_even_at_the_extremes (test_pose_eval_report.WilsonIntervalTests) ... ok
+test_known_values (test_pose_eval_report.WilsonIntervalTests) ... ok
+test_evaluate_records (test_pose_metrics.PoseMetricTests) ... ok
+test_rejects_missing_ground_truth (test_pose_metrics.PoseMetricTests) ... ok
+test_rotation_clamps_roundoff (test_pose_metrics.PoseMetricTests) ... ok
+test_rotation_error (test_pose_metrics.PoseMetricTests) ... ok
+test_summary (test_pose_metrics.PoseMetricTests) ... ok
+test_translation_error (test_pose_metrics.PoseMetricTests) ... ok
+test_accepts_boundary (test_robot_geometry.RobotProjectionTests) ... ok
+test_rejects_any_bad_frame (test_robot_geometry.RobotProjectionTests) ... ok
+test_rejects_empty_missing_and_nonfinite (test_robot_geometry.RobotProjectionTests) ... ok
+test_full_visibility_level_changes_nothing (test_scene.BuildLevelTests) ... ok
+test_reports_the_measured_visible_fraction (test_scene.BuildLevelTests) ... ok
+test_rgb_and_depth_are_painted_inside_the_block (test_scene.BuildLevelTests) ... ok
+test_visible_mask_is_the_object_minus_the_block (test_scene.BuildLevelTests) ... ok
+test_is_deterministic_for_a_frame_and_seed (test_scene.ChooseSideTests) ... ok
+test_returns_a_valid_side_and_uses_all_of_them (test_scene.ChooseSideTests) ... ok
+test_seed_changes_the_choice (test_scene.ChooseSideTests) ... ok
+test_asking_for_more_frames_than_available_is_an_error (test_select.SelectFramesTests) ... ok
+test_largest_takes_the_biggest_masks_in_temporal_order (test_select.SelectFramesTests) ... ok
+test_min_area_filters_before_selecting (test_select.SelectFramesTests) ... ok
+test_uniform_spans_the_sequence_in_order (test_select.SelectFramesTests) ... ok
+test_unknown_strategy_is_an_error (test_select.SelectFramesTests) ... ok
+test_legacy_sequence_without_visibility (test_sequence_metrics.SequenceMetricTests) ... ok
+test_motion_and_visibility_groups (test_sequence_metrics.SequenceMetricTests) ... ok
+test_rejects_invalid_visibility_reference (test_sequence_metrics.SequenceMetricTests) ... ok
+test_rejects_mismatched_results (test_sequence_metrics.SequenceMetricTests) ... ok
+test_sweep_acceptance_boundary (test_sequence_metrics.SequenceMetricTests) ... ok
+test_sweep_rejects_missing_or_invalid_error (test_sequence_metrics.SequenceMetricTests) ... ok
+test_histogram_counts_frames_by_number_of_failing_sides (test_side_cross.FailCountTests) ... ok
+test_constant_matrix_has_no_variance (test_side_cross.VarianceSharesTests) ... ok
+test_pure_frame_effect (test_side_cross.VarianceSharesTests) ... ok
+test_pure_side_effect (test_side_cross.VarianceSharesTests) ... ok
+test_shares_sum_to_one_with_interaction (test_side_cross.VarianceSharesTests) ... ok
+test_effector_object_chain (test_transforms.TransformTests) ... ok
+test_rejects_wrong_shape (test_transforms.TransformTests) ... ok
+test_rigid_inverse_round_trip (test_transforms.TransformTests) ... ok
+test_rejects_duplicate_robot_links (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_invalid_robot_metadata (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_invalid_robot_obj (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_missing_robot_audit_mask (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_missing_robot_mesh (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_missing_robot_pose_and_extra_link (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_non_rigid_transform (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_nonrigid_robot_pose (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_reset_or_duplicate_timestamps (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_robot_mesh_hash_mismatch (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_robot_poses_without_geometry (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_symlink_escape (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_unsafe_robot_mesh_path (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_rejects_wrong_depth_encoding (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_valid_robot_geometry (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+test_valid_sequence (test_validate_isaac_export.ValidateIsaacExportTest) ... ok
+
+----------------------------------------------------------------------
+Ran 206 tests in 1.825s
+
+OK (skipped=8)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5080" (15 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/a09/.cache/warp/1.19.0
+Module Utils 626efea load on device 'cuda:0' took 0.69 ms  (cached)

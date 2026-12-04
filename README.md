@@ -4,6 +4,24 @@ Research workspace for adding robot end-effector context to
 [FoundationPose](https://github.com/NVlabs/FoundationPose). The unchanged
 pretrained pipeline is preserved as the control for evaluating method changes.
 
+## Complete lighting grid — December 4, 2026
+
+The recent diversity, camera, and growth cohorts now have **baseline, weak diffuse,
+and side lighting for all 34 accepted physical sequences**. The release adds
+**68 qualified lighting derivatives / 30,858 rendered frame views**. Together,
+the collection contains **102 sequence variants / 46,287 observation frame views**;
+the number of physical executions stays at 34.
+
+**[Matched-state images, videos, coverage and analysis](docs/generation/lighting-20261204/README.md)** ·
+[Download verified lighting data](docs/generation/lighting-20261204/DATA.md) ·
+[Lighting design, acceptance and reproduction](docs/generation/LIGHTING.md) ·
+[Physical growth and camera coverage](docs/generation/growth-20261204/README.md)
+
+Every derivative preserves its parent's geometry, calibration, timestamps and
+split grouping, with new RGB that passes image, temporal-brightness and delivery
+checks. Completeness means this declared three-light grid; the wider physical
+motion/camera matrix, held-out evaluation and arbitrary-robot support remain open.
+
 ## Synthetic data diversity — December 2–3, 2026
 
 The new pipeline adds compact, wide-arc, and pause/reverse motion across workbench,
@@ -40,8 +58,9 @@ deliveries remain unchanged.
 
 The galleries include looping previews, full RGB/geometry videos, RGB-D/mask
 examples, and correctness fixes. Support remains configuration-specific: the full
-object/repetition matrix, lighting training acceptance, and tracking evaluation
-are incomplete. This is reusable infrastructure with demonstrated OMY/Franka box
+object/repetition matrix and tracking evaluation remain incomplete. Lighting
+acceptance was still pending in this December 1–2 snapshot; the December 4 update
+above qualifies the declared grid for the newer 34-sequence collection. This is reusable infrastructure with demonstrated OMY/Franka box
 cases, not automatic support for arbitrary arms or grippers.
 
 ## FoundationPose baseline

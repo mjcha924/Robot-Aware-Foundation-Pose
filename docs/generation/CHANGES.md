@@ -5,6 +5,16 @@ Completed camera pilot: **6 accepted sequences / 2,954 frames**. See the [camera
 The work is on branch `feat/data-generation-pipeline-v1`.
 See the [media-rich overview](README.md) and [downloadable data](DATA.md).
 
+## December 4: qualified lighting delivery for the whole declared collection
+
+[Complete coverage, matched-state media and measured quality](lighting-20261204/README.md) · [Data](lighting-20261204/DATA.md) · [Design and commands](LIGHTING.md).
+
+All **34 accepted physical sequences** in the diversity/camera/growth collection now have weak diffuse and side-light derivatives: **68 new variants / 30,858 rendered frame views**. Including the original baselines gives **102 variants / 46,287 observation frame views**. The physical sequence count remains 34; rejected attempts and older qualification-only sets are excluded.
+
+Lighting replay now leads to accepted, portable RGB-D delivery. It checks source and scene hashes, recorded frame identities, exact masks, bounded depth changes, visible-target/exposure quality and relative temporal brightness. Samples preserve original geometry and labels, carry unique IDs and RGB digests, exclude inherited appearance caches, and pass schema/reader/FK/video audits before acceptance. Resume verifies the pinned implementation, parent identity and completed file seals. Packaging requires the entire declared parent/lighting grid, verifies every sealed file and reads every archive back against its checksum manifest.
+
+The gallery includes one aligned three-light grid for every physical parent, comparison animations/videos for every delivered robot/object/condition stratum, coverage and measured-quality figures, and an overall explanation of physical scenarios and contexts. Lighting is balanced within the delivered collection; underlying physical coverage is still uneven. Constant recipes do not establish dynamic-lighting coverage, photorealism, unbiased tracking, real-world transfer or arbitrary-arm support.
+
 ## December 4: dataset coverage growth
 
 [New data, rationale and media](growth-20261204/README.md) add **9 accepted sequences / 4,039 frames** from ten physical trials: eight OMY cases across both objects/all three conditions, and one middle-angle native Franka release. The new cases cross cylinder geometry, wider/reversing motions, desk/shelf contexts and camera views. All existing physical, geometry, calibration and acceptance rules remain unchanged. The Franka wide-arc trial passes physics/geometry but is rejected for a 31-second interval above the 30-second duration cap; its evidence is retained and its frames are excluded.

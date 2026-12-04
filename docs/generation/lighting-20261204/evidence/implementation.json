@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "scripts/replay_generation.py": "88a6520e74236c4976e82e6491385730a8a3139edfe188ca0b27653417157b13",
+    "scripts/deliver_lighting_variant.py": "d8b572f52dc3055b30703308ad42f7f4293e77442c49cf41aefbf0e5524a906c",
+    "scripts/run_lighting_cohort.py": "e7bda455a6099946905cf519e025cd8afdc374f2e1cbbf4291664a1ff56f6968",
+    "src/data_generation/lighting_delivery.py": "98174bc85221ee93d10a9a0291616ee0cebd8d99b8bee87563fc88eeabd2d523",
+    "src/data_generation/lighting.py": "c895e75efed1ee5e4af886e1b5cab91be0c72881d6728f30fd8892102473b7c5",
+    "src/data_generation/replay.py": "753b68702a74a014e43e2ea476c6e092dda0559f43a372db5c1989818989fb10",
+    "configs/generation/lighting_acceptance.json": "fdd57b1c6dd6e4aaed8b76187c72f27c8937662a869b9c1b2f385ca27f75cfce"
+  },
+  "commit": "7ee445ec27939652bb144f732c79e816d87b9a81"
+}

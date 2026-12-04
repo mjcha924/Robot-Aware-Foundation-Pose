@@ -11,6 +11,19 @@ from package_lighting_release import collection_index,REPO
 from package_generation_release import write,sha
 
 
+def plot_quality(quality,output):
+    fig,axes=plt.subplots(1,3,figsize=(13,4))
+    for light,color in [('weak_diffuse','#006f93'),('side','#ce7300')]:
+        q=[r for r in quality if r['lighting']==light]
+        for ax,key,label in zip(axes,['mean_rgb_change_8bit','maximum_temporal_jump','maximum_depth_error_m'],['Mean RGB change (8-bit levels)','Maximum adjacent log-luma ratio jump','Maximum stored-depth difference (mm)']):
+            scale=1000 if key=='maximum_depth_error_m' else 1
+            values=[r[key]*scale for r in q];ax.scatter(np.arange(len(q)),values,s=15,label=light,color=color,alpha=.7);ax.set(xlabel='Parent sequence index',ylabel=label)
+    axes[0].axhline(1,color='gray',linestyle='--',linewidth=1)
+    axes[1].axhline(.15,color='gray',linestyle='--',linewidth=1);axes[1].set_ylim(bottom=0)
+    axes[2].axhline(3,color='gray',linestyle='--',linewidth=1);axes[2].set_ylim(0,3.3)
+    axes[0].legend();fig.suptitle('Measured lighting change and consistency across all qualified derivatives');fig.tight_layout();fig.savefig(Path(output)/'media/lighting_quality.png',dpi=140);plt.close(fig)
+
+
 def build(root,baseline,output,tag):
     root=Path(root).resolve();output=Path(output);index=collection_index(root,baseline,tag)
     output.mkdir(parents=True,exist_ok=False);(output/'media').mkdir();(output/'evidence').mkdir()
@@ -69,15 +82,7 @@ def build(root,baseline,output,tag):
         f=variants['baseline']['factors'];labels.append(f'{f["robot"]} / {f["object"]} / {f["scenario"]} / {f["motion"]} / {f["context"]} / {f.get("viewpoint","baseline")}')
         for col in range(3):ax.text(col,row,str(variants[lights[col]]['frames']),ha='center',va='center',color='white',fontsize=8)
     ax.set_xticks(range(3),lights);ax.set_yticks(range(len(labels)),labels,fontsize=6);ax.set_title('Complete declared lighting grid — cells show accepted frame views\nColumns share physical states and splits; they are not independent trials');fig.tight_layout();fig.savefig(output/'media/lighting_coverage.png',dpi=140);plt.close(fig)
-    fig,axes=plt.subplots(1,3,figsize=(13,4))
-    for light,color in [('weak_diffuse','#006f93'),('side','#ce7300')]:
-        q=[r for r in quality if r['lighting']==light]
-        for ax,key,label in zip(axes,['mean_rgb_change_8bit','maximum_temporal_jump','maximum_depth_error_m'],['Mean RGB change (8-bit levels)','Maximum adjacent log-luma ratio jump','Maximum replay depth error (m)']):
-            values=[r[key] for r in q];ax.scatter(np.arange(len(q)),values,s=15,label=light,color=color,alpha=.7);ax.set(xlabel='Parent sequence index',ylabel=label)
-    axes[0].axhline(1,color='gray',linestyle='--',linewidth=1)
-    axes[1].axhline(.15,color='gray',linestyle='--',linewidth=1);axes[1].set_ylim(bottom=0)
-    axes[2].axhline(.003,color='gray',linestyle='--',linewidth=1);axes[2].set_ylim(bottom=0)
-    axes[0].legend();fig.suptitle('Measured lighting change and consistency across all qualified derivatives');fig.tight_layout();fig.savefig(output/'media/lighting_quality.png',dpi=140);plt.close(fig)
+    plot_quality(quality,output)
     lines=['# Complete lighting coverage for the accepted collection','',f'**{index["physical_sequences"]} physical sequences × 3 illumination recipes = {index["sequence_variants"]} sequence variants / {index["observation_frame_views"]:,} observation frame views.**','',f'This release adds **{index["lighting_derivatives"]} qualified lighting derivatives / {index["rendered_lighting_frames"]:,} rendered frame views**. It adds zero physical executions. Every sequence in the declared input physical collection now has both lighting variants; these variants are separate from the original baseline observations.','', '[Pipeline design, acceptance policy and reproduction](../LIGHTING.md) · [Data and checksums](DATA.md) · [Portable combined index](collection_index.json)','', '## What changed','', 'The lighting stage now runs recorded-state rendering, independent image/geometry and temporal checks, cache-safe packaging, public-reader/schema/FK/video audits, checksum sealing, and complete-grid accounting. Lighting images are delivered as usable RGB-D sequences with the original geometry, poses and timestamps. Original physical reports remain separately identified as inherited evidence. No baseline dataset is overwritten.','', 'Every accepted physical parent receives every declared lighting recipe. This balances lighting exposure within this collection without changing its underlying object/robot/motion imbalance or creating independent trials.','', 'Weak diffuse illumination tests reduced illumination; side lighting changes direction, shading and shadow placement. Both preserve the camera, object, motion and context for each physical parent, enabling controlled appearance comparisons. Light values are simulator intensities, not measured lux. All lights remain constant during each episode.','', '## Completeness and correctness','', '![Every parent has every declared lighting condition](media/lighting_coverage.png)','', 'The grid includes every robot, object, condition, motion, context and camera represented in the declared input physical collection, including the recently added viewpoint and motion/context cases. These are related development/train variants; the wider planned robot/camera/condition matrix is still incomplete.','', '![Measured lighting effects and consistency](media/lighting_quality.png)','', 'All masks match the physical parents pixel-for-pixel. Replay depth validity matches, depth p95 error is at most 1 mm and maximum error at most 3 mm under the declared policy. Canonical samples retain the original depth/masks/labels after these checks. Every derivative also passes its exposure/visible-target and relative temporal-brightness checks, then the portable delivery audit. [Per-variant measurements](evidence/quality_summary.json).','', 'Exposure thresholds are development quality checks, not a proof of photorealism, absence of every local flicker artifact, tracking improvement, or unbiased real-world performance. No model was trained or evaluated for this release.','', '## Matched-state examples','', 'Columns are **baseline → weak diffuse → side lighting**, with identical recorded frame indices and 30 fps timing. GIFs preview at 4 fps. Full RGB comparison videos preserve timing. Every physical parent has a linked image grid below; representative animations cover each delivered robot/object/condition stratum.','']
     explanation={
         'robot':'Exercise the shared data contract across OMY and Panda kinematics; each robot still needs a qualified controller and asset configuration.',
@@ -94,6 +99,8 @@ def build(root,baseline,output,tag):
         details.append(f'| {factor} | {values} | {explanation[factor]} |')
     details+=['','[Per-factor frame counts](evidence/factor_coverage.json) retain the uneven durations and coverage. Manipulation clips contribute more frames than short occlusion clips; equal lighting coverage does not remove that weighting. These recipes test lighting robustness across the delivered contexts, without establishing unbiased results or improved tracking.','']
     insertion=lines.index('## Matched-state examples');lines[insertion:insertion]=details
+    insertion=lines.index('## What this collection varies, and why')
+    lines[insertion:insertion]=['The plotted depth differences compare exported uint16 millimetre images, after quantization. The separate simulator replay geometry reports are retained in the replay-evidence archives.','']
     for item in media:
         if 'gif' in item:lines += [f'**{item["parent_sequence_id"]}**','',f'![Matched lighting]({item["gif"]})','',f'[Full comparison video]({item["video"]}) · [Matched-state grid]({item["image"]})','']
     lines+=['## All physical parents','', '| Parent | Frames per lighting condition | Matched-state grid |','| --- | ---: | --- |']

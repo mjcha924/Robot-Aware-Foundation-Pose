@@ -1,0 +1,385 @@
+{
+  "passed": true,
+  "physical_parents": 34,
+  "source_pixel_matches": 408,
+  "comparison_videos": 8,
+  "checks": [
+    "Every grid cell equals its stated original PNG pixels",
+    "All comparison videos decode with parent frame count, 30 fps and duration",
+    "All GIF frames and PNGs decode"
+  ],
+  "parents": [
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        331,
+        474,
+        662
+      ],
+      "comparison_video_frames": 663,
+      "fps": 30,
+      "duration_seconds": 22.1,
+      "gif_frames": 88
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        46,
+        120,
+        239
+      ],
+      "comparison_video_frames": 240,
+      "fps": 30,
+      "duration_seconds": 8.0,
+      "gif_frames": 32
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        51,
+        169,
+        338
+      ],
+      "comparison_video_frames": 339,
+      "fps": 30,
+      "duration_seconds": 11.3,
+      "gif_frames": 45
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        361,
+        535,
+        721
+      ],
+      "comparison_video_frames": 722,
+      "fps": 30,
+      "duration_seconds": 24.06,
+      "gif_frames": 96
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        58,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        68,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        368,
+        514,
+        735
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_wide_arc_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        369,
+        471,
+        737
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_compact_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        112,
+        152,
+        303
+      ],
+      "comparison_video_frames": 304,
+      "fps": 30,
+      "duration_seconds": 10.13,
+      "gif_frames": 41
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_pause_reverse_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        115,
+        159,
+        317
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        70,
+        167,
+        333
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        325,
+        417,
+        649
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        79,
+        362,
+        724
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        45,
+        120,
+        239
+      ],
+      "comparison_video_frames": 240,
+      "fps": 30,
+      "duration_seconds": 8.0,
+      "gif_frames": 32
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        59,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        67,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        70,
+        152,
+        303
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        99,
+        159,
+        318
+      ]
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        324,
+        422,
+        843
+      ],
+      "comparison_video_frames": 844,
+      "fps": 30,
+      "duration_seconds": 28.13,
+      "gif_frames": 113
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        89,
+        331,
+        662
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        85,
+        331,
+        662
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        45,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        48,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        318,
+        422,
+        843
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        113,
+        152,
+        303
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        46,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        48,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        233,
+        362,
+        724
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        362,
+        447,
+        724
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        89,
+        368,
+        735
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        67,
+        167,
+        333
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        87,
+        152,
+        303
+      ]
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        58,
+        120,
+        239
+      ]
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+      "grid_exactly_matches_source_pixels": true,
+      "indices": [
+        0,
+        1,
+        247,
+        494
+      ],
+      "comparison_video_frames": 495,
+      "fps": 30,
+      "duration_seconds": 16.5,
+      "gif_frames": 66
+    }
+  ]
+}

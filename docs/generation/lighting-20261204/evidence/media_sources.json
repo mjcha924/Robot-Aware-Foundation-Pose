@@ -1,0 +1,645 @@
+[
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+    "indices": [
+      0,
+      331,
+      474,
+      662
+    ],
+    "frames": 663,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "shelf_backdrop",
+      "motion": "compact"
+    },
+    "image": "media/omy_box_grasp_transport_00_compact_shelf_backdrop.png",
+    "video": "media/omy_box_grasp_transport_00_compact_shelf_backdrop.mp4",
+    "gif": "media/omy_box_grasp_transport_00_compact_shelf_backdrop.gif"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench",
+    "indices": [
+      0,
+      46,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "workbench",
+      "motion": "compact"
+    },
+    "image": "media/omy_box_partial_occlusion_00_compact_workbench.png",
+    "video": "media/omy_box_partial_occlusion_00_compact_workbench.mp4",
+    "gif": "media/omy_box_partial_occlusion_00_compact_workbench.gif"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+    "indices": [
+      0,
+      51,
+      169,
+      338
+    ],
+    "frames": 339,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "context": "shelf_backdrop",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop.png",
+    "video": "media/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop.mp4",
+    "gif": "media/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop.gif"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+    "indices": [
+      0,
+      361,
+      535,
+      721
+    ],
+    "frames": 722,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_cylinder_grasp_transport_00_pause_reverse_desk.png",
+    "video": "media/omy_cylinder_grasp_transport_00_pause_reverse_desk.mp4",
+    "gif": "media/omy_cylinder_grasp_transport_00_pause_reverse_desk.gif"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+    "indices": [
+      0,
+      58,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "shelf_backdrop",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+    "indices": [
+      0,
+      68,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "desk",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_box_partial_occlusion_00_wide_arc_desk.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+    "indices": [
+      0,
+      368,
+      514,
+      735
+    ],
+    "frames": 736,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_box_grasp_transport_00_pause_reverse_desk.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_wide_arc_workbench",
+    "indices": [
+      0,
+      369,
+      471,
+      737
+    ],
+    "frames": 738,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "workbench",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_box_grasp_transport_00_wide_arc_workbench.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_release_retreat_00_compact_desk",
+    "indices": [
+      0,
+      112,
+      152,
+      303
+    ],
+    "frames": 304,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "desk",
+      "motion": "compact"
+    },
+    "image": "media/omy_box_release_retreat_00_compact_desk.png",
+    "video": "media/omy_box_release_retreat_00_compact_desk.mp4",
+    "gif": "media/omy_box_release_retreat_00_compact_desk.gif"
+  },
+  {
+    "parent_sequence_id": "omy_box_release_retreat_00_pause_reverse_workbench",
+    "indices": [
+      0,
+      115,
+      159,
+      317
+    ],
+    "frames": 318,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "workbench",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_box_release_retreat_00_pause_reverse_workbench.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+    "indices": [
+      0,
+      70,
+      167,
+      333
+    ],
+    "frames": 334,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "shelf_backdrop",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_box_release_retreat_00_wide_arc_shelf_backdrop.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+    "indices": [
+      0,
+      325,
+      417,
+      649
+    ],
+    "frames": 650,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "context": "shelf_backdrop",
+      "motion": "compact"
+    },
+    "image": "media/omy_cylinder_grasp_transport_00_compact_shelf_backdrop.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+    "indices": [
+      0,
+      79,
+      362,
+      724
+    ],
+    "frames": 725,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "context": "workbench",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_cylinder_grasp_transport_00_wide_arc_workbench.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_workbench",
+    "indices": [
+      0,
+      45,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "context": "workbench",
+      "motion": "compact"
+    },
+    "image": "media/omy_cylinder_partial_occlusion_00_compact_workbench.png",
+    "video": "media/omy_cylinder_partial_occlusion_00_compact_workbench.mp4",
+    "gif": "media/omy_cylinder_partial_occlusion_00_compact_workbench.gif"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+    "indices": [
+      0,
+      59,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "context": "shelf_backdrop",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+    "indices": [
+      0,
+      67,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "context": "desk",
+      "motion": "wide_arc"
+    },
+    "image": "media/omy_cylinder_partial_occlusion_00_wide_arc_desk.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk",
+    "indices": [
+      0,
+      70,
+      152,
+      303
+    ],
+    "frames": 304,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "context": "desk",
+      "motion": "compact"
+    },
+    "image": "media/omy_cylinder_release_retreat_00_compact_desk.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+    "indices": [
+      0,
+      99,
+      159,
+      318
+    ],
+    "frames": 319,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "context": "workbench",
+      "motion": "pause_reverse"
+    },
+    "image": "media/omy_cylinder_release_retreat_00_pause_reverse_workbench.png"
+  },
+  {
+    "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk",
+    "indices": [
+      0,
+      324,
+      422,
+      843
+    ],
+    "frames": 844,
+    "factors": {
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "compact"
+    },
+    "image": "media/franka_panda_box_grasp_transport_00_compact_desk.png",
+    "video": "media/franka_panda_box_grasp_transport_00_compact_desk.mp4",
+    "gif": "media/franka_panda_box_grasp_transport_00_compact_desk.gif"
+  },
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+    "indices": [
+      0,
+      89,
+      331,
+      662
+    ],
+    "frames": 663,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "workbench",
+      "motion": "compact",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/omy_box_grasp_transport_00_compact_workbench_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+    "indices": [
+      0,
+      85,
+      331,
+      662
+    ],
+    "frames": 663,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "workbench",
+      "motion": "compact",
+      "viewpoint": "overhead"
+    },
+    "image": "media/omy_box_grasp_transport_00_compact_workbench_view_overhead.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+    "indices": [
+      0,
+      45,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "workbench",
+      "motion": "compact",
+      "viewpoint": "oblique_left"
+    },
+    "image": "media/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+    "indices": [
+      0,
+      48,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "workbench",
+      "motion": "compact",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+    "indices": [
+      0,
+      318,
+      422,
+      843
+    ],
+    "frames": 844,
+    "factors": {
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "compact",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+    "indices": [
+      0,
+      113,
+      152,
+      303
+    ],
+    "frames": 304,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "workbench",
+      "motion": "compact",
+      "viewpoint": "oblique_mid"
+    },
+    "image": "media/omy_box_release_retreat_00_compact_workbench_view_oblique_mid.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+    "indices": [
+      0,
+      46,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "context": "desk",
+      "motion": "compact",
+      "viewpoint": "oblique_left"
+    },
+    "image": "media/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+    "indices": [
+      0,
+      48,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "partial_occlusion",
+      "context": "desk",
+      "motion": "compact",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+    "indices": [
+      0,
+      233,
+      362,
+      724
+    ],
+    "frames": 725,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "wide_arc",
+      "viewpoint": "overhead"
+    },
+    "image": "media/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+    "indices": [
+      0,
+      362,
+      447,
+      724
+    ],
+    "frames": 725,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "context": "desk",
+      "motion": "wide_arc",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+    "indices": [
+      0,
+      89,
+      368,
+      735
+    ],
+    "frames": 736,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "context": "shelf_backdrop",
+      "motion": "pause_reverse",
+      "viewpoint": "oblique_right"
+    },
+    "image": "media/omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+    "indices": [
+      0,
+      67,
+      167,
+      333
+    ],
+    "frames": 334,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "desk",
+      "motion": "wide_arc",
+      "viewpoint": "oblique_mid"
+    },
+    "image": "media/omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid.png"
+  },
+  {
+    "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+    "indices": [
+      0,
+      87,
+      152,
+      303
+    ],
+    "frames": 304,
+    "factors": {
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "release_retreat",
+      "context": "desk",
+      "motion": "compact",
+      "viewpoint": "oblique_mid"
+    },
+    "image": "media/omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid.png"
+  },
+  {
+    "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+    "indices": [
+      0,
+      58,
+      120,
+      239
+    ],
+    "frames": 240,
+    "factors": {
+      "robot": "omy",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "context": "shelf_backdrop",
+      "motion": "pause_reverse",
+      "viewpoint": "oblique_left"
+    },
+    "image": "media/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left.png"
+  },
+  {
+    "parent_sequence_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+    "indices": [
+      0,
+      1,
+      247,
+      494
+    ],
+    "frames": 495,
+    "factors": {
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "release_retreat",
+      "context": "desk",
+      "motion": "compact",
+      "viewpoint": "oblique_mid"
+    },
+    "image": "media/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid.png",
+    "video": "media/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid.mp4",
+    "gif": "media/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid.gif"
+  }
+]

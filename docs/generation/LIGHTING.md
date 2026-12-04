@@ -1,5 +1,7 @@
 # Qualified lighting derivatives
 
+**Delivered December 4:** [68 accepted derivatives / 30,858 new lighting frame views; full matched-state gallery and coverage](lighting-20261204/README.md) · [Downloads and verification](lighting-20261204/DATA.md). All 34 declared parents have both recipes. The target counts and contract below are fulfilled for this collection.
+
 Lighting was previously demonstrated with replay examples, but the published physical cohorts used baseline illumination. A planned lighting variant was not accepted data. The lighting delivery workflow adds explicit qualification, portable samples, unique IDs, cache isolation, resumable execution and a complete-grid release check.
 
 ## Scope and counting

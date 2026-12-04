@@ -1,0 +1,74 @@
+[
+  {
+    "robot": "omy",
+    "object": "box",
+    "sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop__lighting_weak_diffuse",
+    "passed": true,
+    "reader_indices": [
+      0,
+      331,
+      662
+    ],
+    "original_capture_unavailable": true,
+    "outside_or_privileged_reads_blocked": true,
+    "opened": [
+      "depth/000000.png",
+      "depth/000331.png",
+      "depth/000662.png",
+      "manifest.json",
+      "previous_robot_state.json",
+      "rgb/000000.png",
+      "rgb/000331.png",
+      "rgb/000662.png",
+      "robot_observations.jsonl"
+    ]
+  },
+  {
+    "robot": "omy",
+    "object": "cylinder",
+    "sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop__lighting_weak_diffuse",
+    "passed": true,
+    "reader_indices": [
+      0,
+      169,
+      338
+    ],
+    "original_capture_unavailable": true,
+    "outside_or_privileged_reads_blocked": true,
+    "opened": [
+      "depth/000000.png",
+      "depth/000169.png",
+      "depth/000338.png",
+      "manifest.json",
+      "previous_robot_state.json",
+      "rgb/000000.png",
+      "rgb/000169.png",
+      "rgb/000338.png",
+      "robot_observations.jsonl"
+    ]
+  },
+  {
+    "robot": "franka_panda",
+    "object": "box",
+    "sequence_id": "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+    "passed": true,
+    "reader_indices": [
+      0,
+      422,
+      843
+    ],
+    "original_capture_unavailable": true,
+    "outside_or_privileged_reads_blocked": true,
+    "opened": [
+      "depth/000000.png",
+      "depth/000422.png",
+      "depth/000843.png",
+      "manifest.json",
+      "previous_robot_state.json",
+      "rgb/000000.png",
+      "rgb/000422.png",
+      "rgb/000843.png",
+      "robot_observations.jsonl"
+    ]
+  }
+]

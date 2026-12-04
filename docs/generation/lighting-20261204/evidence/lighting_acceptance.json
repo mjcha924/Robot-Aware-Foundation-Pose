@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "Development lighting derivatives of accepted physical sequences; image quality and consistency, not tracking accuracy",
+  "maximum_pose_error": 1e-7,
+  "require_identical_masks": true,
+  "maximum_depth_p95_m": 0.001,
+  "maximum_depth_error_m": 0.003,
+  "require_identical_depth_validity": true,
+  "minimum_mean_luma": 2.0,
+  "maximum_mean_luma": 253.0,
+  "maximum_dark_fraction": 0.95,
+  "maximum_white_fraction": 0.95,
+  "minimum_target_pixels": 16,
+  "minimum_target_luma_p90": 10.0,
+  "maximum_target_luma_p10": 245.0,
+  "maximum_temporal_log_luma_ratio_jump": 0.15,
+  "minimum_mean_rgb_change_8bit": 1.0
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": 2,
+  "scope": "Complete declared lighting grid for the 34-sequence physical collection; not all planned motion/camera cells or arbitrary robots.",
+  "sequence_variants": 102,
+  "physical_sequences": 34,
+  "lighting_derivatives": 68,
+  "physical_frame_count": 15429,
+  "rendered_lighting_frames": 30858,
+  "observation_frame_views": 46287,
+  "independent_physical_increment": 0,
+  "complete": true,
+  "lighting": [
+    "baseline",
+    "weak_diffuse",
+    "side"
+  ],
+  "coverage": [
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 663
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 339
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 722
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_wide_arc_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 736
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_wide_arc_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 738
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_compact_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 304
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_pause_reverse_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 318
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 334
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 650
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 725
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 304
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 319
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 844
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 663
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 663
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 844
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 304
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 725
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 725
+    },
+    {
+      "parent_sequence_id": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 736
+    },
+    {
+      "parent_sequence_id": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 334
+    },
+    {
+      "parent_sequence_id": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 304
+    },
+    {
+      "parent_sequence_id": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 240
+    },
+    {
+      "parent_sequence_id": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+      "lighting": [
+        "baseline",
+        "side",
+        "weak_diffuse"
+      ],
+      "complete": true,
+      "frames_per_variant": 495
+    }
+  ]
+}

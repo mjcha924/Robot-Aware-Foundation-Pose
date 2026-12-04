@@ -1,0 +1,86 @@
+{
+  "robot": {
+    "omy": {
+      "physical_sequences": 31,
+      "physical_frames": 13246
+    },
+    "franka_panda": {
+      "physical_sequences": 3,
+      "physical_frames": 2183
+    }
+  },
+  "object": {
+    "box": {
+      "physical_sequences": 20,
+      "physical_frames": 9416
+    },
+    "cylinder": {
+      "physical_sequences": 14,
+      "physical_frames": 6013
+    }
+  },
+  "scenario": {
+    "grasp_transport": {
+      "physical_sequences": 13,
+      "physical_frames": 9434
+    },
+    "partial_occlusion": {
+      "physical_sequences": 11,
+      "physical_frames": 2640
+    },
+    "release_retreat": {
+      "physical_sequences": 10,
+      "physical_frames": 3355
+    }
+  },
+  "motion": {
+    "compact": {
+      "physical_sequences": 17,
+      "physical_frames": 7478
+    },
+    "wide_arc": {
+      "physical_sequences": 9,
+      "physical_frames": 4400
+    },
+    "pause_reverse": {
+      "physical_sequences": 8,
+      "physical_frames": 3551
+    }
+  },
+  "context": {
+    "shelf_backdrop": {
+      "physical_sequences": 8,
+      "physical_frames": 3442
+    },
+    "workbench": {
+      "physical_sequences": 11,
+      "physical_frames": 4690
+    },
+    "desk": {
+      "physical_sequences": 15,
+      "physical_frames": 7297
+    }
+  },
+  "viewpoint": {
+    "baseline": {
+      "physical_sequences": 19,
+      "physical_frames": 8436
+    },
+    "oblique_right": {
+      "physical_sequences": 6,
+      "physical_frames": 3448
+    },
+    "overhead": {
+      "physical_sequences": 2,
+      "physical_frames": 1388
+    },
+    "oblique_left": {
+      "physical_sequences": 3,
+      "physical_frames": 720
+    },
+    "oblique_mid": {
+      "physical_sequences": 4,
+      "physical_frames": 1437
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-12-04T16:32:08.491136+09:00",
+    "sequence_id": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right__lighting_side",
+    "failed_attempt": "attempt_01",
+    "failure": "Simulator reported VkResult ERROR_DEVICE_LOST, then exited 139 before first recorded frame",
+    "accepted_before_resume": 57,
+    "preserved_failed_attempt": true,
+    "same_implementation_and_policy": true,
+    "action": "Resume verifies completed file seals, retains failed attempt and rerenders this variant into a fresh attempt; no quality gate relaxed",
+    "recovered": true,
+    "accepted_retry": "attempt_02",
+    "accepted_frames": 725,
+    "confirmed_at": "2026-12-04T16:34:22.472168+09:00"
+  }
+]

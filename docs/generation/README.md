@@ -1,5 +1,7 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
+**December 4 complete lighting grid:** [68 accepted lighting derivatives / 30,858 new rendered views, matched-state media and coverage](lighting-20261204/README.md). All 34 physical parents now have baseline, weak diffuse and side illumination: **102 sequence variants / 46,287 observation frame views**, with no new physical executions. [Download](lighting-20261204/DATA.md) · [Lighting workflow and policy](LIGHTING.md).
+
 **December 4 dataset growth:** [9 new accepted sequences / 4,039 frames, analysis and videos](growth-20261204/README.md). The three diversity/camera/growth cohorts now contain **34 sequences / 15,429 frames**, indexed in the [combined collection](growth-20261204/collection_index.json).
 
 **December 3 camera extension:** 6 accepted sequences / 2,954 frames. [Viewpoint comparisons and qualification results](cameras-20261203/README.md) · [Camera design, calibration checks and pilot scope](CAMERAS.md).
