@@ -1,5 +1,5 @@
 """Build matched-state lighting figures and a complete per-parent quality ledger."""
-import argparse,json,shutil,subprocess
+import argparse,collections,json,shutil,subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw
@@ -18,6 +18,14 @@ def build(root,baseline,output,tag):
     plan=json.loads((root/'plan.json').read_text());targets={t['parent_sequence_id']:t for t in plan['targets']}
     groups={}
     for entry in index['samples']:groups.setdefault(entry['physical_parent_sequence_id'],{})[entry['lighting']]=entry
+    factor_coverage={}
+    for factor in ('robot','object','scenario','motion','context','viewpoint'):
+        counts=collections.defaultdict(lambda:dict(physical_sequences=0,physical_frames=0))
+        for variants in groups.values():
+            entry=variants['baseline'];value=entry['factors'].get(factor,'baseline')
+            counts[value]['physical_sequences']+=1;counts[value]['physical_frames']+=entry['frames']
+        factor_coverage[factor]=dict(counts)
+    write(output/'evidence/factor_coverage.json',factor_coverage)
     quality=[];media=[];examples=set();lights=index['lighting']
     if lights!=['baseline','weak_diffuse','side']:raise ValueError('This comparison layout expects the declared three-light grid')
     for parent,variants in groups.items():
@@ -71,6 +79,21 @@ def build(root,baseline,output,tag):
     axes[2].axhline(.003,color='gray',linestyle='--',linewidth=1);axes[2].set_ylim(bottom=0)
     axes[0].legend();fig.suptitle('Measured lighting change and consistency across all qualified derivatives');fig.tight_layout();fig.savefig(output/'media/lighting_quality.png',dpi=140);plt.close(fig)
     lines=['# Complete lighting coverage for the accepted collection','',f'**{index["physical_sequences"]} physical sequences × 3 illumination recipes = {index["sequence_variants"]} sequence variants / {index["observation_frame_views"]:,} observation frame views.**','',f'This release adds **{index["lighting_derivatives"]} qualified lighting derivatives / {index["rendered_lighting_frames"]:,} rendered frame views**. It adds zero physical executions. Every sequence in the declared input physical collection now has both lighting variants; these variants are separate from the original baseline observations.','', '[Pipeline design, acceptance policy and reproduction](../LIGHTING.md) · [Data and checksums](DATA.md) · [Portable combined index](collection_index.json)','', '## What changed','', 'The lighting stage now runs recorded-state rendering, independent image/geometry and temporal checks, cache-safe packaging, public-reader/schema/FK/video audits, checksum sealing, and complete-grid accounting. Lighting images are delivered as usable RGB-D sequences with the original geometry, poses and timestamps. Original physical reports remain separately identified as inherited evidence. No baseline dataset is overwritten.','', 'Every accepted physical parent receives every declared lighting recipe. This balances lighting exposure within this collection without changing its underlying object/robot/motion imbalance or creating independent trials.','', 'Weak diffuse illumination tests reduced illumination; side lighting changes direction, shading and shadow placement. Both preserve the camera, object, motion and context for each physical parent, enabling controlled appearance comparisons. Light values are simulator intensities, not measured lux. All lights remain constant during each episode.','', '## Completeness and correctness','', '![Every parent has every declared lighting condition](media/lighting_coverage.png)','', 'The grid includes every robot, object, condition, motion, context and camera represented in the declared input physical collection, including the recently added viewpoint and motion/context cases. These are related development/train variants; the wider planned robot/camera/condition matrix is still incomplete.','', '![Measured lighting effects and consistency](media/lighting_quality.png)','', 'All masks match the physical parents pixel-for-pixel. Replay depth validity matches, depth p95 error is at most 1 mm and maximum error at most 3 mm under the declared policy. Canonical samples retain the original depth/masks/labels after these checks. Every derivative also passes its exposure/visible-target and relative temporal-brightness checks, then the portable delivery audit. [Per-variant measurements](evidence/quality_summary.json).','', 'Exposure thresholds are development quality checks, not a proof of photorealism, absence of every local flicker artifact, tracking improvement, or unbiased real-world performance. No model was trained or evaluated for this release.','', '## Matched-state examples','', 'Columns are **baseline → weak diffuse → side lighting**, with identical recorded frame indices and 30 fps timing. GIFs preview at 4 fps. Full RGB comparison videos preserve timing. Every physical parent has a linked image grid below; representative animations cover each delivered robot/object/condition stratum.','']
+    explanation={
+        'robot':'Exercise the shared data contract across OMY and Panda kinematics; each robot still needs a qualified controller and asset configuration.',
+        'object':'Vary box/cylinder shape and silhouettes, including cylindrical rotational ambiguity.',
+        'scenario':'Cover visibility loss without object motion, physical carry, and supported release with retreat.',
+        'motion':'Vary movement extent and temporal behavior through compact paths, wider arcs, and pauses/reversals.',
+        'context':'Vary nearby surfaces and backgrounds across workbench, desk, and shelf-backdrop scenes.',
+        'viewpoint':'Vary projected occlusion and visible surfaces using fixed calibrated cameras; the camera does not move within a clip.'}
+    details=['## What this collection varies, and why','',
+        'The counts below describe physical parents before lighting replay. Each parent receives all three lighting settings. They are coverage counts, not balanced independent experimental trials. [Broader scenario design](../DIVERSITY.md) and [camera rationale](../CAMERAS.md) explain the physical pipeline choices.','',
+        '| Factor | Delivered physical-parent counts | Reason for inclusion |','| --- | --- | --- |']
+    for factor,counts in factor_coverage.items():
+        values='; '.join(f'{name}: {count["physical_sequences"]}' for name,count in counts.items())
+        details.append(f'| {factor} | {values} | {explanation[factor]} |')
+    details+=['','[Per-factor frame counts](evidence/factor_coverage.json) retain the uneven durations and coverage. Manipulation clips contribute more frames than short occlusion clips; equal lighting coverage does not remove that weighting. These recipes test lighting robustness across the delivered contexts, without establishing unbiased results or improved tracking.','']
+    insertion=lines.index('## Matched-state examples');lines[insertion:insertion]=details
     for item in media:
         if 'gif' in item:lines += [f'**{item["parent_sequence_id"]}**','',f'![Matched lighting]({item["gif"]})','',f'[Full comparison video]({item["video"]}) · [Matched-state grid]({item["image"]})','']
     lines+=['## All physical parents','', '| Parent | Frames per lighting condition | Matched-state grid |','| --- | ---: | --- |']
