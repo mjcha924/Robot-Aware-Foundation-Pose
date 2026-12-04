@@ -99,7 +99,7 @@ def main():
     p.add_argument('--robot-donor', type=Path, help='Donor sequence for --robot-perturbation swap-sequence')
     p.add_argument('--record-hypotheses', action='store_true',
                    help='Write hypotheses.jsonl: the pose given to the first refinement of every frame (rollout candidate collection)')
-    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry', 'imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias'], default='static',
+    p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry', 'imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias', 'imm-bias-s', 'imm-bias-sf'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
     p.add_argument('--filter-params', type=Path, help='IMM parameters (scripts/build_filter_params.py) for --policy imm/imm-corr/imm-lr*')
@@ -213,7 +213,7 @@ def main():
         elif a.r_model:
             p.error('--r-model applies to --policy imm-lr/imm-lr-corr only')
         bias_params = None
-        if a.policy in ('imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias'):
+        if a.policy in ('imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias', 'imm-bias-s', 'imm-bias-sf'):
             from robot_conditioned_pose.imm_filter import IMMFilter, IMMParams, IMMBiasFilter, BiasParams
             if not a.filter_params:
                 p.error('--policy imm needs --filter-params')
@@ -221,7 +221,7 @@ def main():
             filter_params = IMMParams(fp['switch_closed'], fp['switch_open'], {int(k): v for k, v in fp['q_rot_deg'].items()},
                                       {int(k): v for k, v in fp['q_trans_mm'].items()}, fp['r_bins'], fp['r_trans_mm'],
                                       fp['r_rot_deg'], fp.get('r_scale'))
-            if a.policy == 'imm-bias':
+            if a.policy.startswith('imm-bias'):
                 bias_params = BiasParams(fp['bias'])   # stage 3c (docs/OMY_BIAS_FILTER_PLAN.md)
             elif 'bias' in fp:
                 p.error('bias parameters given to a non-bias policy')
@@ -239,13 +239,15 @@ def main():
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
-            if a.policy in ('imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias'):
+            if a.policy in ('imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias', 'imm-bias-s', 'imm-bias-sf'):
                 # IMM filter (docs/OMY_IMM_FILTER_PLAN.md): world-frame state; one refinement per frame from the more
                 # probable mode's prior; R from the probe hidden fraction at that start pose.
                 np64 = lambda t: t.detach().double().cpu().numpy()
                 cam0, cam1 = np64(previous_camera), np64(current_camera)
                 if 'f' not in filt:
-                    filt['f'] = (IMMBiasFilter(filter_params, bias_params, cam0 @ np64(pose)) if bias_params is not None
+                    filt['f'] = (IMMBiasFilter(filter_params, bias_params, cam0 @ np64(pose), scaled=a.policy in ('imm-bias-s', 'imm-bias-sf'),
+                                               freeze_above=calibration['hidden_threshold'] if a.policy == 'imm-bias-sf' else None)   # stage 3d
+                                 if bias_params is not None
                                  else IMMFilter(filter_params, cam0 @ np64(pose)))
                 M = np64(cur_e) @ np.linalg.inv(np64(prev_e))
                 start_w = filt['f'].predict(M, closed)

@@ -136,8 +136,11 @@ class IMMBiasFilter:
     z boxminus x = xi + b + v. Bias: b_k = a(h_k) b_{k-1} + w, Var(w) = max(sb2(h_k) - a^2 sb2(h_{k-1}), (1-a^2) sb2(h_k)).
     Pose prediction, switching and Q as IMMFilter. Bias propagation is applied in update(), where h_k is known.
     """
-    def __init__(self, params, bias, T0_world, h0=0.0):
+    def __init__(self, params, bias, T0_world, h0=0.0, scaled=False, freeze_above=None):
+        """scaled: stage 3d propagation, b/s_b(h) is AR(1) (docs/OMY_BIAS_FILTER2_PLAN.md).
+        freeze_above: if set, mode probabilities are not updated from the likelihood when h > freeze_above."""
         self.p, self.bp = params, bias
+        self.scaled, self.freeze_above = scaled, freeze_above
         P0 = np.zeros((12, 12)); P0[:6, :6] = params.R(h0); P0[6:, 6:] = np.diag(bias.vec(bias.sb2, h0))
         self.x = [T0_world.copy(), T0_world.copy()]
         self.b = [np.zeros(6), np.zeros(6)]
@@ -169,7 +172,11 @@ class IMMBiasFilter:
     def update(self, z_world, h):
         a = self.bp.vec(self.bp.a, h)
         sb2, sb2_prev = self.bp.vec(self.bp.sb2, h), self.bp.vec(self.bp.sb2, self.h_prev)
-        qb = np.maximum(sb2-a**2*sb2_prev, (1-a**2)*sb2)
+        if self.scaled:
+            a = a*np.where(sb2_prev > 0, np.sqrt(sb2/np.where(sb2_prev > 0, sb2_prev, 1.)), 0.)
+            qb = (1-self.bp.vec(self.bp.a, h)**2)*sb2
+        else:
+            qb = np.maximum(sb2-a**2*sb2_prev, (1-a**2)*sb2)
         Rv = np.diag(self.bp.vec(self.bp.sv2, h))
         F = np.eye(12); F[6:, 6:] = np.diag(a)
         H = np.hstack([np.eye(6), np.eye(6)])
@@ -185,7 +192,8 @@ class IMMBiasFilter:
             self.P[j] = (P+P.T)/2
             lik[j] = np.exp(-.5*nu @ Si @ nu)/np.sqrt(np.linalg.det(2*np.pi*S))
         post = self.mu*lik
-        if post.sum() > 0 and np.all(np.isfinite(post)):
+        frozen = self.freeze_above is not None and h > self.freeze_above
+        if not frozen and post.sum() > 0 and np.all(np.isfinite(post)):
             self.mu = post/post.sum()
         self.h_prev = h
         return self.output()

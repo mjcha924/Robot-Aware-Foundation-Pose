@@ -90,3 +90,43 @@ def test_bias_filter_follows_visible_measurements():
     for _ in range(30):
         fb.predict(np.eye(4), False); out = fb.update(z, 0.)
     assert abs(out[0, 3]-.004) < 5e-4
+
+
+def test_scaled_bias_shrinks_when_occlusion_ends():
+    from robot_conditioned_pose.imm_filter import IMMBiasFilter, BiasParams
+    bp = BiasParams(dict(bins=[0, .85], a_rot=[.99, .99], a_trans=[.99, .99], s_b_rot_deg=[.5, 3.], s_b_trans_mm=[.3, 5.],
+                         s_v_rot_deg=[.2, .5], s_v_trans_mm=[.1, .3]))
+    T0 = np.eye(4); zh = pose(t=(.004, 0, 0))
+    fs, fu = IMMBiasFilter(params(), bp, T0, scaled=True), IMMBiasFilter(params(), bp, T0)
+    for _ in range(60):
+        for f in (fs, fu):
+            f.predict(np.eye(4), False); f.update(zh, .95)
+    for _ in range(10):        # visible again, measurement at the true pose
+        for f in (fs, fu):
+            f.predict(np.eye(4), False); f.update(T0, 0.)
+    bs, bu = abs(fs.b[0][3]), abs(fu.b[0][3])
+    assert bs < .3*bu
+    assert abs(fs.output()[0, 3]) < abs(fu.output()[0, 3])
+
+
+def test_mode_freeze_ignores_hidden_likelihood():
+    from robot_conditioned_pose.imm_filter import IMMBiasFilter
+    M = pose(t=(.002, 0, 0))           # gripper moves 2 mm per frame; the hidden measurement follows it
+    ff, fn = IMMBiasFilter(params(), bias_params(), np.eye(4), freeze_above=.85), IMMBiasFilter(params(), bias_params(), np.eye(4))
+    zt = np.eye(4)
+    for _ in range(40):
+        zt = M @ zt
+        for f in (ff, fn):
+            f.predict(M, True); f.update(zt, .95)
+    assert ff.mu[1] < fn.mu[1]
+    assert abs(ff.output()[0, 3]) < abs(fn.output()[0, 3])
+
+
+def test_default_bias_filter_unchanged_by_new_options():
+    from robot_conditioned_pose.imm_filter import IMMBiasFilter
+    a, b = IMMBiasFilter(params(), bias_params(), np.eye(4)), IMMBiasFilter(params(), bias_params(), np.eye(4), scaled=False, freeze_above=None)
+    for k in range(20):
+        z = pose(t=(.001*k, 0, 0))
+        for f in (a, b):
+            f.predict(np.eye(4), k % 2 == 0); f.update(z, .5 if k < 10 else .95)
+    assert np.allclose(a.output(), b.output()) and np.allclose(a.mu, b.mu)
