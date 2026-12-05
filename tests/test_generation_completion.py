@@ -1,10 +1,12 @@
 import copy,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
+sys.path.insert(0,str(ROOT/'scripts'))
 from data_generation.collision import audit_self_contacts
 from data_generation.adapters import placement_offset,bounded_interval,OmyAdapter,FrankaPandaAdapter
 from data_generation.plan import build_plan
 from data_generation.evaluation import reserve_families
+from queue_generation_completion import verify_selection
 
 
 class CollisionTests(unittest.TestCase):
@@ -36,6 +38,15 @@ class CollisionTests(unittest.TestCase):
 
 
 class CompletionPlanningTests(unittest.TestCase):
+    def test_capture_queue_rejects_protocol_drift_before_gpu_work(self):
+        jobs=json.loads((ROOT/'configs/generation/completion_jobs_20261205.json').read_text())
+        protocol=json.loads((ROOT/'configs/generation/completion_protocol_20261205.json').read_text())
+        verify_selection(jobs,protocol)
+        with self.assertRaisesRegex(ValueError,'Selection differs'):verify_selection(jobs[:-1],protocol)
+        changed=copy.deepcopy(protocol);changed['episodes'][0]['split']='validation'
+        with self.assertRaisesRegex(ValueError,'Selection differs'):verify_selection(jobs,changed)
+        changed=copy.deepcopy(protocol);changed['historical_index_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'Historical allocation'):verify_selection(jobs,changed)
     def test_reserved_families_cannot_overlap_train_or_variant_splits(self):
         cfg=json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text())
         cfg.update(role='evaluation',split='validation',motions=['pause_reverse'])
@@ -46,6 +57,12 @@ class CompletionPlanningTests(unittest.TestCase):
         with self.assertRaises(ValueError):reserve_families(history,[episode])
         history['samples']=[];bad=copy.deepcopy(episode);bad['variants'][1]['split']='train'
         with self.assertRaises(ValueError):reserve_families(history,[bad])
+    def test_existing_reservation_cannot_be_used_by_later_training(self):
+        cfg=json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text())
+        episode=build_plan(cfg)['episodes'][0]
+        for split in ('validation','test'):
+            history={'samples':[{'split':split,'factors':{'robot':episode['robot'],'object':episode['object'],'motion':episode['design']['motion']}}]}
+            with self.assertRaisesRegex(ValueError,'historical reserved'):reserve_families(history,[episode])
     def test_reserved_role_is_explicit_and_derivatives_inherit_it(self):
         cfg=json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text())
         cfg.update(role='evaluation',split='validation');plan=build_plan(cfg)

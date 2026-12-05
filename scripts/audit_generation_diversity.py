@@ -120,7 +120,7 @@ def audit(runs):
     families=defaultdict(list)
     for a in unique_accepted.values():
         families[' / '.join(a['factors'][k] for k in ('robot','object','motion'))].append(a['source'])
-    return dict(schema_version=1,scope='Development coverage, not training accuracy or proof of unbiasedness',
+    return dict(schema_version=1,scope='Generation coverage under declared allocations, not tracking accuracy or proof of unbiasedness',
         planned_captures=len(planned),attempts=len(attempts),accepted_attempts=len(accepted),
         planned_render_targets=sum(len(e['variants']) for e in planned.values()),
         accepted_baseline_videos=len(unique_accepted),lighting_replays_in_this_report=0,

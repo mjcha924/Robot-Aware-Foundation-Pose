@@ -1,0 +1,52 @@
+[
+  {
+    "plan": "configs/generation/franka_completion_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline"
+  },
+  {
+    "plan": "configs/generation/franka_completion_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid"
+  },
+  {
+    "plan": "configs/generation/franka_completion_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right"
+  },
+  {
+    "plan": "configs/generation/franka_completion_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid"
+  },
+  {
+    "plan": "configs/generation/franka_completion_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid"
+  },
+  {
+    "plan": "configs/generation/omy_completion_20261205.json",
+    "capture_config": "configs/generation/omy_completion_capture.json",
+    "episode": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid"
+  },
+  {
+    "plan": "configs/generation/omy_completion_20261205.json",
+    "capture_config": "configs/generation/omy_completion_capture.json",
+    "episode": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right"
+  },
+  {
+    "plan": "configs/generation/franka_reserved_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline"
+  },
+  {
+    "plan": "configs/generation/franka_reserved_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_grasp_transport_00_pause_reverse_desk_view_baseline"
+  },
+  {
+    "plan": "configs/generation/franka_reserved_20261205.json",
+    "capture_config": "configs/generation/franka_completion_capture.json",
+    "episode": "franka_panda_box_release_retreat_00_pause_reverse_desk_view_baseline"
+  }
+]

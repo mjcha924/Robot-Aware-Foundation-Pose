@@ -1,0 +1,11 @@
+{
+  "state": "waiting_for_gpu_memory",
+  "updated_at": "2026-12-05T15:42:06.247629+09:00",
+  "accepted": 0,
+  "target": 10,
+  "results": [],
+  "scope": "Physical captures only; lighting/evaluation/publication pending",
+  "next_episode": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+  "free_GPU_MiB": 3065,
+  "required_GPU_MiB": 7000
+}

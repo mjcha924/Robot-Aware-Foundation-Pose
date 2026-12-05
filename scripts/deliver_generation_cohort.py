@@ -1,7 +1,7 @@
 """Deliver accepted samples with unique IDs and byte-verified observation payloads.
 
-Per-attempt samples remain immutable. This is development/train delivery, not a
-new validation/test split or a tracking-accuracy claim.
+Per-attempt samples remain immutable. Preserve the prospective role and split;
+deliver training and reserved validation as separate cohorts.
 """
 import argparse
 import json

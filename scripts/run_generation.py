@@ -1,4 +1,4 @@
-"""Plan, preflight, or run explicitly selected development episodes."""
+"""Plan, preflight, or capture explicitly selected episodes with their allocated split."""
 import argparse
 import json
 from pathlib import Path

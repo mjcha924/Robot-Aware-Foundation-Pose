@@ -1182,7 +1182,8 @@
       "third_party/FoundationPose/weights/2023-10-28-18-33-37/model_best.pth": "774700586ddc435d408fc01c9809c43e151232936369dfbea0f0f964ba471d60"
     },
     "pretrained_weight_files_found": 2,
-    "interpretation": "Reserved validation family is unseen by the supplied generation-training collection; pretrained global training overlap is unknown. Oracle initialization does not evaluate registration."
+    "interpretation": "Reserved validation family is unseen by the supplied generation-training collection; pretrained global training overlap is unknown. Oracle initialization does not evaluate registration.",
+    "failure_definition": "Mean tracked-frame surface error > 10 mm OR final-frame surface error > 50 mm; frame 0 excluded from means."
   },
   "physical_policy": {
     "self_collisions": true,
