@@ -1,0 +1,58 @@
+{
+  "verified_at": "2026-12-05T15:45:16.476504+09:00",
+  "source_commit": "7122965bec54e089f4446daa83dad4d5bfe8bcdd",
+  "tag_commit": "7122965bec54e089f4446daa83dad4d5bfe8bcdd",
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/mjcha924/Robot-Aware-Foundation-Pose/releases/assets/835586805",
+        "contentType": "application/json",
+        "createdAt": "2026-12-05T06:44:49Z",
+        "digest": "sha256:a1d61906f06bc6afe6bc944b1a50e607335d0ff6d5c140cd53d5830369c2ba6e",
+        "downloadCount": 0,
+        "id": "RA_kwDOUV-P_s4xzgr1",
+        "label": "",
+        "name": "manifest.json",
+        "size": 252594,
+        "state": "uploaded",
+        "updatedAt": "2026-12-05T06:44:49Z",
+        "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-qualification-20261205/manifest.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/mjcha924/Robot-Aware-Foundation-Pose/releases/assets/835586822",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-05T06:44:49Z",
+        "digest": "sha256:0c201ed3a9aadbaaed3ca89463e9f3704113105ff08bd2134527a58b5849a562",
+        "downloadCount": 0,
+        "id": "RA_kwDOUV-P_s4xzgsG",
+        "label": "",
+        "name": "SHA256SUMS",
+        "size": 178,
+        "state": "uploaded",
+        "updatedAt": "2026-12-05T06:44:50Z",
+        "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-qualification-20261205/SHA256SUMS"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/mjcha924/Robot-Aware-Foundation-Pose/releases/assets/835586821",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-12-05T06:44:49Z",
+        "digest": "sha256:ac70bc9d98651bd734f2974ed51f0129608dbcaab4264949797c7be3d1eb1639",
+        "downloadCount": 0,
+        "id": "RA_kwDOUV-P_s4xzgsF",
+        "label": "",
+        "name": "static-tracking-evidence.tar.gz",
+        "size": 28397968,
+        "state": "uploaded",
+        "updatedAt": "2026-12-05T06:44:53Z",
+        "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-qualification-20261205/static-tracking-evidence.tar.gz"
+      }
+    ],
+    "id": "RE_kwDOUV-P_s4cBRDs",
+    "isDraft": false,
+    "tagName": "data-generation-qualification-20261205",
+    "targetCommitish": "7122965bec54e089f4446daa83dad4d5bfe8bcdd",
+    "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-qualification-20261205"
+  },
+  "verified_all_remote_asset_digests": true,
+  "archive_contents_verified": 1236
+}
