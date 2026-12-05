@@ -58,7 +58,7 @@ def main():
     from robot_conditioned_pose.omy_sequence import open_sequence
     for seq in a.sequences:
         reader = open_sequence(seq)
-        ext = reader.manifest.get("omy_tracking", {})
+        ext = reader.manifest.get("omy_tracking", reader.manifest.get("robot_tracking", {}))
         meta["parent_groups"].append(ext.get("parent_group", str(seq.resolve())))
         meta["splits"].append(ext.get("split", "legacy"))
         # Content identity catches copied sequences at different paths.
