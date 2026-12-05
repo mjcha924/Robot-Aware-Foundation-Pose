@@ -242,7 +242,11 @@ def main():
                 command=np.clip(q[arm_indices]+np.clip(a.ik_gain*delta,-.025,.025),limits[arm_indices,0],limits[arm_indices,1])
                 for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
                 opening=.04 if phase in ('approach','descend','retreat') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
-                if a.scenario=='partial_occlusion':opening=0.
+                # A is a non-contact sweep: closing an empty gripper drives the
+                # two fingertips into self-contact. Keep the native gripper open;
+                # the unchanged visibility and target-contact gates qualify A.
+                if a.scenario=='partial_occlusion':opening=.04
+                if controller_diagnostic is not None:controller_diagnostic['finger_target_per_joint_m']=opening
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
             contact_events.clear()
             self_contact_events.clear()

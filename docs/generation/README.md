@@ -1,6 +1,6 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
-**December 5 qualification checkpoint:** [Stronger collision checks, reserved validation families, ten queued physical trials, and tracking analysis](completion-20261205/README.md). Software changes are tested; new collision-enabled captures are waiting for GPU memory. Planned trials are excluded from accepted dataset counts.
+**December 5 qualification checkpoint:** [Stronger collision checks, reserved validation families, ten queued physical trials, and tracking analysis](completion-20261205/README.md). The first capture was rejected for empty-gripper self-contact; A's controller is corrected and its retry waits for GPU memory. Planned and rejected trials are excluded from accepted dataset counts.
 
 **December 4 complete lighting grid:** [68 accepted lighting derivatives / 30,858 new rendered views, matched-state media and coverage](lighting-20261204/README.md). All 34 physical parents now have baseline, weak diffuse and side illumination: **102 sequence variants / 46,287 observation frame views**, with no new physical executions. [Download](lighting-20261204/DATA.md) · [Lighting workflow and policy](LIGHTING.md).
 

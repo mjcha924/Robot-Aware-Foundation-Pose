@@ -1,0 +1,226 @@
+{
+  "passed": false,
+  "frames": 922,
+  "contact_events": 3401,
+  "maximum_penetration_m": 2.2518740934174275e-06,
+  "maximum_impulse_Ns": 0.000988903048991826,
+  "policy": {
+    "max_penetration_m": 0.001,
+    "max_impulse_Ns": 1e-06
+  },
+  "contract": {
+    "requested": true,
+    "articulations": [
+      {
+        "path": "/World/Robot/Panda",
+        "enabled": true
+      }
+    ],
+    "bodies": [
+      "/World/Robot/Panda/panda_link0",
+      "/World/Robot/Panda/panda_link1",
+      "/World/Robot/Panda/panda_link2",
+      "/World/Robot/Panda/panda_link3",
+      "/World/Robot/Panda/panda_link4",
+      "/World/Robot/Panda/panda_link5",
+      "/World/Robot/Panda/panda_link6",
+      "/World/Robot/Panda/panda_link7",
+      "/World/Robot/Panda/panda_hand",
+      "/World/Robot/Panda/panda_leftfinger",
+      "/World/Robot/Panda/panda_rightfinger"
+    ],
+    "shapes": [
+      {
+        "path": "/World/Robot/Panda/panda_link0/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link1/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link2/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link3/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link4/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link5/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link6/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_link7/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_hand/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_leftfinger/collisions/collisions",
+        "enabled": true
+      },
+      {
+        "path": "/World/Robot/Panda/panda_rightfinger/collisions/collisions",
+        "enabled": true
+      }
+    ],
+    "explicit_filtered_pairs": [],
+    "joint_pair_exclusions": [
+      {
+        "joint": "/World/Robot/Panda/panda_link0/panda_joint1",
+        "body0": [
+          "/World/Robot/Panda/panda_link0"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link1"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/rootJoint",
+        "body0": [],
+        "body1": [
+          "/World/Robot/Panda/panda_link0"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link1/panda_joint2",
+        "body0": [
+          "/World/Robot/Panda/panda_link1"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link2"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link2/panda_joint3",
+        "body0": [
+          "/World/Robot/Panda/panda_link2"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link3"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link3/panda_joint4",
+        "body0": [
+          "/World/Robot/Panda/panda_link3"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link4"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link4/panda_joint5",
+        "body0": [
+          "/World/Robot/Panda/panda_link4"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link5"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link5/panda_joint6",
+        "body0": [
+          "/World/Robot/Panda/panda_link5"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link6"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link6/panda_joint7",
+        "body0": [
+          "/World/Robot/Panda/panda_link6"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_link7"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_link7/panda_hand_joint",
+        "body0": [
+          "/World/Robot/Panda/panda_link7"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_hand"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_hand/panda_finger_joint1",
+        "body0": [
+          "/World/Robot/Panda/panda_hand"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_leftfinger"
+        ]
+      },
+      {
+        "joint": "/World/Robot/Panda/panda_hand/panda_finger_joint2",
+        "body0": [
+          "/World/Robot/Panda/panda_hand"
+        ],
+        "body1": [
+          "/World/Robot/Panda/panda_rightfinger"
+        ]
+      }
+    ],
+    "scope": "Authored simulator collision shapes; joint-disabled pairs excluded by the asset. Not a proof of visual-mesh clearance or hardware safety."
+  },
+  "scope": "Physics-substep contact events during recorded frames, including recorded settle/preposition. Pre-recording startup updates excluded; authored collision geometry and joint exclusions only.",
+  "attempt": "outputs/generation_completion_20261205/case_01_attempt_01/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+  "accepted": false,
+  "failure_events": 3375,
+  "affected_frames": 844,
+  "first_failure": {
+    "frame": 78,
+    "actors": [
+      "/World/Robot/Panda/panda_rightfinger",
+      "/World/Robot/Panda/panda_leftfinger"
+    ],
+    "penetration_m": 0.0,
+    "impulse_Ns": 0.0007337468528246209,
+    "reason": "Non-excluded robot self-contact"
+  },
+  "last_failure": {
+    "frame": 921,
+    "actors": [
+      "/World/Robot/Panda/panda_rightfinger",
+      "/World/Robot/Panda/panda_leftfinger"
+    ],
+    "penetration_m": 2.106885403918568e-06,
+    "impulse_Ns": 0.000976377512808206,
+    "reason": "Non-excluded robot self-contact"
+  },
+  "actor_pairs": [
+    {
+      "actors": [
+        "/World/Robot/Panda/panda_rightfinger",
+        "/World/Robot/Panda/panda_leftfinger"
+      ],
+      "events": 3375
+    }
+  ],
+  "affected_phases": {
+    "approach": 484,
+    "noncontact_sweep": 360
+  },
+  "source_sha256": {
+    "self_collision_audit.json": "83888930a3522922605844df1a56dcf8833e5cb826e143db251c2011938aba99",
+    "diagnostics.json": "a3223df8fd5b920230556956ef7061f4b25e8c993a03e604340816b83378c5f3",
+    "capture_provenance.json": "43ca98bca7958d259e8708ad77d35ba69b8f7359b27c4d60f243562e77d1b789"
+  },
+  "diagnosis": "Non-contact A commands both empty fingers closed, causing fingertip-to-fingertip contact.",
+  "correction": "Keep each finger at its native 0.04 m open target during A; record the target in controller diagnostics. B/C commands and collision thresholds unchanged.",
+  "retry_status": "Awaiting GPU resources and qualification; not yet accepted"
+}

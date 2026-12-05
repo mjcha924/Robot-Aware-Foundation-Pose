@@ -2,6 +2,14 @@
 
 The pipeline is **not yet qualified as complete**. This checkpoint adds stronger physical acceptance, a prospective validation allocation, and measured tracking analysis. New planned captures are not included in the accepted dataset totals.
 
+## Capture update — 16:22 KST
+
+GPU memory briefly became available and the first Franka A capture completed, but the self-collision gate rejected it. The empty gripper was commanded closed during the non-contact sweep. The recorded failures are exclusively right-finger/left-finger contact: 3,375 events across 844 approach/sweep frames, with maximum impulse 0.0009889 N·s. [Rejection evidence and source hashes](evidence/franka_a_attempt01_rejection.json).
+
+The controller now keeps both fingers at the native 0.04 m open target during A and records that command in its diagnostics. B/C gripper control and every acceptance threshold remain unchanged. This is a controller correction awaiting a new physical trial, not an accepted fix. The queue resumes with a fresh attempt when at least 7,000 MiB GPU memory is free; the original failed attempt remains intact. Accepted new captures remain **0/10**. The observed rejection confirms that robot/robot contact reporting is active, but does not qualify the corrected scene.
+
+After the correction, the CPU suite again passed 212 tests with 9 environment skips, and all 69 Isaac Python generation tests passed. [CPU retry log](evidence/retry_software_tests.log) · [Isaac retry log](evidence/retry_isaac_tests.log).
+
 ## What changed
 
 | Target | Change | Evidence / remaining work |
