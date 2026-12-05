@@ -9,7 +9,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from .model import RobotConditionedRefiner, CAD_INPUT_POINTS, architecture, checkpoint_architecture
 from .geometry import decode_pose, pose_loss
-from .data import FeatureDataset, DenseCadDataset, collate, check_splits, AnchorBatchSampler, MixedCandidateDataset
+from .data import FeatureDataset, open_feature_cache, DenseCadDataset, collate, check_splits, AnchorBatchSampler, MixedCandidateDataset
 from .contracts import portable_provenance
 from .provenance import source_snapshot
 from .robot_controls import TRAINING_VIEWS
@@ -78,7 +78,14 @@ def run(args):
     if args.epochs < 1 or args.batch_size < 1 or args.warmup_epochs < 0:
         raise ValueError('invalid training counts')
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
-    train, val = FeatureDataset(args.train), FeatureDataset(args.val)
+    train, val = open_feature_cache(args.train), FeatureDataset(args.val)
+    train_roots = [r for r in str(args.train).split(',') if r]
+    if len(train_roots) > 1:
+        import hashlib
+        if len({hashlib.sha256((Path(r)/'heads.pt').read_bytes()).hexdigest() for r in train_roots}) != 1:
+            raise ValueError('heads.pt differs across train caches')
+        if getattr(args, 'mix_bank', None) or getattr(args, 'anchor_log', False) or args.mode == 'cad-only-768':
+            raise ValueError('several train caches are not supported with mix banks, anchor log or cad-only-768')
     check_splits(train, val)
     need = CAD_INPUT_POINTS.get(args.mode)
     if need is not None:
@@ -90,7 +97,7 @@ def run(args):
     root = Path(args.output); root.mkdir(parents=True, exist_ok=False)
     cfg = train.manifest['cfg']
     base = CachedHeads()
-    base.load_state_dict(torch.load(Path(args.train) / 'heads.pt', weights_only=True, map_location='cpu'), strict=True)
+    base.load_state_dict(torch.load(Path(train_roots[0]) / 'heads.pt', weights_only=True, map_location='cpu'), strict=True)
     fusion_gate = getattr(args, 'fusion_gate', 'none')
     arch = architecture(fusion_gate)
     model = RobotConditionedRefiner(base, mode=args.mode, fusion_gate=fusion_gate).to(args.device)

@@ -1,0 +1,1135 @@
+{
+ "rule": "Stage 4b data pool and split (docs/OMY_SCALEUP_PLAN.md). Reads the data-generation outputs read-only.\n\nPool: split=train sequences whose validation/expansion_acceptance.json passed, plus accepted lighting derivatives of a\npooled parent. Excluded: frames identical to a sequence of the old 86-sequence train cache (already in model A's data),\nnames with 'diagnostic' or 'compatibility_sample', the data branch's reserved Franka pause_reverse family. One copy per\n(parent_group, sequence name): a copy under a '*_dataset_*' directory if any, else the lexicographically last path.\nSplit by parent group, per robot: sha256(group) mod 3 == 0 -> heldout; if that gives fewer than ceil(n/3) groups, more\ngroups are added in increasing sha256 order until it does. Sequences and their lighting derivatives stay together.\n",
+ "sequences": [
+  {
+   "name": "franka_panda_box_grasp_transport_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_qualification_004/franka_panda_box_grasp_transport_00/sample",
+   "robot": "franka",
+   "group": "27ffd7d9_franka_panda_box_grasp_transport_00",
+   "derivative": false,
+   "frames": 853,
+   "frames_sha256": "1b1b7aee5009385751f8d5b230fd44ec7623e0c1b831de0c3127c477f823e7fb",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/franka_panda_box_grasp_transport_00_compact_desk",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 844,
+   "frames_sha256": "46d7bc681cc48c0e02825861722115b7f73d47f1dcb321a76824c20076dde365",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 844,
+   "frames_sha256": "46d7bc681cc48c0e02825861722115b7f73d47f1dcb321a76824c20076dde365",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 844,
+   "frames_sha256": "46d7bc681cc48c0e02825861722115b7f73d47f1dcb321a76824c20076dde365",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 844,
+   "frames_sha256": "641066229e2c33d8a3af123fed3cf30853ac21167e63d08169f3c43bd1ad1329",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 844,
+   "frames_sha256": "641066229e2c33d8a3af123fed3cf30853ac21167e63d08169f3c43bd1ad1329",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+   "robot": "franka",
+   "group": "cd87cc88_franka_panda_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 844,
+   "frames_sha256": "641066229e2c33d8a3af123fed3cf30853ac21167e63d08169f3c43bd1ad1329",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_03_attempt_01/franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right/sample",
+   "robot": "franka",
+   "group": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+   "derivative": false,
+   "frames": 900,
+   "frames_sha256": "7c29386397f51f4f33a8b7e73f321ab5dc34de420834d9604d17b62acea5697f",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_04_attempt_01/franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid/sample",
+   "robot": "franka",
+   "group": "192ced7b_franka_panda_box_grasp_transport_01_compact",
+   "derivative": false,
+   "frames": 844,
+   "frames_sha256": "f141c42abbe6805c3477f7501e80c361894ef6f6352295bebbf3afb5905c7679",
+   "split": "heldout"
+  },
+  {
+   "name": "franka_panda_box_partial_occlusion_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_qualification_004/franka_panda_box_partial_occlusion_00/sample",
+   "robot": "franka",
+   "group": "5faaa82f_franka_panda_box_partial_occlusion_00",
+   "derivative": false,
+   "frames": 360,
+   "frames_sha256": "25f7aab6702949538e08547a3d0c310a6a0d1989a38c8b940c0a5a16f75e23ff",
+   "split": "heldout"
+  },
+  {
+   "name": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_01_attempt_03/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline/sample",
+   "robot": "franka",
+   "group": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 360,
+   "frames_sha256": "8b201fa93a5e5edaedb894ab0dbf041e79ed5ac3d7bbe4e1e830007953e6dbcd",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_02_attempt_01/franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid/sample",
+   "robot": "franka",
+   "group": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 360,
+   "frames_sha256": "1887140d21cb8295b90014fb0830bd51faa1f2598424b140deb942ebb878a45e",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_release_retreat_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_franka_qualification_004/franka_panda_box_release_retreat_00/sample",
+   "robot": "franka",
+   "group": "d1aadd04_franka_panda_box_release_retreat_00",
+   "derivative": false,
+   "frames": 504,
+   "frames_sha256": "85451d5c87e724f2bdfe30a6c9531e83c527e5a0d642be6edcc9d8a0a5419153",
+   "split": "heldout"
+  },
+  {
+   "name": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
+   "robot": "franka",
+   "group": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+   "derivative": false,
+   "frames": 495,
+   "frames_sha256": "74193c07c25c2ddff26b952953e3140697d8301a2cb6bf9e8c2780a8383d5bcd",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+   "robot": "franka",
+   "group": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 495,
+   "frames_sha256": "74193c07c25c2ddff26b952953e3140697d8301a2cb6bf9e8c2780a8383d5bcd",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+   "robot": "franka",
+   "group": "cfeb0a25_franka_panda_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 495,
+   "frames_sha256": "74193c07c25c2ddff26b952953e3140697d8301a2cb6bf9e8c2780a8383d5bcd",
+   "split": "train"
+  },
+  {
+   "name": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_05_attempt_01/franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid/sample",
+   "robot": "franka",
+   "group": "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+   "derivative": false,
+   "frames": 495,
+   "frames_sha256": "7f0f1dafd778808f9a6aab619e24658949f7d0fb3c8e81649df26a29314a9bdd",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_omy_qualification_004/omy_box_grasp_transport_00/sample",
+   "robot": "omy",
+   "group": "ffcedfc3_omy_box_grasp_transport_00",
+   "derivative": false,
+   "frames": 768,
+   "frames_sha256": "266d682078d6ff75f7d51fe34cafde9b4825ef0e020b63d30dbb5f3a8cf46fc8",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_compact_shelf_backdrop",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 663,
+   "frames_sha256": "302c6d0bbe6a757e318b52495587378267a9b2c72a437691cf3d172c1e883e2b",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_box_grasp_transport_00_compact_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "302c6d0bbe6a757e318b52495587378267a9b2c72a437691cf3d172c1e883e2b",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_box_grasp_transport_00_compact_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "302c6d0bbe6a757e318b52495587378267a9b2c72a437691cf3d172c1e883e2b",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/omy_box_grasp_transport_00_compact_workbench_view_oblique_right",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 663,
+   "frames_sha256": "fae4b205983abfb93280621ac73947682984580b0b02b29b9813e628dddfd3f1",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_compact_workbench_view_oblique_right__lighting_side",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "fae4b205983abfb93280621ac73947682984580b0b02b29b9813e628dddfd3f1",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_compact_workbench_view_oblique_right__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "fae4b205983abfb93280621ac73947682984580b0b02b29b9813e628dddfd3f1",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_overhead",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/omy_box_grasp_transport_00_compact_workbench_view_overhead",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 663,
+   "frames_sha256": "6664ce58b9206bd1ac79d8c24d7ca780c30647704a352c3ac47f0b44c23fc7c9",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_overhead__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_compact_workbench_view_overhead__lighting_side",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "6664ce58b9206bd1ac79d8c24d7ca780c30647704a352c3ac47f0b44c23fc7c9",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_compact_workbench_view_overhead__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_compact_workbench_view_overhead__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "ceead960_omy_box_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 663,
+   "frames_sha256": "6664ce58b9206bd1ac79d8c24d7ca780c30647704a352c3ac47f0b44c23fc7c9",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_pause_reverse_desk",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": false,
+   "frames": 736,
+   "frames_sha256": "8100e0a947859c475f906a1257c195a98ae1bf5b7a016287908e5d6f7821b278",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_pause_reverse_desk__lighting_side",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 736,
+   "frames_sha256": "8100e0a947859c475f906a1257c195a98ae1bf5b7a016287908e5d6f7821b278",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_pause_reverse_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 736,
+   "frames_sha256": "8100e0a947859c475f906a1257c195a98ae1bf5b7a016287908e5d6f7821b278",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": false,
+   "frames": 736,
+   "frames_sha256": "e3a4e7ac8877d80d6ddf4091f20da4ac324c69c3e4da4e52d7aa3f41225eb22e",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right__lighting_side",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 736,
+   "frames_sha256": "e3a4e7ac8877d80d6ddf4091f20da4ac324c69c3e4da4e52d7aa3f41225eb22e",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_pause_reverse_shelf_backdrop_view_oblique_right__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "21b81b43_omy_box_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 736,
+   "frames_sha256": "e3a4e7ac8877d80d6ddf4091f20da4ac324c69c3e4da4e52d7aa3f41225eb22e",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_wide_arc_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_grasp_transport_00_wide_arc_workbench",
+   "robot": "omy",
+   "group": "150eba2c_omy_box_grasp_transport_00_wide_arc",
+   "derivative": false,
+   "frames": 738,
+   "frames_sha256": "f11bc86c27be6fc85e94fb7dbfb254e82f198e1f7ae9b61079cbeca9507cb15f",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_wide_arc_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_wide_arc_workbench__lighting_side",
+   "robot": "omy",
+   "group": "150eba2c_omy_box_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 738,
+   "frames_sha256": "f11bc86c27be6fc85e94fb7dbfb254e82f198e1f7ae9b61079cbeca9507cb15f",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_grasp_transport_00_wide_arc_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_grasp_transport_00_wide_arc_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "150eba2c_omy_box_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 738,
+   "frames_sha256": "f11bc86c27be6fc85e94fb7dbfb254e82f198e1f7ae9b61079cbeca9507cb15f",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_omy_qualification_004/omy_box_partial_occlusion_00/sample",
+   "robot": "omy",
+   "group": "90bd94db_omy_box_partial_occlusion_00",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "ac8dd9be1101be132c6461419a413af0f28fce0dd329420c3092a4415e318c01",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_compact_workbench",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "8c4b524520d7774634eec0e300c24b0a094c9ceb34d578157b9563d910b17e89",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench__lighting_side",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "8c4b524520d7774634eec0e300c24b0a094c9ceb34d578157b9563d910b17e89",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "8c4b524520d7774634eec0e300c24b0a094c9ceb34d578157b9563d910b17e89",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "a9ea8923e4c979c83f118aa67b5022625ba989d19de2a9e5fa8e2330eccbd2b0",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left__lighting_side",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "a9ea8923e4c979c83f118aa67b5022625ba989d19de2a9e5fa8e2330eccbd2b0",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_left__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench_view_oblique_left__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "a9ea8923e4c979c83f118aa67b5022625ba989d19de2a9e5fa8e2330eccbd2b0",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "76817decb7c353cf167b43560e3e96ca6a72275550913493ccf2254cef424943",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right__lighting_side",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "76817decb7c353cf167b43560e3e96ca6a72275550913493ccf2254cef424943",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_compact_workbench_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_compact_workbench_view_oblique_right__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "8c2e93b1_omy_box_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "76817decb7c353cf167b43560e3e96ca6a72275550913493ccf2254cef424943",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "e454bf11c8be550b87b7012ae10f4bc51d8f8d23f25e2e12eb8ea5cfa6678a19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "e454bf11c8be550b87b7012ae10f4bc51d8f8d23f25e2e12eb8ea5cfa6678a19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "e454bf11c8be550b87b7012ae10f4bc51d8f8d23f25e2e12eb8ea5cfa6678a19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "0d1dfc3e4562c0b89d3128b37b31dddb34bd57071efe8400145f84993e253d73",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left__lighting_side",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "0d1dfc3e4562c0b89d3128b37b31dddb34bd57071efe8400145f84993e253d73",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_pause_reverse_shelf_backdrop_view_oblique_left__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "1d5af42b_omy_box_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "0d1dfc3e4562c0b89d3128b37b31dddb34bd57071efe8400145f84993e253d73",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_wide_arc_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_partial_occlusion_00_wide_arc_desk",
+   "robot": "omy",
+   "group": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "63638a6728155466da9f7618e906fe2bd734809bde864483342593c5cfa4b18e",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_wide_arc_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_wide_arc_desk__lighting_side",
+   "robot": "omy",
+   "group": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "63638a6728155466da9f7618e906fe2bd734809bde864483342593c5cfa4b18e",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_partial_occlusion_00_wide_arc_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_partial_occlusion_00_wide_arc_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "3851cf7c_omy_box_partial_occlusion_00_wide_arc",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "63638a6728155466da9f7618e906fe2bd734809bde864483342593c5cfa4b18e",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_release_retreat_00",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_omy_qualification_004/omy_box_release_retreat_00/sample",
+   "robot": "omy",
+   "group": "364edc32_omy_box_release_retreat_00",
+   "derivative": false,
+   "frames": 304,
+   "frames_sha256": "317f0668ed41418d9ec3a1fca7424c85d559b262344c4f64872ebc369f00316c",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_compact_desk",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": false,
+   "frames": 304,
+   "frames_sha256": "59574676c4baeae4a14e0359db70b64348dc8164509860025da541edbc0f9978",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_compact_desk__lighting_side",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "59574676c4baeae4a14e0359db70b64348dc8164509860025da541edbc0f9978",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_compact_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "59574676c4baeae4a14e0359db70b64348dc8164509860025da541edbc0f9978",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_camera_dataset_20261203/omy_box_release_retreat_00_compact_workbench_view_oblique_mid",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": false,
+   "frames": 304,
+   "frames_sha256": "f99b30b9e9e481d13f1cdebf5e58959471bca6f724a340eaa412e161358d7952",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_compact_workbench_view_oblique_mid__lighting_side",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "f99b30b9e9e481d13f1cdebf5e58959471bca6f724a340eaa412e161358d7952",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_compact_workbench_view_oblique_mid__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_compact_workbench_view_oblique_mid__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "eb1be1e8_omy_box_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "f99b30b9e9e481d13f1cdebf5e58959471bca6f724a340eaa412e161358d7952",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_pause_reverse_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_pause_reverse_workbench",
+   "robot": "omy",
+   "group": "e26cd964_omy_box_release_retreat_00_pause_reverse",
+   "derivative": false,
+   "frames": 318,
+   "frames_sha256": "15779b8bcae993a3a3865f2e4f250447c0bae35bf659e748a1c5b27b872abdbd",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_release_retreat_00_pause_reverse_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_pause_reverse_workbench__lighting_side",
+   "robot": "omy",
+   "group": "e26cd964_omy_box_release_retreat_00_pause_reverse",
+   "derivative": true,
+   "frames": 318,
+   "frames_sha256": "15779b8bcae993a3a3865f2e4f250447c0bae35bf659e748a1c5b27b872abdbd",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_release_retreat_00_pause_reverse_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_pause_reverse_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "e26cd964_omy_box_release_retreat_00_pause_reverse",
+   "derivative": true,
+   "frames": 318,
+   "frames_sha256": "15779b8bcae993a3a3865f2e4f250447c0bae35bf659e748a1c5b27b872abdbd",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": false,
+   "frames": 334,
+   "frames_sha256": "8a6174c7dbc32ab3de566c96f58add9e54337711a530ac3f3b85e5d2f8d21dea",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid__lighting_side",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 334,
+   "frames_sha256": "8a6174c7dbc32ab3de566c96f58add9e54337711a530ac3f3b85e5d2f8d21dea",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_wide_arc_desk_view_oblique_mid__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 334,
+   "frames_sha256": "8a6174c7dbc32ab3de566c96f58add9e54337711a530ac3f3b85e5d2f8d21dea",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_box_release_retreat_00_wide_arc_shelf_backdrop",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": false,
+   "frames": 334,
+   "frames_sha256": "8bee040fb87b007f2076934d6ee04fa2e1b22c0946b85ad70325f53febc805e9",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_wide_arc_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 334,
+   "frames_sha256": "8bee040fb87b007f2076934d6ee04fa2e1b22c0946b85ad70325f53febc805e9",
+   "split": "train"
+  },
+  {
+   "name": "omy_box_release_retreat_00_wide_arc_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_box_release_retreat_00_wide_arc_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "56124b76_omy_box_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 334,
+   "frames_sha256": "8bee040fb87b007f2076934d6ee04fa2e1b22c0946b85ad70325f53febc805e9",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_compact_shelf_backdrop",
+   "robot": "omy",
+   "group": "8280d86e_omy_cylinder_grasp_transport_00_compact",
+   "derivative": false,
+   "frames": 650,
+   "frames_sha256": "0eda48abf659f2cbf78068afdb471cdcc438dca3a6e52f9b5582e6245714eef7",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_compact_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "8280d86e_omy_cylinder_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 650,
+   "frames_sha256": "0eda48abf659f2cbf78068afdb471cdcc438dca3a6e52f9b5582e6245714eef7",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_compact_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_compact_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "8280d86e_omy_cylinder_grasp_transport_00_compact",
+   "derivative": true,
+   "frames": 650,
+   "frames_sha256": "0eda48abf659f2cbf78068afdb471cdcc438dca3a6e52f9b5582e6245714eef7",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_pause_reverse_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_pause_reverse_desk",
+   "robot": "omy",
+   "group": "51ece051_omy_cylinder_grasp_transport_00_pause_reverse",
+   "derivative": false,
+   "frames": 722,
+   "frames_sha256": "5b129a7b68d849ea2a0968d499f84dd70b43736b64b2e578c52bb32ffdc11a51",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_pause_reverse_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_pause_reverse_desk__lighting_side",
+   "robot": "omy",
+   "group": "51ece051_omy_cylinder_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 722,
+   "frames_sha256": "5b129a7b68d849ea2a0968d499f84dd70b43736b64b2e578c52bb32ffdc11a51",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_pause_reverse_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_pause_reverse_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "51ece051_omy_cylinder_grasp_transport_00_pause_reverse",
+   "derivative": true,
+   "frames": 722,
+   "frames_sha256": "5b129a7b68d849ea2a0968d499f84dd70b43736b64b2e578c52bb32ffdc11a51",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": false,
+   "frames": 725,
+   "frames_sha256": "541f0de61e0c54b6b5a48876910bd40c73ca8741a7683359f02bf80a468aa1a3",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right__lighting_side",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "541f0de61e0c54b6b5a48876910bd40c73ca8741a7683359f02bf80a468aa1a3",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_desk_view_oblique_right__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "541f0de61e0c54b6b5a48876910bd40c73ca8741a7683359f02bf80a468aa1a3",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": false,
+   "frames": 725,
+   "frames_sha256": "cfb3c8d381d841fcdeca364a09f5b658ac01c8950a880449206681cd99aae589",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead__lighting_side",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "cfb3c8d381d841fcdeca364a09f5b658ac01c8950a880449206681cd99aae589",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_desk_view_overhead__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "cfb3c8d381d841fcdeca364a09f5b658ac01c8950a880449206681cd99aae589",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_grasp_transport_00_wide_arc_workbench",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": false,
+   "frames": 725,
+   "frames_sha256": "e85b44f0bfd0082006e6c9fbf9f01fc83361d78a2424af8addf1b6c30b0fa971",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_workbench__lighting_side",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "e85b44f0bfd0082006e6c9fbf9f01fc83361d78a2424af8addf1b6c30b0fa971",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_grasp_transport_00_wide_arc_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_grasp_transport_00_wide_arc_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "4b21b1a5_omy_cylinder_grasp_transport_00_wide_arc",
+   "derivative": true,
+   "frames": 725,
+   "frames_sha256": "e85b44f0bfd0082006e6c9fbf9f01fc83361d78a2424af8addf1b6c30b0fa971",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "955eac283aa4d02987284b95faf16da4308c32e13bab904827b3dbb13a42d3fb",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left__lighting_side",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "955eac283aa4d02987284b95faf16da4308c32e13bab904827b3dbb13a42d3fb",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_left__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "955eac283aa4d02987284b95faf16da4308c32e13bab904827b3dbb13a42d3fb",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "32a1cea450e78a71d29b04d0da8e054e15754b8d8e82490517626a5cf8973e72",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right__lighting_side",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "32a1cea450e78a71d29b04d0da8e054e15754b8d8e82490517626a5cf8973e72",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "32a1cea450e78a71d29b04d0da8e054e15754b8d8e82490517626a5cf8973e72",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_compact_workbench",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "e660f4e003e190300da8cb4abdfaf53e11b14725e987570b33557c43d372da19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_workbench__lighting_side",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "e660f4e003e190300da8cb4abdfaf53e11b14725e987570b33557c43d372da19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_compact_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_compact_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "05fd8a13_omy_cylinder_partial_occlusion_00_compact",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "e660f4e003e190300da8cb4abdfaf53e11b14725e987570b33557c43d372da19",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop",
+   "robot": "omy",
+   "group": "127aeeef_omy_cylinder_partial_occlusion_00_pause_reverse",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "51b1106d032bd5bd187c5f278bf907f619448ca48df09d96e6843cdd46b99517",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "127aeeef_omy_cylinder_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "51b1106d032bd5bd187c5f278bf907f619448ca48df09d96e6843cdd46b99517",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_pause_reverse_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "127aeeef_omy_cylinder_partial_occlusion_00_pause_reverse",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "51b1106d032bd5bd187c5f278bf907f619448ca48df09d96e6843cdd46b99517",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_wide_arc_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_partial_occlusion_00_wide_arc_desk",
+   "robot": "omy",
+   "group": "d6ed4f65_omy_cylinder_partial_occlusion_00_wide_arc",
+   "derivative": false,
+   "frames": 240,
+   "frames_sha256": "090a3c1e109f9a6af13e0738cb4aba25362c8f1132a2f9b0538013b4c1d9f4aa",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_wide_arc_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_wide_arc_desk__lighting_side",
+   "robot": "omy",
+   "group": "d6ed4f65_omy_cylinder_partial_occlusion_00_wide_arc",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "090a3c1e109f9a6af13e0738cb4aba25362c8f1132a2f9b0538013b4c1d9f4aa",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_partial_occlusion_00_wide_arc_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_partial_occlusion_00_wide_arc_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "d6ed4f65_omy_cylinder_partial_occlusion_00_wide_arc",
+   "derivative": true,
+   "frames": 240,
+   "frames_sha256": "090a3c1e109f9a6af13e0738cb4aba25362c8f1132a2f9b0538013b4c1d9f4aa",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_compact_desk",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": false,
+   "frames": 304,
+   "frames_sha256": "1d092749420d0e8d06caa06fcee8054888aa0e3dc0466a07f2f9cb5ed1ede2ce",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_compact_desk__lighting_side",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "1d092749420d0e8d06caa06fcee8054888aa0e3dc0466a07f2f9cb5ed1ede2ce",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_compact_desk__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "1d092749420d0e8d06caa06fcee8054888aa0e3dc0466a07f2f9cb5ed1ede2ce",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_growth_dataset_20261204/omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": false,
+   "frames": 304,
+   "frames_sha256": "cfea3b7ecb0cf32bce1ce4d7dc8362b57d360f4121717dc4cf116d19337a315d",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "cfea3b7ecb0cf32bce1ce4d7dc8362b57d360f4121717dc4cf116d19337a315d",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "6f508b32_omy_cylinder_release_retreat_00_compact",
+   "derivative": true,
+   "frames": 304,
+   "frames_sha256": "cfea3b7ecb0cf32bce1ce4d7dc8362b57d360f4121717dc4cf116d19337a315d",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_pause_reverse_workbench",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_pause_reverse_workbench",
+   "robot": "omy",
+   "group": "2b190270_omy_cylinder_release_retreat_00_pause_reverse",
+   "derivative": false,
+   "frames": 319,
+   "frames_sha256": "dfd87d557850c567cfbe7332465c6df8afa7862c1c0115c2bb6bb776f6fafdae",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_pause_reverse_workbench__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_pause_reverse_workbench__lighting_side",
+   "robot": "omy",
+   "group": "2b190270_omy_cylinder_release_retreat_00_pause_reverse",
+   "derivative": true,
+   "frames": 319,
+   "frames_sha256": "dfd87d557850c567cfbe7332465c6df8afa7862c1c0115c2bb6bb776f6fafdae",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_pause_reverse_workbench__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_cohort_20261204/dataset/omy_cylinder_release_retreat_00_pause_reverse_workbench__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "2b190270_omy_cylinder_release_retreat_00_pause_reverse",
+   "derivative": true,
+   "frames": 319,
+   "frames_sha256": "dfd87d557850c567cfbe7332465c6df8afa7862c1c0115c2bb6bb776f6fafdae",
+   "split": "train"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_diversity_dataset_20261202/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop",
+   "robot": "omy",
+   "group": "473dea08_omy_cylinder_release_retreat_00_wide_arc",
+   "derivative": false,
+   "frames": 339,
+   "frames_sha256": "76aa1298ef46f007edd70eba1292186383deb676f1c3d0db63654edc678b67c8",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop__lighting_side",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop__lighting_side",
+   "robot": "omy",
+   "group": "473dea08_omy_cylinder_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 339,
+   "frames_sha256": "76aa1298ef46f007edd70eba1292186383deb676f1c3d0db63654edc678b67c8",
+   "split": "heldout"
+  },
+  {
+   "name": "omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop__lighting_weak_diffuse",
+   "path": "/home/a09/mj-projects/omy-tracking-dataset/outputs/generation_lighting_gallery_smoke_20261204/dataset/omy_cylinder_release_retreat_00_wide_arc_shelf_backdrop__lighting_weak_diffuse",
+   "robot": "omy",
+   "group": "473dea08_omy_cylinder_release_retreat_00_wide_arc",
+   "derivative": true,
+   "frames": 339,
+   "frames_sha256": "76aa1298ef46f007edd70eba1292186383deb676f1c3d0db63654edc678b67c8",
+   "split": "heldout"
+  }
+ ]
+}

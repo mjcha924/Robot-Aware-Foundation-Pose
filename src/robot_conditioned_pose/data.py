@@ -26,6 +26,48 @@ class FeatureDataset(Dataset):
         return torch.load(path, map_location='cpu', weights_only=True)
 
 
+class ConcatFeatureDataset(Dataset):
+    """Several prepared caches read as one (stage 4b). Each cache is read in place, unchanged.
+
+    Provenance scalars (format, geometry, upstream commit, weights, hypothesis mode, cfg) must match; per-sequence lists are
+    concatenated; samples are named '<cache index>:<file>'. heads.pt must be identical across caches (checked by caller).
+    """
+    LIST_KEYS = ('geometries', 'sequence_ids', 'parent_groups', 'splits', 'sample_records')
+
+    def __init__(self, roots):
+        self.parts = [FeatureDataset(r) for r in roots]
+        first = self.parts[0].manifest
+        for part in self.parts[1:]:
+            for key in ('format_version', 'geometry_version', 'upstream_commit', 'weight_sha256', 'hypothesis_mode'):
+                if part.manifest.get(key) != first.get(key):
+                    raise ValueError('cache provenance mismatch across train caches: ' + key)
+            if semantic_config(part.manifest['cfg']) != semantic_config(first['cfg']):
+                raise ValueError('cache provenance mismatch across train caches: cfg')
+        self.manifest = {k: v for k, v in first.items() if k not in self.LIST_KEYS + ('samples',)}
+        for key in self.LIST_KEYS:
+            if any(key in p.manifest for p in self.parts):
+                self.manifest[key] = [x for p in self.parts for x in p.manifest.get(key, [])]
+        self.manifest['samples'] = [f'{i}:{n}' for i, p in enumerate(self.parts) for n in p.files]
+        self.manifest['concatenated_roots'] = [str(p.root) for p in self.parts]
+        if len(set(self.manifest['sequence_ids'])) != len(self.manifest['sequence_ids']):
+            raise ValueError('duplicate sequence across train caches')
+        self.index = [(i, k) for i, p in enumerate(self.parts) for k in range(len(p))]
+        self.files = self.manifest['samples']
+
+    def __len__(self):
+        return len(self.index)
+
+    def __getitem__(self, idx):
+        i, k = self.index[idx]
+        return self.parts[i][k]
+
+
+def open_feature_cache(spec):
+    """One cache directory, or several separated by commas (ConcatFeatureDataset)."""
+    roots = [r for r in str(spec).split(',') if r]
+    return FeatureDataset(roots[0]) if len(roots) == 1 else ConcatFeatureDataset(roots)
+
+
 class DenseCadDataset(Dataset):
     """Cache view for cad-only-768: CAD input rows resampled at `count` points.
 
