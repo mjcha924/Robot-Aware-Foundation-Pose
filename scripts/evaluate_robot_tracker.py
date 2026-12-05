@@ -102,6 +102,9 @@ def main():
     p.add_argument('--policy', choices=['static', 'attach-closed', 'dual', 'dual-hold', 'hide-hold', 'hide-carry', 'gate-hold', 'gate-carry', 'imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias', 'imm-bias-s', 'imm-bias-sf'], default='static',
                    help='Stage-1 propagation policy for visual/learned methods (src/robot_conditioned_pose/tracking_policy.py)')
     p.add_argument('--policy-calibration', type=Path, help='TRAIN-only thresholds from scripts/calibrate_tracking_policy.py')
+    p.add_argument('--grasp-handover', action='store_true',
+                   help='Stage 4a (docs/OMY_STAGE4_PLAN.md): set the held / static mode from gripper close / open events (hide-carry, imm-*)')
+    p.add_argument('--grasp-links', help='Two finger links whose origin midpoint is the grasp point for --grasp-handover, e.g. rh_p12_rn_l2,rh_p12_rn_r2')
     p.add_argument('--filter-params', type=Path, help='IMM parameters (scripts/build_filter_params.py) for --policy imm/imm-corr/imm-lr*')
     p.add_argument('--r-model', type=Path, help='learned measurement-noise model rnet.pt (scripts/train_learned_r.py) for --policy imm-lr/imm-lr-corr')
     p.add_argument('--gate-override', type=float,
@@ -196,8 +199,13 @@ def main():
     if a.policy != 'static':
         if method not in ('visual', 'learned') or not a.policy_calibration:
             p.error('--policy needs --method visual/learned and --policy-calibration')
-        from robot_conditioned_pose.tracking_policy import finger_closure, gripper_closed, SurfaceProbe, CarryEvidence
+        from robot_conditioned_pose.tracking_policy import finger_closure, gripper_closed, SurfaceProbe, CarryEvidence, grasp_handover_radius
         evidence = CarryEvidence()
+        if a.grasp_handover and not (a.policy == 'hide-carry' or a.policy.startswith('imm')):
+            p.error('--grasp-handover applies to hide-carry and imm-* policies')
+        grip = {'prev': None}
+        if a.grasp_handover and (not a.grasp_links or len(a.grasp_links.split(',')) != 2):
+            p.error('--grasp-handover needs --grasp-links A,B')
         filt, filter_params = {}, None
         rnet = None
         if a.policy in ('imm-lr', 'imm-lr-corr'):
@@ -239,6 +247,20 @@ def main():
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)
+            event = None
+            if a.grasp_handover:
+                # stage 4a: kinematic grasp / release handover, runtime inputs only (previous estimate, effector FK, gripper)
+                if closed and not grip['prev']:
+                    links = reader._world_links(i-1)
+                    grasp_point = np.mean([np.asarray(links[n], dtype=np.float64)[:3, 3] for n in a.grasp_links.split(',')], axis=0)
+                    gap = np.linalg.norm((previous_camera.double() @ pose.double())[:3, 3].cpu().numpy() - grasp_point)
+                    if gap < grasp_handover_radius(diameter):
+                        event = 'grasp'
+                elif grip['prev'] and not closed:
+                    event = 'release'
+                grip['prev'] = bool(closed)
+                if event and a.policy == 'hide-carry':
+                    evidence.carried = event == 'grasp'
             if a.policy in ('imm', 'imm-corr', 'imm-lr', 'imm-lr-corr', 'imm-bias', 'imm-bias-s', 'imm-bias-sf'):
                 # IMM filter (docs/OMY_IMM_FILTER_PLAN.md): world-frame state; one refinement per frame from the more
                 # probable mode's prior; R from the probe hidden fraction at that start pose.
@@ -249,6 +271,8 @@ def main():
                                                freeze_above=calibration['hidden_threshold'] if a.policy == 'imm-bias-sf' else None)   # stage 3d
                                  if bias_params is not None
                                  else IMMFilter(filter_params, cam0 @ np64(pose)))
+                if event:
+                    filt['f'].mu = np.array([0.01, 0.99]) if event == 'grasp' else np.array([0.99, 0.01])
                 M = np64(cur_e) @ np.linalg.inv(np64(prev_e))
                 start_w = filt['f'].predict(M, closed)
                 start = torch.as_tensor(np.linalg.inv(cam1) @ start_w, dtype=pose.dtype, device=pose.device)
@@ -284,7 +308,7 @@ def main():
                 out = torch.as_tensor(np.linalg.inv(cam1) @ out_w, dtype=pose.dtype, device=pose.device)
                 policy_rows.append(dict(frame_index=i, closed=bool(closed), hidden_fraction=h, probe_points=counted,
                                         hidden=bool(h > calibration['hidden_threshold']), mu_held=float(filt['f'].mu[1]),
-                                        start_mode=int(filt['f'].prior[0]), choice='imm', **extra))
+                                        start_mode=int(filt['f'].prior[0]), choice='imm', **({'event': event} if a.grasp_handover else {}), **extra))
                 return out
             if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
                 carried = evidence.carried
@@ -294,7 +318,7 @@ def main():
             rgb, depth = reader.observation(i)
             hidden_frac, counted = probe.hidden_fraction(hint.detach().cpu().numpy(), depth, reader.K, tau)
             hidden = hidden_frac > calibration['hidden_threshold']
-            row = dict(frame_index=i, closed=bool(closed), hidden_fraction=hidden_frac, probe_points=counted, hidden=bool(hidden))
+            row = dict(frame_index=i, closed=bool(closed), hidden_fraction=hidden_frac, probe_points=counted, hidden=bool(hidden), **({'event': event} if a.grasp_handover else {}))
             if a.policy in ('hide-hold', 'hide-carry', 'gate-hold', 'gate-carry'):
                 row['carried'] = carried
                 kind = 'attached' if hint is attached else 'static'
@@ -351,7 +375,7 @@ def main():
         robot_perturbation=perturbation.describe() if perturbation else None,
         branch_ablation=a.branch_ablation,
         architecture=arch if visual else None, gate_override_raw_g=a.gate_override,
-        policy=a.policy, policy_calibration=dict(path=str(a.policy_calibration), sha256=file_hash(a.policy_calibration)) if a.policy_calibration else None,
+        policy=a.policy, grasp_handover=bool(a.grasp_handover), grasp_links=a.grasp_links, policy_calibration=dict(path=str(a.policy_calibration), sha256=file_hash(a.policy_calibration)) if a.policy_calibration else None,
         filter_params=dict(path=str(a.filter_params), sha256=file_hash(a.filter_params)) if a.filter_params else None,
         r_model=dict(path=str(a.r_model), sha256=file_hash(a.r_model)) if a.r_model else None,
         input_cad_points=len(reader.input_cad) if hasattr(reader, 'input_cad') else None,

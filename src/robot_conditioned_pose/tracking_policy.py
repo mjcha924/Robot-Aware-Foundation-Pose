@@ -94,3 +94,8 @@ class CarryEvidence:
         relative = np.linalg.norm((np.linalg.inv(e1) @ o1)[:3, 3]-(np.linalg.inv(e0) @ o0)[:3, 3])
         self.carried = bool(relative < world)
         return self.carried
+
+
+def grasp_handover_radius(diameter):
+    """Stage 4a (docs/OMY_STAGE4_PLAN.md): object centre within this distance (m) of the effector at a close event = held."""
+    return 0.5*float(diameter) + 0.03

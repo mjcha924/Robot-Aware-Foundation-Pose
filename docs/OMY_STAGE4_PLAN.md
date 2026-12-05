@@ -9,13 +9,18 @@ Franka data mixed.
 Runtime inputs only (gripper state from joints, effector FK, current estimate). Rule fixed here, before any run:
 
 - **Grasp onset** (gripper closed changes from open to closed at frame k, or is closed at frame 0): if the estimated object
-  centre is within `0.5 * mesh diameter + 30 mm` of the effector origin (world frame), the object is taken as held:
-  - hide-carry: `carried = True`;
-  - IMM filters: mode probabilities set to (STATIC 0.01, HELD 0.99).
+  centre is within `0.5 * mesh diameter + 30 mm` of the grasp point (world frame), the object is taken as held. The
+  grasp point is the midpoint of two distal finger link origins from measured FK (`--grasp-links`): OMY
+  rh_p12_rn_l2 / rh_p12_rn_r2, Franka panda_leftfinger / panda_rightfinger.
+  - Amendment (2026-12-06, before any evaluation run): the first version used the effector link origin. A code smoke run
+    on one new-data clip fired no grasp event; FK shows link6 is about 250 mm and panda_hand about 120 mm from a grasped
+    object, while the finger midpoint is 34-61 mm (4 new-data clips, GT used only for this geometry check). The smoke
+    run's error numbers are not used for anything.
+  - Held means: hide-carry `carried = True`; IMM filters: mode probabilities set to (STATIC 0.01, HELD 0.99).
 - **Release** (closed changes to open): hide-carry `carried = False`; IMM mode probabilities set to (0.99, 0.01).
 - Nothing else changes: same calibration, thresholds, IMM / bias parameter files, mode freeze in imm-bias-sf (the reset is
   applied regardless of h).
-- Variants: `hide-carry-g`, `imm-corr-g`, `imm-bias-sf-g`.
+- Variants (flag `--grasp-handover` on the existing policies): `hide-carry-g`, `imm-corr-g`, `imm-bias-sf-g`.
 - Expected effect: cause 1 (overhead grasp) and cause 4 (Franka starts closed). Cause 2 (no recovery after release) is
   not addressed directly; whether it disappears because the pose at release is now right is reported. Cause 3 (marker
   roll flip) is a refiner limitation and is not addressed.
