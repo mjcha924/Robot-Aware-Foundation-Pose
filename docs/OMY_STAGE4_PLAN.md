@@ -41,10 +41,17 @@ Data available now (read-only, data-generation branch):
   released (its batch stopped with an error at 5/10). With 3 parents a Franka held-out set is not meaningful, so 4b
   waits for the release. Preparation (split, cache code) is done now.
 
+Data-branch state checked 2026-12-06 (read-only): 5 new Franka trials accepted (4 new parent groups, split=train,
+role=development) in generation_completion_20261205, physical capture only (no lighting derivatives yet); the batch stopped
+on an OMY trial that failed its behaviour check; no generation process is running. The data branch reserves the
+Franka / box / pause_reverse family (all views and lighting) as its own validation set; those sequences are never used for
+training or tuning here.
+
 Split (fixed before training, by parent group only, never by results):
 - new parents are split train / held-out by `sha256(parent_group) mod 3 == 0` -> held-out (about 1/3), separately for
   OMY and Franka; lighting derivatives follow their parent;
-- if the Franka held-out set is empty, the first Franka parent in sorted order is moved there.
+- if the Franka held-out set is empty, the first Franka parent group in sorted order (all its parents) is moved there.
+  (Corrected 2026-12-06 before any training: the first version moved a single parent, which split one group.)
 
 Models (geometry mode, seeds 42/43/44, same epochs / lr / batch / best.pt rule as the existing geometry-none):
 - A: existing geometry-none (old 86 OMY train);

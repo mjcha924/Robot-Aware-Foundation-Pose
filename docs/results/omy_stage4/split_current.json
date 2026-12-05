@@ -1,6 +1,6 @@
 {
- "rule": "sha256(parent_group) mod 3 == 0 -> heldout, per robot; lighting derivatives follow parent; if Franka heldout empty, first sorted Franka parent moved there (docs/OMY_STAGE4_PLAN.md)",
- "note": "computed 2026-12-06 from the 102 sequences of outputs/omy_newdata_001; recomputed with the same rule when the data branch releases more Franka episodes",
+ "rule": "sha256(parent_group) mod 3 == 0 -> heldout, per robot; lighting derivatives and other views of the same parent group follow it; if Franka heldout is empty, the first parent group in sorted order (all its parents) is moved there (docs/OMY_STAGE4_PLAN.md)",
+ "note": "computed 2026-12-06 from the 102 sequences of outputs/omy_newdata_001; recomputed with the same rule when more Franka episodes are released. Replaces the first version, whose fallback moved a single parent and split one parent group across train and heldout.",
  "omy": {
   "train": [
    "omy_box_grasp_transport_00_pause_reverse_desk",
@@ -137,16 +137,13 @@
  },
  "franka": {
   "train": [
-   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
    "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid"
   ],
   "heldout": [
-   "franka_panda_box_grasp_transport_00_compact_desk"
+   "franka_panda_box_grasp_transport_00_compact_desk",
+   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right"
   ],
   "train_with_lighting": [
-   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
-   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
-   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
    "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid",
    "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
    "franka_panda_box_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse"
@@ -154,7 +151,10 @@
   "heldout_with_lighting": [
    "franka_panda_box_grasp_transport_00_compact_desk",
    "franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
-   "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse"
+   "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+   "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse"
   ]
  }
 }
