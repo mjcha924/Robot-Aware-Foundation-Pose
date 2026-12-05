@@ -139,6 +139,9 @@ class FrankaPandaAdapter(OmyAdapter):
 
     def validate_episode(self, episode):
         placement_offset(self.config,episode['repeat'])
+        opening=self.config.get('occlusion_finger_opening_m',.005)
+        if type(opening) not in (int,float) or not math.isfinite(opening) or not 0<opening<=.04:
+            raise ValueError('Occlusion finger opening must be in (0,0.04] metres')
         if type(self.config.get('enable_self_collisions',False)) is not bool:raise ValueError('Self-collision setting must be boolean')
         if episode['robot']!='franka_panda' or episode['object']!='box':
             raise ValueError('Native Franka capture currently supports the box only')
@@ -159,7 +162,8 @@ class FrankaPandaAdapter(OmyAdapter):
             '--output',output,'--scenario',episode['scenario'],
             '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
             '--lighting-config',lighting_file,'--target-xy',.45+dx+.003*release,-.10+dy-.004*release,
-            '--occlusion-offset',c.get('occlusion_offset_m',.035)]
+            '--occlusion-offset',c.get('occlusion_offset_m',.035),
+            '--occlusion-finger-opening',c.get('occlusion_finger_opening_m',.005)]
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if 'camera_view' in episode or 'camera' in c:

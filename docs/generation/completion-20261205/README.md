@@ -2,6 +2,14 @@
 
 The pipeline is **not yet qualified as complete**. This checkpoint adds stronger physical acceptance, a prospective validation allocation, and measured tracking analysis. New planned captures are not included in the accepted dataset totals.
 
+## Capture update — 21:48 KST
+
+Memory became available again and attempt 02 ran, stopping at **17:12 KST** on the technical visibility gate. The self-collision correction worked in this trial: all 922 recorded frames passed, with zero reported self-contact events. Behavior, FK, control Jacobian and exported geometry also passed. However, the selected A sweep left **66.2–100%** of the target visible, with **zero** frames meeting the required occlusion criterion. [Full rejection evidence](evidence/franka_a_attempt02_rejection.json). The queue was stopped by qualification, not continuously waiting for memory.
+
+For attempt 03, A now uses a configurable **0.005 m per-finger opening** (nominal 0.010 m gap), between the rejected fully closed and fully open commands. The adapter records the explicit CLI argument; capture diagnostics record the commanded target. Native joint bounds are validated before simulation. Collision, visibility and all other thresholds remain unchanged. This spacing is a candidate requiring physical qualification, not a claimed successful fix. Both failed attempts remain intact and accepted new captures remain **0/10**.
+
+The queue is restarted to wait for 7,000 MiB free GPU memory. After this change, **213 CPU tests passed with 9 environment skips**, and **70/70 Isaac Python generation tests passed**. [CPU log](evidence/attempt03_software_tests.log) · [Isaac log](evidence/attempt03_isaac_tests.log).
+
 ## Capture update — 16:22 KST
 
 GPU memory briefly became available and the first Franka A capture completed, but the self-collision gate rejected it. The empty gripper was commanded closed during the non-contact sweep. The recorded failures are exclusively right-finger/left-finger contact: 3,375 events across 844 approach/sweep frames, with maximum impulse 0.0009889 N·s. [Rejection evidence and source hashes](evidence/franka_a_attempt01_rejection.json).

@@ -35,6 +35,8 @@ def main():
     p.add_argument('--design-config',type=Path)
     p.add_argument('--enable-self-collisions',action='store_true')
     p.add_argument('--occlusion-offset',type=float,default=.035)
+    p.add_argument('--occlusion-finger-opening',type=float,default=.005,
+                   help='Per-finger A target in metres; keep a gap without losing the occluding silhouette')
     p.add_argument('--camera-eye',type=float,nargs=3,default=[.9,-.9,2.6])
     p.add_argument('--camera-look',type=float,nargs=3,default=[.25,0.,1.25])
     a=p.parse_args()
@@ -48,6 +50,7 @@ def main():
         design=validate_design(json.loads(a.design_config.read_text()))
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
+    if not 0<a.occlusion_finger_opening<=.04:p.error('Occlusion finger opening must be in (0,0.04] metres')
     gpu_lock=acquire_gpu_lock(REPO)
     a.output.mkdir(parents=True,exist_ok=False)
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
@@ -243,9 +246,10 @@ def main():
                 for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
                 opening=.04 if phase in ('approach','descend','retreat') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
                 # A is a non-contact sweep: closing an empty gripper drives the
-                # two fingertips into self-contact. Keep the native gripper open;
-                # the unchanged visibility and target-contact gates qualify A.
-                if a.scenario=='partial_occlusion':opening=.04
+                # two fingertips into self-contact. Retain a small gap instead:
+                # full opening weakened occlusion in the qualification trial.
+                # Collision, visibility and target-contact gates still qualify A.
+                if a.scenario=='partial_occlusion':opening=a.occlusion_finger_opening
                 if controller_diagnostic is not None:controller_diagnostic['finger_target_per_joint_m']=opening
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
             contact_events.clear()

@@ -1,0 +1,381 @@
+{
+  "attempt": "outputs/generation_completion_20261205/case_01_attempt_02/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+  "accepted": false,
+  "stage_status": {
+    "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+    "plan_sha256": "4fe209ebdb959c57061894bda4c3c6b859903f04bef257dba615526722d45dfa",
+    "accepted": false,
+    "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+    "split": "train",
+    "role": "development",
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 294.1298965549795
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11502605600981042
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.3771138330339454
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.4953735150047578
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.37011203600559384
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 118.06979598698672
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3648584460024722
+      },
+      {
+        "name": "technical",
+        "returncode": 1,
+        "wall_seconds": 3.0239753030473366
+      }
+    ],
+    "appearance_variants_generated": 0,
+    "camera_view_passed": true,
+    "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_01_attempt_02/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline/logs/technical.log",
+    "wall_seconds": 418.04066145501565
+  },
+  "technical_report": {
+    "technical_pass": false,
+    "accepted_pilot_sequence": false,
+    "bulk_generation_authorized_by_this_report": false,
+    "checks": {
+      "schema_and_completeness": true,
+      "capture_sync": true,
+      "clip_duration": true,
+      "original_rgb_depth_masks": true,
+      "camera_and_object_overlay": true,
+      "robot_fk_overlay": true,
+      "amodal_visibility": false,
+      "task_behavior": true,
+      "physical_grasp_provenance": true,
+      "textured_object_model_equivalence": true,
+      "inference_truth_boundary": true,
+      "episode_parent_split_integrity": true,
+      "physics_configuration": true,
+      "seed_provenance": true,
+      "finite_states_and_joint_limits": true
+    },
+    "details": {
+      "schema_output": "Validated Isaac export: /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_01_attempt_02/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline/sample\n",
+      "visibility": {
+        "range": [
+          0.6621621621621622,
+          1.0
+        ],
+        "clear_frames": 317,
+        "occluded_frames": 0
+      },
+      "geometry": {
+        "frame_count": 360,
+        "minimum_target_iou": 1.0
+      },
+      "reader_note": "Identity caller pose tests loading only; no initialization/tracking accuracy claimed.",
+      "joint_limits": {
+        "passed": true,
+        "finite_states": true,
+        "missing_limits": [],
+        "violation_count": 0,
+        "first_violations": [],
+        "per_joint": {
+          "panda_joint1": {
+            "units": "radians",
+            "minimum": -1.0192421674728394,
+            "maximum": -0.8952879905700684,
+            "lower_limit": -2.897300087848498,
+            "upper_limit": 2.897300087848498,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint2": {
+            "units": "radians",
+            "minimum": 0.3175521194934845,
+            "maximum": 0.3513810634613037,
+            "lower_limit": -1.762799988219413,
+            "upper_limit": 1.762799988219413,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint3": {
+            "units": "radians",
+            "minimum": 0.49950578808784485,
+            "maximum": 0.5466844439506531,
+            "lower_limit": -2.897300087848498,
+            "upper_limit": 2.897300087848498,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint4": {
+            "units": "radians",
+            "minimum": -1.8509992361068726,
+            "maximum": -1.6116241216659546,
+            "lower_limit": -3.0717999898504136,
+            "upper_limit": -0.06979999575475569,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint5": {
+            "units": "radians",
+            "minimum": -0.1910046935081482,
+            "maximum": -0.17158100008964539,
+            "lower_limit": -2.897300087848498,
+            "upper_limit": 2.897300087848498,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint6": {
+            "units": "radians",
+            "minimum": 1.9088599681854248,
+            "maximum": 2.125894546508789,
+            "lower_limit": -0.01749999978815516,
+            "upper_limit": 3.752499969733032,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_joint7": {
+            "units": "radians",
+            "minimum": -1.2012406587600708,
+            "maximum": -1.135335087776184,
+            "lower_limit": -2.897300087848498,
+            "upper_limit": 2.897300087848498,
+            "tolerance": 0.001,
+            "maximum_excess": 0.0
+          },
+          "panda_finger_joint1": {
+            "units": "metres",
+            "minimum": 0.03999671712517738,
+            "maximum": 0.040000006556510925,
+            "lower_limit": 0.0,
+            "upper_limit": 0.03999999910593033,
+            "tolerance": 0.0001,
+            "maximum_excess": 7.450580596923828e-09
+          },
+          "panda_finger_joint2": {
+            "units": "metres",
+            "minimum": 0.0399952232837677,
+            "maximum": 0.04000001400709152,
+            "lower_limit": 0.0,
+            "upper_limit": 0.03999999910593033,
+            "tolerance": 0.0001,
+            "maximum_excess": 1.4901161193847656e-08
+          }
+        },
+        "row_count": 361
+      }
+    },
+    "frame_count": 360,
+    "duration_s": 12.0,
+    "gates_sha256": "b191e1f5ef3c878354a47a7ba957e7e73258fb4abaa11d0e28e4ada9c11e2d89",
+    "note": "Technical sample validation is separate from partner format review and cohort selection."
+  },
+  "self_collision_report": {
+    "passed": true,
+    "frames": 922,
+    "contact_events": 0,
+    "maximum_penetration_m": 0.0,
+    "maximum_impulse_Ns": 0.0,
+    "policy": {
+      "max_penetration_m": 0.001,
+      "max_impulse_Ns": 1e-06
+    },
+    "contract": {
+      "requested": true,
+      "articulations": [
+        {
+          "path": "/World/Robot/Panda",
+          "enabled": true
+        }
+      ],
+      "bodies": [
+        "/World/Robot/Panda/panda_link0",
+        "/World/Robot/Panda/panda_link1",
+        "/World/Robot/Panda/panda_link2",
+        "/World/Robot/Panda/panda_link3",
+        "/World/Robot/Panda/panda_link4",
+        "/World/Robot/Panda/panda_link5",
+        "/World/Robot/Panda/panda_link6",
+        "/World/Robot/Panda/panda_link7",
+        "/World/Robot/Panda/panda_hand",
+        "/World/Robot/Panda/panda_leftfinger",
+        "/World/Robot/Panda/panda_rightfinger"
+      ],
+      "shapes": [
+        {
+          "path": "/World/Robot/Panda/panda_link0/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link1/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link2/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link3/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link4/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link5/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link6/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_link7/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_hand/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_leftfinger/collisions/collisions",
+          "enabled": true
+        },
+        {
+          "path": "/World/Robot/Panda/panda_rightfinger/collisions/collisions",
+          "enabled": true
+        }
+      ],
+      "explicit_filtered_pairs": [],
+      "joint_pair_exclusions": [
+        {
+          "joint": "/World/Robot/Panda/panda_link0/panda_joint1",
+          "body0": [
+            "/World/Robot/Panda/panda_link0"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link1"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/rootJoint",
+          "body0": [],
+          "body1": [
+            "/World/Robot/Panda/panda_link0"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link1/panda_joint2",
+          "body0": [
+            "/World/Robot/Panda/panda_link1"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link2"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link2/panda_joint3",
+          "body0": [
+            "/World/Robot/Panda/panda_link2"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link3"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link3/panda_joint4",
+          "body0": [
+            "/World/Robot/Panda/panda_link3"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link4"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link4/panda_joint5",
+          "body0": [
+            "/World/Robot/Panda/panda_link4"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link5"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link5/panda_joint6",
+          "body0": [
+            "/World/Robot/Panda/panda_link5"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link6"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link6/panda_joint7",
+          "body0": [
+            "/World/Robot/Panda/panda_link6"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_link7"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_link7/panda_hand_joint",
+          "body0": [
+            "/World/Robot/Panda/panda_link7"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_hand"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_hand/panda_finger_joint1",
+          "body0": [
+            "/World/Robot/Panda/panda_hand"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_leftfinger"
+          ]
+        },
+        {
+          "joint": "/World/Robot/Panda/panda_hand/panda_finger_joint2",
+          "body0": [
+            "/World/Robot/Panda/panda_hand"
+          ],
+          "body1": [
+            "/World/Robot/Panda/panda_rightfinger"
+          ]
+        }
+      ],
+      "scope": "Authored simulator collision shapes; joint-disabled pairs excluded by the asset. Not a proof of visual-mesh clearance or hardware safety."
+    },
+    "failures": [],
+    "scope": "Physics-substep contact events during recorded frames, including recorded settle/preposition. Pre-recording startup updates excluded; authored collision geometry and joint exclusions only."
+  },
+  "source_sha256": {
+    "logs/technical.log": "66b3babb7ef04b1d6dd2110bd6f928fea74c7525c1c857b46aec52887d7b4de9",
+    "raw/diagnostics.json": "bc5db28cca628bc5307a6f2a0b50be9b06829153e3d381cedc8664625f37657a",
+    "raw/self_collision_audit.json": "6a2f1c45ca0d97d8cca5f151f6bad25b67b23c6b131e963849a0204c4fb2c82c",
+    "raw/generator_snapshot.py": "1ba68682152bfad816d1f825bb6a86c9cbd15a7413e17d5dd26cc4827193a119"
+  },
+  "diagnosis": "Full opening avoided self-contact but left at least 66.2% target visibility; no frames met the occlusion criterion.",
+  "next_trial": "Use 0.005 m per-finger target, a nominal 0.010 m gap, rather than full opening or fingertip contact. All acceptance thresholds unchanged; outcome unvalidated."
+}

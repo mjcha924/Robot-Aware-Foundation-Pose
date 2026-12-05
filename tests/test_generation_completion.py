@@ -38,6 +38,13 @@ class CollisionTests(unittest.TestCase):
 
 
 class CompletionPlanningTests(unittest.TestCase):
+    def test_occlusion_gripper_target_has_explicit_native_bounds(self):
+        cfg=json.loads((ROOT/'configs/generation/franka_capture.json').read_text())
+        episode=build_plan(json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text()))['episodes'][0]
+        for value in (0,-.001,.041,float('nan'),True):
+            with self.assertRaises(ValueError):FrankaPandaAdapter(dict(cfg,occlusion_finger_opening_m=value)).validate_episode(episode)
+        command=FrankaPandaAdapter(cfg).capture_command(episode,Path('/tmp/capture'),Path('/tmp/lights.json'))
+        self.assertEqual(float(command[command.index('--occlusion-finger-opening')+1]),.005)
     def test_capture_queue_rejects_protocol_drift_before_gpu_work(self):
         jobs=json.loads((ROOT/'configs/generation/completion_jobs_20261205.json').read_text())
         protocol=json.loads((ROOT/'configs/generation/completion_protocol_20261205.json').read_text())
