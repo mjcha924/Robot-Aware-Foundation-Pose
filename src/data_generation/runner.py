@@ -81,6 +81,9 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         stage('capture',adapter.capture_command(episode,raw,lighting))
         if (raw/'error.txt').exists():raise RuntimeError('Capture recorded an error')
         records=json.loads((raw/'diagnostics.json').read_text())['frames']
+        if capture_config.get('enable_self_collisions'):
+            stage('self_collision',[py,'scripts/audit_generation_self_collision.py',raw])
+            require_report(raw/'self_collision_audit.json','passed')
         if 'camera_view' in episode:
             from .cameras import audit_camera_recording
             write_json(raw/'camera_view_audit.json',audit_camera_recording(adapter.camera_parameters(episode),records))
@@ -102,6 +105,10 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
                                      '--output',raw/'control_jacobian_audit.json'])
             require_report(raw/'control_jacobian_audit.json','passed')
         start,stop=adapter.select_interval(episode,records)
+        write_json(raw/'interval_selection.json',dict(passed=capture_config.get('maximum_clip_frames') is None or stop-start<=capture_config['maximum_clip_frames'],start=start,stop=stop,frames=stop-start,
+            maximum_clip_frames=capture_config.get('maximum_clip_frames'),
+            policy='Retain task phases and recovery; optional duration bound trims approach only, preserving at least 30 approach frames.'))
+        require_report(raw/'interval_selection.json','passed')
         stage('geometry',[py,'scripts/audit_omy_exported_geometry.py',raw,'--model',obj['model'],
                           '--start',start,'--stop',stop,'--output',geometry,*robot_args])
         require_report(geometry/'report.json','passed')
@@ -121,7 +128,7 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         require_report(output/'delivery_audit.json','passed')
         # Provenance supplements the legacy format without changing its truth boundary.
         write_json(sample/'generation.json',{'episode':episode,'plan_sha256':plan_hash,
-                  'capture_config_sha256':fingerprint(capture_config),'role':'development',
+                  'capture_config_sha256':fingerprint(capture_config),'role':episode['role'],
                   'variant_id':episode['variants'][0]['variant_id']})
         status.update(accepted=True,sample=str(sample),appearance_variants_generated=1)
     except Exception as exc:
@@ -158,6 +165,6 @@ def execute(repo, output, plan, capture_config, episode_ids):
         summary={'accepted':sum(r['accepted'] for r in results),'attempted':len(results),
                  'planned_independent_episodes':plan['independent_episode_count'],
                  'planned_capture_count':len(plan['episodes']),'results':results,
-                 'lighting_replay_complete':False,'role':'development'}
+                 'lighting_replay_complete':False,'role':plan['configuration']['role']}
         write_json(output/'summary.json',summary)
         return summary

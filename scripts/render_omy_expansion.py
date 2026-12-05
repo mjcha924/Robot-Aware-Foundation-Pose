@@ -22,6 +22,7 @@ p.add_argument('--arm-damping',type=float,default=12.,help='USD angular drive da
 p.add_argument('--gripper-max-torque',type=float,default=30.,help='Maximum torque of the actuated gripper joint in Nm')
 p.add_argument('--appearance-seed',type=int,help='Separate renderer seed; defaults to physics seed')
 p.add_argument('--synchronized-capture',action='store_true',help='Explicit paused capture with render-time checks and two render subframes')
+p.add_argument('--enable-self-collisions',action='store_true',help='Enable authored articulation self-collision; requires independent contact qualification')
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--frames',type=int,default=120)
 p.add_argument('--probe-gripper',action='store_true')
@@ -198,6 +199,8 @@ try:
             path=str(prim.GetPath())
             kind='target' if path.startswith('/World/Target') else 'finger' if '/gripper/' in path else 'table' if path.startswith('/World/PackingTable') else None
             if kind:UsdShade.MaterialBindingAPI.Apply(prim).Bind(physics_materials[kind],materialPurpose='physics')
+    from data_generation.collision import configure_self_collisions
+    self_collision_contract=configure_self_collisions(stage,'/World/Robot',a.enable_self_collisions)
     contact_bodies=[]
     for prim in stage.Traverse():
         if prim.HasAPI(UsdPhysics.RigidBodyAPI) and str(prim.GetPath()).startswith('/World/Robot/'):
@@ -207,13 +210,14 @@ try:
     # contact-force sample visible at each 30-Hz image.
     from omni.physx import get_physx_simulation_interface
     from pxr import PhysicsSchemaTools
-    contact_events=[]
+    contact_events=[];self_contact_events=[]
     def on_contact(headers, data):
         for header in headers:
             actors=[str(PhysicsSchemaTools.intToSdfPath(v)) for v in (header.actor0,header.actor1)]
-            if '/World/Target' not in actors:continue
+            own=all(path.startswith('/World/Robot/') for path in actors)
+            if '/World/Target' not in actors and not own:continue
             points=data[header.contact_data_offset:header.contact_data_offset+header.num_contact_data]
-            contact_events.append({'actors':actors,'type':str(header.type),'point_count':header.num_contact_data,
+            (self_contact_events if own else contact_events).append({'actors':actors,'type':str(header.type),'point_count':header.num_contact_data,
                                    'impulse_norm_sum_Ns':float(sum(np.linalg.norm(v.impulse) for v in points)),
                                    'minimum_separation_m':float(min((v.separation for v in points),default=0))})
     if a.settle_target or a.grasp_probe or a.occlusion_probe:
@@ -284,6 +288,7 @@ try:
                       'materials':material_settings,'target_mass_kg':a.target_mass,
                       'target_collider':a.collision_approximation,'mass_source':'explicit_simulation_assumption_not_measured_real_object'}
     physics_metadata['solver_position_iterations']=a.solver_position_iterations
+    physics_metadata['self_collision_contract']=self_collision_contract
     physics_metadata['solver_velocity_iterations']=4
     physics_metadata['gripper_max_torque_Nm']=a.gripper_max_torque
     physics_metadata['inertia_layout']='9 column-major entries, at COM, expressed in rigid-body frame'
@@ -456,6 +461,7 @@ try:
             indices=torch.zeros(1,dtype=torch.int32,device=state.device)
             target_view.apply_forces(force,indices,is_global=True)
         contact_events.clear()
+        self_contact_events.clear()
         if a.synchronized_capture:
             previous_time=records[-1]['physics_time_s'] if records else None
             render_time_s,physics_time_s=step_and_check(rep,reference_time,SimulationManager,previous_time)
@@ -506,6 +512,7 @@ try:
         if a.synchronized_capture:records[-1]['physics_time_s']=physics_time_s
         records[-1]['validation_contact_normal_forces_N']=contact_view.get_normal_contact_force_matrix(1/120).cpu().tolist()
         records[-1]['validation_contact_events']=list(contact_events)
+        records[-1]['validation_self_contact_events']=list(self_contact_events)
         records[-1]['T_world_robot_base']=np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/Robot/OMY/world'))).T.tolist()
         records[-1]['T_world_camera']=(np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/sensor'))).T@np.diag([1,-1,-1,1])).tolist()
         records[-1]['T_world_effector']=np.array(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/Robot/OMY/link6/end_effector_flange_link/end_effector_link'))).T.tolist()

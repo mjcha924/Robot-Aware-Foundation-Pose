@@ -17,8 +17,8 @@ def build_plan(config):
     required = {'version','role','robot','objects','scenarios','repetitions','seed','split','lighting'}
     if set(config)!=required or config['version']!=1:
         raise ValueError('Unknown or missing generation plan fields')
-    if config['role']!='development' or config['split']!='train':
-        raise ValueError('This qualification runner only produces development/train data')
+    if (config['role'],config['split']) not in (('development','train'),('evaluation','validation')):
+        raise ValueError('Require development/train or explicitly reserved evaluation/validation data')
     if config['robot'] not in ('omy','franka_panda'):
         raise ValueError('Unknown robot adapter')
     for key, supported in [('objects',{'box','cylinder','asymmetric'}),('scenarios',set(SCENARIOS))]:

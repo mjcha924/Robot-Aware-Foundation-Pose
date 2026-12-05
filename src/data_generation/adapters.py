@@ -8,6 +8,27 @@ import math
 from .plan import SCENARIOS
 
 
+def placement_offset(config, repeat):
+    offsets=config.get('repeat_target_offsets_m')
+    if offsets is None:return .003*repeat,-.002*repeat
+    if (not isinstance(offsets,list) or not offsets or repeat>=len(offsets) or
+        any(not isinstance(v,list) or len(v)!=2 or any(type(x) not in (int,float) or not math.isfinite(x) for x in v) for v in offsets)):
+        raise ValueError('Require a finite XY placement offset for every selected repetition')
+    return tuple(offsets[repeat])
+
+
+def bounded_interval(config, start, stop, records, scenario):
+    limit=config.get('maximum_clip_frames')
+    if limit is None:return start,stop
+    if type(limit) is not int or limit<=0:raise ValueError('Invalid clip duration bound')
+    if stop-start<=limit:return start,stop
+    proposed=stop-limit
+    descents=[i for i,r in enumerate(records) if r['phase']=='descend']
+    if scenario!='grasp_transport' or not descents or proposed>descents[0]-30 or any(r['phase']!='approach' for r in records[start:proposed]):
+        raise ValueError('Duration bound would remove task evidence or required approach')
+    return proposed,stop
+
+
 class OmyAdapter:
     def __init__(self, config):
         self.config=config
@@ -19,7 +40,7 @@ class OmyAdapter:
     def capture_command(self, episode, output, lighting_file):
         c=self.config; s=c['objects'][episode['object']]; repeat=episode['repeat']
         # Object-relative differences distinguish physical repeats beyond seed.
-        dx=.003*repeat; dy=-.002*repeat
+        dx,dy=placement_offset(c,repeat)
         origin=s.get('diversity_target_xy_m',[.22,-.16]) if 'design' in episode else [.22,-.16]
         if not isinstance(origin,list) or len(origin)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) for v in origin):
             raise ValueError('Expected finite diversity_target_xy_m coordinates')
@@ -37,6 +58,7 @@ class OmyAdapter:
              '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
              '--lighting-config',str(lighting_file),'--camera-eye',*eye,'--camera-look',*camera['look'],'--no-gif']
         cmd+=['--synchronized-capture']
+        if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
@@ -78,7 +100,7 @@ class OmyAdapter:
             warmup=[i for i,r in enumerate(records) if r['phase']=='preposition']
             if warmup:start=max(start,warmup[-1]+1)
         if start<1:raise ValueError('Missing measured preceding state')
-        return start,len(records)
+        return bounded_interval(self.config,start,len(records),records,episode['scenario'])
 
     def prerequisites(self):
         c=self.config
@@ -92,6 +114,8 @@ class OmyAdapter:
                 '--inventory',self.config.get('inventory','outputs/omy_physics_inventory_001/physics_inventory.json')]
 
     def validate_episode(self, episode):
+        placement_offset(self.config,episode['repeat'])
+        if type(self.config.get('enable_self_collisions',False)) is not bool:raise ValueError('Self-collision setting must be boolean')
         if episode['robot']!='omy' or episode['object'] not in self.config['objects']:
             raise ValueError('Episode does not match the OMY capture configuration')
         if 'design' in episode:
@@ -114,6 +138,8 @@ class FrankaPandaAdapter(OmyAdapter):
         return resolve_camera(base,episode.get('camera_view'))
 
     def validate_episode(self, episode):
+        placement_offset(self.config,episode['repeat'])
+        if type(self.config.get('enable_self_collisions',False)) is not bool:raise ValueError('Self-collision setting must be boolean')
         if episode['robot']!='franka_panda' or episode['object']!='box':
             raise ValueError('Native Franka capture currently supports the box only')
         if self.config.get('robot')!='franka_panda':
@@ -126,14 +152,16 @@ class FrankaPandaAdapter(OmyAdapter):
     def capture_command(self, episode, output, lighting_file):
         self.validate_episode(episode)
         c=self.config;obj=c['objects'][episode['object']];repeat=episode['repeat']
+        dx,dy=placement_offset(c,repeat)
         release=episode['scenario']=='release_retreat'
         cmd=[c['python'],'scripts/qualify_franka_tasks.py',
             '--asset',c['asset'],'--scene',c['scene'],'--model',obj['model'],
             '--output',output,'--scenario',episode['scenario'],
             '--seed',episode['physics_seed'],'--appearance-seed',episode['variants'][0]['appearance_seed'],
-            '--lighting-config',lighting_file,'--target-xy',.45+.003*repeat+.003*release,-.10-.002*repeat-.004*release,
+            '--lighting-config',lighting_file,'--target-xy',.45+dx+.003*release,-.10+dy-.004*release,
             '--occlusion-offset',c.get('occlusion_offset_m',.035)]
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
+        if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if 'camera_view' in episode or 'camera' in c:
             camera=self.camera_parameters(episode)
             cmd+=['--camera-eye',*camera['eye'],'--camera-look',*camera['look']]

@@ -33,6 +33,7 @@ def main():
     p.add_argument('--appearance-seed',type=int,default=7100)
     p.add_argument('--lighting-config',type=Path)
     p.add_argument('--design-config',type=Path)
+    p.add_argument('--enable-self-collisions',action='store_true')
     p.add_argument('--occlusion-offset',type=float,default=.035)
     p.add_argument('--camera-eye',type=float,nargs=3,default=[.9,-.9,2.6])
     p.add_argument('--camera-look',type=float,nargs=3,default=[.25,0.,1.25])
@@ -122,13 +123,17 @@ def main():
                 path=str(prim.GetPath())
                 kind='target' if path.startswith('/World/Target') else 'finger' if 'finger' in path else 'table' if path.startswith('/World/PackingTable/') else None
                 if kind:UsdShade.MaterialBindingAPI.Apply(prim).Bind(materials[kind],materialPurpose='physics')
-        contact_events=[]
+        from data_generation.collision import configure_self_collisions
+        self_collision_contract=configure_self_collisions(stage,'/World/Robot',a.enable_self_collisions)
+        contact_events=[];self_contact_events=[]
         def on_contact(headers,data):
             for h in headers:
                 actors=[str(PhysicsSchemaTools.intToSdfPath(v)) for v in (h.actor0,h.actor1)]
-                if '/World/Target' not in actors:continue
+                own=all(path.startswith('/World/Robot/') for path in actors)
+                if '/World/Target' not in actors and not own:continue
                 points=data[h.contact_data_offset:h.contact_data_offset+h.num_contact_data]
-                contact_events.append({'actors':actors,'type':str(h.type),'point_count':h.num_contact_data,
+                (self_contact_events if own else contact_events).append({'actors':actors,'type':str(h.type),'point_count':h.num_contact_data,
+                                      'minimum_separation_m':float(min((v.separation for v in points),default=0)),
                                       'impulse_norm_sum_Ns':float(sum(np.linalg.norm(v.impulse) for v in points))})
         for prim in stage.Traverse():
             if prim.HasAPI(UsdPhysics.RigidBodyAPI) and (str(prim.GetPath()).startswith('/World/Robot/') or prim==target):
@@ -160,6 +165,7 @@ def main():
         view=None;records=[];phase='settle';phase_start=0;converged=0;support_frames=0;place_z=None
         max_t=max_r=0.;limit_violations=0;clock=None
         physics_metadata={'gravity_m_s2':9.81,'physics_hz':120,'target_mass_kg':.10,
+                          'self_collision_contract':self_collision_contract,
                           'contact_offset_m':.001,'rest_offset_m':0.,'target_collider':'convexHull',
                           'solver_position_iterations':32,'solver_velocity_iterations':4,
                           'inertia_layout':'9 column-major entries, at COM, expressed in rigid-body frame',
@@ -239,6 +245,7 @@ def main():
                 if a.scenario=='partial_occlusion':opening=0.
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
             contact_events.clear()
+            self_contact_events.clear()
             sensor_time,clock=step_and_check(rep,annotators['ReferenceTime'],SimulationManager,clock)
             if view is None:
                 sim=tensors.create_simulation_view('torch',stage_id=context.get_stage_id());sim.set_subspace_roots('/')
@@ -267,7 +274,7 @@ def main():
                  'T_world_robot_base':base.tolist(),'T_world_robot_links':{n:v.tolist() for n,v in actual.items()},
                  'T_world_camera':(world('/World/sensor')@np.diag([1,-1,-1,1])).tolist(),
                  'T_world_effector':effector.tolist(),'target_usd_world':world('/World/Target').tolist(),
-                 'validation_contact_events':list(contact_events)}
+                 'validation_contact_events':list(contact_events),'validation_self_contact_events':list(self_contact_events)}
             if phase!='settle':row['controller_error_translation_m']=float(np.linalg.norm(error[:3]))
             if controller_diagnostic is not None:row['controller_diagnostic']=controller_diagnostic
             records.append(row)

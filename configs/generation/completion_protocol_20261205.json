@@ -1,0 +1,1196 @@
+{
+  "schema_version": 1,
+  "scope": "Prospective closure batch; all planned attempts reported, with no model tuning on reserved validation",
+  "historical_index": "docs/generation/lighting-20261204/collection_index.json",
+  "historical_index_sha256": "75313337079c0cedcbf554546896fa2d58731de846712e553e2914c9dec012bc",
+  "reservation": {
+    "passed": true,
+    "planned_sequences": 10,
+    "families": {
+      "franka_panda/box/compact": "train",
+      "franka_panda/box/pause_reverse": "validation",
+      "franka_panda/box/wide_arc": "train",
+      "omy/box/wide_arc": "train",
+      "omy/cylinder/compact": "train"
+    },
+    "historical_training_families": [
+      "franka_panda/box/compact",
+      "omy/box/compact",
+      "omy/box/pause_reverse",
+      "omy/box/wide_arc",
+      "omy/cylinder/compact",
+      "omy/cylinder/pause_reverse",
+      "omy/cylinder/wide_arc"
+    ],
+    "scope": "Family disjointness from the supplied generation collection; does not certify disjointness from unknown pretraining data."
+  },
+  "episodes": [
+    {
+      "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+      "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "repeat": 0,
+      "physics_seed": 3154587220,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline_00",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 2012019442,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline_01",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 961418247,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline_02",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 2406047788,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "compact",
+        "parameters": {
+          "carry_xy_m": [
+            0.045,
+            -0.04
+          ],
+          "yaw_deg": 30.0,
+          "lift_m": 0.1,
+          "bend_m": 0.0,
+          "travel_frames": 60,
+          "carry_frames": 150,
+          "occlusion_cycle_frames": 120,
+          "sweep_xy_m": [
+            -0.07,
+            0.035
+          ],
+          "clearance_m": 0.08,
+          "retreat_xy_m": [
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "baseline",
+        "azimuth_offset_deg": 0.0,
+        "elevation_deg": null
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid",
+      "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "repeat": 0,
+      "physics_seed": 3154587220,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid_00",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 2012019442,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid_01",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 961418247,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid_02",
+          "parent_group_id": "bc072e54_franka_panda_box_partial_occlusion_00_compact",
+          "split": "train",
+          "appearance_seed": 2406047788,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "compact",
+        "parameters": {
+          "carry_xy_m": [
+            0.045,
+            -0.04
+          ],
+          "yaw_deg": 30.0,
+          "lift_m": 0.1,
+          "bend_m": 0.0,
+          "travel_frames": 60,
+          "carry_frames": 150,
+          "occlusion_cycle_frames": 120,
+          "sweep_xy_m": [
+            -0.07,
+            0.035
+          ],
+          "clearance_m": 0.08,
+          "retreat_xy_m": [
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_mid",
+        "azimuth_offset_deg": 20.0,
+        "elevation_deg": 60.0
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right",
+      "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "repeat": 0,
+      "physics_seed": 362875956,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right_00",
+          "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+          "split": "train",
+          "appearance_seed": 2474827857,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right_01",
+          "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+          "split": "train",
+          "appearance_seed": 3132202431,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right_02",
+          "parent_group_id": "15a10c34_franka_panda_box_grasp_transport_00_wide_arc",
+          "split": "train",
+          "appearance_seed": 952671000,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "wide_arc",
+        "parameters": {
+          "carry_xy_m": [
+            0.09,
+            0.055
+          ],
+          "yaw_deg": -60.0,
+          "lift_m": 0.16,
+          "bend_m": 0.04,
+          "travel_frames": 90,
+          "carry_frames": 195,
+          "occlusion_cycle_frames": 180,
+          "sweep_xy_m": [
+            -0.13,
+            -0.045
+          ],
+          "clearance_m": 0.12,
+          "retreat_xy_m": [
+            0.04,
+            0.14
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_right",
+        "azimuth_offset_deg": 35.0,
+        "elevation_deg": 45.0
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid",
+      "parent_group_id": "192ced7b_franka_panda_box_grasp_transport_01_compact",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "repeat": 1,
+      "physics_seed": 422374779,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid_00",
+          "parent_group_id": "192ced7b_franka_panda_box_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 4029754071,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid_01",
+          "parent_group_id": "192ced7b_franka_panda_box_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 2594288683,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid_02",
+          "parent_group_id": "192ced7b_franka_panda_box_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 2071151224,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "compact",
+        "parameters": {
+          "carry_xy_m": [
+            0.045,
+            -0.04
+          ],
+          "yaw_deg": 30.0,
+          "lift_m": 0.1,
+          "bend_m": 0.0,
+          "travel_frames": 60,
+          "carry_frames": 150,
+          "occlusion_cycle_frames": 120,
+          "sweep_xy_m": [
+            -0.07,
+            0.035
+          ],
+          "clearance_m": 0.08,
+          "retreat_xy_m": [
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_mid",
+        "azimuth_offset_deg": 20.0,
+        "elevation_deg": 60.0
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+      "parent_group_id": "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "release_retreat",
+      "repeat": 1,
+      "physics_seed": 1334678754,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid_00",
+          "parent_group_id": "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+          "split": "train",
+          "appearance_seed": 3585736742,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid_01",
+          "parent_group_id": "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+          "split": "train",
+          "appearance_seed": 1499952921,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid_02",
+          "parent_group_id": "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+          "split": "train",
+          "appearance_seed": 3748376063,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "compact",
+        "parameters": {
+          "carry_xy_m": [
+            0.045,
+            -0.04
+          ],
+          "yaw_deg": 30.0,
+          "lift_m": 0.1,
+          "bend_m": 0.0,
+          "travel_frames": 60,
+          "carry_frames": 150,
+          "occlusion_cycle_frames": 120,
+          "sweep_xy_m": [
+            -0.07,
+            0.035
+          ],
+          "clearance_m": 0.08,
+          "retreat_xy_m": [
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_mid",
+        "azimuth_offset_deg": 20.0,
+        "elevation_deg": 60.0
+      }
+    },
+    {
+      "episode_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid",
+      "parent_group_id": "fd56d698_omy_box_release_retreat_01_wide_arc",
+      "robot": "omy",
+      "object": "box",
+      "scenario": "release_retreat",
+      "repeat": 1,
+      "physics_seed": 4250326680,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid_00",
+          "parent_group_id": "fd56d698_omy_box_release_retreat_01_wide_arc",
+          "split": "train",
+          "appearance_seed": 3295001606,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid_01",
+          "parent_group_id": "fd56d698_omy_box_release_retreat_01_wide_arc",
+          "split": "train",
+          "appearance_seed": 2064093938,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid_02",
+          "parent_group_id": "fd56d698_omy_box_release_retreat_01_wide_arc",
+          "split": "train",
+          "appearance_seed": 4289784238,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "wide_arc",
+        "parameters": {
+          "carry_xy_m": [
+            0.09,
+            0.055
+          ],
+          "yaw_deg": -60.0,
+          "lift_m": 0.16,
+          "bend_m": 0.04,
+          "travel_frames": 90,
+          "carry_frames": 195,
+          "occlusion_cycle_frames": 180,
+          "sweep_xy_m": [
+            -0.13,
+            -0.045
+          ],
+          "clearance_m": 0.12,
+          "retreat_xy_m": [
+            0.04,
+            0.14
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_mid",
+        "azimuth_offset_deg": 20.0,
+        "elevation_deg": 60.0
+      }
+    },
+    {
+      "episode_id": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right",
+      "parent_group_id": "e0bc932f_omy_cylinder_grasp_transport_01_compact",
+      "robot": "omy",
+      "object": "cylinder",
+      "scenario": "grasp_transport",
+      "repeat": 1,
+      "physics_seed": 3770454831,
+      "split": "train",
+      "role": "development",
+      "variants": [
+        {
+          "variant_id": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right_00",
+          "parent_group_id": "e0bc932f_omy_cylinder_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 524570451,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right_01",
+          "parent_group_id": "e0bc932f_omy_cylinder_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 3899606078,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right_02",
+          "parent_group_id": "e0bc932f_omy_cylinder_grasp_transport_01_compact",
+          "split": "train",
+          "appearance_seed": 1352144332,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "compact",
+        "parameters": {
+          "carry_xy_m": [
+            0.045,
+            -0.04
+          ],
+          "yaw_deg": 30.0,
+          "lift_m": 0.1,
+          "bend_m": 0.0,
+          "travel_frames": 60,
+          "carry_frames": 150,
+          "occlusion_cycle_frames": 120,
+          "sweep_xy_m": [
+            -0.07,
+            0.035
+          ],
+          "clearance_m": 0.08,
+          "retreat_xy_m": [
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "oblique_right",
+        "azimuth_offset_deg": 35.0,
+        "elevation_deg": 45.0
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline",
+      "parent_group_id": "33d50a1b_franka_panda_box_partial_occlusion_00_pause_reverse",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "partial_occlusion",
+      "repeat": 0,
+      "physics_seed": 869599771,
+      "split": "validation",
+      "role": "evaluation",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline_00",
+          "parent_group_id": "33d50a1b_franka_panda_box_partial_occlusion_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 3280180433,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline_01",
+          "parent_group_id": "33d50a1b_franka_panda_box_partial_occlusion_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 1375247098,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline_02",
+          "parent_group_id": "33d50a1b_franka_panda_box_partial_occlusion_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 3012694979,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "pause_reverse",
+        "parameters": {
+          "carry_xy_m": [
+            -0.055,
+            0.065
+          ],
+          "yaw_deg": 45.0,
+          "lift_m": 0.13,
+          "bend_m": -0.025,
+          "travel_frames": 120,
+          "carry_frames": 210,
+          "occlusion_cycle_frames": 150,
+          "sweep_xy_m": [
+            -0.1,
+            0.065
+          ],
+          "clearance_m": 0.1,
+          "retreat_xy_m": [
+            -0.04,
+            0.14
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "baseline",
+        "azimuth_offset_deg": 0.0,
+        "elevation_deg": null
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_grasp_transport_00_pause_reverse_desk_view_baseline",
+      "parent_group_id": "717e0d78_franka_panda_box_grasp_transport_00_pause_reverse",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "grasp_transport",
+      "repeat": 0,
+      "physics_seed": 1904086392,
+      "split": "validation",
+      "role": "evaluation",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_pause_reverse_desk_view_baseline_00",
+          "parent_group_id": "717e0d78_franka_panda_box_grasp_transport_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 3320126293,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_pause_reverse_desk_view_baseline_01",
+          "parent_group_id": "717e0d78_franka_panda_box_grasp_transport_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 632249209,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_grasp_transport_00_pause_reverse_desk_view_baseline_02",
+          "parent_group_id": "717e0d78_franka_panda_box_grasp_transport_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 3994324584,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "pause_reverse",
+        "parameters": {
+          "carry_xy_m": [
+            -0.055,
+            0.065
+          ],
+          "yaw_deg": 45.0,
+          "lift_m": 0.13,
+          "bend_m": -0.025,
+          "travel_frames": 120,
+          "carry_frames": 210,
+          "occlusion_cycle_frames": 150,
+          "sweep_xy_m": [
+            -0.1,
+            0.065
+          ],
+          "clearance_m": 0.1,
+          "retreat_xy_m": [
+            -0.04,
+            0.14
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "baseline",
+        "azimuth_offset_deg": 0.0,
+        "elevation_deg": null
+      }
+    },
+    {
+      "episode_id": "franka_panda_box_release_retreat_00_pause_reverse_desk_view_baseline",
+      "parent_group_id": "131594b7_franka_panda_box_release_retreat_00_pause_reverse",
+      "robot": "franka_panda",
+      "object": "box",
+      "scenario": "release_retreat",
+      "repeat": 0,
+      "physics_seed": 320181431,
+      "split": "validation",
+      "role": "evaluation",
+      "variants": [
+        {
+          "variant_id": "franka_panda_box_release_retreat_00_pause_reverse_desk_view_baseline_00",
+          "parent_group_id": "131594b7_franka_panda_box_release_retreat_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 3956453886,
+          "lighting": {
+            "name": "baseline",
+            "lights": []
+          },
+          "kind": "physical_capture"
+        },
+        {
+          "variant_id": "franka_panda_box_release_retreat_00_pause_reverse_desk_view_baseline_01",
+          "parent_group_id": "131594b7_franka_panda_box_release_retreat_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 266681072,
+          "lighting": {
+            "name": "weak_diffuse",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 250,
+                "temperature_k": 5000
+              }
+            ]
+          },
+          "kind": "state_replay"
+        },
+        {
+          "variant_id": "franka_panda_box_release_retreat_00_pause_reverse_desk_view_baseline_02",
+          "parent_group_id": "131594b7_franka_panda_box_release_retreat_00_pause_reverse",
+          "split": "validation",
+          "appearance_seed": 2435264921,
+          "lighting": {
+            "name": "side",
+            "lights": [
+              {
+                "path": "/World/Fill",
+                "intensity": 500,
+                "temperature_k": 5000
+              },
+              {
+                "path": "/World/Key",
+                "intensity": 1500,
+                "temperature_k": 4500,
+                "rotate_xyz_deg": [
+                  0,
+                  35,
+                  0
+                ]
+              }
+            ]
+          },
+          "kind": "state_replay"
+        }
+      ],
+      "design": {
+        "version": 2,
+        "context": "desk",
+        "motion": "pause_reverse",
+        "parameters": {
+          "carry_xy_m": [
+            -0.055,
+            0.065
+          ],
+          "yaw_deg": 45.0,
+          "lift_m": 0.13,
+          "bend_m": -0.025,
+          "travel_frames": 120,
+          "carry_frames": 210,
+          "occlusion_cycle_frames": 150,
+          "sweep_xy_m": [
+            -0.1,
+            0.065
+          ],
+          "clearance_m": 0.1,
+          "retreat_xy_m": [
+            -0.04,
+            0.14
+          ]
+        }
+      },
+      "camera_view": {
+        "version": 1,
+        "name": "baseline",
+        "azimuth_offset_deg": 0.0,
+        "elevation_deg": null
+      }
+    }
+  ],
+  "tracking": {
+    "initialization": "oracle-first-frame",
+    "iterations": 2,
+    "policy": "static",
+    "models": [
+      "foundationpose",
+      "geometry-none-s42",
+      "geometry-none-s43",
+      "geometry-none-s44"
+    ],
+    "metrics": [
+      "clip-macro surface error mm",
+      "rotation deg",
+      "ADD-S mm supplementary",
+      "failure clips",
+      "matched-parent lighting delta"
+    ],
+    "training_on_reserved_data": false,
+    "checkout": "/home/a09/mj-projects/rafp-frame-gate",
+    "git_commit": "0c5425214d088d2a07238095f7291b2a8892bdcb",
+    "frozen_at": "2026-12-05T15:29:33.385275+09:00",
+    "files_sha256": {
+      "outputs/omy_frame_gate_002/training/geometry-none-s42/best.pt": "550aa121faf009abecf5d7626630e2af5d8c1351bd0d3414c2c23773c4e01040",
+      "outputs/omy_frame_gate_002/training/geometry-none-s43/best.pt": "be4ad697efd0c54b99b2881d834358f01182f4345ca4497b2f1897cf053f465f",
+      "outputs/omy_frame_gate_002/training/geometry-none-s44/best.pt": "d06bba70f68fb2d263cd1dfc4b2e74fddb30e36f3157f11ecb620d0a88766302",
+      "outputs/omy_filter_001/calibration.json": "62b89f60a021dd6e8eb7e4766225f30d39dc97a1300109c4a6cd02923cbb16de",
+      "outputs/omy_newdata_001/calibration_franka.json": "cff29d3b9f90ee3fdf1c729df1527f82c7dcdc5be2c9520a4379d424f6cae57e",
+      "src/robot_conditioned_pose/__init__.py": "4832e0f55ee506a97688dc352d7153595b56bd93205a934b31d38c68024eddfc",
+      "src/robot_conditioned_pose/contracts.py": "fb941d9720ff3488404208858f2dccf7e2cf4e8c30db4ea2fb9564f85aa831c7",
+      "src/robot_conditioned_pose/data.py": "861fa7cb0f5fcf67b64cabddbb4d3653882f7603be69245e843ad04d6f7124ee",
+      "src/robot_conditioned_pose/fk_audit.py": "f59880ffab597c7e52dfb6348bf48d8cf7e47cbae963482fd0f935d33e15789a",
+      "src/robot_conditioned_pose/geometry.py": "279cfc28d7e2c664a2437d057ed2b207b2ac451f05c7385ee3a8cb0cc9ae4331",
+      "src/robot_conditioned_pose/imm_filter.py": "79b129faaeb8666585916d2624c88fc02e03708515d77afe6d8e66a609afe3a9",
+      "src/robot_conditioned_pose/model.py": "6c1b1ad9590b3b785ee9ac4ccfc0d75687ee915a6978f0c479dcaab85dfc50c1",
+      "src/robot_conditioned_pose/motion_prior.py": "f5fd0769163b75d41f70b4032b0a78bffcaceaf5c828dce909032515e5add927",
+      "src/robot_conditioned_pose/mycpp_port.py": "c701f58107192e38b707219828d73b4df6b8763fc5b53306754efc504f7cd8f8",
+      "src/robot_conditioned_pose/omy_sequence.py": "690ac52242ff3199a2bb3e47f4b2228c7914a48e4b0740888ba2367cfee3be16",
+      "src/robot_conditioned_pose/provenance.py": "d5019480d48c1ae2ae8e319acddb77bf1ade18b99291dda93144d8630f8d512f",
+      "src/robot_conditioned_pose/robot_controls.py": "0240b8ddcf696c657ba00ffba60cebe94ea8ac8a6ca16856c3dafa23c02aca37",
+      "src/robot_conditioned_pose/robot_perturbation.py": "c535f7c0ff60b816cae5e42bcd465431e8b52a0bc904d582790ed24e70ff5165",
+      "src/robot_conditioned_pose/sequence.py": "6572bd1d4d00bc5681ee4480638dad0cc8c0837768e8c942ab6f669079970502",
+      "src/robot_conditioned_pose/tracking_policy.py": "47f38202bb32bc4c83b2a398ca67d2426caa48be91a13edc3d35417df9b23f10",
+      "src/robot_conditioned_pose/trainer.py": "47a6d5a0622800b9807586c831000077eb0b9f7bad2d8d8f837fa1d0c918232a",
+      "src/robot_conditioned_pose/upstream.py": "127474c8c0e51eb4e395d51e21288c57f3b95856e7cc255077092d3b719bf7d5",
+      "src/robot_conditioned_pose/visualization.py": "0d473486d7fda1b755c4504d3ac27914d2ee00f55a693e53eba3b73dfe3874b0",
+      "scripts/analyze_frame_gate.py": "3152f0a46e9324eaf6d42b380f4c9ea593186411e9c95dbe712ff7d0146d7b26",
+      "scripts/analyze_hidden_policy.py": "fbf481ce4c7313c6d6af485573ec85d39ef809ca721f6d4d6314bbf99c117080",
+      "scripts/analyze_isaac_sequence.py": "84178fab456a3e315bae7b1e30d0341c8cf21dd9f64bfb7c3a786d0fd010bc50",
+      "scripts/analyze_newdata.py": "9119649d313f84b1f546ac2d31200602e5c4ddf80677edf12b89fb88030cc537",
+      "scripts/analyze_occlusion_rollouts.py": "fccf25ae36f2bea30465cfb2f6b3ad1aa4766caf11ebb771b9c81eacf46b20e5",
+      "scripts/analyze_test16_final.py": "e53d1ab1904f1d06969c635e80b7a178d92ee5a588cf2ae1edd91c046de76573",
+      "scripts/analyze_tracking_failures.py": "c2ca4ae409b2aac08b878ea070aa1816c588e0364fa6db0b74ccaf7e8dcd2110",
+      "scripts/audit_omy_fk.py": "bf37fca0fd451a54cac42b313ec6828907b0a0c9b279f82955ff651283f6c7f8",
+      "scripts/audit_robot_geometry.py": "dc82744630f2ac24def4aca69e3adb9d79f2833542f748fb2aed18935fe28e9b",
+      "scripts/benchmark_candidate_filtering.py": "c66bf56c27257fbcbe67e4db663d503ff3279b5fe134cf67ddfb72a7bf54b63f",
+      "scripts/build_filter_params.py": "36065f7b1e1fa57ceefecfd135bddb111d46a475035168d9f2f438b8a818fae8",
+      "scripts/build_omy_training_guide.py": "428238ad9291b1089d0fd1eb725511b360e0047b7ba536fbcfcc0a7753d993ec",
+      "scripts/build_pilot_summary.py": "7c198bd47a135ad811ccacb8c134572290b1aaca874483bcf2314db803e9eb85",
+      "scripts/calibrate_tracking_policy.py": "373dbb0240d061619b48226ef44de65d56c68e701b4243a836471f3cbf0f5ca3",
+      "scripts/capture_omy_isaac.py": "b3496a120f15e4d3a1348f8ba93d3728670080d8cc29eb28c1aaed3f6a1d8166",
+      "scripts/check_carry_evidence.py": "4d92a2562747ca770a03daa7a6132780b1e48a1b28fbf1b54e1c23bd989366a4",
+      "scripts/check_omy_expansion_foundationpose.py": "514a374614de419002534fee2de3560aafc2f7e8c609cec3774cae284b88594c",
+      "scripts/check_omy_training_readiness.py": "58d57ef679484953201016590fe0850a43289e163d4d77e059a1db5ccc260d2c",
+      "scripts/check_robot_refiner_cuda.py": "db95da3899affb1c85cd2306f1f9869265267940e198a49a2a0be3eaae34383b",
+      "scripts/check_rollout_candidates.py": "b0f8aa33e2ee2a4be9ff7bd8af49ee06bf9d1f2787940dfafee76e5aae39f125",
+      "scripts/collect_measurements_train.py": "60a739dbbb83a145af810e944708b9a1f287f11b5c4af7d29631bd3180cf16e9",
+      "scripts/evaluate_pose_results.py": "344461a8fa7f244c703d670c4761f8f21eb2b336f8f9936fdbfd379e9f9be734",
+      "scripts/evaluate_robot_tracker.py": "51d8fb4ac5108cf1d16a9eb79d4c601340d95a7399dfc8b3f9659436ceb69ba5",
+      "scripts/fit_bias_params.py": "1a7b36d044718719b3a2b774d7958eeb143f59f55d939d09674124b8208c7d51",
+      "scripts/measure_gate_mean.py": "8d0b9f68888a8f00cac9b5fac4fddff05546cc64ffa400826a179cfa6146d6d1",
+      "scripts/measure_omy_visibility.py": "31ddf919768100a43edf3eeb10172fb9bb3211213eda68d0ba97b880e1d71a72",
+      "scripts/measure_perturbation_magnitude.py": "832426d35dfdfb844626e83f1d3b0df7bf42b0f43fbbb1afa216db2cd7bcc402",
+      "scripts/measure_pretrained_reference.py": "a8db028a85203e85ad6ea62019bd5df56ce9a1097514f4b9c0e2f5bd544aabf0",
+      "scripts/measurement_noise_train.py": "c8491a58adfd3345ebc5336016cb27dd24cb5cf3b7cd6fccd3def7b81ed2e4cc",
+      "scripts/mode_stats_train.py": "8b8b0705e9bf505c311f39437b4285ee6d4a2edf95205cec43028b08b0b33d72",
+      "scripts/omy_kinematics.py": "edda8c69c4dbd0508e0e17bab810e8af155aafa3e8538a89fefcafa92047648d",
+      "scripts/omy_robot_surface.py": "bc36c2e8e9203a2f4164449075df2bbcb94bffc1938871e6533c750bd51035f4",
+      "scripts/plot_isaac_control.py": "966f614181c45e36fe515bd7519c438b583b3115b76cda3764e0de4e7b5384c9",
+      "scripts/prepare_omy_initial_poses.py": "48c291499dcd2ea6331d7bf0755aa027531ce8415ff6cf3bc0462224dc457eb3",
+      "scripts/prepare_registered_initial_poses.py": "9a419efa99640e3ff83781fedfdaebba70506f3be8b9633aba746b8dcbc6cf5d",
+      "scripts/prepare_robot_refiner.py": "a4d7d39c8ddd9938d50965a7a4b035739daf8239da1b5f8b6e9cdd6318b60477",
+      "scripts/read_omy_tracking_sample.py": "ba91a4e0743a59eca19c7afa692f783f8861ab1e3c0903b681c9b5efc776095e",
+      "scripts/run_isaac_sequence.py": "21657bf60d76711adac762437121e961ad9b7a8ca706d7f568c767b381d5f43c",
+      "scripts/run_omy_comparison.py": "83fb07a1ebe43f37646ccfce04e73abc7bb8274a171468e5b8b02a8c773bc6d0",
+      "scripts/run_omy_frame_gate_experiment.py": "f0e22d544f292d0fc0ded17ab7cd5a1a2d70a32c4a2a7c9fe8fa2487d84042ca",
+      "scripts/run_omy_rollout_candidate_experiment.py": "0bfa6bec2e9dd60dbfd017138ff25dbf59f91e2ef42a79a471c61c312f2aa4b2",
+      "scripts/run_omy_training.py": "e3f64481e411ea4198b67c537ada6349e680d351388a6dbe052ce9666d06934d",
+      "scripts/run_robot_mismatch.py": "b07b222ee13f17248ce7fe27d348636e27cee0feef0da5475000e8fc62e4d09d",
+      "scripts/score_supplementary_metrics.py": "67b7ebf80592e1da0420a81eea535d75b4ab8640f439ceea9b691c0b359a8308",
+      "scripts/summarize_cad_ablation.py": "eddd404a4043a109715ae25634832080e5585f9f55d1ec8a9e9c696471e02278",
+      "scripts/summarize_cad_point_count.py": "1eebe82b1deafd90e72493fc4e27e808653a76c5632ab2a482db0187841a6062",
+      "scripts/summarize_expansion_eval.py": "2b92633ddf5edee1423c0d90371244bf2cfdcec08ae717303747faec141f45ba",
+      "scripts/summarize_robot_controls.py": "9ab7a12d0c6c3172aa96a51c93416bec9ca669c08aace9a7cb0ab9680c92103c",
+      "scripts/summarize_robot_mismatch.py": "535ebc5e68edd1ced69d6d7cb59ec4b07c501bea1c99459d12903c3d5d22f7fb",
+      "scripts/summarize_rollout_bank.py": "f1efe482ab6d210e501a2386521d0c7c60ce0564644c0ab698bff2f0a7f06a87",
+      "scripts/train_learned_r.py": "7bbbfae00f214369e785355be0b845075d0257581fe05cddffd54fd54092a5fa",
+      "scripts/train_robot_refiner.py": "e3f174d29e2297546b8d70f0c4981cf5dbb16b8ba419317d3b6ceec7ff1dfab7",
+      "scripts/validate_isaac_export.py": "289352f08edf6573fbc023b824d9e7a0c1839bb387111402b3e4edcf18483fb0",
+      "scripts/visualize_robot_tracker.py": "28e183bf8411015eca204705e7ba2adff88f3f68dae8ccc0e0a0accc5066ecd1",
+      "third_party/FoundationPose/learning/training/predict_pose_refine.py": "a210f46868ab77631fdb264043356a435d06b1294929b304b0922e23c839d64a",
+      "third_party/FoundationPose/learning/training/predict_score.py": "97f2f6f74fbe60be6a630d515db5142d78045f1150adb26dca56d93cffd3bbde",
+      "third_party/FoundationPose/learning/training/training_config.py": "da0e1265e9b4c35624b599029050631d62fb201ad6c838e3b4d26af99adc27b2",
+      "third_party/FoundationPose/weights/2024-01-11-20-02-45/model_best.pth": "81924d384bf5c26c646ee4783104982ae3d1e049c181c36641b6a7aeae494c26",
+      "third_party/FoundationPose/weights/2023-10-28-18-33-37/model_best.pth": "774700586ddc435d408fc01c9809c43e151232936369dfbea0f0f964ba471d60"
+    },
+    "pretrained_weight_files_found": 2,
+    "interpretation": "Reserved validation family is unseen by the supplied generation-training collection; pretrained global training overlap is unknown. Oracle initialization does not evaluate registration."
+  },
+  "physical_policy": {
+    "self_collisions": true,
+    "max_self_contact_impulse_Ns": 1e-06,
+    "max_self_penetration_m": 0.001,
+    "maximum_clip_frames": 900,
+    "min_retained_approach_frames": 30,
+    "existing_behavior_geometry_visibility_gates": "unchanged"
+  },
+  "complete": false
+}

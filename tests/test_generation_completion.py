@@ -1,0 +1,78 @@
+import copy,json,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
+from data_generation.collision import audit_self_contacts
+from data_generation.adapters import placement_offset,bounded_interval,OmyAdapter,FrankaPandaAdapter
+from data_generation.plan import build_plan
+from data_generation.evaluation import reserve_families
+
+
+class CollisionTests(unittest.TestCase):
+    def source(self):
+        return {'physics_metadata':{'self_collision_contract':{'requested':True,'articulations':[{'enabled':True}],
+            'shapes':[{'enabled':True}],'explicit_filtered_pairs':[]}},'frames':[{'validation_self_contact_events':[]}]}
+    def event(self,sep=0,impulse=0):
+        return dict(actors=['/World/Robot/a','/World/Robot/b'],point_count=1,minimum_separation_m=sep,impulse_norm_sum_Ns=impulse)
+    def test_absence_of_events_requires_enabled_coverage(self):
+        data=self.source();self.assertTrue(audit_self_contacts(data)['passed'])
+        data['physics_metadata']['self_collision_contract']['articulations'][0]['enabled']=False
+        self.assertFalse(audit_self_contacts(data)['passed'])
+        self.assertFalse(audit_self_contacts({'frames':[]})['passed'])
+    def test_missing_frame_observation_rejected(self):
+        data=self.source();data['frames'].append({});self.assertFalse(audit_self_contacts(data)['passed'])
+    def test_impulse_and_penetration_are_independent_failure_modes(self):
+        for event in (self.event(-.002,0),self.event(0,.001)):
+            data=self.source();data['frames'][0]['validation_self_contact_events']=[event]
+            self.assertFalse(audit_self_contacts(data)['passed'])
+    def test_speculative_zero_impulse_contact_is_not_force_bearing(self):
+        data=self.source();data['frames'][0]['validation_self_contact_events']=[self.event(.0005,0)]
+        self.assertTrue(audit_self_contacts(data)['passed'])
+    def test_invalid_contact_records_and_unreviewed_filtering_fail(self):
+        for event in (self.event(float('nan'),0),self.event(0,-1),dict(self.event(),actors=['/World/Target','/World/Robot/a'])):
+            data=self.source();data['frames'][0]['validation_self_contact_events']=[event]
+            self.assertFalse(audit_self_contacts(data)['passed'])
+        data=self.source();data['physics_metadata']['self_collision_contract']['explicit_filtered_pairs']=[{}]
+        self.assertFalse(audit_self_contacts(data)['passed'])
+
+
+class CompletionPlanningTests(unittest.TestCase):
+    def test_reserved_families_cannot_overlap_train_or_variant_splits(self):
+        cfg=json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text())
+        cfg.update(role='evaluation',split='validation',motions=['pause_reverse'])
+        episode=build_plan(cfg)['episodes'][0]
+        history={'samples':[{'split':'train','factors':{'robot':'franka_panda','object':'box','motion':'compact'}}]}
+        self.assertTrue(reserve_families(history,[episode])['passed'])
+        history['samples'][0]['factors']['motion']='pause_reverse'
+        with self.assertRaises(ValueError):reserve_families(history,[episode])
+        history['samples']=[];bad=copy.deepcopy(episode);bad['variants'][1]['split']='train'
+        with self.assertRaises(ValueError):reserve_families(history,[bad])
+    def test_reserved_role_is_explicit_and_derivatives_inherit_it(self):
+        cfg=json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text())
+        cfg.update(role='evaluation',split='validation');plan=build_plan(cfg)
+        self.assertTrue(all(e['role']=='evaluation' and e['split']=='validation' and all(v['split']=='validation' for v in e['variants']) for e in plan['episodes']))
+        for role,split in [('development','validation'),('evaluation','train'),('evaluation','test')]:
+            with self.assertRaises(ValueError):build_plan(dict(cfg,role=role,split=split))
+    def test_physical_offsets_are_explicit_and_finite(self):
+        self.assertEqual(placement_offset({},2),(.006,-.004))
+        cfg={'repeat_target_offsets_m':[[0,0],[.02,-.015]]};self.assertEqual(placement_offset(cfg,1),(.02,-.015))
+        for invalid in ([],[[0,float('nan')]],[[0,True]],[[0]],'bad'):
+            with self.assertRaises(ValueError):placement_offset({'repeat_target_offsets_m':invalid},0)
+        with self.assertRaises(ValueError):placement_offset(cfg,2)
+    def test_duration_policy_preserves_task_and_recovery(self):
+        rows=[{'phase':'approach'} for _ in range(60)]+[{'phase':'descend'} for _ in range(90)]+[{'phase':'carry'} for _ in range(630)]+[{'phase':'retreat'} for _ in range(150)]
+        self.assertEqual(bounded_interval({'maximum_clip_frames':900},0,930,rows,'grasp_transport'),(30,930))
+        self.assertEqual(bounded_interval({},0,930,rows,'grasp_transport'),(0,930))
+        for limit in (899,800):
+            with self.assertRaises(ValueError):bounded_interval({'maximum_clip_frames':limit},0,930,rows,'grasp_transport')
+        with self.assertRaises(ValueError):bounded_interval({'maximum_clip_frames':900},0,930,rows,'release_retreat')
+    def test_both_adapters_pass_collision_request_and_offsets(self):
+        for robot,cls,filename in [('omy',OmyAdapter,'omy_diversity_capture.json'),('franka_panda',FrankaPandaAdapter,'franka_capture.json')]:
+            cfg=json.loads((ROOT/'configs/generation'/filename).read_text());cfg.update(enable_self_collisions=True,repeat_target_offsets_m=[[0,0],[.02,-.015]])
+            episode={'robot':robot,'object':'box','repeat':1,'scenario':'grasp_transport','physics_seed':123,'variants':[{'appearance_seed':456}]}
+            command=cls(cfg).capture_command(episode,Path('/tmp/capture'),Path('/tmp/lights.json'))
+            self.assertIn('--enable-self-collisions',command)
+            key='--target-x' if robot=='omy' else '--target-xy'
+            self.assertAlmostEqual(float(command[command.index(key)+1]),.242 if robot=='omy' else .47)
+
+
+if __name__=='__main__':unittest.main()

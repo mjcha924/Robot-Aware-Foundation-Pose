@@ -47,9 +47,12 @@ def deliver(runs,output):
     if not chosen:raise ValueError('No accepted samples')
     if len({a['episode_id'] for a in chosen})!=len(chosen):
         raise ValueError('Distinct physical parents reuse episode IDs; deliver them as separate named cohorts')
+    roles=set();group_splits={}
     for a in chosen:
         e=read(Path(a['source'])/'episode.json')
-        if e['role']!='development' or e['split']!='train':raise ValueError('Only development/train delivery is supported')
+        if (e['role'],e['split']) not in (('development','train'),('evaluation','validation')):raise ValueError('Unsupported dataset role/split')
+        roles.add(e['role']);group_splits.setdefault(e['parent_group_id'],set()).add(e['split'])
+    if len(roles)!=1 or any(len(s)!=1 for s in group_splits.values()):raise ValueError('Deliver training and reserved evaluation as separate cohorts')
     output.mkdir(parents=True,exist_ok=False);entries=[];payload={}
     for a in chosen:
         identifier=a['episode_id'];source=Path(a['source'])/'sample';target=output/identifier
@@ -57,6 +60,8 @@ def deliver(runs,output):
         stages=[s['name'] for s in read(Path(a['source'])/'status.json')['stages']]
         extra=['control_jacobian_audit.json'] if 'control_jacobian' in stages else []
         if 'camera_view' in read(Path(a['source'])/'episode.json'):extra.append('camera_view_audit.json')
+        if 'self_collision' in stages:extra.append('self_collision_audit.json')
+        if (Path(a['source'])/'raw/interval_selection.json').exists():extra.append('interval_selection.json')
         for filename in extra:
             original=Path(a['source'])/'raw'/filename
             if read(original).get('passed') is not True:raise ValueError('Additional capture audit did not pass: '+filename)
@@ -71,19 +76,20 @@ def deliver(runs,output):
         # remain covered by their original reports plus this delivery audit.
         write(target/'validation/cohort_delivery.json',report)
         payload[identifier]=proof
+        episode=read(Path(a['source'])/'episode.json')
         entry=dict(sequence_id=identifier,path=identifier,source=str(source),
             parent_group_id=a['parent_group_id'],factors=a['factors'],
             capture_config_sha256=a['capture_config_sha256'],
             acceptance_stages=stages,
-            frames=a['measured']['selected_frames'],split='train',role='development',
+            frames=a['measured']['selected_frames'],split=episode['split'],role=episode['role'],
             payload_identical=True,delivery_passed=True)
         entries.append(entry);print(identifier,entry['frames'],'frames; unique ID and delivery verified',flush=True)
-    report=dict(passed=True,role='development',samples=entries,sequence_count=len(entries),
+    report=dict(passed=True,role=next(iter(roles)),samples=entries,sequence_count=len(entries),
         frame_count=sum(e['frames'] for e in entries),
         original_acceptance_reports_preserved=True,manifest_changes=['sequence_id'],
         note='New unique sequence identities for collection use. All observations/labels/models are byte-identical to accepted sources; no resimulation or relabeling. Training accuracy and held-out generalization remain unevaluated.')
     write(output/'cohort.json',report);write(output/'payload_checksums.json',payload)
-    write(output/'splits.json',{'train':[e['sequence_id'] for e in entries],'validation':[],'test':[]})
+    write(output/'splits.json',{split:[e['sequence_id'] for e in entries if e['split']==split] for split in ('train','validation','test')})
     return report
 
 
