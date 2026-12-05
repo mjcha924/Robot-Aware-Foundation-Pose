@@ -36,3 +36,10 @@ def test_concat_rejects_mismatch_and_duplicates(tmp_path):
         open_feature_cache(f"{tmp_path/'a'},{tmp_path/'b'}")
     with pytest.raises(ValueError):
         open_feature_cache(f"{tmp_path/'a'},{tmp_path/'a2'}")
+
+
+def test_concat_allows_repeats_inside_one_cache(tmp_path):
+    _cache(tmp_path/'a', 'a', 1); _cache(tmp_path/'b', 'b', 1)
+    m = json.loads((tmp_path/'b'/'manifest.json').read_text()); m['sequence_ids'] = ['b', 'b']
+    (tmp_path/'b'/'manifest.json').write_text(json.dumps(m))
+    assert len(open_feature_cache(f"{tmp_path/'a'},{tmp_path/'b'}")) == 2

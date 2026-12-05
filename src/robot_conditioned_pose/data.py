@@ -49,8 +49,14 @@ class ConcatFeatureDataset(Dataset):
                 self.manifest[key] = [x for p in self.parts for x in p.manifest.get(key, [])]
         self.manifest['samples'] = [f'{i}:{n}' for i, p in enumerate(self.parts) for n in p.files]
         self.manifest['concatenated_roots'] = [str(p.root) for p in self.parts]
-        if len(set(self.manifest['sequence_ids'])) != len(self.manifest['sequence_ids']):
-            raise ValueError('duplicate sequence across train caches')
+        # lighting derivatives share their parent's frames file (same GT), so ids may repeat inside one cache; only
+        # overlap between caches is an error
+        seen = set()
+        for part in self.parts:
+            ids = set(part.manifest['sequence_ids'])
+            if ids & seen:
+                raise ValueError('duplicate sequence across train caches')
+            seen |= ids
         self.index = [(i, k) for i, p in enumerate(self.parts) for k in range(len(p))]
         self.files = self.manifest['samples']
 

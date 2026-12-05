@@ -5,6 +5,8 @@ cd /home/a09/mj-projects/rafp-frame-gate; export PATH=~/miniforge3/envs/rafp/bin
 O=outputs/omy_scaleup_001; POOL=$O/pool_v2/pool.json
 OLD=/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_retrain_5080_001
 log(){ echo "$(date '+%m-%d %H:%M') $*" | tee -a $O/run.log; }
+space(){ [ $(df --output=avail -k / | tail -1) -ge $(($1*1024*1024)) ] || { log "STOP free disk below $1 GB"; exit 1; }; }
+space 9
 git rev-parse HEAD > $O/code_commit.txt; git status --short | grep -v '^??' > $O/code_dirty.txt
 lst(){ python -c "import json;[print(r['path']) for r in json.load(open('$POOL'))['sequences'] if r['robot']=='$1' and r['split']=='$2']"; }
 for c in omy franka; do
@@ -26,7 +28,7 @@ for model in B C; do
       --epochs 20 --batch-size 4 --lr 1e-4 --head-lr 1e-5 --seed $seed --no-tensorboard > $out.log 2>&1 || { log "FAIL train $model s$seed"; exit 1; }
   done
 done
-log "training done"
+space 2; log "training done"
 python - <<PY
 import json, numpy as np, sys
 from pathlib import Path
