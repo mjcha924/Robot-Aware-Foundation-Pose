@@ -196,7 +196,7 @@ def main():
     if a.policy != 'static':
         if method not in ('visual', 'learned') or not a.policy_calibration:
             p.error('--policy needs --method visual/learned and --policy-calibration')
-        from robot_conditioned_pose.tracking_policy import finger_closure, SurfaceProbe, CarryEvidence
+        from robot_conditioned_pose.tracking_policy import finger_closure, gripper_closed, SurfaceProbe, CarryEvidence
         evidence = CarryEvidence()
         filt, filter_params = {}, None
         rnet = None
@@ -235,7 +235,7 @@ def main():
             scorer = ScorePredictor()
         def policy(i, pose, previous_camera, current_camera):
             state = reader.robot_state(i)
-            closed = finger_closure(list(reader.joint_names), state['joint_positions'], calibration['fingers']) > calibration['gripper_closed_threshold']
+            closed = gripper_closed(list(reader.joint_names), state['joint_positions'], calibration)
             prev_e = reader.effector_pose(i-1, a.effector_link).to(pose); cur_e = reader.effector_pose(i, a.effector_link).to(pose)
             static = propagate_pose(pose, previous_camera, current_camera)
             attached = propagate_pose(pose, previous_camera, current_camera, prev_e, cur_e)

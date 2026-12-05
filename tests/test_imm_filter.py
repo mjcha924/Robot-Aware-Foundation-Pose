@@ -130,3 +130,12 @@ def test_default_bias_filter_unchanged_by_new_options():
         for f in (a, b):
             f.predict(np.eye(4), k % 2 == 0); f.update(z, .5 if k < 10 else .95)
     assert np.allclose(a.output(), b.output()) and np.allclose(a.mu, b.mu)
+
+
+def test_gripper_closed_omy_unchanged_and_closed_below():
+    from robot_conditioned_pose.tracking_policy import gripper_closed
+    names = ['a', 'f1', 'f2']
+    omy = dict(fingers=['f1', 'f2'], gripper_closed_threshold=.45)
+    assert gripper_closed(names, [0, .8, .8], omy) and not gripper_closed(names, [0, .1, .1], omy)
+    franka = dict(fingers=['f1', 'f2'], gripper_closed_threshold=.02, closed_below=True)
+    assert gripper_closed(names, [0, .015, .015], franka) and not gripper_closed(names, [0, .04, .04], franka)

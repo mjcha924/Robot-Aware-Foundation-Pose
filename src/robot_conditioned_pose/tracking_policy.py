@@ -27,6 +27,13 @@ def finger_closure(joint_names, joint_positions, fingers):
     return float(np.mean([joint_positions[i] for i in idx]))
 
 
+def gripper_closed(joint_names, joint_positions, calibration):
+    """OMY: closure measure above the threshold. Calibration with closed_below (e.g. Franka prismatic fingers, opening in m):
+    closed when the mean finger position is below the threshold."""
+    c = finger_closure(joint_names, joint_positions, calibration['fingers'])
+    return c < calibration['gripper_closed_threshold'] if calibration.get('closed_below') else c > calibration['gripper_closed_threshold']
+
+
 class SurfaceProbe:
     """Front-facing CAD surface points of a pose projected into the observed depth."""
     def __init__(self, mesh, count=512, seed=0):

@@ -28,7 +28,7 @@ class OmySequence:
         import trimesh
         self.path = Path(path)
         self.manifest = json.loads((self.path/'manifest.json').read_text())
-        ext = self.manifest['omy_tracking']
+        ext = self.manifest['omy_tracking'] if 'omy_tracking' in self.manifest else self.manifest['robot_tracking']   # same fields (e.g. Franka)
         self.frames = [json.loads(s) for s in (self.path/ext['robot_observations_file']).read_text().splitlines()]
         self.previous_state = json.loads((self.path/ext['previous_robot_state_file']).read_text())
         self.inventory = json.loads((self.path/ext['joint_inventory']).read_text())
@@ -130,7 +130,7 @@ class OmySequence:
 
 def open_sequence(path):
     manifest = json.loads((Path(path)/'manifest.json').read_text())
-    if 'omy_tracking' in manifest:
+    if 'omy_tracking' in manifest or 'robot_tracking' in manifest:
         return OmySequence(path)
     from .sequence import IsaacSequence
     return IsaacSequence(path)
