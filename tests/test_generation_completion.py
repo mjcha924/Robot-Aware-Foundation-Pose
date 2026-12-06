@@ -6,7 +6,8 @@ from data_generation.collision import audit_self_contacts
 from data_generation.adapters import placement_offset,bounded_interval,OmyAdapter,FrankaPandaAdapter
 from data_generation.plan import build_plan
 from data_generation.evaluation import reserve_families
-from queue_generation_completion import verify_selection
+from queue_generation_completion import verify_selection,verify_pending_revision
+import tempfile
 from data_generation.control import staged_grasp_target
 import numpy as np
 
@@ -40,6 +41,18 @@ class CollisionTests(unittest.TestCase):
 
 
 class CompletionPlanningTests(unittest.TestCase):
+    def test_pending_retry_cannot_rewrite_accepted_recipe_or_protocol(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);protocol=root/'protocol.json';cfg=root/'config.json';cfg.write_text('{"setting":1}')
+            retry=root/'retry.json';retry.write_text('{"setting":2}')
+            jobs=[dict(episode=str(i),plan='plan.json',capture_config=str(cfg)) for i in range(2)]
+            run=root/'case_01_attempt_01';run.mkdir();(run/'summary.json').write_text('{"accepted":1}');(run/'capture_config.json').write_text(cfg.read_text())
+            inputs={str(protocol):'fixed',str(ROOT/'plan.json'):'fixed'}
+            revised=copy.deepcopy(jobs);revised[1]['capture_config']=str(retry)
+            verify_pending_revision(root,jobs,revised,inputs,inputs,protocol)
+            revised[0]['capture_config']=str(retry)
+            with self.assertRaisesRegex(ValueError,'already accepted'):verify_pending_revision(root,jobs,revised,inputs,inputs,protocol)
+            with self.assertRaisesRegex(ValueError,'frozen protocol'):verify_pending_revision(root,jobs,jobs,inputs,{**inputs,str(protocol):'changed'},protocol)
     def test_staged_approach_aligns_before_lowering(self):
         grasp=np.array([.243,-.179,1.075]);offset=[-.08,0];clearance=.08
         for t in np.linspace(0,1,101):

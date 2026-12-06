@@ -36,7 +36,7 @@
   },
   {
     "plan": "configs/generation/franka_reserved_20261205.json",
-    "capture_config": "configs/generation/franka_completion_capture.json",
+    "capture_config": "configs/generation/franka_reserved_occlusion_retry_20261206.json",
     "episode": "franka_panda_box_partial_occlusion_00_pause_reverse_desk_view_baseline"
   },
   {
