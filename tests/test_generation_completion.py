@@ -7,6 +7,8 @@ from data_generation.adapters import placement_offset,bounded_interval,OmyAdapte
 from data_generation.plan import build_plan
 from data_generation.evaluation import reserve_families
 from queue_generation_completion import verify_selection
+from data_generation.control import staged_grasp_target
+import numpy as np
 
 
 class CollisionTests(unittest.TestCase):
@@ -38,6 +40,16 @@ class CollisionTests(unittest.TestCase):
 
 
 class CompletionPlanningTests(unittest.TestCase):
+    def test_staged_approach_aligns_before_lowering(self):
+        grasp=np.array([.243,-.179,1.075]);offset=[-.08,0];clearance=.08
+        for t in np.linspace(0,1,101):
+            target=staged_grasp_target(grasp,offset,clearance,t)
+            if t<=.5:self.assertAlmostEqual(target[2],grasp[2]+clearance)
+            if t>=.5:np.testing.assert_allclose(target[:2],grasp[:2])
+            self.assertGreaterEqual(target[2],grasp[2])
+        np.testing.assert_allclose(staged_grasp_target(grasp,offset,clearance,1),grasp)
+        for value in (0,-.1,float('nan')):
+            with self.assertRaises(ValueError):staged_grasp_target(grasp,offset,value,.3)
     def test_occlusion_gripper_target_has_explicit_native_bounds(self):
         cfg=json.loads((ROOT/'configs/generation/franka_capture.json').read_text())
         episode=build_plan(json.loads((ROOT/'configs/generation/franka_growth_20261204.json').read_text()))['episodes'][0]

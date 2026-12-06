@@ -2,6 +2,19 @@
 import numpy as np
 
 
+def staged_grasp_target(grasp, offset_xy, clearance, progress):
+    """Align above the target before lowering; never descend diagonally through it."""
+    grasp=np.asarray(grasp,dtype=float);offset=np.asarray(offset_xy,dtype=float)
+    if grasp.shape!=(3,) or offset.shape!=(2,) or not np.isfinite(grasp).all() or not np.isfinite(offset).all() or not np.isfinite(clearance) or clearance<=0 or not np.isfinite(progress):
+        raise ValueError('Invalid staged grasp approach')
+    smooth=lambda t:t*t*(3-2*t)
+    horizontal=smooth(float(np.clip(2*progress,0,1)))
+    vertical=smooth(float(np.clip(2*progress-1,0,1)))
+    target=grasp.copy();target[:2]+=(1-horizontal)*offset
+    target[2]+=clearance*(1-vertical)
+    return target
+
+
 def preposition_target(start, goal, limits, frame, duration, max_increment=.025):
     """Smooth drive targets; reject unreachable poses and excessive target slew."""
     start=np.asarray(start,dtype=float);goal=np.asarray(goal,dtype=float)

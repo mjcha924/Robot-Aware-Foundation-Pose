@@ -79,6 +79,7 @@ class OmyAdapter:
                   '--approach-offset-x',-.08,'--retreat-y',.12,'--retreat-tail-frames',150]
         if 'design' in episode:
             cmd+=['--design-config',output.parent/'design.json','--ik-gain',c.get('diversity_ik_gain',1.)]
+            if c.get('diversity_staged_descent',True):cmd+=['--staged-descent']
             if 'diversity_arm_stiffness' in c:
                 cmd+=['--arm-stiffness',c['diversity_arm_stiffness'],'--arm-damping',c['diversity_arm_damping']]
             if 'diversity_gripper_max_torque_Nm' in s:
@@ -115,6 +116,7 @@ class OmyAdapter:
 
     def validate_episode(self, episode):
         placement_offset(self.config,episode['repeat'])
+        if type(self.config.get('diversity_staged_descent',True)) is not bool:raise ValueError('Staged descent setting must be boolean')
         if type(self.config.get('enable_self_collisions',False)) is not bool:raise ValueError('Self-collision setting must be boolean')
         if episode['robot']!='omy' or episode['object'] not in self.config['objects']:
             raise ValueError('Episode does not match the OMY capture configuration')

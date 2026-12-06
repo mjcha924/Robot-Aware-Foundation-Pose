@@ -80,6 +80,7 @@ p.add_argument('--camera-look',type=float,nargs=3)
 p.add_argument('--approach-clearance',type=float)
 p.add_argument('--approach-offset-x',type=float,default=0)
 p.add_argument('--approach-offset-y',type=float,default=0)
+p.add_argument('--staged-descent',action='store_true',help='Align XY at approach clearance, then descend vertically')
 p.add_argument('--retreat-x',type=float,default=0)
 p.add_argument('--retreat-y',type=float,default=0)
 p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0.])
@@ -92,11 +93,12 @@ if not math.isfinite(a.gripper_max_torque) or not 0<a.gripper_max_torque<=30:p.e
 if not 0<a.ik_gain<=5:p.error('--ik-gain must be finite and in (0, 5]')
 if bool(a.start_joints_rad)!=(a.preposition_frames>0):p.error('Supply a start pose and positive preposition duration together')
 if a.start_joints_rad and not a.design_config:p.error('Preposition requires an explicit versioned design')
+if a.staged_descent and not a.design_config:p.error('Staged descent requires an explicit versioned design')
 design=None
 if a.design_config:
     from data_generation.diversity import validate_design,apply_context,displacement,sweep_coverage
     from data_generation.placement_feedback import feedback_placement_target
-    from data_generation.control import point_jacobian,preposition_target
+    from data_generation.control import point_jacobian,preposition_target,staged_grasp_target
     design=validate_design(json.loads(a.design_config.read_text()))
     params=design['parameters']
     a.carry_x,a.carry_y=params['carry_xy_m'];a.carry_yaw=params['yaw_deg']
@@ -375,6 +377,9 @@ try:
             if phase in ('approach','descend'):
                 weight=1 if phase=='approach' else 1-min((i-phase_start)/descend_frames,1)
                 desired[:2]+=weight*np.array([a.approach_offset_x,a.approach_offset_y])
+                if phase=='descend' and a.staged_descent:
+                    desired=staged_grasp_target([a.target_x+a.grasp_offset_x,a.target_y+a.grasp_offset_y,grasp_z],
+                        [a.approach_offset_x,a.approach_offset_y],approach_z-grasp_z,(i-phase_start)/descend_frames)
             carry_progress=0
             if phase=='carry':
                 progress=min((i-phase_start)/(45 if a.pilot_timing else 120),1)
