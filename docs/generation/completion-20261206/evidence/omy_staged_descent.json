@@ -1,0 +1,546 @@
+{
+  "diagnosis": "During diagonal descent, left finger contacted the target at raw frames 175\u2013187 and pushed it aside before closure. No successful hold followed.",
+  "correction": "Align XY at approach clearance before lowering. Native joint drives, placement offset and all acceptance gates retained.",
+  "attempts": {
+    "rejected": {
+      "behavior": {
+        "validator_version": 3,
+        "accepted_pilot_sequence": false,
+        "table_height_m": 0.9940513388652052,
+        "minimum_object_bottom_m": 0.9903850675554959,
+        "maximum_object_clearance_m": 0.01967580612406339,
+        "phase_frames": {
+          "approach": 23,
+          "place": 952,
+          "lift": 75,
+          "carry": 195,
+          "close": 75,
+          "descend": 60,
+          "preposition": 120
+        },
+        "contact_substep_records_available": true,
+        "B": {
+          "hold_frames": [
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352
+          ],
+          "relative_hold_drift": {
+            "translation_m": 0.0007074379723629894,
+            "rotation_deg": 0.0411226881082284
+          },
+          "hold_minimum_clearance_m": -0.00024295822151731983,
+          "hold_bilateral_pad_contact": false,
+          "carry_motion": {
+            "translation_m": 0.0,
+            "rotation_deg": 0.0
+          },
+          "carry_relative_drift": {
+            "translation_m": 0.12503979182046615,
+            "rotation_deg": 64.86179631164045
+          },
+          "carry_minimum_clearance_m": -0.00024295822151731983,
+          "behavior_pass": false
+        },
+        "no_deep_table_penetration": true
+      },
+      "collision": {
+        "passed": true,
+        "frames": 1500,
+        "contact_events": 0,
+        "maximum_penetration_m": 0.0,
+        "maximum_impulse_Ns": 0.0,
+        "policy": {
+          "max_penetration_m": 0.001,
+          "max_impulse_Ns": 1e-06
+        },
+        "contract": {
+          "requested": true,
+          "articulations": [
+            {
+              "path": "/World/Robot/OMY",
+              "enabled": true
+            }
+          ],
+          "bodies": [
+            "/World/Robot/OMY/world",
+            "/World/Robot/OMY/link1",
+            "/World/Robot/OMY/link2",
+            "/World/Robot/OMY/link3",
+            "/World/Robot/OMY/link4",
+            "/World/Robot/OMY/link5",
+            "/World/Robot/OMY/link6",
+            "/World/Robot/OMY/gripper/rh_p12_rn_l1",
+            "/World/Robot/OMY/gripper/rh_p12_rn_l2",
+            "/World/Robot/OMY/gripper/rh_p12_rn_r1",
+            "/World/Robot/OMY/gripper/rh_p12_rn_r2"
+          ],
+          "shapes": [
+            {
+              "path": "/World/Robot/OMY/world/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link1/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link2/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link3/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link4/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link5/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/mesh_1/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/base/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_l1/collisions/l1/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_l2/collisions/l2/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_r1/collisions/r1/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_r2/collisions/r2/mesh",
+              "enabled": true
+            }
+          ],
+          "explicit_filtered_pairs": [],
+          "joint_pair_exclusions": [
+            {
+              "joint": "/World/Robot/OMY/joints/joint1",
+              "body0": [
+                "/World/Robot/OMY/world"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint2",
+              "body0": [
+                "/World/Robot/OMY/link1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint3",
+              "body0": [
+                "/World/Robot/OMY/link2"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link3"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint4",
+              "body0": [
+                "/World/Robot/OMY/link3"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link4"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint5",
+              "body0": [
+                "/World/Robot/OMY/link4"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link5"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint6",
+              "body0": [
+                "/World/Robot/OMY/link5"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link6"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_l1",
+              "body0": [
+                "/World/Robot/OMY/link6"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_l2",
+              "body0": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_r1_joint",
+              "body0": [
+                "/World/Robot/OMY/link6"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_r2",
+              "body0": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/root_joint",
+              "body0": [],
+              "body1": [
+                "/World/Robot/OMY/world"
+              ]
+            }
+          ],
+          "scope": "Authored simulator collision shapes; joint-disabled pairs excluded by the asset. Not a proof of visual-mesh clearance or hardware safety."
+        },
+        "failures": [],
+        "scope": "Physics-substep contact events during recorded frames, including recorded settle/preposition. Pre-recording startup updates excluded; authored collision geometry and joint exclusions only."
+      },
+      "diagnostics_sha256": "b775b04024de03811eaf4d308f9ec801b579f0ed6316cc82d6e1f9609648935a"
+    },
+    "qualified": {
+      "behavior": {
+        "validator_version": 3,
+        "accepted_pilot_sequence": false,
+        "table_height_m": 0.9940513388652052,
+        "minimum_object_bottom_m": 0.9939250747235329,
+        "maximum_object_clearance_m": 0.15884673881634193,
+        "phase_frames": {
+          "place": 117,
+          "lift": 75,
+          "approach": 23,
+          "descend": 60,
+          "carry": 195,
+          "release": 45,
+          "retreat": 151,
+          "close": 75,
+          "preposition": 120
+        },
+        "contact_substep_records_available": true,
+        "B": {
+          "hold_frames": [
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352
+          ],
+          "relative_hold_drift": {
+            "translation_m": 1.6664548216066043e-06,
+            "rotation_deg": 0.0008477501157560394
+          },
+          "hold_minimum_clearance_m": 0.1579831187929306,
+          "hold_bilateral_pad_contact": true,
+          "carry_motion": {
+            "translation_m": 0.09103044218661131,
+            "rotation_deg": 64.95010079021493
+          },
+          "carry_relative_drift": {
+            "translation_m": 0.0007980002643784315,
+            "rotation_deg": 0.9388973737505649
+          },
+          "carry_minimum_clearance_m": 0.13223800418440557,
+          "behavior_pass": true
+        },
+        "C": {
+          "release_support_gap_m": -8.332944042055423e-05,
+          "final_support_gap_m": -8.438353620476846e-05,
+          "final_object_drift": {
+            "translation_m": 0.0,
+            "rotation_deg": 0.0
+          },
+          "effector_retreat_m": 0.18966373799244304,
+          "final_robot_contact_events": 0,
+          "behavior_pass": true,
+          "table_support_impulse_before_release": true,
+          "unsupported_placement_relative_drift": {
+            "translation_m": 3.209107782223672e-05,
+            "rotation_deg": 0.013338831002394743
+          }
+        },
+        "no_deep_table_penetration": true
+      },
+      "collision": {
+        "passed": true,
+        "frames": 861,
+        "contact_events": 0,
+        "maximum_penetration_m": 0.0,
+        "maximum_impulse_Ns": 0.0,
+        "policy": {
+          "max_penetration_m": 0.001,
+          "max_impulse_Ns": 1e-06
+        },
+        "contract": {
+          "requested": true,
+          "articulations": [
+            {
+              "path": "/World/Robot/OMY",
+              "enabled": true
+            }
+          ],
+          "bodies": [
+            "/World/Robot/OMY/world",
+            "/World/Robot/OMY/link1",
+            "/World/Robot/OMY/link2",
+            "/World/Robot/OMY/link3",
+            "/World/Robot/OMY/link4",
+            "/World/Robot/OMY/link5",
+            "/World/Robot/OMY/link6",
+            "/World/Robot/OMY/gripper/rh_p12_rn_l1",
+            "/World/Robot/OMY/gripper/rh_p12_rn_l2",
+            "/World/Robot/OMY/gripper/rh_p12_rn_r1",
+            "/World/Robot/OMY/gripper/rh_p12_rn_r2"
+          ],
+          "shapes": [
+            {
+              "path": "/World/Robot/OMY/world/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link1/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link2/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link3/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link4/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link5/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/mesh_0/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/mesh_1/cylinder",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/link6/collisions/base/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_l1/collisions/l1/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_l2/collisions/l2/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_r1/collisions/r1/mesh",
+              "enabled": true
+            },
+            {
+              "path": "/World/Robot/OMY/gripper/rh_p12_rn_r2/collisions/r2/mesh",
+              "enabled": true
+            }
+          ],
+          "explicit_filtered_pairs": [],
+          "joint_pair_exclusions": [
+            {
+              "joint": "/World/Robot/OMY/joints/joint1",
+              "body0": [
+                "/World/Robot/OMY/world"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint2",
+              "body0": [
+                "/World/Robot/OMY/link1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint3",
+              "body0": [
+                "/World/Robot/OMY/link2"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link3"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint4",
+              "body0": [
+                "/World/Robot/OMY/link3"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link4"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint5",
+              "body0": [
+                "/World/Robot/OMY/link4"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link5"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/joint6",
+              "body0": [
+                "/World/Robot/OMY/link5"
+              ],
+              "body1": [
+                "/World/Robot/OMY/link6"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_l1",
+              "body0": [
+                "/World/Robot/OMY/link6"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_l2",
+              "body0": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_l2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_r1_joint",
+              "body0": [
+                "/World/Robot/OMY/link6"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r1"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/joints/rh_r2",
+              "body0": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r1"
+              ],
+              "body1": [
+                "/World/Robot/OMY/gripper/rh_p12_rn_r2"
+              ]
+            },
+            {
+              "joint": "/World/Robot/OMY/root_joint",
+              "body0": [],
+              "body1": [
+                "/World/Robot/OMY/world"
+              ]
+            }
+          ],
+          "scope": "Authored simulator collision shapes; joint-disabled pairs excluded by the asset. Not a proof of visual-mesh clearance or hardware safety."
+        },
+        "failures": [],
+        "scope": "Physics-substep contact events during recorded frames, including recorded settle/preposition. Pre-recording startup updates excluded; authored collision geometry and joint exclusions only."
+      },
+      "diagnostics_sha256": "dc751e2ac08700039a22e3d8fb5668b9c3d7e47063942cfb230d3fc175dbd36e"
+    }
+  }
+}

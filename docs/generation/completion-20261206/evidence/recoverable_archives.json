@@ -1,0 +1,252 @@
+{
+  "verified_at": "2026-12-06T13:06:21.156129+09:00",
+  "scope": "Recoverable local archive copies only; raw captures and canonical datasets retained",
+  "bytes": 8640708584,
+  "archives": [
+    {
+      "path": "outputs/generation_growth_release_20261204/run-evidence.tar.gz",
+      "bytes": 9363308,
+      "sha256": "43921fb04e3bae2a9e08372ac7c07670f81a054d1b9343a25f83b2039a096ba9",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/run-evidence.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-box-partial_occlusion.tar.gz",
+      "bytes": 90159379,
+      "sha256": "2a5a9e6fd5e994ba7384978f1abec7fd13b1c31ef04e6b07adb94c8e601ab058",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-box-partial_occlusion.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-franka_panda-box-release_retreat.tar.gz",
+      "bytes": 162795831,
+      "sha256": "efcc9838cffe043311be373d495efcfa2f39a447fc54c5488511bb966fdccb73",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-franka_panda-box-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-box-grasp_transport.tar.gz",
+      "bytes": 228730223,
+      "sha256": "9fbb7647b2e63634c48364413d4e1e1658a054615c88cea06515ac451cf73618",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-box-grasp_transport.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-box-partial_occlusion.tar.gz",
+      "bytes": 177628080,
+      "sha256": "50102994d11d1f10afb4a67635e3ee1a510df25d2ff1b883edef70506bd035fc",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-box-partial_occlusion.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/supplement-01.tar.gz",
+      "bytes": 28793968,
+      "sha256": "56667846d116be4bb2c63de2fea217e4674c079b04e88e3f5e383500371c0a3f",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/supplement-01.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-cylinder-partial_occlusion.tar.gz",
+      "bytes": 326223120,
+      "sha256": "3c21b426c057534e10d8efdf93ce517392c9174b75ebd7fc2ddcd920c9995e17",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-cylinder-partial_occlusion.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-cylinder-grasp_transport.tar.gz",
+      "bytes": 425173778,
+      "sha256": "924bd25a45a44f8ef8218c2a4f24a5b928dc864771fb5edf7ebd54b2fd74347f",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-cylinder-grasp_transport.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-box-release_retreat.tar.gz",
+      "bytes": 284573849,
+      "sha256": "b78dfd61af662cb0d827b7ad15ce8efcb25868838e1a42d83cc20f751c96536b",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-box-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-box-release_retreat.tar.gz",
+      "bytes": 122987735,
+      "sha256": "3cb577706898e0bc72776be32cb1b8250622f86d27c48ba622f54b0502f0cebd",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-box-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-cylinder-grasp_transport.tar.gz",
+      "bytes": 524622032,
+      "sha256": "f99dd37a00c9df453911e82ebc7d08050736f1d2d7bc60df32177c3c1a441875",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-cylinder-grasp_transport.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-cylinder-release_retreat.tar.gz",
+      "bytes": 250499735,
+      "sha256": "217f8c9b264ca4a19f4eb7794fab95b0ba077f947cf7f7778f361a7e070690ea",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-cylinder-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-cylinder-partial_occlusion.tar.gz",
+      "bytes": 150274890,
+      "sha256": "54a00c0e3c6f601f26c49f3df53e0d682ec376ad6aaf75f617b6fcbdb66bc877",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-cylinder-partial_occlusion.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/franka_panda-box-release_retreat.tar.gz",
+      "bytes": 395222959,
+      "sha256": "62ed206557478ad6702b4ff50323a23673ac2042c9e0a6bdbf8d8e9aa2e1235b",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/franka_panda-box-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/omy-box-grasp_transport.tar.gz",
+      "bytes": 278797852,
+      "sha256": "e44eeeb2e889ffeb337181b9442be08d2ec658a732aab32a5763d2d2008baf83",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/omy-box-grasp_transport.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-index.tar.gz",
+      "bytes": 427756,
+      "sha256": "ae1a50cf152d15ec26e46a791c87ab76eeb3688d61f87f7fd7a2f611d4676bc7",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-index.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_growth_release_20261204/dataset-omy-cylinder-release_retreat.tar.gz",
+      "bytes": 105884670,
+      "sha256": "d901c0dfecff3a08ba923d60deca6ce1f79c33f81367e07623638e6e880d7920",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-growth-20261204/dataset-omy-cylinder-release_retreat.tar.gz",
+      "release": "data-generation-growth-20261204"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/run-evidence.tar.gz",
+      "bytes": 28526950,
+      "sha256": "33c86e66af005e7b1e11f47f608185636823ac4775e0335329487adc47481831",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/run-evidence.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/dataset-omy-box-partial_occlusion.tar.gz",
+      "bytes": 145747463,
+      "sha256": "44a34ca2460e8e8f693791492abd5cc3e6d7cf010bfa96f992065bbb66b3d1a8",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-partial_occlusion.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/dataset-omy-box-grasp_transport.tar.gz",
+      "bytes": 372538671,
+      "sha256": "925ce8493e4c22129bffd3f8212b65376106026319df444fb6c83849118676e2",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-grasp_transport.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/omy-box-partial_occlusion.tar.gz",
+      "bytes": 309355748,
+      "sha256": "d0a7756059deb23594ad1ad226675767b2272abbb792954720e8a87691006886",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-partial_occlusion.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/supplement-01.tar.gz",
+      "bytes": 29906006,
+      "sha256": "e56560d924be7534d31b75061ea1eb0b98c588568947f51d060de2a951787624",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/supplement-01.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/omy-box-release_retreat.tar.gz",
+      "bytes": 238908652,
+      "sha256": "7bc994e2d41b75672870cc7cf4d854725d44bb41307b78bf32248dc28278b794",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-release_retreat.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/dataset-omy-box-release_retreat.tar.gz",
+      "bytes": 104049760,
+      "sha256": "5ca653cad739ece2af9ce192d4187c0298b10e45b3359e3ed03f62237785414a",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-omy-box-release_retreat.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 389982506,
+      "sha256": "dfb9c5b6f364f737c6f0f7d85ee8cdbbb22fb050c8fd4c323bed366388e910d6",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/franka_panda-box-grasp_transport.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/dataset-franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 259209973,
+      "sha256": "30c807e046712d7d2736c0ac022d69618fa50f68bbfe5ca3415c526a96a6bbf8",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-franka_panda-box-grasp_transport.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/supplement-02.tar.gz",
+      "bytes": 3592433,
+      "sha256": "d2046254caa83f039daf1b58fba2518f589071a154c4a1c800cbe3f856cd5c89",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/supplement-02.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/omy-box-grasp_transport.tar.gz",
+      "bytes": 464656899,
+      "sha256": "5a55b27c49b67181179d47cb6889177f2163c28a7495ab5b05bd3418e93e58db",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/omy-box-grasp_transport.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_camera_release_20261203/dataset-index.tar.gz",
+      "bytes": 310995,
+      "sha256": "3b03db8fab5028e1313bcee7da4477f0f2a2e7a1eb31cd2658a013f7ea931ad7",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-cameras-20261203/dataset-index.tar.gz",
+      "release": "data-generation-cameras-20261203"
+    },
+    {
+      "path": "outputs/generation_franka_release_20261202/franka-three-conditions.tar.gz",
+      "bytes": 1041962214,
+      "sha256": "4f7acd278f4dbfb483a329234690a7183fd3c8d30d4fdf6efac6272b266be558",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-franka-20261202/franka-three-conditions.tar.gz",
+      "release": "data-generation-franka-20261202"
+    },
+    {
+      "path": "outputs/generation_franka_release_20261202/franka-lighting-replays.tar.gz",
+      "bytes": 160397967,
+      "sha256": "e042b4e42142b4a77fc8615ba89d864d3006e289a9c1782f5141ec905ff1da21",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-franka-20261202/franka-lighting-replays.tar.gz",
+      "release": "data-generation-franka-20261202"
+    },
+    {
+      "path": "outputs/generation_release_20261201/franka-pick-place.tar.gz",
+      "bytes": 380074966,
+      "sha256": "a36288a28c521a57a7c4f40c100d8e4117c560a644b1cf26e5d616cc5eb70d30",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/franka-pick-place.tar.gz",
+      "release": "data-generation-v1-20261201"
+    },
+    {
+      "path": "outputs/generation_release_20261201/lighting-replays.tar.gz",
+      "bytes": 406302725,
+      "sha256": "6b2b0bbe2ed35bbbefc821b3dfb00d5ff63ec7d9785117c11bb58ecaa5c63f20",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/lighting-replays.tar.gz",
+      "release": "data-generation-v1-20261201"
+    },
+    {
+      "path": "outputs/generation_release_20261201/omy-three-conditions.tar.gz",
+      "bytes": 719638229,
+      "sha256": "857bb742c06c42d35a5c7f7baddeef5e26662d229347e7f48e92b3978307ed82",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/omy-three-conditions.tar.gz",
+      "release": "data-generation-v1-20261201"
+    },
+    {
+      "path": "outputs/generation_release_20261201/validation-evidence.tar.gz",
+      "bytes": 23387262,
+      "sha256": "d699144934b3e692d043b7bfe4e747797ed046c62effcb8286b003074ae43fb4",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-v1-20261201/validation-evidence.tar.gz",
+      "release": "data-generation-v1-20261201"
+    }
+  ]
+}

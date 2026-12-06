@@ -1,0 +1,654 @@
+[
+  {
+    "run": "outputs/generation_completion_20261205/case_01_attempt_01",
+    "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+    "accepted": false,
+    "error": "RuntimeError: Stage self_collision failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_01_attempt_01/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline/logs/self_collision.log",
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 269.8789320369833
+      },
+      {
+        "name": "self_collision",
+        "returncode": 1,
+        "wall_seconds": 0.12216309198993258
+      }
+    ],
+    "status_sha256": "38509a88b1d69d06040ff6cda926bc3eff00b31e5612474b32404b1f3fbf1190",
+    "collision": {
+      "passed": false,
+      "frames": 922,
+      "contact_events": 3401,
+      "maximum_penetration_m": 2.2518740934174275e-06,
+      "maximum_impulse_Ns": 0.000988903048991826
+    }
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_01_attempt_02",
+    "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+    "accepted": false,
+    "error": "RuntimeError: Stage technical failed; see /home/a09/mj-projects/omy-tracking-dataset/outputs/generation_completion_20261205/case_01_attempt_02/franka_panda_box_partial_occlusion_00_compact_desk_view_baseline/logs/technical.log",
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 294.1298965549795
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11502605600981042
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.3771138330339454
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.4953735150047578
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.37011203600559384
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 118.06979598698672
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3648584460024722
+      },
+      {
+        "name": "technical",
+        "returncode": 1,
+        "wall_seconds": 3.0239753030473366
+      }
+    ],
+    "status_sha256": "aa11a1912975e5e062f92237abffcfe5af1258a8d2538ba0f2c606275bafb099",
+    "collision": {
+      "passed": true,
+      "frames": 922,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    }
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_01_attempt_03",
+    "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_baseline",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 176.28244583599735
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11422967101680115
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.3174026249907911
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.4203766949940473
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.3186601579654962
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 80.50858852901729
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3646604599780403
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 2.921249423001427
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.2680745869874954
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.46458691300358623
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.5148283470189199
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 0.9689716710126959
+      }
+    ],
+    "status_sha256": "8da1deade533370c12c2410e01be0d7bd314083ecb72e948677db0855ac5e6b2",
+    "collision": {
+      "passed": true,
+      "frames": 922,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 360
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_02_attempt_01",
+    "episode_id": "franka_panda_box_partial_occlusion_00_compact_desk_view_oblique_mid",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 179.32569542794954
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11395730799995363
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.31689725699834526
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.3679633430438116
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.3649105639779009
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 76.19489474105649
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3171962510095909
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 2.671251930994913
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.26903310301713645
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.4646261939778924
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.5147111080004834
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 0.9702849059831351
+      }
+    ],
+    "status_sha256": "23278a39af76df54c335961b52eab868c129be18970530f66a382cf021a6d8c1",
+    "collision": {
+      "passed": true,
+      "frames": 908,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 360
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_03_attempt_01",
+    "episode_id": "franka_panda_box_grasp_transport_00_wide_arc_desk_view_oblique_right",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 253.39979700098047
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11394794698571786
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.36542003898648545
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.9264500369899906
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.31787396903382614
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 165.96780452603707
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.5151505580288358
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 6.180416213988792
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.2684948340174742
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.9156375339953229
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 1.0160063859657384
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.8696623219875619
+      }
+    ],
+    "status_sha256": "c0859a48cd4d3db4d84e6a97efb89b0a0e0f72313910b5c78e9336cc6859796f",
+    "collision": {
+      "passed": true,
+      "frames": 1335,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 900
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_04_attempt_01",
+    "episode_id": "franka_panda_box_grasp_transport_01_compact_desk_view_oblique_mid",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 278.71777774201473
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11395152501063421
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.3672873350442387
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.8694828230072744
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.31841140700271353
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 174.69977639598073
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.5149049859610386
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 5.825942841009237
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.2680742290103808
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.916479219973553
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.9654394090175629
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.7673841399955563
+      }
+    ],
+    "status_sha256": "e5f0adbf70b64ede3012534d249ea8d814094c5ed090c8fa5c4cebaf5586bfd1",
+    "collision": {
+      "passed": true,
+      "frames": 1274,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 844
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_05_attempt_01",
+    "episode_id": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 249.1071991310455
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11403259803773835
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.3668401660397649
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.8694395939819515
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.3689047769876197
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 92.8266239730292
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.4646016639890149
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 3.5231617509853095
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.26997333799954504
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.5670050629996695
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.6647958160028793
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.1704487529932521
+      }
+    ],
+    "status_sha256": "fa55e6341e8fffbacb5f7a2e931ee964b2586bbcd9b529ceab4db4290458fe36",
+    "collision": {
+      "passed": true,
+      "frames": 1276,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 495
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_06_attempt_01",
+    "episode_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid",
+    "accepted": false,
+    "error": "ValueError: Measured physical behavior failed; capture retained",
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 260.02280217403313
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.16403757204534486
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.41757654200773686
+      }
+    ],
+    "status_sha256": "f08164cfda309fc120afaac02aa2990336d26e14b6e0471e38717c9d94363b9b",
+    "collision": {
+      "passed": true,
+      "frames": 1500,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    }
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_06_attempt_02",
+    "episode_id": "omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 135.63603019999573
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11438327899668366
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.36618249799357727
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.5703569650067948
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.36830325797200203
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 61.15426504396601
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.3651254390133545
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 3.2793818449717946
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.2669673979980871
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 0.4147692709811963
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.46472144400468096
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 0.9671963769942522
+      }
+    ],
+    "status_sha256": "9c294aa0da36b365db41f62ad45df4f3602311d6ec308277a12fe53761b8e627",
+    "collision": {
+      "passed": true,
+      "frames": 861,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 343
+  },
+  {
+    "run": "outputs/generation_completion_20261205/case_07_attempt_01",
+    "episode_id": "omy_cylinder_grasp_transport_01_compact_desk_view_oblique_right",
+    "accepted": true,
+    "error": null,
+    "stages": [
+      {
+        "name": "capture",
+        "returncode": 0,
+        "wall_seconds": 123.330190229055
+      },
+      {
+        "name": "self_collision",
+        "returncode": 0,
+        "wall_seconds": 0.11425539804622531
+      },
+      {
+        "name": "behavior",
+        "returncode": 0,
+        "wall_seconds": 0.36524189298506826
+      },
+      {
+        "name": "fk",
+        "returncode": 0,
+        "wall_seconds": 1.3696656220126897
+      },
+      {
+        "name": "control_jacobian",
+        "returncode": 0,
+        "wall_seconds": 0.26558741100598127
+      },
+      {
+        "name": "geometry",
+        "returncode": 0,
+        "wall_seconds": 116.41831074497895
+      },
+      {
+        "name": "package",
+        "returncode": 0,
+        "wall_seconds": 0.41476779500953853
+      },
+      {
+        "name": "technical",
+        "returncode": 0,
+        "wall_seconds": 5.475152926985174
+      },
+      {
+        "name": "scenario",
+        "returncode": 0,
+        "wall_seconds": 0.31483515800209716
+      },
+      {
+        "name": "video",
+        "returncode": 0,
+        "wall_seconds": 1.2172577750170603
+      },
+      {
+        "name": "overlay",
+        "returncode": 0,
+        "wall_seconds": 0.8659557639621198
+      },
+      {
+        "name": "delivery",
+        "returncode": 0,
+        "wall_seconds": 1.6739188079955056
+      }
+    ],
+    "status_sha256": "09030658df5b8dd218574e958d856f34ef7c98bec9bf5ac392bdf308a064e833",
+    "collision": {
+      "passed": true,
+      "frames": 776,
+      "contact_events": 0,
+      "maximum_penetration_m": 0.0,
+      "maximum_impulse_Ns": 0.0
+    },
+    "frames": 656
+  }
+]
