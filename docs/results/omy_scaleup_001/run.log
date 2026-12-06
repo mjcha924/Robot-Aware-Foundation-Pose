@@ -1,0 +1,14 @@
+12-06 00:55 prepare omy-train
+12-06 01:00 prepare franka-train
+12-06 01:01 train B s42
+12-06 01:01 FAIL train B s42
+12-06 01:02 restart after fix (commit bb87bc8); attempt-1 log kept as training/geometry-B-s42.attempt1_failed.log
+12-06 01:02 STOP free disk below 9 GB
+12-06 01:03 train B s42
+12-06 01:21 train B s43
+12-06 01:38 train B s44
+12-06 01:55 train C s42
+12-06 02:16 train C s43
+12-06 02:36 train C s44
+12-06 02:56 training done
+12-06 10:17 ALL_DONE

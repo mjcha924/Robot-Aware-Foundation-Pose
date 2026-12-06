@@ -6,17 +6,18 @@ O=outputs/omy_scaleup_001; POOL=$O/pool_v2/pool.json
 OLD=/home/a09/mj-projects/Robot-Aware-Foundation-Pose/outputs/omy_retrain_5080_001
 log(){ echo "$(date '+%m-%d %H:%M') $*" | tee -a $O/run.log; }
 space(){ [ $(df --output=avail -k / | tail -1) -ge $(($1*1024*1024)) ] || { log "STOP free disk below $1 GB"; exit 1; }; }
-space 9
 git rev-parse HEAD > $O/code_commit.txt; git status --short | grep -v '^??' > $O/code_dirty.txt
 lst(){ python -c "import json;[print(r['path']) for r in json.load(open('$POOL'))['sequences'] if r['robot']=='$1' and r['split']=='$2']"; }
 for c in omy franka; do
   if [ ! -f $O/cache/$c-train/manifest.json ]; then
     [ -d $O/cache/$c-train ] && { log "STOP partial cache $c-train"; exit 1; }
+    space 9
     mkdir -p $O/cache; log "prepare $c-train"
     mapfile -t SQ < <(lst $c train)
     python scripts/prepare_robot_refiner.py "${SQ[@]}" --output $O/cache/$c-train --stride 5 --seed 0 --hypothesis previous > $O/cache/$c-train.log 2>&1 || { log "FAIL prepare $c"; exit 1; }
   fi
 done
+space 3
 for model in B C; do
   [ $model = B ] && TR=$OLD/motion-train,$O/cache/omy-train || TR=$OLD/motion-train,$O/cache/omy-train,$O/cache/franka-train
   for seed in 42 43 44; do
