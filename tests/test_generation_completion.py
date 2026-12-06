@@ -70,6 +70,11 @@ class CompletionPlanningTests(unittest.TestCase):
             with self.assertRaises(ValueError):FrankaPandaAdapter(dict(cfg,occlusion_finger_opening_m=value)).validate_episode(episode)
         command=FrankaPandaAdapter(cfg).capture_command(episode,Path('/tmp/capture'),Path('/tmp/lights.json'))
         self.assertEqual(float(command[command.index('--occlusion-finger-opening')+1]),.005)
+        self.assertEqual(int(command[command.index('--retreat-tail-frames')+1]),90)
+        for tail in (59,60.5,True):
+            with self.assertRaises(ValueError):FrankaPandaAdapter(dict(cfg,retreat_tail_frames=tail)).validate_episode(episode)
+        command=FrankaPandaAdapter(dict(cfg,retreat_tail_frames=60)).capture_command(episode,Path('/tmp/capture'),Path('/tmp/lights.json'))
+        self.assertEqual(int(command[command.index('--retreat-tail-frames')+1]),60)
     def test_capture_queue_rejects_protocol_drift_before_gpu_work(self):
         jobs=json.loads((ROOT/'configs/generation/completion_jobs_20261205.json').read_text())
         protocol=json.loads((ROOT/'configs/generation/completion_protocol_20261205.json').read_text())

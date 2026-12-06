@@ -37,6 +37,8 @@ def main():
     p.add_argument('--occlusion-offset',type=float,default=.035)
     p.add_argument('--occlusion-finger-opening',type=float,default=.005,
                    help='Per-finger A target in metres; keep a gap without losing the occluding silhouette')
+    p.add_argument('--retreat-tail-frames',type=int,default=90,
+                   help='Target hold after the full 90-frame retreat; at least 60 frames (2 seconds)')
     p.add_argument('--camera-eye',type=float,nargs=3,default=[.9,-.9,2.6])
     p.add_argument('--camera-look',type=float,nargs=3,default=[.25,0.,1.25])
     a=p.parse_args()
@@ -51,6 +53,7 @@ def main():
     if a.frames<180:p.error('Need at least 180 frames')
     if not 0<a.ik_gain<=3:p.error('IK gain must be in (0,3]')
     if not 0<a.occlusion_finger_opening<=.04:p.error('Occlusion finger opening must be in (0,0.04] metres')
+    if a.retreat_tail_frames<60:p.error('Retreat requires at least 60 recovery frames')
     gpu_lock=acquire_gpu_lock(REPO)
     a.output.mkdir(parents=True,exist_ok=False)
     shutil.copy2(__file__,a.output/'generator_snapshot.py')
@@ -305,7 +308,7 @@ def main():
             elif phase=='carry' and elapsed>=(design['parameters']['carry_frames']-1 if design else 149):next_phase='place'
             elif phase=='place' and support_frames>=30:next_phase='release'
             elif phase=='release' and elapsed>=59:next_phase='retreat'
-            elif phase=='retreat' and elapsed>=179:break
+            elif phase=='retreat' and elapsed>=90+a.retreat_tail_frames-1:break
             if next_phase:
                 print('PHASE',frame,next_phase,flush=True);phase=next_phase;phase_start=frame+1;converged=0
             if frame%120==0:print('FRAME',frame,phase,'position_error_m',row.get('controller_error_translation_m'),flush=True)
