@@ -26,7 +26,8 @@ def plot(results, output):
         ax.set(xticks=range(3), xticklabels=['Baseline', 'Weak diffuse', 'Side'], ylabel='Mean tracked-frame surface error (mm)', title=robot)
         ax.grid(axis='y', alpha=.2)
     axes[0, 0].legend(fontsize=8)
-    fig.suptitle('Development stress test: equal clip weights, oracle first-frame pose')
+    allocation = 'Reserved validation' if {r['split'] for r in data['rows']} == {'validation'} else 'Development stress test'
+    fig.suptitle(f'{allocation}: equal clip weights, oracle first-frame pose')
     fig.tight_layout()
     fig.savefig(output / 'tracking_errors.png', dpi=160)
     plt.close(fig)

@@ -1,0 +1,44 @@
+[
+  {
+    "attempt": "case_06_attempt_01",
+    "phase": "descend",
+    "frame": 202,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_01/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000202.png",
+    "sha256": "a69515f4212ae99646cbdc83c5d6a9cbfac4f7091ac977ff76727870f197d1c8"
+  },
+  {
+    "attempt": "case_06_attempt_01",
+    "phase": "close",
+    "frame": 277,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_01/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000277.png",
+    "sha256": "e9e2d9be4ea329eb71a3ff88b997b8fa11a174e14f8dff5f858c13b1082435c7"
+  },
+  {
+    "attempt": "case_06_attempt_01",
+    "phase": "carry",
+    "frame": 450,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_01/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000450.png",
+    "sha256": "7050eca65e3fd5865e717fcd50da7ce243be50157470674c651b03d08db6a5a4"
+  },
+  {
+    "attempt": "case_06_attempt_02",
+    "phase": "descend",
+    "frame": 202,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_02/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000202.png",
+    "sha256": "49edbc451414c30be3120c6ce30e57deeaed2cef874a2db836565fd8f976a11c"
+  },
+  {
+    "attempt": "case_06_attempt_02",
+    "phase": "close",
+    "frame": 277,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_02/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000277.png",
+    "sha256": "fd59344282dcfcaa45d0d470fdc1e192e6621e05e3842097fd8719b55c5f767f"
+  },
+  {
+    "attempt": "case_06_attempt_02",
+    "phase": "carry",
+    "frame": 450,
+    "path": "outputs/generation_completion_20261205/case_06_attempt_02/omy_box_release_retreat_01_wide_arc_desk_view_oblique_mid/raw/rgb/000450.png",
+    "sha256": "d14c0195dee77e3b336f9e5c6ae49aa91a6c3c4a1e5750d1bc45816d0ba8d158"
+  }
+]

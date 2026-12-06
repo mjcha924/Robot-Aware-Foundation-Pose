@@ -12,6 +12,10 @@ The failed trials exposed concrete controller problems. Closing an empty Franka 
 
 Pending capture settings can now be revised with an explicit reason and an input-hash journal. The queue rejects changes to accepted capture recipes, the selected episode ordering, or the frozen protocol and plans. This supports diagnosed retries without silently replacing accepted data or redefining validation membership. Qualifying the requested physical condition is separate from observing model performance; no reserved tracking results were used to tune these capture settings.
 
+![OMY rejected and qualified grasp approaches](media/omy_approach_comparison.png)
+
+The two rows are separate physical executions with the same placement and camera. The failed approach displaced the object before closure; the staged approach retained it through transport. [Recorded image sources and hashes](evidence/omy_approach_media_sources.json).
+
 ## Why these scenarios and contexts
 
 The selected trials address specific gaps: Franka compact A at reference and middle views; wide-arc B at an oblique view; changed-placement B/C repetitions; OMY box wide-arc release; and OMY cylinder compact transport. Explicit placement offsets change the physical scene rather than merely changing the seed. The desk context is held fixed for this batch so camera, placement and motion differences are interpretable. Broader workbench and shelf-backdrop coverage remains in the earlier dataset; this batch does not add actual shelf manipulation.
