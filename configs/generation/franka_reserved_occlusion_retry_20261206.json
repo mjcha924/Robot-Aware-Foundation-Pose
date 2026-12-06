@@ -4,7 +4,7 @@
   "scene": "outputs/omy_workstation_preview_007/workstation.usda",
   "asset": "outputs/franka_usd_cache_001/Isaac/Robots/FrankaRobotics/FrankaEmika/panda_instanceable.usd",
   "robot_model": "outputs/generation_franka_geometry_001",
-  "occlusion_offset_m": 0.015,
+  "occlusion_offset_m": 0.005,
   "objects": {
     "box": {
       "model": "outputs/omy_target_model_001",
