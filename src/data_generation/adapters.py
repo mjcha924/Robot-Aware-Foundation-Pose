@@ -293,6 +293,7 @@ class FrankaPandaAdapter(OmyAdapter):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
             cmd[cmd.index('--occlusion-finger-opening')+1]='0.04'  # open fingers: wider silhouette
+            cmd+=['--grasp-yaw',c.get('full_occlusion_hand_yaw_deg',0.)]  # hand's long axis along the object's long axis
             cmd+=['--occlusion-cycle-override',cycle,'--occlusion-lead-frames',OCCLUSION_LEAD,
                   '--sweep-frames',self.sweep_frames(episode),'--occlusion-ray-fraction',c.get('full_occlusion_ray_fraction',.14)]
             # Overhead, the forearm hid the object at the clear end: sweep toward the base, well off the ray.
@@ -340,13 +341,14 @@ class FrankaPandaAdapter(OmyAdapter):
             if start<1:raise ValueError('Missing preceding measured state')
             return start,len(records)
         if episode['scenario']=='relative_motion_regrasp':
-            # Two Panda grasp attempts plus place/release/retreat exceed the clip bound. Keep both attempts and
-            # the whole carry (task B needs close, lift, carry); start just before the first close.
-            phases={name:[i for i,r in enumerate(records) if r['phase']==name] for name in ('close','reopen','carry')}
+            # Two Panda grasp attempts plus place/release/retreat exceed 900 frames: start just before the first
+            # close and allow regrasp_maximum_clip_frames (ending at the carry broke the final-rest check).
+            phases={name:[i for i,r in enumerate(records) if r['phase']==name] for name in ('close','reopen','carry','retreat')}
             if not all(phases.values()):raise ValueError('Missing regrasp phases')
-            start,stop=phases['close'][0]-45,phases['carry'][-1]+1
-            if start<1 or stop-start>self.config.get('maximum_clip_frames',900):raise ValueError('Regrasp clip out of bounds')
-            return start,stop
+            start=phases['close'][0]-45
+            if start<1:raise ValueError('Missing measured preceding state')
+            return bounded_interval(dict(self.config,maximum_clip_frames=self.config.get('regrasp_maximum_clip_frames',900)),
+                                    start,len(records),records,'grasp_transport',trim_retreat=True)
         return super().select_interval(episode,records)
 
     def prerequisites(self):

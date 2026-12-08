@@ -24,24 +24,24 @@
           ],
           "finger_force_N": [
             2.0,
-            1.8,
-            2.2
+            2.0,
+            2.0
           ],
           "force_world_N": [
             [
               0,
               0,
-              -2.0
+              -3.0
             ],
             [
               0,
               0,
-              -2.0
+              -3.5
             ],
             [
               0,
               0,
-              -2.0
+              -4.0
             ]
           ],
           "force_frames": [
@@ -142,24 +142,24 @@
           ],
           "finger_force_N": [
             0.6,
-            0.55,
-            0.65
+            0.6,
+            0.6
           ],
           "force_world_N": [
             [
-              0.0,
-              0.0,
-              -0.6
+              0,
+              0,
+              -0.9
             ],
             [
-              0.0,
-              0.0,
-              -0.6
+              0,
+              0,
+              -1.05
             ],
             [
-              0.0,
-              0.0,
-              -0.6
+              0,
+              0,
+              -1.2
             ]
           ],
           "force_frames": [
@@ -262,24 +262,24 @@
           ],
           "finger_force_N": [
             2.4,
-            2.2,
-            2.6
+            2.4,
+            2.4
           ],
           "force_world_N": [
             [
-              0.0,
-              0.0,
-              -2.4
+              0,
+              0,
+              -3.6
             ],
             [
-              0.0,
-              0.0,
-              -2.4
+              0,
+              0,
+              -4.2
             ],
             [
-              0.0,
-              0.0,
-              -2.4
+              0,
+              0,
+              -4.8
             ]
           ],
           "force_frames": [
@@ -388,10 +388,12 @@
     ]
   },
   "full_occlusion_ray_fraction": 0.14,
-  "push_sweep_frame": 50,
+  "push_sweep_frame": 130,
   "status": "2026-12-08 request: tuning; marker/banana grasp heights and failed-grasp forces are initial estimates",
   "push_occlusion_offset_m": 0.0,
   "full_occlusion_clear_min_m": 0.18,
-  "push_occlusion_cycle_frames": 200,
-  "hidden_grasp_approach_offset_m": 0.15
+  "push_occlusion_cycle_frames": 160,
+  "hidden_grasp_approach_offset_m": 0.15,
+  "regrasp_maximum_clip_frames": 1200,
+  "full_occlusion_hand_yaw_deg": 0.0
 }

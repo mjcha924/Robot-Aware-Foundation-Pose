@@ -235,7 +235,10 @@ def main():
                 if phase=='approach':desired[:2]+=np.array(a.approach_offset_xy)
                 if phase=='descend':
                     desired[2]=a.grasp_height+.15*(1-smooth(elapsed/90))
-                    desired[:2]+=np.array(a.approach_offset_xy)*(1-smooth(elapsed/60))
+                    if any(a.approach_offset_xy):
+                        # Move in above the object first, then descend: a diagonal descent brushed it aside.
+                        desired[2]=a.grasp_height+.15*(1-smooth(max(0,elapsed-45)/90))
+                        desired[:2]+=np.array(a.approach_offset_xy)*(1-smooth(elapsed/45))
                 elif phase=='close':desired[2]=a.grasp_height
                 elif phase=='lift':desired[2]=a.grasp_height+lift*smooth(elapsed/60)
                 elif phase in ('carry','place','release','retreat'):
@@ -372,7 +375,7 @@ def main():
             if phase=='settle' and elapsed>=59:next_phase='approach'
             elif phase=='approach' and converged>=15:next_phase='noncontact_sweep' if sweep else 'descend'
             elif phase=='noncontact_sweep' and elapsed>=a.sweep_frames-1:break
-            elif phase=='descend' and elapsed>=90 and converged>=15:next_phase='close'
+            elif phase=='descend' and elapsed>=(135 if any(a.approach_offset_xy) else 90) and converged>=15:next_phase='close'
             elif phase=='close' and elapsed>=74:next_phase='lift'
             elif phase=='lift' and elapsed>=89:
                 next_phase='carry'
