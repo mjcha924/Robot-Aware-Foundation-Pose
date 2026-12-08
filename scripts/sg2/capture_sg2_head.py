@@ -33,6 +33,18 @@ def smooth(t):
     return t*t*(3-2*t)
 
 
+# ZED Mini minimum depth is 0.1 m. A 0.02 m near plane rendered the inside of the camera's own lens
+# housing (every depth 20-23 mm in capture_smoke_002).
+NEAR_CLIP_M = .1
+# Joint-space unfold before IK (right arm joints 1-7). The arm starts hanging under the shoulder, 0.68 m below
+# the tabletop; reaching straight forward jammed the hand against the table front (capture_smoke_002).
+# Abduct first (hand rises out to the robot's right, behind the table edge), fold the elbow and wrist, then IK
+# adducts to the sweep start. Checked with the tree FK: every right-arm link origin and the control point stay
+# >= 84 mm above the tabletop once past the table edge (y > -0.47).
+UNFOLD_WAYPOINTS = [[0., -1.57, 0., 0., 0., 0., 0.], [0., -1.57, 0., -2.68, 0., 0., 0.],
+                    [-.34, -1.57, .05, -2.68, -1.18, -.06, -1.82]]
+UNFOLD_FRAMES = 60
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--asset', type=Path, required=True, help='Imported SG2 top-level .usda')
@@ -48,13 +60,14 @@ def main():
     p.add_argument('--lift', type=float, default=-.30, help='lift_joint position (m); range [-0.5, 0]')
     p.add_argument('--head-pitch', type=float, default=.50, help='head_joint1 (rad, positive looks down)')
     p.add_argument('--head-yaw-amplitude', type=float, default=-.22, help='head_joint2 excursion in head_only (rad); negative turns right, toward the box')
-    p.add_argument('--sweep-lateral', type=float, nargs=2, default=[.20, -.16], help='hand start/end offset across the view ray (m, + = robot right)')
+    p.add_argument('--reappear-rise', type=float, default=.15, help='Hand rise (m) during reappear')
+    p.add_argument('--sweep-lateral', type=float, nargs=2, default=[.20, -.10], help='hand start/end offset across the view ray (m, + = robot right)')
     p.add_argument('--sweep-standoff', type=float, default=.13, help='hand distance in front of the box along the view ray (m)')
     p.add_argument('--sweep-height', type=float, default=.04, help='hand height above the box centre (m)')
     p.add_argument('--finger-close', type=float, default=.9, help='gripper_r_joint1 target when closed (rad)')
     p.add_argument('--fx', type=float, default=400., help='Simulation intrinsic; not a measured ZED Mini calibration')
     p.add_argument('--resolution', type=int, nargs=2, default=[640, 480])
-    p.add_argument('--preroll-max', type=int, default=360)
+    p.add_argument('--preroll-max', type=int, default=600)
     p.add_argument('--ik-iterations', type=int, default=20)
     p.add_argument('--orientation-weight', type=float, default=.05)
     p.add_argument('--max-slew', type=float, default=.03, help='Arm drive target change per frame (rad)')
@@ -192,13 +205,13 @@ def main():
         camera.AddTransformOp().Set(Gf.Matrix4d(sg2.T_USD_CAMERA_OPTICAL.T.tolist()))  # diag: its own inverse
         aperture = 20.955; focal = a.fx*aperture/width
         camera.CreateHorizontalApertureAttr(aperture); camera.CreateVerticalApertureAttr(aperture*height/width)
-        camera.CreateFocalLengthAttr(focal); camera.CreateClippingRangeAttr(Gf.Vec2f(.02, 20.))
+        camera.CreateFocalLengthAttr(focal); camera.CreateClippingRangeAttr(Gf.Vec2f(NEAR_CLIP_M, 20.))
         camera.CreateProjectionAttr('perspective')
         K = [[width*focal/aperture, 0, width/2], [0, width*focal/aperture, height/2], [0, 0, 1]]
         head2 = next(p for p in rigid if p.endswith('/head_link2'))
         static_optical = np.linalg.inv(world(head2))@world(optical_path)
         camera_record = {'K': K, 'resolution': [width, height], 'K_source': 'Isaac Sim camera settings (pinhole, square pixels, principal point at image centre); not a measured ZED Mini calibration',
-                         'horizontal_aperture_mm': aperture, 'focal_length_mm': focal, 'clipping_range_m': [.02, 20.],
+                         'horizontal_aperture_mm': aperture, 'focal_length_mm': focal, 'clipping_range_m': [NEAR_CLIP_M, 20.],
                          'camera_prim': camera_path, 'optical_frame_prim': optical_path,
                          'T_usd_camera_optical': sg2.T_USD_CAMERA_OPTICAL.tolist(),
                          'T_world_camera_convention': 'optical (OpenCV: x right, y down, z forward) -> world; p_world = T_world_camera @ p_camera',
@@ -238,7 +251,7 @@ def main():
                 if sweep is None:
                     box = world('/World/Target')[:3, 3]
                     ray = eye-box; ray[2] = 0; ray /= np.linalg.norm(ray)
-                    side = np.cross([0, 0, 1.], ray)  # points to the camera's left
+                    side = np.cross([0, 0, 1.], ray)  # horizontal, perpendicular to the view ray: the robot's right
                     aim = (box-eye)/np.linalg.norm(box-eye)
                     zg = aim; xg = np.cross(zg, [0, 0, 1.]); xg /= np.linalg.norm(xg); yg = np.cross(zg, xg)
                     sweep = dict(box=box, ray=ray, side=side, orientation=np.stack([xg, yg, zg], axis=1))
@@ -247,13 +260,23 @@ def main():
                     return sweep['box']+a.sweep_standoff*(eye-sweep['box'])/np.linalg.norm(eye-sweep['box']) \
                         + lateral*sweep['side']+np.array([0, 0, a.sweep_height])  # side = world direction of the robot's right
                 commanded = {}
-                if phase == 'preroll':
+                unfolding = phase == 'preroll' and preroll_frames < len(UNFOLD_WAYPOINTS)*UNFOLD_FRAMES
+                if unfolding:
+                    k, s = divmod(preroll_frames, UNFOLD_FRAMES)
+                    start = waypoint_from if k == 0 else np.array(UNFOLD_WAYPOINTS[k-1])
+                    arm_hold = start+(np.array(UNFOLD_WAYPOINTS[k])-start)*smooth((s+1)/UNFOLD_FRAMES)
+                    desired = None
+                elif phase == 'preroll':
                     desired = hand_target(a.sweep_lateral[0] if a.mode == 'main' else 0.)
                     if a.mode == 'finger':
                         desired = desired+np.array([0, 0, .06])
                 elif phase == 'arm_only':
                     progress = smooth((clip_index-arm_start)/(segments[2][1]-1))
                     desired = hand_target(a.sweep_lateral[0]+(a.sweep_lateral[1]-a.sweep_lateral[0])*progress)
+                elif phase == 'reappear':
+                    # Lift the hand off the view ray so the forearm no longer crosses the box, then hold.
+                    progress = smooth((clip_index-arm_start-segments[2][1])/45)
+                    desired = hand_target(a.sweep_lateral[1])+np.array([0, 0, a.reappear_rise*progress])
                 else:
                     desired = None
                 if desired is not None:
@@ -306,9 +329,8 @@ def main():
                 arm_indices = [names.index(n) for n in sg2.RIGHT_ARM_JOINTS]
                 hand_index = link_names.index(sg2.RIGHT_HAND_LINK)
                 limits = view.get_dof_limits().cpu().numpy()[0]
-                # Reach-forward seed (shoulder forward, elbow bent): from the hanging zero pose the solver
-                # otherwise bends the elbow against its limit.
-                arm_hold = np.array([-.6, 0., 0., -1.6, 0., 0., 0.])
+                arm_hold = view.get_dof_positions().cpu().numpy()[0][arm_indices].copy()
+                waypoint_from = arm_hold.copy()
                 tree = KinematicTree(inventory, names)
                 base_world = world(inventory['base_link'])
 
@@ -352,7 +374,7 @@ def main():
             # Phase transitions
             if phase == 'preroll':
                 preroll_frames += 1
-                if (converged >= 30 and preroll_frames >= 120) or preroll_frames >= a.preroll_max:
+                if (converged >= 30 and preroll_frames >= len(UNFOLD_WAYPOINTS)*UNFOLD_FRAMES+60) or preroll_frames >= a.preroll_max:
                     if converged < 30:
                         raise RuntimeError('Hand did not reach its start pose during preroll')
                     phase = plan[0]; clip_index = 0
