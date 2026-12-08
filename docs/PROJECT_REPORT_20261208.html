@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로봇 인식 FoundationPose 총정리</title>
+<meta name="claude:search" content="로봇 팔이 물체를 잡고 옮길 때 물체 자세를 추적하는 연구 프로젝트의 실험 총정리 보고서. 지하철 노선도처럼 이어진 실험 단계, 방법 설명, 사용한 데이터, 주요 수치 표와 막대 차트, 남은 문제와 다음 후보를 한 페이지에 담았다. 연구 진행 보고서, 실험 로그 요약.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research status report for the team, finding first, calm and exact
+   IDEA a metro map: each experiment is a station on one line, coloured by outcome
+   PICTURE the route of 19 stations with the error falling from 11.8 mm to 1.2 mm, then a test16 bar chart
+   COLOUR white, ink, metro red (failed / not adopted), green (adopted), amber (mixed), blue (data, evaluation)
+   TYPE Figtree 800 for figures + Noto Sans KR for Korean text
+   LAYOUT finding across the top, route full width beneath, figures in one ruled row; phone: stacked, route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf2);--mute:light-dark(#5b6470,#9aa4b0);--rule:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f5f7f9,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#5b93ff);--amber:#ffb400;--green:light-dark(#00a05a,#21c47a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,48px)/1.12 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,2.6vw,30px)/1.2 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:80ch}
+.mute{color:var(--mute);font-size:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){.nav{position:static}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:2px solid var(--ink);margin-top:22px}
+.figs div{padding:14px 12px 8px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:800 clamp(26px,3.4vw,38px)/1.1 "Figtree",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.route{position:relative;margin-top:26px;overflow-x:auto;padding-bottom:6px}
+.line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);position:relative;min-width:1100px}
+.line::before{content:"";position:absolute;left:40px;right:40px;top:31px;height:8px;border-radius:4px;background:var(--ink)}
+.st{position:relative;text-align:center;padding:0 4px}
+.st i{display:block;width:30px;height:30px;margin:20px auto 8px;border-radius:50%;background:var(--bg);border:6px solid var(--c);position:relative}
+.st b{display:block;font-size:13px;line-height:1.3}
+.st small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.st em{display:block;font:800 15px "Figtree",sans-serif;font-style:normal;color:var(--c);margin-top:2px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:4px solid var(--c);margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;background:var(--soft)}
+.card h3{margin-top:0}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:18px;border-radius:3px;background:var(--rule);position:relative;overflow:hidden}
+.bar .t u{position:absolute;left:0;top:0;bottom:0;background:var(--c,var(--blue));border-radius:3px}
+.bar .v{font:600 14px "Figtree",sans-serif;text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1.5px solid var(--c);color:var(--ink);white-space:nowrap}
+.best td{background:color-mix(in srgb,var(--green) 12%,transparent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin:4px 0;max-width:76ch}
+.alt{background:var(--soft)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none;max-width:40%}.bar{grid-template-columns:minmax(0,1fr) 4.6em}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>로봇 정보를 넣은 refiner와 imm-bias-sf 필터가 원본 FoundationPose보다 오차를 절반 이하로 줄였어요. 남은 큰 문제는 그리퍼 안에서 물체가 미끄러지는 장면이에요.</h1>
+<p class="lead">2026년 9월부터 12월 6일까지 로봇 팔이 물체를 잡고 옮기는 동안 물체의 6D 자세를 추적하는 실험을 했어요. 이 페이지에 모든 실험의 방법, 사용한 데이터, 주요 결과를 모았어요. 추적 수치는 별도 표시가 없으면 정답 첫 프레임에서 시작한 결과(oracle-first-frame)예요. 오차는 물체 표면 점의 평균 거리(mm)예요.</p>
+<div class="figs">
+<div><b>11.5 → 5.0 mm</b><span>test16: 원본 FoundationPose → 우리 최선 (C + imm-bias-sf)</span></div>
+<div><b>33° → 6°</b><span>test16 회전 오차, 같은 비교</span></div>
+<div><b>11.8 → 1.2 mm</b><span>val16: 원본 → 기하 모델 + imm-bias-sf</span></div>
+<div><b>14–70 mm</b><span>그리퍼 안 미끄러짐 장면, 모든 방법에서 남은 실패</span></div>
+</div>
+<div class="route" aria-label="실험 단계 노선도"><div class="line" id="route"></div></div>
+<div class="key"><span style="--c:var(--green)">채택 / 효과 확인</span><span style="--c:var(--red)">채택 안 함</span><span style="--c:var(--amber)">결론 유보 · 부분 효과</span><span style="--c:var(--blue)">데이터 · 최종 평가</span></div>
+</div>
+</header>
+<nav class="nav" aria-label="섹션"><a href="#method">방법</a><a href="#data">데이터</a><a href="#results">주요 결과</a><a href="#log">전체 실험 기록</a><a href="#open">남은 문제</a><a href="#next">다음 후보</a></nav>
+
+<section class="band" id="method"><div class="wrap">
+<h2>방법: 모델 본체 하나와 그 위의 추적 규칙</h2>
+<p>모든 방법은 매 프레임 직전 자세에서 시작해 FoundationPose refiner로 자세를 고쳐요. 차이는 refiner에 무엇을 넣는지, 그리고 결과를 어떻게 걸러 쓰는지예요.</p>
+<div class="grid2">
+<div class="card"><h3>모델 본체 (refiner)</h3>
+<ul>
+<li><b>원본 FoundationPose</b>: 사전학습 가중치 그대로, 추가 학습 없음. 이 페이지의 비교 기준이에요.</li>
+<li><b>기하 모델 (geometry)</b>: FoundationPose refiner를 OMY 데이터로 파인튜닝하면서, 측정된 관절값과 순기구학(FK)으로 계산한 로봇 표면 점 512개와 물체 CAD 점 256개를 PointNet++로 함께 넣어요.</li>
+<li>대조 실험으로 확인한 점: 로봇 점을 빼거나 무작위 점으로 바꾸면 개선이 사라져요. 로봇 상태가 조금 틀려도 개선은 유지돼요. 모델은 "로봇 모양의 점이 있다는 사실"에 크게 기대요.</li>
+<li>모델 A·B·C·D는 같은 구조에 학습 데이터만 달라요(아래 데이터 표).</li>
+</ul></div>
+<div class="card"><h3>추적 규칙 (refiner 위)</h3>
+<ul>
+<li><b>static</b>: 규칙 없음. refiner 결과를 그대로 써요.</li>
+<li><b>hide-hold / hide-carry</b>: 물체가 85% 넘게 가려졌다고 판단되면 이미지로 고치지 않아요. hold는 제자리에 두고, carry는 그리퍼가 닫혀 있고 물체가 손과 같이 움직였으면 손을 따라가요.</li>
+<li><b>imm-corr</b>: "가만히 있음 / 잡혀서 움직임" 두 상태를 함께 추적하는 IMM 칼만 필터예요. 가림 정도에 따라 측정 신뢰도를 정하고, 시간 상관을 보정해요.</li>
+<li><b>imm-bias-sf (최선)</b>: IMM에 측정 편향 상태를 더했어요. 편향 크기를 가림 정도에 맞춰 늘리고 줄이며(s), 85% 넘게 가려지면 상태 판단을 멈춰요(f). 모든 파라미터는 학습 데이터로만 맞췄어요.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+<h2>데이터: 처음엔 OMY 86개로 학습했고, 지금은 Franka까지 약 3배예요</h2>
+<p>모든 데이터는 Isaac Sim에서 만든 합성 데이터예요. 물체는 상자, YCB 마커펜("원기둥"), 비대칭 물체예요. 학습, 검증, 테스트는 장면 그룹 단위로 겹치지 않게 나눴어요.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>데이터</th><th>로봇</th><th>규모</th><th>장면 종류</th><th>어디에 썼나</th></tr></thead>
+<tbody id="datarows"></tbody></table></div>
+<h3>학습 데이터별 모델</h3>
+<div class="scroll"><table>
+<thead><tr><th>모델</th><th>학습 데이터</th><th class="n">학습 샘플</th><th class="n">val16 한 프레임 오차</th></tr></thead>
+<tbody>
+<tr><td>A (geometry-none)</td><td>OMY 86개</td><td class="n">5,521</td><td class="n">3.06 mm</td></tr>
+<tr><td>B</td><td>A + 새 OMY 학습분</td><td class="n">10,842</td><td class="n">2.96 mm</td></tr>
+<tr><td>C</td><td>B + Franka 학습분</td><td class="n">12,747</td><td class="n">2.92 mm</td></tr>
+<tr><td>D</td><td>C + 평가용으로 빼 두었던 새 장면까지 전부</td><td class="n">15,990</td><td class="n">2.92 mm</td></tr>
+</tbody></table></div>
+<p class="mute">새 데이터에는 완전 가림과 그리퍼 안 미끄러짐(relative_motion) 장면이 없어요. 이 두 장면은 예전 86개에만 있어요(미끄러짐 11개, 완전 가림 7개).</p>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>주요 결과: 필터를 붙이면 모두 좋아지고, test16 1등은 C + imm-bias-sf예요</h2>
+<div class="grid2">
+<div><h3>test16 (두 번째 사용), 정답 첫 프레임 시작, 평균 오차</h3>
+<div class="bars" id="testbars"></div>
+<p class="mute">시드 3개 평균. 원본 FoundationPose 11.46 mm는 첫 번째 사용 때와 똑같이 재현됐어요. 미끄러짐 장면 4개를 빼면(결과를 본 뒤 정한 참고 기준) D 1.85, C 3.14, A 3.86, FoundationPose + 필터 3.80, 원본 8.80 mm예요.</p></div>
+<div><h3>val16, 정답 첫 프레임 시작, 평균 오차</h3>
+<div class="bars" id="valbars"></div>
+<p class="mute">val16은 필터를 고치는 동안 여러 번 썼어요. 그래서 이 숫자는 test16보다 낙관적이에요.</p></div>
+</div>
+<h3>학습에 안 쓴 새 장면 (모델 A·B·C 비교, imm-bias-sf)</h3>
+<div class="scroll"><table>
+<thead><tr><th>평가 데이터</th><th class="n">원본 FoundationPose</th><th class="n">A</th><th class="n">B</th><th class="n">C</th></tr></thead>
+<tbody>
+<tr><td>새 OMY 33개 (위 카메라 장면 제외)</td><td class="n">2.97</td><td class="n">1.17</td><td class="n">0.95</td><td class="n">0.96</td></tr>
+<tr><td>Franka 3개 (처음 보는 장면)</td><td class="n">2.17</td><td class="n">0.97</td><td class="n">0.74</td><td class="n">0.57</td></tr>
+</tbody></table></div>
+<p class="mute">원본 FoundationPose 열은 필터 없는 값이에요. 위에서 보는 카메라 장면 3개는 모든 모델과 방법이 실패해서 따로 뺐어요.</p>
+</div></section>
+
+<section class="band alt" id="log"><div class="wrap">
+<h2>전체 실험 기록 19단계: 효과 확인 7, 채택 안 함 5, 결론 유보 4, 데이터·평가 3</h2>
+<p>각 단계는 실행 전에 계획서와 판정 기준을 먼저 적었어요. 결과가 나빠도 그대로 기록했어요. 문서는 저장소 <code>docs/</code>에 있어요.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>날짜</th><th>실험</th><th>방법</th><th>데이터</th><th>주요 결과</th><th>판정</th></tr></thead>
+<tbody id="logrows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="open"><div class="wrap">
+<h2>남은 문제: 대부분 "보이냐 / 잡혔냐" 판단과 빠진 장면 데이터에서 나와요</h2>
+<div class="grid2">
+<div class="card"><h3><span class="dot" style="--c:var(--red)"></span>그리퍼 안 미끄러짐 (relative_motion)</h3><p>test16에서 모든 방법이 14–70 mm로 실패해요. 필터가 "잡힌 물체는 손 안에서 안 움직인다"고 가정해요. 새 데이터에는 이 장면이 없어서, 데이터를 늘릴수록 학습 데이터에서 차지하는 비중이 줄어요.</p></div>
+<div class="card"><h3><span class="dot" style="--c:var(--red)"></span>가려진 채로 잡기 (위 카메라)</h3><p>잡기 전부터 그리퍼가 물체를 덮으면, 눈에 보이는 증거가 없어서 "잡힘" 판단을 못 해요. 데이터를 3배로 늘려도 A·B·C·D 모두 실패했어요. 그리퍼 개폐로 판단하는 4a를 구현해 두었지만 보류 중이에요.</p></div>
+<div class="card"><h3><span class="dot" style="--c:var(--amber)"></span>놓은 뒤 다시 찾지 못함</h3><p>"가려짐" 검사를 추정 자세 위치에서 해요. 그래서 추정이 틀리면 실제로는 보이는데도 계속 가려졌다고 판단해요.</p></div>
+<div class="card"><h3><span class="dot" style="--c:var(--amber)"></span>마커펜 180° 뒤집힘</h3><p>기하 모델이 마커펜 표면 무늬를 못 봐서 긴 축 기준으로 뒤집혀요. 위치는 1 mm 이내로 맞아요. RGB를 보는 FoundationPose는 이 문제가 없어요.</p></div>
+</div>
+<p class="mute" style="margin-top:14px">평가의 한계: test16은 이제 두 번 썼어요. 클립이 16개, 물체가 3종이고, 시드 간 차이가 커요(C + imm-bias-sf 3.8–7.2 mm). 앞으로 튼튼한 주장을 하려면 새 테스트 세트가 필요해요. 한 프레임 오차가 좋아져도 실제 추적은 좋아지지 않을 때가 있었어요.</p>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
+<h2>다음 후보: 같이 고르기 위한 목록</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>후보</th><th>겨냥하는 문제</th><th>비용</th><th>필요한 것</th></tr></thead>
+<tbody>
+<tr><td>미끄러짐 · 완전 가림 장면 데이터 생성</td><td>test16 최대 실패, val16 악화</td><td>데이터 브랜치 작업</td><td>데이터 브랜치에 요청</td></tr>
+<tr><td>필터에 "손 안에서 움직일 수 있음" 상태 추가</td><td>미끄러짐</td><td>코드 + 평가 반나절</td><td>학습 데이터로 파라미터 맞추기</td></tr>
+<tr><td>4a: 그리퍼 개폐로 잡기/놓기 판단</td><td>가려진 채로 잡기, Franka 오판</td><td>구현 끝, 평가만</td><td>val16과 새 장면 평가</td></tr>
+<tr><td>놓은 뒤 다시 찾기 규칙</td><td>재획득 실패</td><td>코드 + 평가</td><td>계획서</td></tr>
+<tr><td>B/C/D에 맞춰 필터 파라미터 다시 맞추기</td><td>필터와 모델 불일치</td><td>CPU 위주, 짧음</td><td>학습 데이터만</td></tr>
+<tr><td>데이터 양에 따른 성능 곡선</td><td>데이터를 더 모을 가치 판단</td><td>학습 1회 약 25분</td><td>GPU</td></tr>
+<tr><td>새 테스트 세트 마련</td><td>test16 두 번 사용</td><td>데이터 브랜치</td><td>예약된 Franka 검증 묶음 등</td></tr>
+</tbody></table></div>
+<p class="mute">작성 2026-12-08. 수치 출처: docs/OMY_*_RESULTS.md, docs/results/*/tables.md (브랜치 feat/omy-hidden-policy).</p>
+</div></section>
+
+<script>
+{
+const C={g:'var(--green)',r:'var(--red)',a:'var(--amber)',b:'var(--blue)'};
+const steps=[
+['9월','후보 필터(등록)','동률','a'],['11-26','시간 학습 geometry','2.34 mm','g'],['11-27','CAD-only 대조','부분가림↑','g'],['11-27','로봇 상태 불일치','점 존재가 핵심','a'],['11-29','점 수 · 무작위 로봇','실제 로봇 점 필요','g'],['12-01','프레임 gate','이득 없음','r'],['12-01','rollout 후보 학습','유보','a'],['12-01','hide 규칙','실패 10→1','g'],['12-02','gated update','끌려감','r'],['12-02','test16 1차','5.7 mm','b'],['12-03','IMM 필터','FP 2.76','g'],['12-03','학습된 R','채택 안 함','r'],['12-04','편향 IMM 3c','채택 안 함','r'],['12-04','편향 IMM 3d','1.17 mm','g'],['12-05','새 데이터 스트레스','원인 4개','b'],['12-05','4a 손 판단','보류','a'],['12-06','데이터 확장 B/C','0.95 mm','g'],['12-06','최대 데이터 D','D 1등 아님','r'],['12-06','test16 2차','4.97 mm','b']];
+document.getElementById('route').innerHTML=steps.map(s=>`<div class="st" style="--c:${C[s[3]]}"><i></i><small>${s[0]}</small><b>${s[1]}</b><em>${s[2]}</em></div>`).join('');
+const bars=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar" style="--c:${C[r[2]]}"><span>${r[0]}</span><div class="t"><u style="width:${Math.min(100,r[1]/max*100).toFixed(1)}%"></u></div><span class="v">${r[1].toFixed(2)} mm</span></div>`).join('')};
+bars('testbars',[['원본 FoundationPose',11.46,'r'],['FoundationPose + hide-carry',7.00,'a'],['FoundationPose + imm-bias-sf',5.54,'a'],['A + hide-carry (1차 최선 계열)',6.61,'a'],['A + imm-bias-sf',7.47,'a'],['D + imm-bias-sf',6.97,'a'],['C + imm-bias-sf (최선)',4.97,'g']],12);
+bars('valbars',[['원본 FoundationPose',11.78,'r'],['FoundationPose + imm-corr',2.76,'a'],['A static (규칙 없음)',4.08,'a'],['A + hide-hold',1.54,'a'],['A + imm-corr',1.40,'a'],['A + imm-bias-sf (최선)',1.17,'g']],12);
+const data=[
+['초기 검증 세트','OMY','검증 9개 시퀀스 (학습 45개)','부분/완전 가림 포함','5080 첫 실험, 대조 실험(11월)'],
+['확장 학습 세트','OMY','86개 시퀀스, 82그룹','5종 전부 (잡아 옮기기, 부분 가림, 완전 가림, 미끄러짐, 놓고 물러나기)','모델 A 학습, 필터 파라미터 맞추기'],
+['val16','OMY','16개 클립','5종 전부','모든 방법의 개발·비교 (여러 번 사용)'],
+['test16','OMY','16개 클립','5종 전부','최종 확인: 12-02 1차, 12-06 2차 (승인)'],
+['새 생성 데이터','OMY + Franka','102개 시퀀스, 46,287프레임 (OMY 원본 31, 조명 변형 62, Franka 9)','잡아 옮기기, 부분 가림, 놓고 물러나기만','스트레스 테스트 (12-05)'],
+['확장 풀 (pool_v2)','OMY + Franka','OMY 21그룹, Franka 9그룹 (조명 변형 포함)','위와 같음','B/C/D 학습, 학습에 안 쓴 장면 평가 (OMY 36, Franka 3)']];
+document.getElementById('datarows').innerHTML=data.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+const T={g:['채택 · 효과','g'],r:['채택 안 함','r'],a:['유보 · 부분','a'],b:['데이터 · 평가','b']};
+const log=[
+['9월','등록 후보 필터 (EA)','로봇 가림·형상으로 등록 후보 252개 중 64개만 남김','Isaac 192프레임','성공 30/45로 원본과 같음, 속도 0.68 s vs 2.33 s. 로봇 특화 이득은 확인 못 함','a'],
+['11-26','5080 첫 학습 (pilot → temporal)','visual / geometry / motion 모드 파인튜닝, 직전 자세 입력으로 학습','초기 세트, 검증 9개','temporal geometry 2.34 mm로 원본 3.37, 기구학 보정 3.23보다 좋음. 로봇 정보 없는 파인튜닝은 완전 가림에서 6/6 놓침','g'],
+['11-27','CAD-only 대조','로봇 점 없이 물체 CAD 점만 넣은 모델과 비교','검증 9개','부분 가림에서 geometry 1.3–1.6 mm, CAD-only 4.7–10.1 mm. 차이는 주로 마커 회전','g'],
+['11-27','로봇 상태 불일치 · 등록 시작','추론 때 로봇 상태를 틀리게 넣기, 로봇 점 빼기','검증 9개','상태가 틀려도 개선 유지, 점을 빼면 사라짐. 등록으로 시작해도 geometry 2.22 mm로 1등','a'],
+['11-29','점 수 · 무작위/섞은 로봇 점','CAD 768점, 무작위 점, 다른 시퀀스 로봇 상태로 학습','검증 세트','점 수는 원인 아님. 무작위 점으로는 개선 재현 안 됨 → 실제 로봇 점이 필요','g'],
+['12-01','프레임 gate','가림 정도에 따라 기하 정보 비중을 학습하는 gate','86개 학습, val16','gate는 학습되지만 추적 이득 없음(+3.15 ± 7.16 mm). 재학습 변동이 큼','r'],
+['12-01','rollout 후보 학습 (P/M)','모델이 실제로 겪는 실수 자세로 학습 데이터 보강','86개, val16','잡아 옮기기는 좋아지지만 완전 가림 악화. 평균 차이가 변동보다 작음','a'],
+['12-01','가림 시 hide 규칙','85% 넘게 가려지면 이미지로 고치지 않고 로봇으로 예측','val16','실패 클립 10 → 1 (hold) / 3 (carry). geometry 1.0–1.7 mm','g'],
+['12-02','gate 모델 + hide · gated update','가려져도 보정하되 예측 근처면 수용','val16','gate 이득 없음. gated update는 조금씩 가리는 물체로 끌려감(실패 7개)','r'],
+['12-02','test16 1차','hide 규칙 최종 확인 (사전 승인)','test16','원본 11.5, geometry static 24.1 → hide-carry 5.7, FP hide-hold 5.6 mm. 완전 가림 93 → 0.9 mm','b'],
+['12-03','IMM 필터 (imm, imm-corr)','두 상태 칼만 필터, 학습 데이터로 측정 분산 표 작성','86개로 맞춤, val16','FoundationPose + imm-corr 2.76 mm, 6.1°. geometry는 1.40 mm지만 보이는 장면 c2 실패','g'],
+['12-03','학습된 측정 분산 (learned R)','MLP로 프레임별 측정 신뢰도 예측','86개, val16','분산 예측은 더 정확하지만 필터 성능 기준 통과 못 함','r'],
+['12-04','편향 IMM 3c','측정 편향 상태 추가','86 + 새 OMY 31개로 맞춤, val16','완전 가림 끌려감 해결, 하지만 미끄러짐 c2 실패, 클립 1개 발산','r'],
+['12-04','편향 IMM 3d (s, sf)','편향 크기 스케일링 + 가려지면 상태 판단 정지','val16 (양쪽 시작)','imm-bias-sf가 처음으로 두 모델 모두 기준 통과. geometry 1.17 / 1.28 mm, 3.4°','g'],
+['12-05','새 데이터 스트레스 테스트','주요 방법 6개를 새 데이터 전체에 적용, Franka용 FK 일반화','새 데이터 102개','필터가 모두 크게 개선. 실패 원인 4개 확인 (가려진 채 잡기, 재획득, 마커 뒤집힘, Franka 오판)','b'],
+['12-05','4a 그리퍼 개폐 판단','닫힐 때 손가락 사이에 물체가 있으면 잡힘','코드 점검만','Franka 클립 6.3 → 2.6 mm 등 동작 확인. 사용자 요청으로 보류','a'],
+['12-06','데이터 확장 B/C','새 OMY, Franka를 더해 같은 구조 재학습','풀 학습분, 평가용 39개 + val16','새 OMY 1.17 → 0.95, Franka 0.97 → 0.57 mm. val16은 약간 악화(+0.03~0.18)','g'],
+['12-06','최대 데이터 D','평가용 장면까지 전부 넣어 재학습','데이터 전부','val16 1.30 mm. test16에서 C보다 2.0 mm 나쁨, 미끄러짐 한 장면 차이','r'],
+['12-06','test16 2차 (승인)','A·C·D·FoundationPose × 규칙 4개','test16','C + imm-bias-sf 4.97 mm (5.8°)가 1등. 원본 11.46 (33.4°), FP + 필터 5.54 (15.4°)','b']];
+document.getElementById('logrows').innerHTML=log.map((r,i)=>`<tr${r[5]==='g'&&i===13?' class="best"':''}><td class="n">${i+1}</td><td style="white-space:nowrap">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="tag" style="--c:${C[r[5]]}">${T[r[5]][0]}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
