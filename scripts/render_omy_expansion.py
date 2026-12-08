@@ -86,6 +86,17 @@ p.add_argument('--retreat-y',type=float,default=0)
 p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0.])
 p.add_argument('--disturbance-start-frame',type=int,default=360)
 p.add_argument('--disturbance-frames',type=int,default=6)
+# Failed-grasp variants (2026-12-08). All are off by default; frames count from the start of the carry phase.
+p.add_argument('--held-weak-start',type=int,default=-1,help='Carry frame at which the grip is weakened (slip); -1 disables')
+p.add_argument('--held-weak-frames',type=int,default=0)
+p.add_argument('--held-weak-torque',type=float,default=0.,help='Gripper max torque (Nm) during the weak window')
+p.add_argument('--held-force-world-n',type=float,nargs=3,default=[0.,0.,0.],help='Force on the held object (twist)')
+p.add_argument('--held-force-offset-m',type=float,nargs=3,default=[0.,0.,0.],help='World offset from the object origin where the force acts')
+p.add_argument('--held-force-start',type=int,default=-1)
+p.add_argument('--held-force-frames',type=int,default=0)
+p.add_argument('--regrasp-first-torque',type=float,default=0.,help='>0: first grasp uses this torque and is retried once if the lift fails')
+p.add_argument('--regrasp-lift-check-m',type=float,default=.02,help='First grasp failed if the object rose less than this by the end of the lift')
+p.add_argument('--reopen-frames',type=int,default=45)
 a=p.parse_args()
 import math
 if any(not math.isfinite(v) or v<=0 for v in (a.arm_stiffness,a.arm_damping)):p.error('Arm stiffness and damping must be positive and finite')
@@ -107,6 +118,12 @@ if a.design_config:
     a.occlusion_clearance_rise=params['clearance_m'];a.occlusion_cycle_frames=params['occlusion_cycle_frames']
 if any(a.disturbance_force_world_n) and not a.occlusion_probe:
     p.error('Physical disturbance currently supported only for free-object occlusion probes')
+if (a.held_weak_start>=0 or a.held_force_start>=0 or a.regrasp_first_torque>0) and not (a.grasp_probe and a.carry_probe):
+    p.error('Failed-grasp variants require --grasp-probe and --carry-probe')
+if a.held_weak_start>=0 and (a.held_weak_frames<1 or a.held_weak_torque<=0):
+    p.error('A weak-grip window needs positive frames and torque')
+if a.held_force_start>=0 and (a.held_force_frames<1 or not any(a.held_force_world_n)):
+    p.error('A held-object force needs positive frames and a nonzero force')
 if a.disturbance_start_frame < 1 or a.disturbance_frames < 1:
     p.error('Disturbance requires a preceding physical state and positive duration')
 if not 0 <= a.gripper_close <= 1.10:
@@ -269,6 +286,11 @@ try:
             transform=xc.GetLocalToWorldTransform(prim)*target_inverse
             target_points.extend(list(transform.Transform(v)) for v in UsdGeom.Mesh(prim).GetPointsAttr().Get())
     target_points=np.asarray(target_points)
+
+    def object_pose_now():
+        transform=np.array(UsdGeom.XformCache().GetLocalToWorldTransform(target_root)).T
+        bottom=(target_points@transform[:3,:3].T+transform[:3,3])[:,2].min()
+        return transform,float(bottom)
     if a.moving_pad_centre:
         xc=UsdGeom.XformCache()
         for side in ['l','r']:
@@ -304,6 +326,11 @@ try:
     support_frames=0
     release_clear_frames=0
     release_lift_start=None
+    carry_start=None
+    regrasp_state='first' if a.regrasp_first_torque>0 else None
+    regrasp_events=[]
+    regrasp_start_transform=None
+    first_grasp_bottom=None
     descend_frames=60 if a.pilot_timing else 120
     close_frames=75 if a.pilot_timing else 90
     close_ramp=60
@@ -313,6 +340,7 @@ try:
     release_frames=45 if a.pilot_timing else 90
     for i in range(a.frames):
         controller_diagnostic=None
+        grip_torque=a.gripper_max_torque
         # Small reversible joint sweep from authored straight posture.
         s=np.sin(np.pi*i/(a.frames-1))**2
         commands=[0,0,0,0,0,0] if a.settle_target else [25*s,-25*s,35*s,-10*s,0,0]
@@ -349,6 +377,7 @@ try:
             else:
                 z=approach_z if phase=='approach' else 1.20 if phase=='retreat' else grasp_z if phase in ('close','release') else grasp_z+a.lift_distance
             if phase=='release' and place_z is not None:z=place_z
+            if phase=='reopen':z=approach_z
             if phase=='release' and a.release_lift_distance>0:
                 touching_robot=any(e['point_count']>0 and any(actor.startswith('/World/Robot/') for actor in e['actors']) for e in contact_events)
                 supported=any(e['point_count']>0 and any(actor.startswith('/World/PackingTable/') for actor in e['actors']) for e in contact_events)
@@ -422,8 +451,26 @@ try:
                 phase='close';phase_start=i;converged=0
             elif phase=='close' and i-phase_start>=close_frames:
                 phase='lift';phase_start=i;converged=0
+            if phase=='close' and regrasp_state=='first' and first_grasp_bottom is None:
+                regrasp_start_transform,first_grasp_bottom=object_pose_now()
+            if regrasp_state=='first' and phase=='lift' and i-phase_start>=lift_frames:
+                rise=object_pose_now()[1]-first_grasp_bottom
+                regrasp_events.append({'frame':i,'event':'first_lift_checked','object_rise_m':rise,'failed':rise<a.regrasp_lift_check_m})
+                if rise<a.regrasp_lift_check_m:
+                    phase='reopen';phase_start=i;converged=0;regrasp_state='reopening'
+                else:regrasp_state='first_held'
+            elif phase=='reopen' and i-phase_start>=a.reopen_frames and converged>=10:
+                transform,_=object_pose_now()
+                # Re-aim at the measured object: position, and yaw change for the box/marker/banana grasp.
+                start_transform=regrasp_start_transform
+                yaw_change=np.degrees(np.arctan2(transform[1,0],transform[0,0])-np.arctan2(start_transform[1,0],start_transform[0,0]))
+                yaw_change=(yaw_change+90)%180-90  # two-finger grasp is symmetric under a half turn
+                a.target_x+=float(transform[0,3]-start_transform[0,3]);a.target_y+=float(transform[1,3]-start_transform[1,3])
+                a.grasp_yaw+=float(yaw_change)
+                regrasp_events.append({'frame':i,'event':'regrasp_aim','target_xy_m':[a.target_x,a.target_y],'grasp_yaw_deg':a.grasp_yaw,'yaw_change_deg':float(yaw_change)})
+                phase='approach';phase_start=i;converged=0;regrasp_state='second'
             if a.carry_probe and phase=='lift' and i-phase_start>=lift_frames:
-                phase='carry';phase_start=i
+                phase='carry';phase_start=i;carry_start=i
             elif a.place_probe and ((phase=='lift' and not a.carry_probe and i-phase_start>=lift_frames) or (phase=='carry' and i-phase_start>=carry_frames)):
                 phase='place';phase_start=i
             elif phase=='place' and support_frames>=(10 if a.pilot_timing else 30) and (not a.place_return_pitch or i-phase_start>=60):
@@ -450,7 +497,11 @@ try:
             finger_drive=UsdPhysics.DriveAPI.Apply(joints['rh_r1_joint'],'angular')
             finger_drive.CreateStiffnessAttr(100)
             finger_drive.CreateDampingAttr(4)
-            finger_drive.CreateMaxForceAttr(a.gripper_max_torque)
+            grip_torque=a.gripper_max_torque
+            if regrasp_state=='first':grip_torque=a.regrasp_first_torque
+            weak_active=carry_start is not None and a.held_weak_start>=0 and a.held_weak_start<=i-carry_start<a.held_weak_start+a.held_weak_frames
+            if weak_active:grip_torque=a.held_weak_torque
+            finger_drive.CreateMaxForceAttr(grip_torque)
             closure=a.occlusion_gripper_close*min(i/60,1) if a.occlusion_probe else a.gripper_close*((min((i-phase_start)/close_ramp,1) if phase=='close' else int(phase in ('lift','carry','place'))) if a.grasp_probe else s)
             if a.grasp_probe and phase in ('release','retreat'):
                 progress=1 if phase=='retreat' or a.release_ramp_frames<=0 else min((i-phase_start)/a.release_ramp_frames,1)
@@ -458,6 +509,15 @@ try:
                 closure=a.gripper_close+(a.release_open_angle-a.gripper_close)*weight
             finger_drive.CreateTargetPositionAttr(float(closure*180/np.pi))
         applied_force_world_n=[0.,0.,0.]
+        held_force_active=carry_start is not None and a.held_force_start>=0 and a.held_force_start<=i-carry_start<a.held_force_start+a.held_force_frames
+        if held_force_active:
+            import torch
+            state=target_view.get_transforms()
+            applied_force_world_n=list(a.held_force_world_n)
+            force=torch.tensor([applied_force_world_n],dtype=torch.float32,device=state.device)
+            position=state[:,:3]+torch.tensor([a.held_force_offset_m],dtype=torch.float32,device=state.device)
+            indices=torch.zeros(1,dtype=torch.int32,device=state.device)
+            target_view.apply_forces_and_torques_at_position(force,None,position,indices,True)
         if any(a.disturbance_force_world_n) and a.disturbance_start_frame <= i < a.disturbance_start_frame+a.disturbance_frames:
             import torch
             applied_force_world_n=list(a.disturbance_force_world_n)
@@ -507,7 +567,7 @@ try:
             images.append(Image.fromarray(pixels[:,:,:3].copy()))
         cache=UsdGeom.XformCache(Usd.TimeCode.Default())
         link=stage.GetPrimAtPath('/World/Robot/OMY/link6')
-        records.append({'frame':i,'phase':phase,'release_lift_start':release_lift_start,'timeline_s':timeline.get_current_time(),'command_degrees':commands,'measured_joint_positions':articulation.get_dof_positions().cpu().tolist(),'measured_joint_velocities':articulation.get_dof_velocities().cpu().tolist(),'link6_usd_world':np.array(cache.GetLocalToWorldTransform(link)).T.tolist()})
+        records.append({'frame':i,'phase':phase,'release_lift_start':release_lift_start,'timeline_s':timeline.get_current_time(),'command_degrees':commands,'measured_joint_positions':articulation.get_dof_positions().cpu().tolist(),'measured_joint_velocities':articulation.get_dof_velocities().cpu().tolist(),'link6_usd_world':np.array(cache.GetLocalToWorldTransform(link)).T.tolist(),'gripper_max_torque_Nm':grip_torque,'held_force_world_N':applied_force_world_n if held_force_active else [0.,0.,0.],'regrasp_state':regrasp_state})
         records[-1]['validation_external_force_world_N']=applied_force_world_n
         if controller_diagnostic is not None:records[-1]['controller_diagnostic']=controller_diagnostic
         if design:
@@ -542,7 +602,7 @@ try:
         with (a.output/'frames.jsonl').open('w') as stream:
             for row in records:
                 stream.write(json.dumps(row)+'\n')
-    (a.output/'capture_provenance.json').write_text(json.dumps({'generator_sha256':generator_sha256,'wall_seconds_including_startup':time.monotonic()-capture_wall_start,'frames':len(records),'physics_state_directly_set_during_episode':False,'attachment_used':False,'external_disturbance':{'mechanism':'PhysX world-frame force at body transform; no pose or velocity teleportation','requested_force_world_N':a.disturbance_force_world_n,'start_frame':a.disturbance_start_frame,'frames':a.disturbance_frames},'controller_timing_frames':{'descend':descend_frames,'close':close_frames,'close_ramp':close_ramp,'lift':lift_frames,'carry':carry_frames,'release':release_frames,'retreat':91}},indent=2))
+    (a.output/'capture_provenance.json').write_text(json.dumps({'generator_sha256':generator_sha256,'wall_seconds_including_startup':time.monotonic()-capture_wall_start,'frames':len(records),'physics_state_directly_set_during_episode':False,'attachment_used':False,'failed_grasp':{'held_weak':{'start_carry_frame':a.held_weak_start,'frames':a.held_weak_frames,'torque_Nm':a.held_weak_torque},'held_force':{'force_world_N':a.held_force_world_n,'offset_world_m':a.held_force_offset_m,'start_carry_frame':a.held_force_start,'frames':a.held_force_frames},'regrasp':{'first_torque_Nm':a.regrasp_first_torque,'lift_check_m':a.regrasp_lift_check_m,'events':regrasp_events},'carry_start_frame':carry_start,'mechanism':'Gripper drive torque limit and PhysX forces at a point; no pose or velocity teleportation'},'external_disturbance':{'mechanism':'PhysX world-frame force at body transform; no pose or velocity teleportation','requested_force_world_N':a.disturbance_force_world_n,'start_frame':a.disturbance_start_frame,'frames':a.disturbance_frames},'controller_timing_frames':{'descend':descend_frames,'close':close_frames,'close_ramp':close_ramp,'lift':lift_frames,'carry':carry_frames,'release':release_frames,'retreat':91}},indent=2))
     timeline.stop()
     (a.output/'diagnostics.json').write_text(json.dumps({'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},'physics_metadata':physics_metadata,'render_settings':render_settings,'protocol':'joint_drive_motion_debug_only','validated_task_a':False,'gripper_probe':a.probe_gripper,'target_settling_probe':a.settle_target,'upright_target':a.upright_target,'target_override':a.target_usd,'upright_axis':a.upright_axis,'occlusion_probe':a.occlusion_probe,'contact_body_order':contact_bodies,'joint_names':list(articulation.shared_metatype.dof_names),'frames':records},indent=2))
     print('MOTION_PREVIEW_COMPLETE',flush=True)

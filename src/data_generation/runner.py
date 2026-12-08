@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 from .adapters import get_adapter
-from .plan import SCENARIOS, fingerprint
+from .plan import DELIVERED, MECHANISM, SCENARIOS, fingerprint
 
 
 def write_json(path, value):
@@ -92,9 +92,11 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         stage('behavior',[py,'scripts/check_omy_task_behavior.py',raw,obj['model']])
         behavior=json.loads((raw/'task_behavior.json').read_text())
         task=SCENARIOS[episode['scenario']]
-        if behavior.get(task,{}).get('behavior_pass') is not True or behavior.get('no_deep_table_penetration') is not True:
+        # Variants whose point is that the object moves (push, failed grasp) are judged by the scenario validator.
+        moving=DELIVERED[episode['scenario']]=='relative_motion'
+        if (not moving and behavior.get(task,{}).get('behavior_pass') is not True) or behavior.get('no_deep_table_penetration') is not True:
             raise ValueError('Measured physical behavior failed; capture retained')
-        if 'design' in episode and task in ('B','C') and any(behavior.get(t,{}).get('behavior_pass') is not True for t in ('B','C')):
+        if 'design' in episode and task in ('B','C') and not moving and any(behavior.get(t,{}).get('behavior_pass') is not True for t in ('B','C')):
             raise ValueError('Diversity manipulation requires both a valid grasp and supported release; capture retained')
         robot_args=adapter.geometry_arguments(raw)
         inventory=robot_args[robot_args.index('--inventory')+1]
@@ -119,7 +121,8 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
                            '--geometry-audit',geometry,'--gates','configs/omy_tracking/expansion_acceptance.json'])
         require_report(sample/'validation/acceptance.json','technical_pass')
         scenario_report=sample/'validation/expansion_acceptance.json'
-        stage('scenario',[py,'scripts/validate_omy_expansion.py',sample,'--scenario',episode['scenario'],'--output',scenario_report])
+        mechanism=['--mechanism',MECHANISM[episode['scenario']]] if episode['scenario'] in MECHANISM else []
+        stage('scenario',[py,'scripts/validate_omy_expansion.py',sample,'--scenario',DELIVERED[episode['scenario']],*mechanism,'--output',scenario_report])
         require_report(scenario_report,'passed')
         stage('video',[py,'scripts/encode_omy_review.py',sample])
         stage('overlay',[py,'scripts/package_omy_overlay_video.py',geometry/'geometry_overlay.mp4',

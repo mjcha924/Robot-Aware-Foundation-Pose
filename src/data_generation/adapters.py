@@ -5,7 +5,35 @@ qualification tools; task capture must not be silently routed through OMY.
 """
 from pathlib import Path
 import math
-from .plan import SCENARIOS
+from .plan import DELIVERED, MECHANISM, SCENARIOS
+
+# Free-object push (relative_motion_push): legacy expansion recipe, indexed by repeat. Force is per kg of object.
+PUSH = dict(force_per_kg=[[10, 0], [8, 3], [-10, 0], [9, -3], [-8, 2], [11, -2]], frames=[6, 8, 6, 7, 8, 5],
+            start_frame=350, camera_fraction=.16)
+
+
+def failed_grasp_arguments(recipe, mechanism, repeat):
+    """Capture options for one failed-grasp variant from the object's capture-config recipe.
+
+    Recipes hold lists indexed by repeat (cycled) so each repetition differs physically, not only by seed.
+    """
+    if mechanism not in ('slip', 'twist', 'regrasp'):
+        raise ValueError('Unknown failed-grasp mechanism')
+    if not isinstance(recipe, dict) or mechanism not in recipe:
+        raise ValueError(f'Capture configuration has no {mechanism} recipe for this object')
+    spec = recipe[mechanism]
+    pick = lambda key: spec[key][repeat % len(spec[key])]
+    if mechanism == 'slip':
+        return ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('frames'),
+                '--held-weak-torque', pick('torque_Nm')]
+    if mechanism == 'twist':
+        args = ['--held-force-world-n', *pick('force_world_N'), '--held-force-offset-m', *pick('offset_world_m'),
+                '--held-force-start', pick('start_carry_frame'), '--held-force-frames', pick('frames')]
+        if 'torque_Nm' in spec:
+            args += ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('weak_frames'),
+                     '--held-weak-torque', pick('torque_Nm')]
+        return args
+    return ['--regrasp-first-torque', pick('first_torque_Nm'), '--regrasp-lift-check-m', spec.get('lift_check_m', .02)]
 
 
 def placement_offset(config, repeat):
@@ -59,7 +87,15 @@ class OmyAdapter:
              '--lighting-config',str(lighting_file),'--camera-eye',*eye,'--camera-look',*camera['look'],'--no-gif']
         cmd+=['--synchronized-capture']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
-        if episode['scenario']=='partial_occlusion':
+        if episode['scenario']=='relative_motion_push':
+            k=repeat%len(PUSH['frames']);f=PUSH['camera_fraction'];mass=s['mass_kg']
+            cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
+                  '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
+                  '--occlusion-amplitude',-.09-.005*repeat,'--occlusion-clearance-rise',.08+.005*repeat,
+                  '--occlusion-cycle-frames',150+15*repeat,
+                  '--disturbance-force-world-n',mass*PUSH['force_per_kg'][k][0],mass*PUSH['force_per_kg'][k][1],0,
+                  '--disturbance-start-frame',PUSH['start_frame'],'--disturbance-frames',PUSH['frames'][k]]
+        elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
                   '--occlusion-amplitude',-.09-.005*repeat,'--occlusion-clearance-rise',.08+.005*repeat,
@@ -77,6 +113,8 @@ class OmyAdapter:
                   '--release-ramp-frames',30,'--release-open-angle',.02,
                   '--lift-distance',s['lift_distance_m'],'--approach-clearance',.08,
                   '--approach-offset-x',-.08,'--retreat-y',.12,'--retreat-tail-frames',150]
+            if MECHANISM.get(episode['scenario']) in ('slip','twist','regrasp'):
+                cmd+=failed_grasp_arguments(s.get('failed_grasp'),MECHANISM[episode['scenario']],repeat)
         if 'design' in episode:
             cmd+=['--design-config',output.parent/'design.json','--ik-gain',c.get('diversity_ik_gain',1.)]
             if c.get('diversity_staged_descent',True):cmd+=['--staged-descent']
@@ -90,18 +128,19 @@ class OmyAdapter:
         return list(map(str,cmd))
 
     def select_interval(self, episode, records):
-        if episode['scenario']=='partial_occlusion':
+        if episode['scenario'] in ('partial_occlusion','relative_motion_push'):
             if len(records)!=540:raise ValueError('Incomplete occlusion capture')
             return 300,540
         phases={name:[i for i,r in enumerate(records) if r['phase']==name]
                 for name in ('descend','close','carry','retreat')}
         if not all(phases.values()):raise ValueError('Missing manipulation phases')
-        start=max(1,phases['descend'][0]-60) if episode['scenario']=='grasp_transport' else phases['carry'][-1]-29
-        if 'design' in episode and episode['scenario']=='grasp_transport':
+        grasping=DELIVERED[episode['scenario']] in ('grasp_transport','relative_motion')
+        start=max(1,phases['descend'][0]-60) if grasping else phases['carry'][-1]-29
+        if 'design' in episode and grasping:
             warmup=[i for i,r in enumerate(records) if r['phase']=='preposition']
             if warmup:start=max(start,warmup[-1]+1)
         if start<1:raise ValueError('Missing measured preceding state')
-        return bounded_interval(self.config,start,len(records),records,episode['scenario'])
+        return bounded_interval(self.config,start,len(records),records,'grasp_transport' if grasping else episode['scenario'])
 
     def prerequisites(self):
         c=self.config
