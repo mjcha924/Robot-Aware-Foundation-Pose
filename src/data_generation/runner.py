@@ -136,6 +136,11 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
     finally:
         status['wall_seconds']=time.monotonic()-started
         write_json(output/'status.json',status)
+        if capture_config.get('trim_after_capture'):
+            # Opt-in disk policy (2026-12-08): never changes acceptance; see data_generation/trim.py.
+            from .trim import trim_capture
+            try:trim_capture(output,status['accepted'])
+            except Exception as exc:write_json(output/'trim_error.json',{'error':f'{type(exc).__name__}: {exc}'})
     return status
 
 

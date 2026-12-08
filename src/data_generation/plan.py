@@ -4,7 +4,22 @@ import json
 from pathlib import Path
 from .lighting import validate_lighting
 
-SCENARIOS = {'partial_occlusion': 'A', 'grasp_transport': 'B', 'release_retreat': 'C'}
+SCENARIOS = {'partial_occlusion': 'A', 'grasp_transport': 'B', 'release_retreat': 'C',
+             # 2026-12-08 tracking request. Plan-level variants; the delivered label (DELIVERED) stays the
+             # tracker's existing scenario name, and the variant is recorded as its mechanism.
+             'relative_motion_push': 'A',        # arm sweeps past without contact; an external pulse moves the object
+             'relative_motion_slip': 'B',        # failed grasp: object slides along the fingers while carried
+             'relative_motion_twist': 'B',       # failed grasp: object rotates in the closed fingers while carried
+             'relative_motion_regrasp': 'B',     # failed grasp: object drops to the table and is grasped again
+             'full_occlusion_short': 'A',        # stationary object fully hidden for at most 1 s
+             'full_occlusion_long': 'A',         # stationary object fully hidden for at least 3 s
+             'hidden_grasp': 'B'}                # grasp/transport seen from above while the gripper covers the object
+DELIVERED = {name: name.rsplit('_', 1)[0] if name.startswith(('relative_motion_', 'full_occlusion_')) else
+             ('grasp_transport' if name == 'hidden_grasp' else name) for name in SCENARIOS}
+MECHANISM = {name: name.rsplit('_', 1)[1] for name in SCENARIOS if name.startswith(('relative_motion_', 'full_occlusion_'))}
+MECHANISM['hidden_grasp'] = 'hidden'
+# Allowed (role, split) pairs. test2 is the second held-out test set: never trained on, opened once.
+SPLITS = {('development', 'train'), ('evaluation', 'validation'), ('evaluation', 'test2')}
 
 
 def fingerprint(value):
@@ -17,8 +32,8 @@ def build_plan(config):
     required = {'version','role','robot','objects','scenarios','repetitions','seed','split','lighting'}
     if set(config)!=required or config['version']!=1:
         raise ValueError('Unknown or missing generation plan fields')
-    if (config['role'],config['split']) not in (('development','train'),('evaluation','validation')):
-        raise ValueError('Require development/train or explicitly reserved evaluation/validation data')
+    if (config['role'],config['split']) not in SPLITS:
+        raise ValueError('Require development/train or explicitly reserved evaluation/validation or evaluation/test2 data')
     if config['robot'] not in ('omy','franka_panda'):
         raise ValueError('Unknown robot adapter')
     for key, supported in [('objects',{'box','cylinder','asymmetric'}),('scenarios',set(SCENARIOS))]:
