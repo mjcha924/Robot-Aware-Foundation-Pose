@@ -62,6 +62,7 @@ p.add_argument('--export-observations',action='store_true')
 p.add_argument('--occlusion-probe',action='store_true')
 p.add_argument('--occlusion-preroll',type=int,default=300)
 p.add_argument('--occlusion-cycle-frames',type=int,default=240)
+p.add_argument('--occlusion-cycle-override',type=int,default=0,help='Cycle frames applied after any design (full_occlusion short/long)')
 p.add_argument('--occlusion-centre-x',type=float,default=0.323)
 p.add_argument('--occlusion-y',type=float,default=-0.334)
 p.add_argument('--occlusion-z',type=float,default=1.135)
@@ -116,6 +117,7 @@ if a.design_config:
     a.lift_distance=params['lift_m'];a.retreat_x,a.retreat_y=params['retreat_xy_m']
     a.occlusion_amplitude,a.occlusion_sweep_y=params['sweep_xy_m']
     a.occlusion_clearance_rise=params['clearance_m'];a.occlusion_cycle_frames=params['occlusion_cycle_frames']
+if a.occlusion_cycle_override>0:a.occlusion_cycle_frames=a.occlusion_cycle_override  # full occlusion length (2026-12-08); design keeps sweep shape
 if any(a.disturbance_force_world_n) and not a.occlusion_probe:
     p.error('Physical disturbance currently supported only for free-object occlusion probes')
 if (a.held_weak_start>=0 or a.held_force_start>=0 or a.regrasp_first_torque>0) and not (a.grasp_probe and a.carry_probe):

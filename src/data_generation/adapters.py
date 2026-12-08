@@ -17,6 +17,9 @@ FULL_OCCLUSION_BOUNDS_S = {'short': (.1, 1.), 'long': (3., 8.)}
 FULL_OCCLUSION_AMPLITUDE = [-.09, -.07, -.11, -.08, -.10, -.12]
 FULL_OCCLUSION_RISE = [.08, .10, .07, .09, .06, .11]
 OCCLUSION_PREROLL = 300
+# Occluder on the camera-object ray at this fraction toward the camera. At 0.16 (push, Nov 29) the gripper
+# left 10-20% of the object visible; closer to the camera it covers more of the image.
+FULL_OCCLUSION_CAMERA_FRACTION = .35
 
 
 def full_occlusion_cycle(obj, kind, repeat):
@@ -135,11 +138,12 @@ class OmyAdapter:
             amp=FULL_OCCLUSION_AMPLITUDE[repeat%6];rise=FULL_OCCLUSION_RISE[repeat%6]
             if episode['object']=='cylinder':amp=-max(abs(amp),.10)  # Nov 29: smaller amplitudes left the clear pose occluding
             if episode['object']=='asymmetric':amp,rise=-.20,.16
-            f=PUSH['camera_fraction']
+            f=FULL_OCCLUSION_CAMERA_FRACTION
             cmd[cmd.index('--frames')+1]=str(occlusion_frames(cycle))
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
                   '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
-                  '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle]
+                  '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle,
+                  '--occlusion-cycle-override',cycle]
         elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
