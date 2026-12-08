@@ -25,8 +25,8 @@ FULL_OCCLUSION_CAMERA_FRACTION = .16  # reachable; 0.22 left the effector 76 mm 
 FULL_OCCLUSION_NEAR_FULL_MAX_VISIBLE = .05  # user decision 2026-11-29: hidden = visible/amodal <= 0.05
 
 
-def full_occlusion_cycle(obj, kind, repeat):
-    slope, offset = FULL_OCCLUSION_MODEL[obj]
+def full_occlusion_cycle(obj, kind, repeat, model=None):
+    slope, offset = (model or FULL_OCCLUSION_MODEL)[obj]
     target = FULL_OCCLUSION_TARGET_S[kind][repeat % 6]*30
     return max(40, round((target+offset)/slope))
 
@@ -43,11 +43,17 @@ PUSH = dict(force_per_kg=[[10, 0], [8, 3], [-10, 0], [9, -3], [-8, 2], [11, -2]]
             start_frame=350, camera_fraction=.16)
 
 
-def failed_grasp_arguments(recipe, mechanism, repeat):
+# Grip limit per robot: OMY limits gripper drive torque, the Panda limits each finger drive's force.
+GRIP_LIMIT = {'omy': dict(weak='torque_Nm', first='first_torque_Nm', weak_option='--held-weak-torque', first_option='--regrasp-first-torque'),
+              'franka_panda': dict(weak='finger_force_N', first='first_finger_force_N', weak_option='--held-weak-force', first_option='--regrasp-first-force')}
+
+
+def failed_grasp_arguments(recipe, mechanism, repeat, robot='omy'):
     """Capture options for one failed-grasp variant from the object's capture-config recipe.
 
     Recipes hold lists indexed by repeat (cycled) so each repetition differs physically, not only by seed.
     """
+    g = GRIP_LIMIT[robot]
     if mechanism not in ('slip', 'twist', 'regrasp'):
         raise ValueError('Unknown failed-grasp mechanism')
     if not isinstance(recipe, dict) or mechanism not in recipe:
@@ -56,7 +62,7 @@ def failed_grasp_arguments(recipe, mechanism, repeat):
     pick = lambda key: spec[key][repeat % len(spec[key])]
     if mechanism == 'slip':
         args = ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('frames'),
-                '--held-weak-torque', pick('torque_Nm')]
+                g['weak_option'], pick(g['weak'])]
         if 'force_world_N' in spec:  # optional load jerk through the object origin during the weak window (no lever arm)
             args += ['--held-force-world-n', *pick('force_world_N'), '--held-force-offset-m', 0, 0, 0,
                      '--held-force-start', pick('start_carry_frame'), '--held-force-frames', pick('force_frames')]
@@ -64,11 +70,11 @@ def failed_grasp_arguments(recipe, mechanism, repeat):
     if mechanism == 'twist':
         args = ['--held-force-world-n', *pick('force_world_N'), '--held-force-offset-m', *pick('offset_world_m'),
                 '--held-force-start', pick('start_carry_frame'), '--held-force-frames', pick('frames')]
-        if 'torque_Nm' in spec:
+        if g['weak'] in spec:
             args += ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('weak_frames'),
-                     '--held-weak-torque', pick('torque_Nm')]
+                     g['weak_option'], pick(g['weak'])]
         return args
-    return ['--regrasp-first-torque', pick('first_torque_Nm'), '--regrasp-lift-check-m', spec.get('lift_check_m', .02)]
+    return [g['first_option'], pick(g['first']), '--regrasp-lift-check-m', spec.get('lift_check_m', .02)]
 
 
 def placement_offset(config, repeat):
@@ -247,8 +253,8 @@ class FrankaPandaAdapter(OmyAdapter):
         tail=self.config.get('retreat_tail_frames',90)
         if type(tail) is not int or tail<60:raise ValueError('Retreat requires at least 60 recovery frames')
         if type(self.config.get('enable_self_collisions',False)) is not bool:raise ValueError('Self-collision setting must be boolean')
-        if episode['robot']!='franka_panda' or episode['object']!='box':
-            raise ValueError('Native Franka capture currently supports the box only')
+        if episode['robot']!='franka_panda' or episode['object'] not in self.config.get('objects',{}):
+            raise ValueError('Object has no Franka capture configuration')
         if self.config.get('robot')!='franka_panda':
             raise ValueError('Explicit Franka capture configuration required')
         if 'design' in episode:
@@ -269,6 +275,26 @@ class FrankaPandaAdapter(OmyAdapter):
             '--occlusion-offset',c.get('occlusion_offset_m',.035),
             '--occlusion-finger-opening',c.get('occlusion_finger_opening_m',.005),
             '--retreat-tail-frames',c.get('retreat_tail_frames',90)]
+        # Objects beyond the workstation box (2026-12-08): YCB asset, pose, mass and grasp.
+        if 'asset' in obj:
+            cmd+=['--target-usd','https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Props/YCB/Axis_Aligned/'+obj['asset']]
+        for key,option in [('mass_kg','--target-mass'),('target_yaw_deg','--target-yaw'),('upright_axis','--upright-axis'),
+                           ('upright_angle_deg','--upright-angle'),('collision','--collision-approximation'),
+                           ('grasp_height_m','--grasp-height'),('grasp_yaw_deg','--grasp-yaw')]:
+            if key in obj:cmd+=[option,obj[key]]
+        scenario=episode['scenario']
+        if scenario=='relative_motion_push':
+            k=repeat%len(PUSH['frames']);mass=obj.get('mass_kg',.1)*obj.get('push_force_scale',1.)
+            cmd+=['--disturbance-force-world-n',mass*PUSH['force_per_kg'][k][0],mass*PUSH['force_per_kg'][k][1],0,
+                  '--disturbance-start-frame',c.get('push_sweep_frame',50),'--disturbance-frames',PUSH['frames'][k]]
+        elif scenario in ('full_occlusion_short','full_occlusion_long'):
+            cycle=self.occlusion_cycle(episode)
+            cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
+            cmd[cmd.index('--occlusion-finger-opening')+1]='0.04'  # open fingers: wider silhouette
+            cmd+=['--occlusion-cycle-override',cycle,'--occlusion-lead-frames',OCCLUSION_LEAD,
+                  '--sweep-frames',self.sweep_frames(episode),'--occlusion-ray-fraction',c.get('full_occlusion_ray_fraction',.14)]
+        elif MECHANISM.get(scenario) in ('slip','twist','regrasp'):
+            cmd+=failed_grasp_arguments(obj.get('failed_grasp'),MECHANISM[scenario],repeat,robot='franka_panda')
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if 'camera_view' in episode or 'camera' in c:
@@ -279,10 +305,20 @@ class FrankaPandaAdapter(OmyAdapter):
     def geometry_arguments(self, raw):
         return ['--robot-model',self.config['robot_model'],'--inventory',raw/'joint_inventory.json']
 
+    def occlusion_cycle(self, episode):
+        model={k:tuple(v) for k,v in self.config.get('full_occlusion_model',{}).items()} or None
+        return full_occlusion_cycle(episode['object'],episode['scenario'].rsplit('_',1)[1],episode['repeat'],model)
+
+    def sweep_frames(self, episode):
+        if episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
+            # Sweep clear at 7/8 of the cycle, then >= 3 s; same rule as OMY without its preroll.
+            return OCCLUSION_LEAD+max(240,round(self.occlusion_cycle(episode)*.875)+90)
+        return 360
+
     def select_interval(self, episode, records):
-        if episode['scenario']=='partial_occlusion':
+        if episode['scenario'] in ('partial_occlusion','relative_motion_push','full_occlusion_short','full_occlusion_long'):
             indices=[i for i,r in enumerate(records) if r['phase']=='noncontact_sweep']
-            if len(indices)!=360 or indices!=list(range(indices[0],indices[-1]+1)):
+            if not indices or len(indices)!=self.sweep_frames(episode) or indices!=list(range(indices[0],indices[-1]+1)):
                 raise ValueError('Incomplete noncontact sweep')
             if indices[0]<1:raise ValueError('Missing preceding measured state')
             return indices[0],indices[-1]+1

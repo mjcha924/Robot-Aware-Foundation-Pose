@@ -1,0 +1,80 @@
+{
+  "version": 3,
+  "role": "development",
+  "robot": "franka_panda",
+  "objects": [
+    "box",
+    "cylinder",
+    "asymmetric"
+  ],
+  "scenarios": [
+    "relative_motion_push",
+    "relative_motion_slip",
+    "relative_motion_twist",
+    "relative_motion_regrasp",
+    "full_occlusion_short",
+    "full_occlusion_long",
+    "hidden_grasp"
+  ],
+  "repetitions": 4,
+  "seed": 12082,
+  "split": "train",
+  "lighting": [
+    {
+      "name": "baseline",
+      "lights": []
+    },
+    {
+      "name": "weak_diffuse",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 250,
+          "temperature_k": 5000
+        }
+      ]
+    },
+    {
+      "name": "side",
+      "lights": [
+        {
+          "path": "/World/Fill",
+          "intensity": 500,
+          "temperature_k": 5000
+        },
+        {
+          "path": "/World/Key",
+          "intensity": 1500,
+          "temperature_k": 4500,
+          "rotate_xyz_deg": [
+            0,
+            35,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "contexts": [
+    "workbench",
+    "desk",
+    "shelf_backdrop"
+  ],
+  "motions": [
+    "compact",
+    "wide_arc",
+    "pause_reverse"
+  ],
+  "viewpoints": [
+    "baseline",
+    "overhead",
+    "oblique_left",
+    "oblique_right",
+    "oblique_mid"
+  ]
+}

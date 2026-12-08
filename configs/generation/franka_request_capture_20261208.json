@@ -1,0 +1,390 @@
+{
+  "robot": "franka_panda",
+  "python": "/home/a09/robotics/isaaclab-so101/examples/isaaclab/.venv/bin/python",
+  "scene": "outputs/omy_workstation_preview_007/workstation.usda",
+  "asset": "outputs/franka_usd_cache_001/Isaac/Robots/FrankaRobotics/FrankaEmika/panda_instanceable.usd",
+  "robot_model": "outputs/generation_franka_geometry_001",
+  "occlusion_offset_m": 0.025,
+  "objects": {
+    "box": {
+      "model": "outputs/omy_target_model_001",
+      "model_audit": "outputs/omy_box_model_render_002",
+      "mass_kg": 0.1,
+      "failed_grasp": {
+        "slip": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            24,
+            24,
+            24
+          ],
+          "finger_force_N": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "force_world_N": [
+            [
+              0,
+              0,
+              -1.5
+            ],
+            [
+              0,
+              0,
+              -1.8
+            ],
+            [
+              0,
+              0,
+              -1.6
+            ]
+          ],
+          "force_frames": [
+            6,
+            6,
+            7
+          ]
+        },
+        "twist": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            10,
+            10,
+            12
+          ],
+          "force_world_N": [
+            [
+              0,
+              0,
+              -5
+            ],
+            [
+              0,
+              0,
+              -6
+            ],
+            [
+              0,
+              0,
+              -6
+            ]
+          ],
+          "offset_world_m": [
+            [
+              0,
+              0.04,
+              0
+            ],
+            [
+              0,
+              -0.04,
+              0
+            ],
+            [
+              0,
+              0.035,
+              0
+            ]
+          ],
+          "finger_force_N": [
+            3,
+            3,
+            4
+          ],
+          "weak_frames": [
+            20,
+            20,
+            22
+          ]
+        },
+        "regrasp": {
+          "first_finger_force_N": [
+            0.4,
+            0.35,
+            0.3
+          ],
+          "lift_check_m": 0.02
+        }
+      }
+    },
+    "cylinder": {
+      "asset": "040_large_marker.usd",
+      "model": "outputs/omy_marker_model_001",
+      "model_audit": "outputs/omy_marker_model_render_002",
+      "mass_kg": 0.03,
+      "upright_axis": "X",
+      "upright_angle_deg": 0,
+      "target_yaw_deg": 0,
+      "collision": "convexHull",
+      "grasp_height_m": 1.012,
+      "grasp_yaw_deg": 90,
+      "failed_grasp": {
+        "slip": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            24,
+            24,
+            24
+          ],
+          "finger_force_N": [
+            0.18,
+            0.18,
+            0.18
+          ],
+          "force_world_N": [
+            [
+              0.0,
+              0.0,
+              -0.45
+            ],
+            [
+              0.0,
+              0.0,
+              -0.54
+            ],
+            [
+              0.0,
+              0.0,
+              -0.48
+            ]
+          ],
+          "force_frames": [
+            6,
+            6,
+            7
+          ]
+        },
+        "twist": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            10,
+            10,
+            12
+          ],
+          "force_world_N": [
+            [
+              0.0,
+              0.0,
+              -1.5
+            ],
+            [
+              0.0,
+              0.0,
+              -1.8
+            ],
+            [
+              0.0,
+              0.0,
+              -1.8
+            ]
+          ],
+          "offset_world_m": [
+            [
+              0,
+              0.04,
+              0
+            ],
+            [
+              0,
+              -0.04,
+              0
+            ],
+            [
+              0,
+              0.035,
+              0
+            ]
+          ],
+          "finger_force_N": [
+            0.9,
+            0.9,
+            1.2
+          ],
+          "weak_frames": [
+            20,
+            20,
+            22
+          ]
+        },
+        "regrasp": {
+          "first_finger_force_N": [
+            0.12,
+            0.105,
+            0.09
+          ],
+          "lift_check_m": 0.02
+        },
+        "scaled_from_box_by_mass": 0.3
+      }
+    },
+    "asymmetric": {
+      "asset": "011_banana.usd",
+      "model": "outputs/omy_banana_model_001",
+      "model_audit": "outputs/omy_banana_model_render_002",
+      "mass_kg": 0.12,
+      "upright_axis": "X",
+      "upright_angle_deg": 90,
+      "target_yaw_deg": 90,
+      "collision": "convexDecomposition",
+      "grasp_height_m": 1.02,
+      "grasp_yaw_deg": 90,
+      "push_force_scale": 3.0,
+      "failed_grasp": {
+        "slip": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            24,
+            24,
+            24
+          ],
+          "finger_force_N": [
+            0.72,
+            0.72,
+            0.72
+          ],
+          "force_world_N": [
+            [
+              0.0,
+              0.0,
+              -1.8
+            ],
+            [
+              0.0,
+              0.0,
+              -2.16
+            ],
+            [
+              0.0,
+              0.0,
+              -1.92
+            ]
+          ],
+          "force_frames": [
+            6,
+            6,
+            7
+          ]
+        },
+        "twist": {
+          "start_carry_frame": [
+            30,
+            45,
+            60
+          ],
+          "frames": [
+            10,
+            10,
+            12
+          ],
+          "force_world_N": [
+            [
+              0.0,
+              0.0,
+              -6.0
+            ],
+            [
+              0.0,
+              0.0,
+              -7.2
+            ],
+            [
+              0.0,
+              0.0,
+              -7.2
+            ]
+          ],
+          "offset_world_m": [
+            [
+              0,
+              0.04,
+              0
+            ],
+            [
+              0,
+              -0.04,
+              0
+            ],
+            [
+              0,
+              0.035,
+              0
+            ]
+          ],
+          "finger_force_N": [
+            3.6,
+            3.6,
+            4.8
+          ],
+          "weak_frames": [
+            20,
+            20,
+            22
+          ]
+        },
+        "regrasp": {
+          "first_finger_force_N": [
+            0.48,
+            0.42,
+            0.36
+          ],
+          "lift_check_m": 0.02
+        },
+        "scaled_from_box_by_mass": 1.2
+      }
+    }
+  },
+  "enable_self_collisions": true,
+  "maximum_clip_frames": 900,
+  "repeat_target_offsets_m": [
+    [
+      0,
+      0
+    ],
+    [
+      0.02,
+      -0.015
+    ],
+    [
+      -0.015,
+      0.01
+    ],
+    [
+      0.01,
+      0.02
+    ]
+  ],
+  "full_occlusion_model": {
+    "box": [
+      0.4,
+      1.0
+    ],
+    "cylinder": [
+      0.405,
+      0.0
+    ]
+  },
+  "full_occlusion_ray_fraction": 0.14,
+  "push_sweep_frame": 50,
+  "status": "2026-12-08 request: tuning; marker/banana grasp heights and failed-grasp forces are initial estimates"
+}

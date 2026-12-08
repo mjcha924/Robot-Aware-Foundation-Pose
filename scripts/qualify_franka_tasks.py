@@ -1,6 +1,8 @@
-"""Physical Panda box manipulation trial with shared clocks, FK and behavior gates.
+"""Physical Panda manipulation capture with shared clocks, FK and behavior gates.
 
-Drive control only: no object attachment, pose setting or velocity injection.
+Drive control only: no object attachment, pose setting or velocity injection. The 2026-12-08 request
+adds the YCB marker and banana, a logged external push during the noncontact sweep, full-occlusion
+sweeps, and failed grasps (slip, twist, regrasp) made with finger-force limits and logged PhysX forces.
 This trial is not dataset acceptance; exported-geometry and tracker checks are separate.
 """
 import argparse
@@ -16,6 +18,9 @@ sys.path[:0]=[str(REPO/'src'),str(REPO/'scripts')]
 from data_generation.gpu import acquire_gpu_lock
 from data_generation.capture import SYNC_APP_ARGS,step_and_check
 
+SWEEP_SCENARIOS=('partial_occlusion','relative_motion_push','full_occlusion_short','full_occlusion_long')
+GRASP_SCENARIOS=('grasp_transport','release_retreat','relative_motion_slip','relative_motion_twist','relative_motion_regrasp','hidden_grasp')
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -29,7 +34,7 @@ def main():
     p.add_argument('--grasp-yaw',type=float,default=90,help='Pinch the upright box across its 30 mm thickness')
     p.add_argument('--ik-gain',type=float,default=2)
     p.add_argument('--seed',type=int,default=7100)
-    p.add_argument('--scenario',choices=['partial_occlusion','grasp_transport','release_retreat'],default='grasp_transport')
+    p.add_argument('--scenario',choices=[*SWEEP_SCENARIOS,*GRASP_SCENARIOS],default='grasp_transport')
     p.add_argument('--appearance-seed',type=int,default=7100)
     p.add_argument('--lighting-config',type=Path)
     p.add_argument('--design-config',type=Path)
@@ -41,7 +46,38 @@ def main():
                    help='Target hold after the full 90-frame retreat; at least 60 frames (2 seconds)')
     p.add_argument('--camera-eye',type=float,nargs=3,default=[.9,-.9,2.6])
     p.add_argument('--camera-look',type=float,nargs=3,default=[.25,0.,1.25])
+    p.add_argument('--target-usd',help='Replace /World/Target/Asset (default: the workstation gelatin box)')
+    p.add_argument('--target-mass',type=float,default=.10)
+    p.add_argument('--target-yaw',type=float,default=0.)
+    p.add_argument('--upright-axis',choices=['X','Y'],default='Y')
+    p.add_argument('--upright-angle',type=float,default=90.)
+    p.add_argument('--collision-approximation',default='convexHull')
+    p.add_argument('--sweep-frames',type=int,default=360,help='noncontact_sweep length (task A)')
+    p.add_argument('--occlusion-ray-fraction',type=float,default=.14,help='Occluder at this multiple of (camera eye - object) from the object')
+    p.add_argument('--occlusion-cycle-override',type=int,default=0,help='Sweep cycle frames applied after any design (full occlusion)')
+    p.add_argument('--occlusion-lead-frames',type=int,default=0,help='Clear sweep frames before the cycle starts')
+    p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0.])
+    p.add_argument('--disturbance-start-frame',type=int,default=0,help='noncontact_sweep frame')
+    p.add_argument('--disturbance-frames',type=int,default=6)
+    p.add_argument('--grip-force',type=float,default=40.,help='Finger drive maximum force, N')
+    p.add_argument('--held-weak-start',type=int,default=-1,help='carry frame; -1 disables')
+    p.add_argument('--held-weak-frames',type=int,default=0)
+    p.add_argument('--held-weak-force',type=float,default=0.,help='Finger drive maximum force while weak, N')
+    p.add_argument('--held-force-world-n',type=float,nargs=3,default=[0.,0.,0.])
+    p.add_argument('--held-force-offset-m',type=float,nargs=3,default=[0.,0.,0.])
+    p.add_argument('--held-force-start',type=int,default=-1,help='carry frame; -1 disables')
+    p.add_argument('--held-force-frames',type=int,default=0)
+    p.add_argument('--regrasp-first-force',type=float,default=0.,help='>0: first grasp uses this finger force and is retried once if the lift fails')
+    p.add_argument('--regrasp-lift-check-m',type=float,default=.02)
+    p.add_argument('--reopen-frames',type=int,default=45)
     a=p.parse_args()
+    sweep=a.scenario in SWEEP_SCENARIOS
+    moving=a.scenario.startswith('relative_motion')
+    if a.sweep_frames<240:p.error('Need at least 240 sweep frames')
+    if any(a.disturbance_force_world_n) and a.scenario!='relative_motion_push':p.error('External push only for relative_motion_push')
+    if (a.held_weak_start>=0 or a.held_force_start>=0 or a.regrasp_first_force>0) and sweep:p.error('Failed-grasp options need a grasp scenario')
+    if a.held_weak_start>=0 and (a.held_weak_frames<1 or a.held_weak_force<=0):p.error('Weak grip needs frames and a positive force')
+    if a.held_force_start>=0 and (a.held_force_frames<1 or not any(a.held_force_world_n)):p.error('Held force needs frames and a force')
     from data_generation.cameras import validate_camera
     validate_camera(a.camera_eye,a.camera_look)
     design=None
@@ -105,18 +141,21 @@ def main():
                 api.CreateSolverPositionIterationCountAttr(32);api.CreateSolverVelocityIterationCountAttr(4)
         table=.9940513388652052
         target=stage.GetPrimAtPath('/World/Target');xf=UsdGeom.Xformable(target)
+        if a.target_usd:
+            reference=stage.GetPrimAtPath('/World/Target/Asset').GetReferences();reference.ClearReferences();reference.AddReference(a.target_usd)
         xf.ClearXformOpOrder();translate=xf.AddTranslateOp();translate.Set(Gf.Vec3d(*a.target_xy,1.10))
-        xf.AddRotateYOp().Set(90)
+        if a.target_yaw:xf.AddRotateZOp().Set(a.target_yaw)
+        (xf.AddRotateXOp() if a.upright_axis=='X' else xf.AddRotateYOp()).Set(a.upright_angle)
         vertices=np.array([[float(x) for x in line.split()[1:4]] for line in (a.model/'object.obj').read_text().splitlines() if line.startswith('v ')])
         def world(path):return np.asarray(UsdGeom.XformCache().GetLocalToWorldTransform(stage.GetPrimAtPath(path))).T
         def bottom(t):return float((vertices@t[:3,:3].T+t[:3,3])[:,2].min())
         translate.Set(Gf.Vec3d(*a.target_xy,1.10+table+.0005-bottom(world('/World/Target'))))
         UsdPhysics.RigidBodyAPI.Apply(target).CreateRigidBodyEnabledAttr(True)
-        UsdPhysics.MassAPI.Apply(target).CreateMassAttr(.10)
+        UsdPhysics.MassAPI.Apply(target).CreateMassAttr(a.target_mass)
         for prim in Usd.PrimRange(target):
             if prim.IsA(UsdGeom.Mesh):
                 UsdPhysics.CollisionAPI.Apply(prim).CreateCollisionEnabledAttr(True)
-                UsdPhysics.MeshCollisionAPI.Apply(prim).CreateApproximationAttr('convexHull')
+                UsdPhysics.MeshCollisionAPI.Apply(prim).CreateApproximationAttr(a.collision_approximation)
         materials={}
         for name,static,dynamic in [('finger',.9,.8),('target',.6,.5),('table',.5,.4)]:
             material=UsdShade.Material.Define(stage,'/World/PhysicsMaterials/'+name)
@@ -152,7 +191,7 @@ def main():
         for name,q in zip(arm_names,neutral):UsdPhysics.DriveAPI(joints[name],'angular').CreateTargetPositionAttr(float(np.rad2deg(q)))
         for name in finger_names:
             drive=UsdPhysics.DriveAPI.Apply(joints[name],'linear')
-            drive.CreateStiffnessAttr(1000);drive.CreateDampingAttr(100);drive.CreateMaxForceAttr(40);drive.CreateTargetPositionAttr(.04)
+            drive.CreateStiffnessAttr(1000);drive.CreateDampingAttr(100);drive.CreateMaxForceAttr(a.grip_force);drive.CreateTargetPositionAttr(.04)
         inventory=inventory_from_stage(stage,robot_path,robot_path+'/panda_link0')
         (a.output/'joint_inventory.json').write_text(json.dumps(inventory,indent=2))
         camera=UsdGeom.Camera(stage.GetPrimAtPath('/World/sensor'))
@@ -170,13 +209,14 @@ def main():
         for _ in range(8):app.update()
         view=None;records=[];phase='settle';phase_start=0;converged=0;support_frames=0;place_z=None
         max_t=max_r=0.;limit_violations=0;clock=None
-        physics_metadata={'gravity_m_s2':9.81,'physics_hz':120,'target_mass_kg':.10,
+        physics_metadata={'gravity_m_s2':9.81,'physics_hz':120,'target_mass_kg':a.target_mass,
                           'self_collision_contract':self_collision_contract,
-                          'contact_offset_m':.001,'rest_offset_m':0.,'target_collider':'convexHull',
+                          'contact_offset_m':.001,'rest_offset_m':0.,'target_collider':a.collision_approximation,
                           'solver_position_iterations':32,'solver_velocity_iterations':4,
                           'inertia_layout':'9 column-major entries, at COM, expressed in rigid-body frame',
                           'com_frame':'principal_axes_frame_relative_to_rigid_body_root; xyz + quaternion xyzw'}
         offset=np.array([0,0,.1034]);carry=np.array([.06,.04]);lift=.12
+        carry_start=None;regrasp_state='first' if a.regrasp_first_force>0 else None;regrasp_events=[];first_grasp=None
         if design:lift=design['parameters']['lift_m']
         for frame in range(a.frames):
             controller_diagnostic=None
@@ -209,24 +249,26 @@ def main():
                     desired[2]=place_z
                     support_frames=support_frames+1 if abs(gap)<.003 and supported else 0
                 if phase=='release':desired[2]=place_z
+                if phase=='reopen':desired[2]=a.grasp_height+lift+(.15-lift)*smooth(elapsed/a.reopen_frames)
                 if phase=='retreat':
                     desired[2]=place_z+.17*smooth(elapsed/60)
                     desired[1]+=.12*smooth(elapsed/90)
                     if design:
                         desired[1]-=.12*smooth(elapsed/90)
                         desired[:2]+=np.array(design['parameters']['retreat_xy_m'])*smooth(elapsed/90)
-                if a.scenario=='partial_occlusion':
+                if sweep:
                     # Sweep across the viewing ray above the stationary box.
                     # The native joint drives follow this target; no body poses are set.
                     centre=np.array([*a.target_xy,1.04])
                     ray=np.array(a.camera_eye)-centre
                     side=np.array([-ray[1],ray[0],0.]);side/=np.linalg.norm(side)
-                    amount=0. if phase=='approach' else smooth((elapsed-60)/60)*(1-smooth((elapsed-180)/60))
-                    desired=centre+.14*ray+side*(.12+amount*(a.occlusion_offset-.12))
+                    amount=0. if phase=='approach' else smooth((elapsed-a.occlusion_lead_frames-60)/60)*(1-smooth((elapsed-a.occlusion_lead_frames-180)/60))
+                    desired=centre+a.occlusion_ray_fraction*ray+side*(.12+amount*(a.occlusion_offset-.12))
                     if design:
-                        amount=0. if phase=='approach' else sweep_coverage(elapsed/design['parameters']['occlusion_cycle_frames'],design)
+                        cycle=a.occlusion_cycle_override or design['parameters']['occlusion_cycle_frames']
+                        amount=0. if phase=='approach' else sweep_coverage(max(0,elapsed-a.occlusion_lead_frames)/cycle,design)
                         distance=np.linalg.norm(design['parameters']['sweep_xy_m'])
-                        desired=centre+.14*ray+side*(distance+amount*(a.occlusion_offset-distance))
+                        desired=centre+a.occlusion_ray_fraction*ray+side*(distance+amount*(a.occlusion_offset-distance))
                         desired[2]+=design['parameters']['clearance_m']*(1-amount)
                 yaw=design['parameters']['yaw_deg'] if design else 25
                 rdes=(Rotation.from_euler('z',a.grasp_yaw+yaw*progress,degrees=True)*Rotation.from_euler('x',180,degrees=True)).as_matrix()
@@ -247,14 +289,32 @@ def main():
                 delta=jac.T@np.linalg.solve(jac@jac.T+.01*np.eye(6),error)
                 command=np.clip(q[arm_indices]+np.clip(a.ik_gain*delta,-.025,.025),limits[arm_indices,0],limits[arm_indices,1])
                 for name,value in zip(arm_names,command):UsdPhysics.DriveAPI(joints[name],'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
-                opening=.04 if phase in ('approach','descend','retreat') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
+                opening=.04 if phase in ('approach','descend','retreat','reopen') else .04*(1-smooth(elapsed/45)) if phase=='close' else .04*smooth(elapsed/45) if phase=='release' else 0.
                 # A is a non-contact sweep: closing an empty gripper drives the
                 # two fingertips into self-contact. Retain a small gap instead:
                 # full opening weakened occlusion in the qualification trial.
                 # Collision, visibility and target-contact gates still qualify A.
-                if a.scenario=='partial_occlusion':opening=a.occlusion_finger_opening
+                if sweep:opening=a.occlusion_finger_opening
+                grip=a.grip_force
+                if regrasp_state=='first' and phase in ('close','lift'):grip=a.regrasp_first_force
+                if carry_start is not None and a.held_weak_start>=0 and a.held_weak_start<=frame-carry_start<a.held_weak_start+a.held_weak_frames:grip=a.held_weak_force
+                for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetMaxForceAttr().Set(grip)
+                if controller_diagnostic is not None:controller_diagnostic['finger_max_force_N']=grip
                 if controller_diagnostic is not None:controller_diagnostic['finger_target_per_joint_m']=opening
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetTargetPositionAttr().Set(opening)
+            applied_force=[0.,0.,0.]
+            if view is not None:
+                import torch
+                push=phase=='noncontact_sweep' and any(a.disturbance_force_world_n) and a.disturbance_start_frame<=elapsed<a.disturbance_start_frame+a.disturbance_frames
+                held=carry_start is not None and a.held_force_start>=0 and a.held_force_start<=frame-carry_start<a.held_force_start+a.held_force_frames
+                if push or held:
+                    applied_force=list(a.disturbance_force_world_n if push else a.held_force_world_n)
+                    state=target_view.get_transforms();indices=torch.zeros(1,dtype=torch.int32,device=state.device)
+                    force=torch.tensor([applied_force],dtype=torch.float32,device=state.device)
+                    if push:target_view.apply_forces(force,indices,is_global=True)
+                    else:
+                        position=state[:,:3]+torch.tensor([a.held_force_offset_m],dtype=torch.float32,device=state.device)
+                        target_view.apply_forces_and_torques_at_position(force,None,position,indices,True)
             contact_events.clear()
             self_contact_events.clear()
             sensor_time,clock=step_and_check(rep,annotators['ReferenceTime'],SimulationManager,clock)
@@ -285,7 +345,8 @@ def main():
                  'T_world_robot_base':base.tolist(),'T_world_robot_links':{n:v.tolist() for n,v in actual.items()},
                  'T_world_camera':(world('/World/sensor')@np.diag([1,-1,-1,1])).tolist(),
                  'T_world_effector':effector.tolist(),'target_usd_world':world('/World/Target').tolist(),
-                 'validation_contact_events':list(contact_events),'validation_self_contact_events':list(self_contact_events)}
+                 'validation_contact_events':list(contact_events),'validation_self_contact_events':list(self_contact_events),
+                 'applied_force_world_n':applied_force}
             if phase!='settle':row['controller_error_translation_m']=float(np.linalg.norm(error[:3]))
             if controller_diagnostic is not None:row['controller_diagnostic']=controller_diagnostic
             records.append(row)
@@ -300,15 +361,33 @@ def main():
             for folder,pixels in [('rgb',rgb),('depth',mm),('masks',mask)]:Image.fromarray(pixels).save(a.output/folder/f'{frame:06d}.png',compress_level=1)
             next_phase=None
             if phase=='settle' and elapsed>=59:next_phase='approach'
-            elif phase=='approach' and converged>=15:next_phase='noncontact_sweep' if a.scenario=='partial_occlusion' else 'descend'
-            elif phase=='noncontact_sweep' and elapsed>=359:break
+            elif phase=='approach' and converged>=15:next_phase='noncontact_sweep' if sweep else 'descend'
+            elif phase=='noncontact_sweep' and elapsed>=a.sweep_frames-1:break
             elif phase=='descend' and elapsed>=90 and converged>=15:next_phase='close'
             elif phase=='close' and elapsed>=74:next_phase='lift'
-            elif phase=='lift' and elapsed>=89:next_phase='carry'
+            elif phase=='lift' and elapsed>=89:
+                next_phase='carry'
+                if regrasp_state=='first':
+                    rise=bottom(world('/World/Target'))-first_grasp[1]
+                    failed=rise<a.regrasp_lift_check_m
+                    regrasp_events.append({'frame':frame,'event':'first_lift_checked','object_rise_m':rise,'failed':bool(failed)})
+                    if failed:next_phase='reopen';regrasp_state='reopening'
+                    else:regrasp_state='first_held'
+            elif phase=='reopen' and elapsed>=a.reopen_frames-1 and converged>=10:
+                # Re-aim at the measured object: position, and the yaw change (two-finger grasp is symmetric under a half turn).
+                now=world('/World/Target');start=first_grasp[0]
+                yaw_change=float(Rotation.from_matrix(now[:3,:3]@start[:3,:3].T).as_euler('zyx',degrees=True)[0])
+                yaw_change=(yaw_change+90)%180-90
+                a.target_xy=[a.target_xy[0]+float(now[0,3]-start[0,3]),a.target_xy[1]+float(now[1,3]-start[1,3])];a.grasp_yaw+=yaw_change
+                regrasp_events.append({'frame':frame,'event':'regrasp_aim','target_xy_m':a.target_xy,'grasp_yaw_deg':a.grasp_yaw,'yaw_change_deg':yaw_change})
+                next_phase='approach';regrasp_state='second'
             elif phase=='carry' and elapsed>=(design['parameters']['carry_frames']-1 if design else 149):next_phase='place'
             elif phase=='place' and support_frames>=30:next_phase='release'
             elif phase=='release' and elapsed>=59:next_phase='retreat'
             elif phase=='retreat' and elapsed>=90+a.retreat_tail_frames-1:break
+            if next_phase=='close' and regrasp_state=='first' and first_grasp is None:
+                start=world('/World/Target');first_grasp=(start,bottom(start))
+            if next_phase=='carry':carry_start=frame+1
             if next_phase:
                 print('PHASE',frame,next_phase,flush=True);phase=next_phase;phase_start=frame+1;converged=0
             if frame%120==0:print('FRAME',frame,phase,'position_error_m',row.get('controller_error_translation_m'),flush=True)
@@ -322,11 +401,19 @@ def main():
         provenance={'attachment_used':False,'physics_state_directly_set_during_episode':False,
                     'generator_sha256':hashlib.sha256((a.output/'generator_snapshot.py').read_bytes()).hexdigest(),
                     'asset_sha256':hashlib.sha256(a.asset.read_bytes()).hexdigest(),'physics_seed':a.seed,
-                    'source_hashes':source_hashes}
+                    'source_hashes':source_hashes,
+                    'failed_grasp':{'held_weak':{'start_carry_frame':a.held_weak_start,'frames':a.held_weak_frames,'finger_max_force_N':a.held_weak_force},
+                                    'held_force':{'force_world_N':a.held_force_world_n,'offset_world_m':a.held_force_offset_m,'start_carry_frame':a.held_force_start,'frames':a.held_force_frames},
+                                    'regrasp':{'first_finger_max_force_N':a.regrasp_first_force,'lift_check_m':a.regrasp_lift_check_m,'events':regrasp_events},
+                                    'carry_start_frame':carry_start,'grip_force_N':a.grip_force,
+                                    'mechanism':'Finger drive force limit and PhysX forces at a point; no pose or velocity teleportation'},
+                    'external_disturbance':{'mechanism':'PhysX world-frame force at body transform; no pose or velocity teleportation',
+                                            'requested_force_world_N':a.disturbance_force_world_n,'start_sweep_frame':a.disturbance_start_frame,'frames':a.disturbance_frames}}
         (a.output/'capture_provenance.json').write_text(json.dumps(provenance,indent=2))
         behavior=check(a.output,a.model)
-        tasks=['A'] if a.scenario=='partial_occlusion' else ['B','C']
-        report={'passed':all(behavior.get(task,{}).get('behavior_pass',False) for task in tasks) and behavior['no_deep_table_penetration'] and max_t<=.001 and max_r<=.1 and limit_violations==0,
+        tasks=['A'] if sweep else ['B','C']
+        # Relative motion moves the object on purpose; the scenario validator judges that motion.
+        report={'passed':(moving or all(behavior.get(task,{}).get('behavior_pass',False) for task in tasks)) and behavior['no_deep_table_penetration'] and max_t<=.001 and max_r<=.1 and limit_violations==0,
                 'scope':'Physical manipulation and measured FK; geometry/visibility/tracking qualification remains separate',
                 'accepted_for_training':False,'frames':len(records),'max_fk_translation_m':max_t,'max_fk_rotation_deg':max_r,
                 'joint_limit_violation_frames':limit_violations,'behavior':behavior}
