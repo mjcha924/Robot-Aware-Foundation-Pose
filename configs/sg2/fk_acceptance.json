@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "written": "2026-12-08, before any SG2 capture was inspected",
+  "scope": "SG2 right arm and hand (subtree of arm_r_link1) plus the base-head-camera chain, 640x480 head camera",
+  "link_pose": {
+    "max_translation_mm": 1.0,
+    "max_rotation_deg": 0.1,
+    "source": "scripts/qualify_franka_tasks.py report gate: max_fk_translation_m <= 0.001, max_fk_rotation_deg <= 0.1"
+  },
+  "camera_chain": {
+    "max_translation_mm": 1.0,
+    "max_rotation_deg": 0.1,
+    "definition": "FK(head_link2) composed with the imported head_link2->optical transform vs the recorded T_world_camera",
+    "source": "same rigid-pose gate as link_pose"
+  },
+  "visible_mask_iou": {
+    "min": 0.90,
+    "min_reference_pixels": 500,
+    "definition": "FK-replayed right arm/hand silhouette vs simulator segmentation of the same link set, frames with at least min_reference_pixels",
+    "source": "scripts/audit_omy_exported_geometry.py target_mask_iou_min 0.90; at 640x480 a one-pixel boundary disagreement on a ~40 px wide arm silhouette costs ~5% IoU"
+  },
+  "depth_residual_p95": {
+    "max_mm": 3.0,
+    "min_samples": 100,
+    "definition": "per-frame p95 of |rendered FK depth - captured depth| over 3x3-eroded mask interior",
+    "source": "scripts/audit_omy_exported_geometry.py / validate_omy_sample.py robot_audit_depth_p95_m <= 0.003 with > 100 samples"
+  },
+  "missing_joint_policy": "Every moving joint, including the three mimic finger joints, must have a recorded measured value; none are filled with zeros or commands."
+}
