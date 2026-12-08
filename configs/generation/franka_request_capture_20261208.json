@@ -23,9 +23,9 @@
             12
           ],
           "finger_force_N": [
-            1.5,
             2.0,
-            2.5
+            1.8,
+            2.2
           ],
           "force_world_N": [
             [
@@ -108,12 +108,12 @@
         },
         "regrasp": {
           "first_finger_force_N": [
-            0.1,
             0.15,
-            0.05
+            0.15,
+            0.15
           ],
           "lift_check_m": 0.02,
-          "first_min_opening_m": 0.012
+          "first_min_opening_m": 0.0145
         }
       }
     },
@@ -141,9 +141,9 @@
             12
           ],
           "finger_force_N": [
-            0.45,
             0.6,
-            0.75
+            0.55,
+            0.65
           ],
           "force_world_N": [
             [
@@ -214,9 +214,9 @@
             ]
           ],
           "finger_force_N": [
-            0.9,
-            0.9,
-            0.9
+            1.5,
+            1.5,
+            1.5
           ],
           "weak_frames": [
             20,
@@ -226,12 +226,12 @@
         },
         "regrasp": {
           "first_finger_force_N": [
-            0.03,
-            0.045,
-            0.015
+            0.05,
+            0.05,
+            0.05
           ],
           "lift_check_m": 0.02,
-          "first_min_opening_m": 0.007
+          "first_min_opening_m": 0.009
         },
         "scaled_from_box_by_mass": 0.3
       }
@@ -261,9 +261,9 @@
             12
           ],
           "finger_force_N": [
-            1.8,
             2.4,
-            3.0
+            2.2,
+            2.6
           ],
           "force_world_N": [
             [
@@ -346,9 +346,9 @@
         },
         "regrasp": {
           "first_finger_force_N": [
-            0.12,
             0.18,
-            0.06
+            0.18,
+            0.18
           ],
           "lift_check_m": 0.02,
           "first_min_opening_m": 0.012
@@ -379,17 +379,19 @@
   ],
   "full_occlusion_model": {
     "box": [
-      0.32,
-      19.0
+      0.4,
+      41.0
     ],
     "cylinder": [
-      0.32,
-      19.0
+      0.4,
+      41.0
     ]
   },
   "full_occlusion_ray_fraction": 0.14,
   "push_sweep_frame": 50,
   "status": "2026-12-08 request: tuning; marker/banana grasp heights and failed-grasp forces are initial estimates",
   "push_occlusion_offset_m": 0.0,
-  "full_occlusion_clear_min_m": 0.18
+  "full_occlusion_clear_min_m": 0.18,
+  "push_occlusion_cycle_frames": 200,
+  "hidden_grasp_approach_offset_m": 0.15
 }

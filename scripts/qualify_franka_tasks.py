@@ -62,6 +62,7 @@ def main():
     p.add_argument('--disturbance-start-frame',type=int,default=0,help='noncontact_sweep frame')
     p.add_argument('--disturbance-frames',type=int,default=6)
     p.add_argument('--grip-force',type=float,default=40.,help='Finger drive maximum force, N')
+    p.add_argument('--approach-offset-xy',type=float,nargs=2,default=[0.,0.],help='Approach beside the grasp point; the descent moves in (hidden grasp from overhead)')
     p.add_argument('--held-weak-start',type=int,default=-1,help='carry frame; -1 disables')
     p.add_argument('--held-weak-frames',type=int,default=0)
     p.add_argument('--held-weak-force',type=float,default=0.,help='Finger drive maximum force while weak, N')
@@ -231,7 +232,10 @@ def main():
                 smooth=lambda t:float(np.clip(t,0,1)**2*(3-2*np.clip(t,0,1)))
                 desired=np.array([*a.target_xy,a.grasp_height+.15])
                 progress=0.
-                if phase=='descend':desired[2]=a.grasp_height+.15*(1-smooth(elapsed/90))
+                if phase=='approach':desired[:2]+=np.array(a.approach_offset_xy)
+                if phase=='descend':
+                    desired[2]=a.grasp_height+.15*(1-smooth(elapsed/90))
+                    desired[:2]+=np.array(a.approach_offset_xy)*(1-smooth(elapsed/60))
                 elif phase=='close':desired[2]=a.grasp_height
                 elif phase=='lift':desired[2]=a.grasp_height+lift*smooth(elapsed/60)
                 elif phase in ('carry','place','release','retreat'):

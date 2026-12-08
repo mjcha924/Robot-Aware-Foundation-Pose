@@ -288,6 +288,7 @@ class FrankaPandaAdapter(OmyAdapter):
             cmd+=['--disturbance-force-world-n',mass*PUSH['force_per_kg'][k][0],mass*PUSH['force_per_kg'][k][1],0,
                   '--disturbance-start-frame',c.get('push_sweep_frame',50),'--disturbance-frames',PUSH['frames'][k]]
             if 'push_occlusion_offset_m' in c:cmd[cmd.index('--occlusion-offset')+1]=str(c['push_occlusion_offset_m'])
+            if 'push_occlusion_cycle_frames' in c:cmd+=['--occlusion-cycle-override',c['push_occlusion_cycle_frames']]
         elif scenario in ('full_occlusion_short','full_occlusion_long'):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
@@ -297,6 +298,10 @@ class FrankaPandaAdapter(OmyAdapter):
             # Overhead, the forearm hid the object at the clear end: sweep toward the base, well off the ray.
             x,y=.45+dx,-.10+dy;norm=math.hypot(x,y)
             cmd+=['--occlusion-side-xy',-x/norm,-y/norm,'--occlusion-clear-min-m',c.get('full_occlusion_clear_min_m',.18)]
+        elif scenario=='hidden_grasp' and 'hidden_grasp_approach_offset_m' in c:
+            # From overhead the hovering hand hid the object at clip start; approach from the base side.
+            x,y=.45+dx,-.10+dy;norm=math.hypot(x,y);d=c['hidden_grasp_approach_offset_m']
+            cmd+=['--approach-offset-xy',-d*x/norm,-d*y/norm]
         elif MECHANISM.get(scenario) in ('slip','twist','regrasp'):
             cmd+=failed_grasp_arguments(obj.get('failed_grasp'),MECHANISM[scenario],repeat,robot='franka_panda')
             if scenario=='relative_motion_regrasp':
@@ -334,6 +339,14 @@ class FrankaPandaAdapter(OmyAdapter):
             start=next(i for i,r in enumerate(records) if r['phase']=='carry')
             if start<1:raise ValueError('Missing preceding measured state')
             return start,len(records)
+        if episode['scenario']=='relative_motion_regrasp':
+            # Two Panda grasp attempts plus place/release/retreat exceed the clip bound. Keep both attempts and
+            # the whole carry (task B needs close, lift, carry); start just before the first close.
+            phases={name:[i for i,r in enumerate(records) if r['phase']==name] for name in ('close','reopen','carry')}
+            if not all(phases.values()):raise ValueError('Missing regrasp phases')
+            start,stop=phases['close'][0]-45,phases['carry'][-1]+1
+            if start<1 or stop-start>self.config.get('maximum_clip_frames',900):raise ValueError('Regrasp clip out of bounds')
+            return start,stop
         return super().select_interval(episode,records)
 
     def prerequisites(self):
