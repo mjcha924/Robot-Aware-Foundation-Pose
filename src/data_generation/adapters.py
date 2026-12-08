@@ -8,6 +8,28 @@ import math
 from .plan import DELIVERED, MECHANISM, SCENARIOS
 
 # Free-object push (relative_motion_push): legacy expansion recipe, indexed by repeat. Force is per kg of object.
+# Full occlusion (2026-12-08 request): the Nov 29 noncontact occluder sweep. Hidden frames per sweep were
+# measured as slope*cycle - offset per object (scripts/continue_omy_expansion_20261129.py FULL_MODEL); the
+# validator, not this model, decides acceptance against FULL_OCCLUSION_BOUNDS_S.
+FULL_OCCLUSION_MODEL = {'box': (.43, 7.), 'cylinder': (.58, 32.5), 'asymmetric': (.58, 24.6)}
+FULL_OCCLUSION_TARGET_S = {'short': [.45, .6, .75, .5, .65, .8], 'long': [3.6, 4.0, 4.4, 3.8, 4.2, 4.6]}
+FULL_OCCLUSION_BOUNDS_S = {'short': (.1, 1.), 'long': (3., 8.)}
+FULL_OCCLUSION_AMPLITUDE = [-.09, -.07, -.11, -.08, -.10, -.12]
+FULL_OCCLUSION_RISE = [.08, .10, .07, .09, .06, .11]
+OCCLUSION_PREROLL = 300
+
+
+def full_occlusion_cycle(obj, kind, repeat):
+    slope, offset = FULL_OCCLUSION_MODEL[obj]
+    target = FULL_OCCLUSION_TARGET_S[kind][repeat % 6]*30
+    return max(40, round((target+offset)/slope))
+
+
+def occlusion_frames(cycle):
+    # sweep ends clear at 7/8 of the cycle; keep >= 3 s after it (two-second reappearance plus margin)
+    return OCCLUSION_PREROLL+max(240, round(cycle*.875)+90)
+
+
 PUSH = dict(force_per_kg=[[10, 0], [8, 3], [-10, 0], [9, -3], [-8, 2], [11, -2]], frames=[6, 8, 6, 7, 8, 5],
             start_frame=350, camera_fraction=.16)
 
@@ -108,6 +130,16 @@ class OmyAdapter:
                   '--occlusion-cycle-frames',150+15*repeat,
                   '--disturbance-force-world-n',mass*PUSH['force_per_kg'][k][0],mass*PUSH['force_per_kg'][k][1],0,
                   '--disturbance-start-frame',PUSH['start_frame'],'--disturbance-frames',PUSH['frames'][k]]
+        elif episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
+            kind=episode['scenario'].rsplit('_',1)[1];cycle=full_occlusion_cycle(episode['object'],kind,repeat)
+            amp=FULL_OCCLUSION_AMPLITUDE[repeat%6];rise=FULL_OCCLUSION_RISE[repeat%6]
+            if episode['object']=='cylinder':amp=-max(abs(amp),.10)  # Nov 29: smaller amplitudes left the clear pose occluding
+            if episode['object']=='asymmetric':amp,rise=-.20,.16
+            f=PUSH['camera_fraction']
+            cmd[cmd.index('--frames')+1]=str(occlusion_frames(cycle))
+            cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
+                  '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
+                  '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle]
         elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
@@ -144,6 +176,10 @@ class OmyAdapter:
         if episode['scenario'] in ('partial_occlusion','relative_motion_push'):
             if len(records)!=540:raise ValueError('Incomplete occlusion capture')
             return 300,540
+        if episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
+            sweep=[i for i,r in enumerate(records) if r['phase']=='noncontact_sweep']
+            if not sweep or sweep[0]!=OCCLUSION_PREROLL or sweep[-1]!=len(records)-1:raise ValueError('Incomplete occlusion capture')
+            return OCCLUSION_PREROLL,len(records)
         phases={name:[i for i,r in enumerate(records) if r['phase']==name]
                 for name in ('descend','close','carry','retreat')}
         if not all(phases.values()):raise ValueError('Missing manipulation phases')

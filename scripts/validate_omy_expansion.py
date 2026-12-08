@@ -10,6 +10,9 @@ from audit_omy_recovery_window import summarize
 from check_omy_task_behavior import drift
 
 
+HIDDEN_GRASP = {'max_visible_fraction': .05, 'min_hidden_s': .5}  # near-full definition as in the 2026-11-29 amendment
+
+
 def evaluate(sample, scenario, duration_bounds=None, near_full_max_visible=None, mechanism=None):
     sample = Path(sample)
     old = json.loads((sample/'validation/acceptance.json').read_text())
@@ -56,6 +59,12 @@ def evaluate(sample, scenario, duration_bounds=None, near_full_max_visible=None,
         behavior = json.loads((sample/'validation/task_behavior.json').read_text())
         checks['task_behavior'] &= bool(behavior['no_deep_table_penetration'])
         detail['independent_motion'] = {'motion': motion, 'final_two_second_drift': tail, 'robot_noncontact': noncontact, 'mechanism': force}
+    elif scenario == 'grasp_transport' and mechanism == 'hidden':
+        # Hidden grasp (2026-12-08): seen from above, the gripper covers the object while holding it.
+        hidden = summarize(geometry, hidden_max_visible_fraction=HIDDEN_GRASP['max_visible_fraction'])
+        detail['hidden_grasp'] = {**HIDDEN_GRASP, 'longest_hidden_s': hidden['longest_full_occlusion_s'],
+                                  'hidden_intervals': hidden['full_occlusion_intervals']}
+        checks['hidden_while_grasped'] = hidden['longest_full_occlusion_s'] >= HIDDEN_GRASP['min_hidden_s']
     elif scenario not in ('grasp_transport','release_retreat'):
         raise ValueError('Unknown scenario')
     expected = {'partial_occlusion':'A','full_occlusion':'A','relative_motion':'A','grasp_transport':'B','release_retreat':'C'}[scenario]
