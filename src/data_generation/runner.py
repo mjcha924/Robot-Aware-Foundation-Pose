@@ -109,7 +109,7 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         start,stop=adapter.select_interval(episode,records)
         write_json(raw/'interval_selection.json',dict(passed=capture_config.get('maximum_clip_frames') is None or stop-start<=capture_config['maximum_clip_frames'],start=start,stop=stop,frames=stop-start,
             maximum_clip_frames=capture_config.get('maximum_clip_frames'),
-            policy='Retain task phases and recovery; optional duration bound trims approach only, preserving at least 30 approach frames.'))
+            policy='Retain task phases and recovery; optional duration bound trims approach only, preserving at least 30 approach frames (regrasp: trims the tail of the final retreat, keeping at least 90 retreat frames).'))
         require_report(raw/'interval_selection.json','passed')
         stage('geometry',[py,'scripts/audit_omy_exported_geometry.py',raw,'--model',obj['model'],
                           '--start',start,'--stop',stop,'--output',geometry,*robot_args])
@@ -118,7 +118,8 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
                          '--start',start,'--stop',stop,'--task',task,'--object',episode['object'],
                          '--seed',episode['physics_seed'],'--parent-group',episode['parent_group_id'],'--split',episode['split'],*robot_args])
         stage('technical',[py,'scripts/validate_omy_sample.py',sample,'--model-audit',obj['model_audit'],
-                           '--geometry-audit',geometry,'--gates','configs/omy_tracking/expansion_acceptance.json'])
+                           '--geometry-audit',geometry,'--gates','configs/omy_tracking/expansion_acceptance.json',
+                           *(['--object-motion-by-scenario'] if moving else [])])
         require_report(sample/'validation/acceptance.json','technical_pass')
         scenario_report=sample/'validation/expansion_acceptance.json'
         mechanism=['--mechanism',MECHANISM[episode['scenario']]] if episode['scenario'] in MECHANISM else []

@@ -498,7 +498,8 @@ try:
             finger_drive.CreateStiffnessAttr(100)
             finger_drive.CreateDampingAttr(4)
             grip_torque=a.gripper_max_torque
-            if regrasp_state=='first':grip_torque=a.regrasp_first_torque
+            # Weak only while the first attempt closes and lifts; full torque keeps the open gripper in shape.
+            if regrasp_state=='first' and phase in ('close','lift'):grip_torque=a.regrasp_first_torque
             weak_active=carry_start is not None and a.held_weak_start>=0 and a.held_weak_start<=i-carry_start<a.held_weak_start+a.held_weak_frames
             if weak_active:grip_torque=a.held_weak_torque
             finger_drive.CreateMaxForceAttr(grip_torque)

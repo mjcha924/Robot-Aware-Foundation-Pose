@@ -24,8 +24,12 @@ def failed_grasp_arguments(recipe, mechanism, repeat):
     spec = recipe[mechanism]
     pick = lambda key: spec[key][repeat % len(spec[key])]
     if mechanism == 'slip':
-        return ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('frames'),
+        args = ['--held-weak-start', pick('start_carry_frame'), '--held-weak-frames', pick('frames'),
                 '--held-weak-torque', pick('torque_Nm')]
+        if 'force_world_N' in spec:  # optional load jerk through the object origin during the weak window (no lever arm)
+            args += ['--held-force-world-n', *pick('force_world_N'), '--held-force-offset-m', 0, 0, 0,
+                     '--held-force-start', pick('start_carry_frame'), '--held-force-frames', pick('force_frames')]
+        return args
     if mechanism == 'twist':
         args = ['--held-force-world-n', *pick('force_world_N'), '--held-force-offset-m', *pick('offset_world_m'),
                 '--held-force-start', pick('start_carry_frame'), '--held-force-frames', pick('frames')]
@@ -45,11 +49,20 @@ def placement_offset(config, repeat):
     return tuple(offsets[repeat])
 
 
-def bounded_interval(config, start, stop, records, scenario):
+RETREAT_KEPT_FRAMES=90  # >= the 60-frame final-rest window checked after release
+
+
+def bounded_interval(config, start, stop, records, scenario, trim_retreat=False):
     limit=config.get('maximum_clip_frames')
     if limit is None:return start,stop
     if type(limit) is not int or limit<=0:raise ValueError('Invalid clip duration bound')
     if stop-start<=limit:return start,stop
+    if trim_retreat:
+        # Two grasp attempts (regrasp) lengthen the task itself; drop only the tail of the final retreat.
+        retreat=[i for i in range(start,stop) if records[i]['phase']=='retreat']
+        if retreat and retreat[-1]==stop-1 and start+limit>=retreat[0]+RETREAT_KEPT_FRAMES:
+            return start,start+limit
+        raise ValueError('Duration bound would remove task evidence or the final retreat')
     proposed=stop-limit
     descents=[i for i,r in enumerate(records) if r['phase']=='descend']
     if scenario!='grasp_transport' or not descents or proposed>descents[0]-30 or any(r['phase']!='approach' for r in records[start:proposed]):
@@ -140,7 +153,8 @@ class OmyAdapter:
             warmup=[i for i,r in enumerate(records) if r['phase']=='preposition']
             if warmup:start=max(start,warmup[-1]+1)
         if start<1:raise ValueError('Missing measured preceding state')
-        return bounded_interval(self.config,start,len(records),records,'grasp_transport' if grasping else episode['scenario'])
+        return bounded_interval(self.config,start,len(records),records,'grasp_transport' if grasping else episode['scenario'],
+                                trim_retreat=episode['scenario']=='relative_motion_regrasp')
 
     def prerequisites(self):
         c=self.config

@@ -14,6 +14,8 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('sample',type=Path);p.add_argument('--model-audit',type=Path,required=True)
 p.add_argument('--geometry-audit',type=Path,required=True)
 p.add_argument('--gates',type=Path,default=Path('configs/omy_tracking/acceptance.json'))
+p.add_argument('--object-motion-by-scenario',action='store_true',help='Relative-motion variants (push, failed grasp): the object is meant to move, '
+               'so the stationary/no-slip part of task behavior is judged by validate_omy_expansion.py; penetration and phase checks stay here')
 a=p.parse_args();root=a.sample;manifest=json.loads((root/'manifest.json').read_text());meta=manifest.get('robot_tracking',manifest.get('omy_tracking'))
 parent=Path(manifest['source']['diagnostic_parent']);start,stop=meta['parent_interval'];gates=json.loads(a.gates.read_text())
 checks={};details={}
@@ -55,7 +57,9 @@ else:
  checks.update(camera_and_object_overlay=False,robot_fk_overlay=False,amodal_visibility=False)
 fk=load(parent/'all_link_fk_audit.json');checks['robot_fk_overlay'] &= bool(fk and fk['passed'])
 behavior=load(parent/'task_behavior.json');task=meta['task']
-checks['task_behavior']=bool(behavior and behavior.get(task,{}).get('behavior_pass') and behavior['no_deep_table_penetration'])
+moving=a.object_motion_by_scenario
+checks['task_behavior']=bool(behavior and (moving or behavior.get(task,{}).get('behavior_pass')) and behavior['no_deep_table_penetration'])
+if moving:details['task_behavior_scope']='Object motion judged by the scenario validator; this check covers penetration and task phases only'
 phases=[r['task_phase'] for r in rows]
 checks['task_behavior'] &= (all(x=='noncontact_sweep' for x in phases) if task=='A' else all(x in phases for x in (['close','lift','carry'] if task=='B' else ['carry','place','release','retreat'])))
 if task=='C':checks['task_behavior'] &= bool(behavior and behavior.get('B',{}).get('behavior_pass'))
@@ -65,7 +69,7 @@ if task=='B':
  if len(held)!=30 or not carried:checks['task_behavior']=False
  else:
   movement=drift(target[[held[-1],carried[-1]]]);slip=drift(relative[[held[-1]]+carried])
-  checks['task_behavior'] &= movement['translation_m']>=gates['minimum_carry_translation_m'] and movement['rotation_deg']>=gates['minimum_carry_rotation_deg'] and slip['translation_m']<=.01 and slip['rotation_deg']<=10
+  checks['task_behavior'] &= movement['translation_m']>=gates['minimum_carry_translation_m'] and movement['rotation_deg']>=gates['minimum_carry_rotation_deg'] and (moving or (slip['translation_m']<=.01 and slip['rotation_deg']<=10))
   details['clip_carry_motion']=movement;details['clip_carry_relative_drift']=slip
 provenance=load(parent/'capture_provenance.json');snapshot=parent/'generator_snapshot.py'
 checks['physical_grasp_provenance']=bool(provenance and not provenance['attachment_used'] and not provenance['physics_state_directly_set_during_episode'] and snapshot.is_file() and hashlib.sha256(snapshot.read_bytes()).hexdigest()==provenance['generator_sha256'])
