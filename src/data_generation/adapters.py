@@ -287,14 +287,19 @@ class FrankaPandaAdapter(OmyAdapter):
             k=repeat%len(PUSH['frames']);mass=obj.get('mass_kg',.1)*obj.get('push_force_scale',1.)
             cmd+=['--disturbance-force-world-n',mass*PUSH['force_per_kg'][k][0],mass*PUSH['force_per_kg'][k][1],0,
                   '--disturbance-start-frame',c.get('push_sweep_frame',50),'--disturbance-frames',PUSH['frames'][k]]
+            if 'push_occlusion_offset_m' in c:cmd[cmd.index('--occlusion-offset')+1]=str(c['push_occlusion_offset_m'])
         elif scenario in ('full_occlusion_short','full_occlusion_long'):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
             cmd[cmd.index('--occlusion-finger-opening')+1]='0.04'  # open fingers: wider silhouette
             cmd+=['--occlusion-cycle-override',cycle,'--occlusion-lead-frames',OCCLUSION_LEAD,
                   '--sweep-frames',self.sweep_frames(episode),'--occlusion-ray-fraction',c.get('full_occlusion_ray_fraction',.14)]
+            # Overhead, the forearm hid the object at the clear end: sweep toward the base, well off the ray.
+            x,y=.45+dx,-.10+dy;norm=math.hypot(x,y)
+            cmd+=['--occlusion-side-xy',-x/norm,-y/norm,'--occlusion-clear-min-m',c.get('full_occlusion_clear_min_m',.18)]
         elif MECHANISM.get(scenario) in ('slip','twist','regrasp'):
             cmd+=failed_grasp_arguments(obj.get('failed_grasp'),MECHANISM[scenario],repeat,robot='franka_panda')
+            if scenario=='relative_motion_regrasp':cmd+=['--frames',2100]  # two grasp attempts
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if 'camera_view' in episode or 'camera' in c:

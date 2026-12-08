@@ -56,6 +56,8 @@ def main():
     p.add_argument('--occlusion-ray-fraction',type=float,default=.14,help='Occluder at this multiple of (camera eye - object) from the object')
     p.add_argument('--occlusion-cycle-override',type=int,default=0,help='Sweep cycle frames applied after any design (full occlusion)')
     p.add_argument('--occlusion-lead-frames',type=int,default=0,help='Clear sweep frames before the cycle starts')
+    p.add_argument('--occlusion-side-xy',type=float,nargs=2,help='World XY direction of the clear end of the sweep (default: perpendicular to the camera ray)')
+    p.add_argument('--occlusion-clear-min-m',type=float,default=0.,help='Minimum distance of the clear end from the camera ray')
     p.add_argument('--disturbance-force-world-n',type=float,nargs=3,default=[0.,0.,0.])
     p.add_argument('--disturbance-start-frame',type=int,default=0,help='noncontact_sweep frame')
     p.add_argument('--disturbance-frames',type=int,default=6)
@@ -261,13 +263,14 @@ def main():
                     # The native joint drives follow this target; no body poses are set.
                     centre=np.array([*a.target_xy,1.04])
                     ray=np.array(a.camera_eye)-centre
-                    side=np.array([-ray[1],ray[0],0.]);side/=np.linalg.norm(side)
+                    side=np.array([-ray[1],ray[0],0.]) if a.occlusion_side_xy is None else np.array([*a.occlusion_side_xy,0.])
+                    side/=np.linalg.norm(side)
                     amount=0. if phase=='approach' else smooth((elapsed-a.occlusion_lead_frames-60)/60)*(1-smooth((elapsed-a.occlusion_lead_frames-180)/60))
                     desired=centre+a.occlusion_ray_fraction*ray+side*(.12+amount*(a.occlusion_offset-.12))
                     if design:
                         cycle=a.occlusion_cycle_override or design['parameters']['occlusion_cycle_frames']
                         amount=0. if phase=='approach' else sweep_coverage(max(0,elapsed-a.occlusion_lead_frames)/cycle,design)
-                        distance=np.linalg.norm(design['parameters']['sweep_xy_m'])
+                        distance=max(np.linalg.norm(design['parameters']['sweep_xy_m']),a.occlusion_clear_min_m)
                         desired=centre+a.occlusion_ray_fraction*ray+side*(distance+amount*(a.occlusion_offset-distance))
                         desired[2]+=design['parameters']['clearance_m']*(1-amount)
                 yaw=design['parameters']['yaw_deg'] if design else 25
