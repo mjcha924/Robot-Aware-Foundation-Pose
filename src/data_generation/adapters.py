@@ -29,9 +29,12 @@ def full_occlusion_cycle(obj, kind, repeat):
     return max(40, round((target+offset)/slope))
 
 
+OCCLUSION_LEAD = 30  # clear frames at clip start before the sweep (task A: first 15 frames >= 0.8 visible)
+
+
 def occlusion_frames(cycle):
     # sweep ends clear at 7/8 of the cycle; keep >= 3 s after it (two-second reappearance plus margin)
-    return OCCLUSION_PREROLL+max(240, round(cycle*.875)+90)
+    return OCCLUSION_PREROLL+OCCLUSION_LEAD+max(240, round(cycle*.875)+90)
 
 
 PUSH = dict(force_per_kg=[[10, 0], [8, 3], [-10, 0], [9, -3], [-8, 2], [11, -2]], frames=[6, 8, 6, 7, 8, 5],
@@ -144,7 +147,8 @@ class OmyAdapter:
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
                   '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
                   '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle,
-                  '--occlusion-cycle-override',cycle,'--occlusion-gripper-close',0.]  # open fingers: wider silhouette
+                  '--occlusion-cycle-override',cycle,'--occlusion-gripper-close',0.,
+                  '--occlusion-preroll',OCCLUSION_PREROLL+OCCLUSION_LEAD]  # open fingers: wider silhouette
         elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
@@ -183,7 +187,7 @@ class OmyAdapter:
             return 300,540
         if episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
             sweep=[i for i,r in enumerate(records) if r['phase']=='noncontact_sweep']
-            if not sweep or sweep[0]!=OCCLUSION_PREROLL or sweep[-1]!=len(records)-1:raise ValueError('Incomplete occlusion capture')
+            if not sweep or sweep[0]!=OCCLUSION_PREROLL+OCCLUSION_LEAD or sweep[-1]!=len(records)-1:raise ValueError('Incomplete occlusion capture')
             return OCCLUSION_PREROLL,len(records)
         phases={name:[i for i,r in enumerate(records) if r['phase']==name]
                 for name in ('descend','close','carry','retreat')}
