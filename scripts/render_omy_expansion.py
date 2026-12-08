@@ -63,6 +63,7 @@ p.add_argument('--occlusion-probe',action='store_true')
 p.add_argument('--occlusion-preroll',type=int,default=300)
 p.add_argument('--occlusion-cycle-frames',type=int,default=240)
 p.add_argument('--occlusion-cycle-override',type=int,default=0,help='Cycle frames applied after any design (full_occlusion short/long)')
+p.add_argument('--occlusion-lead-frames',type=int,default=0,help='Clear sweep frames (coverage 0) before the cycle starts')
 p.add_argument('--occlusion-centre-x',type=float,default=0.323)
 p.add_argument('--occlusion-y',type=float,default=-0.334)
 p.add_argument('--occlusion-z',type=float,default=1.135)
@@ -427,7 +428,7 @@ try:
                 desired[:2]+=progress*progress*(3-2*progress)*np.array([a.retreat_x,a.retreat_y])
             if a.occlusion_probe:
                 phase='noncontact_preroll' if i<a.occlusion_preroll else 'noncontact_sweep'
-                progress=max(0,i-a.occlusion_preroll)/a.occlusion_cycle_frames
+                progress=max(0,i-a.occlusion_preroll-a.occlusion_lead_frames)/a.occlusion_cycle_frames
                 ramp=np.clip((progress-.125)/.25,0,1) if progress<.5 else 1-np.clip((progress-.625)/.25,0,1)
                 coverage=ramp*ramp*(3-2*ramp)
                 if design:coverage=sweep_coverage(progress,design)

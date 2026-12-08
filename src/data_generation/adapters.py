@@ -148,7 +148,7 @@ class OmyAdapter:
                   '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
                   '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle,
                   '--occlusion-cycle-override',cycle,'--occlusion-gripper-close',0.,
-                  '--occlusion-preroll',OCCLUSION_PREROLL+OCCLUSION_LEAD]  # open fingers: wider silhouette
+                  '--occlusion-lead-frames',OCCLUSION_LEAD]  # lead frames stay in the noncontact_sweep phase (task A)  # open fingers: wider silhouette
         elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
@@ -187,7 +187,7 @@ class OmyAdapter:
             return 300,540
         if episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
             sweep=[i for i,r in enumerate(records) if r['phase']=='noncontact_sweep']
-            if not sweep or sweep[0]!=OCCLUSION_PREROLL+OCCLUSION_LEAD or sweep[-1]!=len(records)-1:raise ValueError('Incomplete occlusion capture')
+            if not sweep or sweep[0]!=OCCLUSION_PREROLL or sweep[-1]!=len(records)-1:raise ValueError('Incomplete occlusion capture')
             return OCCLUSION_PREROLL,len(records)
         phases={name:[i for i,r in enumerate(records) if r['phase']==name]
                 for name in ('descend','close','carry','retreat')}
