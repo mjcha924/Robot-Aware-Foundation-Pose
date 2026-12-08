@@ -11,7 +11,9 @@ from .plan import DELIVERED, MECHANISM, SCENARIOS
 # Full occlusion (2026-12-08 request): the Nov 29 noncontact occluder sweep. Hidden frames per sweep were
 # measured as slope*cycle - offset per object (scripts/continue_omy_expansion_20261129.py FULL_MODEL); the
 # validator, not this model, decides acceptance against FULL_OCCLUSION_BOUNDS_S.
-FULL_OCCLUSION_MODEL = {'box': (.43, 7.), 'cylinder': (.58, 32.5), 'asymmetric': (.58, 24.6)}
+# Overhead view, refit 2026-12-08 from batches 8/10 (box: 48->18, 58->23, 267->105 frames; marker: 79->32, 242->98).
+# The banana cannot be fully hidden by the gripper from overhead (>= 12% visible), so it has no entry.
+FULL_OCCLUSION_MODEL = {'box': (.40, 1.), 'cylinder': (.405, 0.)}
 FULL_OCCLUSION_TARGET_S = {'short': [.45, .6, .75, .5, .65, .8], 'long': [3.6, 4.0, 4.4, 3.8, 4.2, 4.6]}
 FULL_OCCLUSION_BOUNDS_S = {'short': (.1, 1.), 'long': (3., 8.)}
 FULL_OCCLUSION_AMPLITUDE = [-.09, -.07, -.11, -.08, -.10, -.12]
@@ -130,7 +132,7 @@ class OmyAdapter:
         cmd+=['--synchronized-capture']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if episode['scenario']=='relative_motion_push':
-            k=repeat%len(PUSH['frames']);f=PUSH['camera_fraction'];mass=s['mass_kg']
+            k=repeat%len(PUSH['frames']);f=PUSH['camera_fraction'];mass=s['mass_kg']*s.get('push_force_scale',1.)
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
                   '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
                   '--occlusion-amplitude',-.09-.005*repeat,'--occlusion-clearance-rise',.08+.005*repeat,
