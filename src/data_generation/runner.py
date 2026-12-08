@@ -124,8 +124,9 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
         scenario_report=sample/'validation/expansion_acceptance.json'
         mechanism=['--mechanism',MECHANISM[episode['scenario']]] if episode['scenario'] in MECHANISM else []
         if episode['scenario'] in ('full_occlusion_short','full_occlusion_long'):
-            from .adapters import FULL_OCCLUSION_BOUNDS_S
-            mechanism+=['--duration-bounds',*FULL_OCCLUSION_BOUNDS_S[MECHANISM[episode['scenario']]]]
+            from .adapters import FULL_OCCLUSION_BOUNDS_S,FULL_OCCLUSION_NEAR_FULL_MAX_VISIBLE
+            mechanism+=['--duration-bounds',*FULL_OCCLUSION_BOUNDS_S[MECHANISM[episode['scenario']]],
+                        '--near-full-max-visible',FULL_OCCLUSION_NEAR_FULL_MAX_VISIBLE]
         stage('scenario',[py,'scripts/validate_omy_expansion.py',sample,'--scenario',DELIVERED[episode['scenario']],*mechanism,'--output',scenario_report])
         require_report(scenario_report,'passed')
         stage('video',[py,'scripts/encode_omy_review.py',sample])

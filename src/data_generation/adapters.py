@@ -19,7 +19,8 @@ FULL_OCCLUSION_RISE = [.08, .10, .07, .09, .06, .11]
 OCCLUSION_PREROLL = 300
 # Occluder on the camera-object ray at this fraction toward the camera. At 0.16 (push, Nov 29) the gripper
 # left 10-20% of the object visible; closer to the camera it covers more of the image.
-FULL_OCCLUSION_CAMERA_FRACTION = .35
+FULL_OCCLUSION_CAMERA_FRACTION = .16  # reachable; 0.22 left the effector 76 mm off the ray and 0.35 (z 1.55 m) out of reach
+FULL_OCCLUSION_NEAR_FULL_MAX_VISIBLE = .05  # user decision 2026-11-29: hidden = visible/amodal <= 0.05
 
 
 def full_occlusion_cycle(obj, kind, repeat):
@@ -143,7 +144,7 @@ class OmyAdapter:
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+f*(eye[0]-x),
                   '--occlusion-y',y+f*(eye[1]-y),'--occlusion-z',z+f*(eye[2]-z),
                   '--occlusion-amplitude',amp,'--occlusion-clearance-rise',rise,'--occlusion-cycle-frames',cycle,
-                  '--occlusion-cycle-override',cycle]
+                  '--occlusion-cycle-override',cycle,'--occlusion-gripper-close',0.]  # open fingers: wider silhouette
         elif episode['scenario']=='partial_occlusion':
             cmd+=['--occlusion-probe','--occlusion-centre-x',x+.1*(eye[0]-x),
                   '--occlusion-y',y+.1*(eye[1]-y),'--occlusion-z',z+.1*(eye[2]-z),
