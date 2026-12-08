@@ -36,6 +36,7 @@ def smooth(t):
 # ZED Mini minimum depth is 0.1 m. A 0.02 m near plane rendered the inside of the camera's own lens
 # housing (every depth 20-23 mm in capture_smoke_002).
 NEAR_CLIP_M = .1
+HIDDEN_MARKER_LINKS = ('end_effector_l_link', 'end_effector_r_link')
 # Joint-space unfold before IK (right arm joints 1-7). The arm starts hanging under the shoulder, 0.68 m below
 # the tabletop; reaching straight forward jammed the hand against the table front (capture_smoke_002).
 # Abduct first (hand rises out to the robot's right, behind the table edge), fold the elbow and wrist, then IK
@@ -115,6 +116,16 @@ def main():
             for x in instances:
                 x.SetInstanceable(False)
         geometry = robot_path+'/Geometry'
+        # The official URDF gives end_effector_{l,r}_link a 1 cm red debug box (no collision, no mass). It is not
+        # on the real robot, so hide those visuals from the render; physics and kinematics are unchanged.
+        hidden_markers = []
+        for x in Usd.PrimRange(robot.GetPrim()):
+            if x.GetName() in HIDDEN_MARKER_LINKS:
+                for y in Usd.PrimRange(x):
+                    if y.IsA(UsdGeom.Gprim) and UsdGeom.Imageable(y).ComputePurpose() not in (UsdGeom.Tokens.guide, UsdGeom.Tokens.proxy):
+                        UsdGeom.Imageable(y).MakeInvisible(); hidden_markers.append(str(y.GetPath()))
+        if len({m.split('/end_effector_')[1].split('/')[0] for m in hidden_markers}) != len(HIDDEN_MARKER_LINKS):
+            raise RuntimeError(f'Expected one debug marker visual per end-effector link, found {hidden_markers}')
         physics = UsdPhysics.Scene.Define(stage, '/World/Physics')
         physics.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1)); physics.CreateGravityMagnitudeAttr(9.81)
         PhysxSchema.PhysxSceneAPI.Apply(physics.GetPrim()).CreateTimeStepsPerSecondAttr(120)
@@ -408,7 +419,9 @@ def main():
                       'generator_sha256': hashlib.sha256((a.output/'generator_snapshot.py').read_bytes()).hexdigest(),
                       'asset': {'usd': str(a.asset.resolve()), 'sha256': hashlib.sha256(a.asset.read_bytes()).hexdigest(),
                                 'record': str(a.asset_record.resolve()), 'importer': record['importer']},
-                      'scene_sha256': hashlib.sha256(a.scene.read_bytes()).hexdigest(), 'source_hashes': source_hashes}
+                      'scene_sha256': hashlib.sha256(a.scene.read_bytes()).hexdigest(), 'source_hashes': source_hashes,
+                      'render_only_changes': {'hidden_debug_marker_visuals': hidden_markers,
+                                              'reason': 'URDF end-effector 1 cm red box markers; not on the physical robot'}}
         (a.output/'capture_provenance.json').write_text(json.dumps(provenance, indent=2))
         print(json.dumps({'frames': len(records), 'clip_start': start, 'segments': boundaries}), flush=True)
     except Exception:

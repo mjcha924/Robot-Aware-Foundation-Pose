@@ -43,8 +43,9 @@ def main():
     geometry = json.loads((a.robot_geometry/'manifest.json').read_text())
     right = diag['right_arm_hand_links']
     exported = [l['name'] for l in geometry['links']]
-    if sorted(exported) != sorted(right):
-        raise ValueError(f'Exported links differ from the right arm/hand set: {sorted(set(exported) ^ set(right))}')
+    frame_only = geometry.get('links_without_visual_geometry', [])
+    if sorted(exported+frame_only) != sorted(right):
+        raise ValueError(f'Exported links differ from the right arm/hand set: {sorted(set(exported+frame_only) ^ set(right))}')
     camera = diag['camera']
     out.mkdir(parents=True, exist_ok=False)
     for folder in ['rgb', 'depth', 'masks', 'mesh', 'robot', 'validation', 'validation/masks', 'validation/right_arm_masks']:
@@ -70,7 +71,7 @@ def main():
             labels.write(json.dumps({'frame_id': fid, 'timestamp_s': r['physics_time_s']-t0, 'phase': r['phase'],
                                      'T_world_camera': r['T_world_camera'], 'T_world_effector': r['T_world_effector'],
                                      'T_world_object_gt': r['validation_T_world_object_gt'],
-                                     'T_world_robot_links': {n: r['validation_T_world_robot_links'][n] for n in right}})+'\n')
+                                     'T_world_robot_links': {n: r['validation_T_world_robot_links'][n] for n in exported}})+'\n')
             contacts.write(json.dumps({'frame_id': fid, 'events': r['validation_contact_events']})+'\n')
     prev = observation(previous, 'previous')
     (out/'previous_robot_state.json').write_text(json.dumps(prev))
@@ -118,7 +119,8 @@ def main():
             'previous_robot_state_file': 'previous_robot_state.json',
             'render_settings': {'resolution': [width, height], 'synchronized_capture': True, 'timestamp_clock': 'physics, zero at first clip frame'},
             'effector_link': 'gripper_r_rh_p12_rn_base', 'effector_offset_m': [0, 0, .10],
-            'segments_file': 'validation/segments.json', 'source_parent_interval': [clip[0]['frame'], clip[-1]['frame']+1]},
+            'segments_file': 'validation/segments.json', 'right_arm_hand_links': right,
+            'links_without_visual_geometry': frame_only, 'source_parent_interval': [clip[0]['frame'], clip[-1]['frame']+1]},
         'source': {'raw_capture': str(raw.resolve()), 'raw_diagnostics_sha256': sha(raw/'diagnostics.json')},
     }
     (out/'manifest.json').write_text(json.dumps(manifest, indent=1))

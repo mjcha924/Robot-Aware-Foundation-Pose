@@ -45,7 +45,7 @@ def main():
     T_head_optical = np.asarray(camera['head_link2_to_optical_imported'])
     K = np.asarray(m['camera']['K']); W, H = m['image']['width'], m['image']['height']
     tree = KinematicTree(inventory, names)
-    right = [l['name'] for l in m['robot_geometry']['links']]
+    right = ext.get('right_arm_hand_links') or [l['name'] for l in m['robot_geometry']['links']]  # incl. frame-only links
     chain = [n for n in ('base_link', 'arm_base_link', 'head_link1', 'head_link2') if n in {x.rsplit('/', 1)[-1] for x in tree.links}]
     checked = chain+right
     # Missing joints: every moving joint must be measured (inventory and recorded names agree).
@@ -103,8 +103,12 @@ def main():
         draw.rectangle([0, 0, W, 18], fill=(0, 0, 0))
         draw.text((4, 3), f"{tag} {o['frame_id']}  FK vs sim max {f['max_link_translation_mm']:.3f} mm / {f['max_link_rotation_deg']:.3f} deg  camera chain {f['camera_chain_mm']:.3f} mm", fill=(255, 255, 0))
         path = out/f"{tag}_{o['frame_id']}.png"; image.save(path); return path.name
+    min_px = limits['visible_mask_iou']['min_reference_pixels']
+    arm_px = [int((np.asarray(Image.open(root/'validation/right_arm_masks'/(o['frame_id']+'.png'))) > 0).sum()) for o in obs]
     for s in segments:
         frames = list(range(int(s['start_frame_id']), int(s['stop_frame_id_exclusive'])))
+        visible = [i for i in frames if arm_px[i] >= min_px]
+        frames = visible or frames  # prefer frames where the arm is in view, so the overlay shows it
         ranked = sorted(frames, key=lambda i: per_frame[i]['max_link_translation_mm'])
         overlays[s['phase']] = {'representative': overlay(ranked[len(ranked)//2], s['phase']+'_median'),
                                 'worst': overlay(ranked[-1], s['phase']+'_worst')}

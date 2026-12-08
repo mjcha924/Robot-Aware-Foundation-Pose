@@ -138,6 +138,8 @@ def main():
                                'first_frame_visible_fraction': rows[0]['visible_fraction']}
     checks['first_frame_box_visible'] = rows[0]['visible_fraction'] >= LIMITS['unoccluded_visible_fraction']
     report = {'passed': all(checks.values()), 'checks': checks, 'details': details, 'frames': rows}
+    report = json.loads(json.dumps(report, default=lambda v: v.item() if hasattr(v, 'item') else str(v)))  # numpy scalars
+    checks = report['checks']
     (root/'validation/clip_check.json').write_text(json.dumps(report, indent=1))
     print(json.dumps({'passed': report['passed'], 'checks': checks, 'reprojection': details['reprojection'],
                       'head_only': details.get('head_only'), 'box_fixed': details['box_fixed']}, indent=1))
