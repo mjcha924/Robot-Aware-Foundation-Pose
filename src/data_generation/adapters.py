@@ -299,7 +299,8 @@ class FrankaPandaAdapter(OmyAdapter):
             cmd+=['--occlusion-side-xy',-x/norm,-y/norm,'--occlusion-clear-min-m',c.get('full_occlusion_clear_min_m',.18)]
         elif MECHANISM.get(scenario) in ('slip','twist','regrasp'):
             cmd+=failed_grasp_arguments(obj.get('failed_grasp'),MECHANISM[scenario],repeat,robot='franka_panda')
-            if scenario=='relative_motion_regrasp':cmd+=['--frames',2100]  # two grasp attempts
+            if scenario=='relative_motion_regrasp':
+                cmd+=['--frames',2100,'--regrasp-first-min-opening',obj['failed_grasp']['regrasp'].get('first_min_opening_m',0.)]  # two grasp attempts
         if 'design' in episode:cmd+=['--design-config',output.parent/'design.json']
         if c.get('enable_self_collisions'):cmd+=['--enable-self-collisions']
         if 'camera_view' in episode or 'camera' in c:

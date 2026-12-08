@@ -71,6 +71,7 @@ def main():
     p.add_argument('--held-force-frames',type=int,default=0)
     p.add_argument('--regrasp-first-force',type=float,default=0.,help='>0: first grasp uses this finger force and is retried once if the lift fails')
     p.add_argument('--regrasp-lift-check-m',type=float,default=.02)
+    p.add_argument('--regrasp-first-min-opening',type=float,default=0.,help='Per-finger target floor (m) during the weak first grasp; the fingers slide off the object and must not meet')
     p.add_argument('--reopen-frames',type=int,default=45)
     a=p.parse_args()
     sweep=a.scenario in SWEEP_SCENARIOS
@@ -299,7 +300,8 @@ def main():
                 # Collision, visibility and target-contact gates still qualify A.
                 if sweep:opening=a.occlusion_finger_opening
                 grip=a.grip_force
-                if regrasp_state=='first' and phase in ('close','lift'):grip=a.regrasp_first_force
+                if regrasp_state=='first' and phase in ('close','lift'):
+                    grip=a.regrasp_first_force;opening=max(opening,a.regrasp_first_min_opening)
                 if carry_start is not None and a.held_weak_start>=0 and a.held_weak_start<=frame-carry_start<a.held_weak_start+a.held_weak_frames:grip=a.held_weak_force
                 for name in finger_names:UsdPhysics.DriveAPI(joints[name],'linear').GetMaxForceAttr().Set(grip)
                 if controller_diagnostic is not None:controller_diagnostic['finger_max_force_N']=grip
@@ -407,7 +409,7 @@ def main():
                     'source_hashes':source_hashes,
                     'failed_grasp':{'held_weak':{'start_carry_frame':a.held_weak_start,'frames':a.held_weak_frames,'finger_max_force_N':a.held_weak_force},
                                     'held_force':{'force_world_N':a.held_force_world_n,'offset_world_m':a.held_force_offset_m,'start_carry_frame':a.held_force_start,'frames':a.held_force_frames},
-                                    'regrasp':{'first_finger_max_force_N':a.regrasp_first_force,'lift_check_m':a.regrasp_lift_check_m,'events':regrasp_events},
+                                    'regrasp':{'first_finger_max_force_N':a.regrasp_first_force,'first_min_opening_m':a.regrasp_first_min_opening,'lift_check_m':a.regrasp_lift_check_m,'events':regrasp_events},
                                     'carry_start_frame':carry_start,'grip_force_N':a.grip_force,
                                     'mechanism':'Finger drive force limit and PhysX forces at a point; no pose or velocity teleportation'},
                     'external_disturbance':{'mechanism':'PhysX world-frame force at body transform; no pose or velocity teleportation',
