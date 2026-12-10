@@ -20,7 +20,10 @@ def main():
     a = p.parse_args()
     accepted = {}
     for status in sorted(a.root.glob('request_20261208_*/*/status.json')):
-        s = json.loads(status.read_text())
+        text = status.read_text().strip()
+        if not text:  # clip still running or interrupted
+            continue
+        s = json.loads(text)
         if not s.get('accepted'):
             continue
         episode = json.loads((status.parent/'episode.json').read_text())

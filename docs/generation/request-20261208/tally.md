@@ -3,7 +3,7 @@
 | omy | relative_motion | 25 | 24 |
 | omy | full_occlusion | 17 | 16 |
 | omy | hidden_grasp | 8 | 8 |
-| franka_panda | relative_motion | 7 | 12 |
+| franka_panda | relative_motion | 9 | 12 |
 | franka_panda | full_occlusion | 4 | 8 |
 | franka_panda | hidden_grasp | 2 | 4 |
 
@@ -17,6 +17,8 @@
 | franka_panda_box_full_occlusion_short_02_compact_desk_view_overhead | full_occlusion_short | box | request_20261208_franka_004 |
 | franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead | hidden_grasp | box | request_20261208_franka_001 |
 | franka_panda_box_hidden_grasp_02_compact_shelf_backdrop_view_overhead | hidden_grasp | box | request_20261208_franka_004 |
+| franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline | relative_motion_push | box | request_20261208_franka_005 |
+| franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline | relative_motion_slip | box | request_20261208_franka_005 |
 | franka_panda_box_relative_motion_slip_01_compact_workbench_view_baseline | relative_motion_slip | box | request_20261208_franka_003 |
 | franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline | relative_motion_twist | box | request_20261208_franka_004 |
 | franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline | relative_motion_twist | box | request_20261208_franka_002 |

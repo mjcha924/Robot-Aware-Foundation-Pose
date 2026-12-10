@@ -3,7 +3,7 @@
 Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUEST_20261208.md). Live counts: [tally.md](tally.md), regenerated with
 `python scripts/tally_request_20261208.py --output docs/generation/request-20261208/tally.md`. A clip counts only if the runner accepted it: every technical, geometry and scenario gate passed. Rejected attempts stay in their batch folders.
 
-## Status (2026-12-09)
+## Status (2026-12-10)
 
 | | relative_motion | full_occlusion | hidden_grasp |
 |---|---|---|---|
@@ -13,8 +13,8 @@ Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUES
 | item | state |
 |---|---|
 | OMY training clips | done (batches `outputs/request_20261208_tuning_00x`, `_batch_011`–`_014`) |
-| Franka training clips | in progress: batch `request_20261208_franka_005` running |
-| `test2` (30 clips: OMY 20, Franka 10) | plans committed (`configs/generation/*_test2_20261208.json`); the OMY run `test2_omy_002` is queued. The first run captured every clip but failed at packaging on the split name (fixed in d34f900). The Franka selection follows once its recipes are settled. |
+| Franka training clips | in progress: `request_20261208_franka_005` was cut off by a machine reboot after 4 of 21 clips (the unfinished twist clip moved to `outputs/_discarded`). The other 18 are rerunning as `request_20261208_franka_005b` |
+| `test2` (30 clips: OMY 20, Franka 10) | plans committed (`configs/generation/*_test2_20261208.json`); the OMY run `test2_omy_002` is queued behind `franka_005b` (it was lost in the same reboot). The first run captured every clip but failed at packaging on the split name (fixed in d34f900). The Franka selection follows once its recipes are settled. |
 | Lighting variants (side, weak_diffuse) | not started; replay accepted clips with `scripts/run_lighting_cohort.py` after cohort delivery (`scripts/deliver_generation_cohort.py`) |
 | Delivery | not started; same release convention as [DATA.md](../DATA.md) |
 
@@ -46,4 +46,4 @@ Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUES
 | franka_002 | sweep toward the base, 0.18 m clear end; softer forces | box twist ×2 |
 | franka_003 | regrasp closing floor; slip 1.5–2.5 N; own full-occlusion model | box slip, box long full occlusion ×2, banana twist |
 | franka_004 | base-side approach for hidden grasp; push cycle; regrasp clip | banana slip, box/marker twist, box short + long full occlusion, box hidden grasp |
-| franka_005 | move in before descending; push after the cover; full-occlusion hand yaw 0; regrasp 1,200 frames | running |
+| franka_005 | move in before descending; push after the cover; full-occlusion hand yaw 0; regrasp 1,200 frames | interrupted by reboot after 4 clips (push box, slip box ×2, twist box); remainder in franka_005b |
