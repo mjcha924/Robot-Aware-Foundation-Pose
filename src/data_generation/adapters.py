@@ -293,6 +293,10 @@ class FrankaPandaAdapter(OmyAdapter):
             # At the default 0.025 m the Panda hand left >= 64% visible (needs <= 60% for 15 frames); earlier
             # cohort retries passed at 0.015 m (0.56) and 0.005 m (0.50, pause_reverse).
             cmd[cmd.index('--occlusion-offset')+1]=str(c['partial_occlusion_offset_m'])
+            # Centred (5 mm) the closed hand still left ~60% of the marker and banana visible (test2_franka_002):
+            # open the fingers part way for a wider silhouette; full occlusion opens them to 0.04 m.
+            if 'partial_occlusion_finger_opening_m' in c:
+                cmd[cmd.index('--occlusion-finger-opening')+1]=str(c['partial_occlusion_finger_opening_m'])
         elif scenario in ('full_occlusion_short','full_occlusion_long'):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
