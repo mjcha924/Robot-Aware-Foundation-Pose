@@ -1,7 +1,7 @@
 # 2026-12-08 tracking data request: progress
 
 Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUEST_20261208.md). Live counts: [tally.md](tally.md), regenerated with
-`python scripts/tally_request_20261208.py --output docs/generation/request-20261208/tally.md`. A clip counts only if the runner accepted it: every technical, geometry and scenario gate passed. Rejected attempts stay in their batch folders.
+`python scripts/tally_request_20261208.py --output docs/generation/request-20261208/tally.md`. A clip counts only if the runner accepted it: every technical, geometry and scenario gate passed. Rejected attempts stay in their batch folders with their status, settings, logs and preview video; their bulk data (`raw/`, `sample/`, `geometry/`) was deleted to free disk space, last on 2026-12-11. The coverage audit reads only `episode.json` and `status.json` for them.
 
 ## Status (2026-12-11)
 
