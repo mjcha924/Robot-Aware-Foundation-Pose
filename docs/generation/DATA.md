@@ -1,5 +1,7 @@
 # Downloadable qualification data
 
+**December 11 request release:** [2026-12-08 tracking data request: 106 clips (train 76, held-out test2 30) and 212 lighting variants](request-20261208/DATA.md). In this release a `sequence_id` is unique only within its split; use `release_key`.
+
 **December 2–3 diversity release:** [19 uniquely identified development sequences / 8,436 frames, verified archives and extraction instructions](diversity-20261202/DATA.md) · [Media and analysis](diversity-20261202/README.md). This additional cohort includes OMY box/cylinder coverage and one new Franka trial. The historical snapshot below remains unchanged.
 
 **December 2 follow-up:** [Franka three-condition data release](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-franka-20261202) · [contents and qualification scope](franka-20261202/README.md).
