@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "sequence_count": 76,
+  "frame_count": 42627,
+  "samples": [
+    {
+      "sequence_id": "omy_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "asymmetric",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "4539bc20_omy_asymmetric_relative_motion_push_00_compact",
+      "conservative_motion_family": "omy/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_asymmetric_relative_motion_regrasp_01_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_asymmetric_relative_motion_regrasp_01_compact_desk_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "asymmetric",
+        "scenario": "relative_motion_regrasp",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "be914982_omy_asymmetric_relative_motion_regrasp_01_compact",
+      "conservative_motion_family": "omy/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_long_01_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_long_01_compact_desk_view_overhead",
+      "frames": 384,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "372c28dd_omy_box_full_occlusion_long_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_short_02_wide_arc_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_short_02_wide_arc_desk_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "desk",
+        "motion": "wide_arc",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "8ea467ad_omy_box_full_occlusion_short_02_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_push_02_pause_reverse_shelf_backdrop_view_oblique_right",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_push_02_pause_reverse_shelf_backdrop_view_oblique_right",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse",
+        "viewpoint": "oblique_right"
+      },
+      "parent_group_id": "35c2a4c3_omy_box_relative_motion_push_02_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_long_01_wide_arc_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_long_01_wide_arc_desk_view_overhead",
+      "frames": 379,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "desk",
+        "motion": "wide_arc",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "0a693d34_omy_cylinder_full_occlusion_long_01_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_short_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_short_00_compact_workbench_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_short",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "3ecfb12e_omy_cylinder_full_occlusion_short_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_short_01_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_short_01_compact_shelf_backdrop_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_short",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "8ee0f584_omy_cylinder_full_occlusion_short_01_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_hidden_grasp_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_hidden_grasp_00_compact_workbench_view_overhead",
+      "frames": 650,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "6768ff16_omy_cylinder_hidden_grasp_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_relative_motion_push_01_compact_desk_view_oblique_mid",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_relative_motion_push_01_compact_desk_view_oblique_mid",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "relative_motion_push",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "oblique_mid"
+      },
+      "parent_group_id": "4c03de09_omy_cylinder_relative_motion_push_01_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_relative_motion_push_02_wide_arc_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_relative_motion_push_02_wide_arc_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "wide_arc",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "e84435d7_omy_cylinder_relative_motion_push_02_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_asymmetric_relative_motion_regrasp_02_compact_shelf_backdrop_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_asymmetric_relative_motion_regrasp_02_compact_shelf_backdrop_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "asymmetric",
+        "scenario": "relative_motion_regrasp",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "18a83bdc_omy_asymmetric_relative_motion_regrasp_02_compact",
+      "conservative_motion_family": "omy/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_long_02_wide_arc_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_long_02_wide_arc_workbench_view_overhead",
+      "frames": 410,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "wide_arc",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "f6bd62a3_omy_box_full_occlusion_long_02_wide_arc",
+      "conservative_motion_family": "omy/box/wide_arc",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_long_03_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_long_03_compact_shelf_backdrop_view_overhead",
+      "frames": 372,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "edb88cc2_omy_box_full_occlusion_long_03_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_short_04_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_short_04_compact_workbench_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "5324b8ca_omy_box_full_occlusion_short_04_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_hidden_grasp_02_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_hidden_grasp_02_compact_workbench_view_overhead",
+      "frames": 660,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "a6a7315a_omy_box_hidden_grasp_02_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_hidden_grasp_04_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_hidden_grasp_04_compact_shelf_backdrop_view_overhead",
+      "frames": 665,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "dbf8e40e_omy_box_hidden_grasp_04_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_regrasp_04_compact_shelf_backdrop_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_regrasp_04_compact_shelf_backdrop_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_regrasp",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "16c091a5_omy_box_relative_motion_regrasp_04_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_slip_04_compact_shelf_backdrop_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_slip_04_compact_shelf_backdrop_view_baseline",
+      "frames": 656,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "b2c4e349_omy_box_relative_motion_slip_04_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_twist_04_pause_reverse_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_twist_04_pause_reverse_desk_view_baseline",
+      "frames": 716,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "desk",
+        "motion": "pause_reverse",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "d9279b1d_omy_box_relative_motion_twist_04_pause_reverse",
+      "conservative_motion_family": "omy/box/pause_reverse",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_long_02_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_long_02_compact_shelf_backdrop_view_overhead",
+      "frames": 405,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "0c48ad64_omy_cylinder_full_occlusion_long_02_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_short_02_pause_reverse_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_short_02_pause_reverse_desk_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_short",
+        "context": "desk",
+        "motion": "pause_reverse",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "c54b48e1_omy_cylinder_full_occlusion_short_02_pause_reverse",
+      "conservative_motion_family": "omy/cylinder/pause_reverse",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_hidden_grasp_01_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_hidden_grasp_01_compact_desk_view_overhead",
+      "frames": 655,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "hidden_grasp",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "769ef27f_omy_cylinder_hidden_grasp_01_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_hidden_grasp_02_wide_arc_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_hidden_grasp_02_wide_arc_shelf_backdrop_view_overhead",
+      "frames": 730,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "hidden_grasp",
+        "context": "shelf_backdrop",
+        "motion": "wide_arc",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "b6e278ed_omy_cylinder_hidden_grasp_02_wide_arc",
+      "conservative_motion_family": "omy/cylinder/wide_arc",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_hidden_grasp_03_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_hidden_grasp_03_compact_workbench_view_overhead",
+      "frames": 651,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "e3d37891_omy_cylinder_hidden_grasp_03_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_relative_motion_push_03_pause_reverse_shelf_backdrop_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_relative_motion_push_03_pause_reverse_shelf_backdrop_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "relative_motion_push",
+        "context": "shelf_backdrop",
+        "motion": "pause_reverse",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "6c0919f8_omy_cylinder_relative_motion_push_03_pause_reverse",
+      "conservative_motion_family": "omy/cylinder/pause_reverse",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_short_05_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_short_05_compact_desk_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "55347496_omy_box_full_occlusion_short_05_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_push_04_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_push_04_compact_desk_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "46d0e97b_omy_box_relative_motion_push_04_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_long_04_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_long_04_compact_desk_view_overhead",
+      "frames": 392,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "4293460d_omy_cylinder_full_occlusion_long_04_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_short_04_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_short_04_compact_workbench_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_short",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "d752e02b_omy_cylinder_full_occlusion_short_04_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_hidden_grasp_04_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_hidden_grasp_04_compact_shelf_backdrop_view_overhead",
+      "frames": 650,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "hidden_grasp",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "bdea73af_omy_cylinder_hidden_grasp_04_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_push_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_push_01_compact_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "44ca963d_omy_box_relative_motion_push_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_push_05_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_push_05_compact_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "5a314544_omy_box_relative_motion_push_05_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead",
+      "frames": 844,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "3843dbf3_franka_panda_box_hidden_grasp_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline",
+      "frames": 835,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "ba617766_franka_panda_box_relative_motion_twist_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_twist_02_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_twist_02_compact_workbench_view_baseline",
+      "frames": 838,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "539c99e2_franka_panda_box_relative_motion_twist_02_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_asymmetric_relative_motion_twist_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_asymmetric_relative_motion_twist_01_compact_workbench_view_baseline",
+      "frames": 798,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "asymmetric",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "74bb96f9_franka_panda_asymmetric_relative_motion_twist_01_compact",
+      "conservative_motion_family": "franka_panda/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_full_occlusion_long_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_full_occlusion_long_00_compact_workbench_view_overhead",
+      "frames": 467,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "87c38559_franka_panda_box_full_occlusion_long_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_full_occlusion_long_01_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_full_occlusion_long_01_compact_workbench_view_overhead",
+      "frames": 500,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "e13ce25c_franka_panda_box_full_occlusion_long_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_slip_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_slip_01_compact_workbench_view_baseline",
+      "frames": 842,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "62b8407f_franka_panda_box_relative_motion_slip_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_asymmetric_relative_motion_slip_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_asymmetric_relative_motion_slip_00_compact_workbench_view_baseline",
+      "frames": 855,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "asymmetric",
+        "scenario": "relative_motion_slip",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "c10514f2_franka_panda_asymmetric_relative_motion_slip_00_compact",
+      "conservative_motion_family": "franka_panda/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_full_occlusion_long_02_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_full_occlusion_long_02_compact_desk_view_overhead",
+      "frames": 498,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "8d2c4806_franka_panda_box_full_occlusion_long_02_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_full_occlusion_short_02_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_full_occlusion_short_02_compact_desk_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "2fcb4027_franka_panda_box_full_occlusion_short_02_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_hidden_grasp_02_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_hidden_grasp_02_compact_shelf_backdrop_view_overhead",
+      "frames": 893,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "0ced98df_franka_panda_box_hidden_grasp_02_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+      "frames": 835,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "ba617766_franka_panda_box_relative_motion_twist_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_relative_motion_twist_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_relative_motion_twist_01_compact_workbench_view_baseline",
+      "frames": 833,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "e43208ef_franka_panda_cylinder_relative_motion_twist_01_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 360,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "b5037a29_franka_panda_box_relative_motion_push_00_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline",
+      "frames": 835,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "62b8407f_franka_panda_box_relative_motion_slip_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 360,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "asymmetric",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "494be3f7_franka_panda_asymmetric_relative_motion_push_00_compact",
+      "conservative_motion_family": "franka_panda/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_full_occlusion_long_03_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_full_occlusion_long_03_compact_shelf_backdrop_view_overhead",
+      "frames": 460,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "8abc66cd_franka_panda_box_full_occlusion_long_03_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_hidden_grasp_01_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_hidden_grasp_01_compact_desk_view_overhead",
+      "frames": 900,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "7a7f40bb_franka_panda_box_hidden_grasp_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_hidden_grasp_03_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_hidden_grasp_03_compact_workbench_view_overhead",
+      "frames": 900,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "0f7eabf2_franka_panda_box_hidden_grasp_03_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_twist_02_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_twist_02_compact_desk_view_baseline",
+      "frames": 838,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "539c99e2_franka_panda_box_relative_motion_twist_02_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+      "frames": 446,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "ea88b2ac_franka_panda_cylinder_full_occlusion_long_00_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_full_occlusion_long_01_compact_desk_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_full_occlusion_long_01_compact_desk_view_overhead",
+      "frames": 472,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "3fcc25dc_franka_panda_cylinder_full_occlusion_long_01_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 360,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "2fb67aef_franka_panda_cylinder_relative_motion_push_00_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_box_relative_motion_regrasp_01_compact_desk_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_box_relative_motion_regrasp_01_compact_desk_view_baseline",
+      "frames": 1066,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "box",
+        "scenario": "relative_motion_regrasp",
+        "context": "desk",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "94185091_franka_panda_box_relative_motion_regrasp_01_compact",
+      "conservative_motion_family": "franka_panda/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_full_occlusion_long_02_compact_shelf_backdrop_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_full_occlusion_long_02_compact_shelf_backdrop_view_overhead",
+      "frames": 498,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "shelf_backdrop",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "e7d7c456_franka_panda_cylinder_full_occlusion_long_02_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "franka_panda_cylinder_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/franka_panda_cylinder_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "frames": 1085,
+      "factors": {
+        "robot": "franka_panda",
+        "object": "cylinder",
+        "scenario": "relative_motion_regrasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "e1c6b0d9_franka_panda_cylinder_relative_motion_regrasp_00_compact",
+      "conservative_motion_family": "franka_panda/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "4c2658ce_omy_box_relative_motion_push_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_twist_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_twist_00_compact_workbench_view_baseline",
+      "frames": 653,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "762faaec_omy_box_relative_motion_twist_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_twist_02_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_twist_02_compact_workbench_view_baseline",
+      "frames": 648,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "8cfec8d4_omy_box_relative_motion_twist_02_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_regrasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "5fb951c6_omy_box_relative_motion_regrasp_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_regrasp_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_regrasp_01_compact_workbench_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_regrasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "cb5d7d10_omy_box_relative_motion_regrasp_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_regrasp_02_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_regrasp_02_compact_workbench_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_regrasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "2cebb114_omy_box_relative_motion_regrasp_02_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_hidden_grasp_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_hidden_grasp_00_compact_workbench_view_overhead",
+      "frames": 663,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "hidden_grasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "f4b591a2_omy_box_hidden_grasp_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+      "frames": 659,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "0ca86c65_omy_box_relative_motion_slip_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_slip_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_slip_01_compact_workbench_view_baseline",
+      "frames": 654,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "3740be40_omy_box_relative_motion_slip_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_slip_02_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_slip_02_compact_workbench_view_baseline",
+      "frames": 650,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_slip",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "592b1018_omy_box_relative_motion_slip_02_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_relative_motion_twist_01_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_box_relative_motion_twist_01_compact_workbench_view_baseline",
+      "frames": 651,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "relative_motion_twist",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "3f3e9251_omy_box_relative_motion_twist_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_long_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_long_00_compact_workbench_view_overhead",
+      "frames": 324,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "e1ac25ed_omy_box_full_occlusion_long_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_asymmetric_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_asymmetric_relative_motion_regrasp_00_compact_workbench_view_baseline",
+      "frames": 900,
+      "factors": {
+        "robot": "omy",
+        "object": "asymmetric",
+        "scenario": "relative_motion_regrasp",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "46f847e8_omy_asymmetric_relative_motion_regrasp_00_compact",
+      "conservative_motion_family": "omy/asymmetric/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_short_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_short_00_compact_workbench_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "3d87f2eb_omy_box_full_occlusion_short_00_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_box_full_occlusion_short_01_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_box_full_occlusion_short_01_compact_workbench_view_overhead",
+      "frames": 270,
+      "factors": {
+        "robot": "omy",
+        "object": "box",
+        "scenario": "full_occlusion_short",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "a8ab05b7_omy_box_full_occlusion_short_01_compact",
+      "conservative_motion_family": "omy/box/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+      "frames": 332,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "full_occlusion_long",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "overhead"
+      },
+      "parent_group_id": "bd3a9768_omy_cylinder_full_occlusion_long_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    },
+    {
+      "sequence_id": "omy_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+      "path": "outputs/request_20261208_delivery_train/omy_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+      "frames": 240,
+      "factors": {
+        "robot": "omy",
+        "object": "cylinder",
+        "scenario": "relative_motion_push",
+        "context": "workbench",
+        "motion": "compact",
+        "viewpoint": "baseline"
+      },
+      "parent_group_id": "e6677f32_omy_cylinder_relative_motion_push_00_compact",
+      "conservative_motion_family": "omy/cylinder/compact",
+      "split": "train",
+      "role": "development"
+    }
+  ],
+  "interpretation": "Delivered cohort request_20261208_delivery_train (splits: train). Paths are repository-relative. Related parent groups keep one split; this index does not make samples independent."
+}
