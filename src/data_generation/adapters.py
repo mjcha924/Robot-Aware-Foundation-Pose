@@ -289,6 +289,10 @@ class FrankaPandaAdapter(OmyAdapter):
                   '--disturbance-start-frame',c.get('push_sweep_frame',50),'--disturbance-frames',PUSH['frames'][k]]
             if 'push_occlusion_offset_m' in c:cmd[cmd.index('--occlusion-offset')+1]=str(c['push_occlusion_offset_m'])
             if 'push_occlusion_cycle_frames' in c:cmd+=['--occlusion-cycle-override',c['push_occlusion_cycle_frames']]
+        elif scenario=='partial_occlusion' and 'partial_occlusion_offset_m' in c:
+            # At the default 0.025 m the Panda hand left >= 64% visible (needs <= 60% for 15 frames); earlier
+            # cohort retries passed at 0.015 m (0.56) and 0.005 m (0.50, pause_reverse).
+            cmd[cmd.index('--occlusion-offset')+1]=str(c['partial_occlusion_offset_m'])
         elif scenario in ('full_occlusion_short','full_occlusion_long'):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray

@@ -34,6 +34,13 @@ class FrankaRequestTest(unittest.TestCase):
         self.assertNotIn('--target-usd', cmd)
         self.assertIn('--disturbance-force-world-n', cmd)
 
+    def test_partial_occlusion_offset(self):
+        test2 = {e['episode_id']: e for e in load_plan(REPO/'configs/generation/franka_test2_20261208.json')['episodes']}
+        cmd = self.adapter.capture_command(test2['franka_panda_box_partial_occlusion_00_compact_workbench_view_baseline'], Path('out/raw'), Path('light.json'))
+        self.assertEqual(cmd[cmd.index('--occlusion-offset')+1], '0.005')
+        cmd = self.command('franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline')
+        self.assertNotEqual(cmd[cmd.index('--occlusion-offset')+1], '0.005')
+
     def test_full_occlusion_hand_yaw_by_kind(self):
         def yaws(cmd):
             return [cmd[i+1] for i, x in enumerate(cmd) if x == '--grasp-yaw']
