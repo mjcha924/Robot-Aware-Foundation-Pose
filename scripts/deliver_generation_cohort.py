@@ -42,15 +42,20 @@ def copy_sample(source,destination,identifier):
         unchanged_files=hashes,manifest_changed_fields=['sequence_id'])
 
 
-def deliver(runs,output):
+def deliver(runs,output,episodes=None):
     coverage=audit(runs);chosen=[a for a in coverage['attempt_details'] if a['selected_for_coverage']]
+    if episodes is not None:
+        # Explicit selection (e.g. the 2026-12-08 test2 set): spares and superseded retries stay undelivered.
+        found={a['episode_id'] for a in chosen}
+        if len(set(episodes))!=len(episodes) or set(episodes)-found:raise ValueError('Selected episodes missing or repeated: '+', '.join(sorted(set(episodes)-found)))
+        chosen=[a for a in chosen if a['episode_id'] in set(episodes)]
     if not chosen:raise ValueError('No accepted samples')
     if len({a['episode_id'] for a in chosen})!=len(chosen):
         raise ValueError('Distinct physical parents reuse episode IDs; deliver them as separate named cohorts')
     roles=set();group_splits={}
     for a in chosen:
         e=read(Path(a['source'])/'episode.json')
-        if (e['role'],e['split']) not in (('development','train'),('evaluation','validation')):raise ValueError('Unsupported dataset role/split')
+        if (e['role'],e['split']) not in (('development','train'),('evaluation','validation'),('evaluation','test2')):raise ValueError('Unsupported dataset role/split')
         roles.add(e['role']);group_splits.setdefault(e['parent_group_id'],set()).add(e['split'])
     if len(roles)!=1 or any(len(s)!=1 for s in group_splits.values()):raise ValueError('Deliver training and reserved evaluation as separate cohorts')
     output.mkdir(parents=True,exist_ok=False);entries=[];payload={}
@@ -89,11 +94,12 @@ def deliver(runs,output):
         original_acceptance_reports_preserved=True,manifest_changes=['sequence_id'],
         note='New unique sequence identities for collection use. All observations/labels/models are byte-identical to accepted sources; no resimulation or relabeling. Training accuracy and held-out generalization remain unevaluated.')
     write(output/'cohort.json',report);write(output/'payload_checksums.json',payload)
-    write(output/'splits.json',{split:[e['sequence_id'] for e in entries if e['split']==split] for split in ('train','validation','test')})
+    write(output/'splits.json',{split:[e['sequence_id'] for e in entries if e['split']==split] for split in ('train','validation','test',*sorted({e['split'] for e in entries}-{'train','validation','test'}))})
     return report
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('runs',type=Path,nargs='+');p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();r=deliver(a.runs,a.output)
+    p.add_argument('--episodes',type=Path,help='JSON array of episode IDs to deliver; every one must be an accepted attempt in the runs')
+    a=p.parse_args();r=deliver(a.runs,a.output,json.loads(a.episodes.read_text()) if a.episodes else None)
     print(json.dumps({k:r[k] for k in ('passed','sequence_count','frame_count')},indent=2))
