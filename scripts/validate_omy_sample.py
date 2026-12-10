@@ -16,6 +16,8 @@ p.add_argument('--geometry-audit',type=Path,required=True)
 p.add_argument('--gates',type=Path,default=Path('configs/omy_tracking/acceptance.json'))
 p.add_argument('--object-motion-by-scenario',action='store_true',help='Relative-motion variants (push, failed grasp): the object is meant to move, '
                'so the stationary/no-slip part of task behavior is judged by validate_omy_expansion.py; penetration and phase checks stay here')
+p.add_argument('--maximum-clip-duration-s',type=float,help='Raise the gates file maximum for this clip only (Franka regrasp: '
+               'two grasp attempts, bound set by regrasp_maximum_clip_frames in the capture config); recorded in details')
 a=p.parse_args();root=a.sample;manifest=json.loads((root/'manifest.json').read_text());meta=manifest.get('robot_tracking',manifest.get('omy_tracking'))
 parent=Path(manifest['source']['diagnostic_parent']);start,stop=meta['parent_interval'];gates=json.loads(a.gates.read_text())
 checks={};details={}
@@ -29,6 +31,9 @@ previous=load(root/'previous_robot_state.json');timestamps=np.array([previous['t
 checks['capture_sync']=bool(len(rows)==len(obs)==stop-start and np.allclose(np.diff(timestamps),1/30,atol=1e-6,rtol=0))
 if meta.get('render_settings',{}).get('synchronized_capture'):
  checks['capture_sync'] &= all('sensor_timestamp_s' in r and np.isfinite(r['sensor_timestamp_s']) and abs(r['sensor_timestamp_s']-r['timestamp_s'])<=1e-6 for r in [previous]+obs+rows)
+if a.maximum_clip_duration_s:
+ details['maximum_clip_duration_override_s']={'gates_file':gates['maximum_clip_duration_s'],'used':a.maximum_clip_duration_s}
+ gates['maximum_clip_duration_s']=a.maximum_clip_duration_s
 checks['clip_duration']=gates['minimum_clip_duration_s']<=len(rows)/30<=gates['maximum_clip_duration_s']
 checks['original_rgb_depth_masks']=True
 for row in rows:

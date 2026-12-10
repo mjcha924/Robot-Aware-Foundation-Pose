@@ -107,8 +107,13 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
                                      '--output',raw/'control_jacobian_audit.json'])
             require_report(raw/'control_jacobian_audit.json','passed')
         start,stop=adapter.select_interval(episode,records)
-        write_json(raw/'interval_selection.json',dict(passed=capture_config.get('maximum_clip_frames') is None or stop-start<=capture_config['maximum_clip_frames'],start=start,stop=stop,frames=stop-start,
-            maximum_clip_frames=capture_config.get('maximum_clip_frames'),
+        # Regrasp clips may use their own bound (Franka: two grasp attempts need up to 1,200 frames); the
+        # adapter trims to it, so the check here and the technical duration gate must use the same bound.
+        limit=capture_config.get('maximum_clip_frames')
+        if episode['scenario']=='relative_motion_regrasp' and capture_config.get('regrasp_maximum_clip_frames'):
+            limit=capture_config['regrasp_maximum_clip_frames']
+        write_json(raw/'interval_selection.json',dict(passed=limit is None or stop-start<=limit,start=start,stop=stop,frames=stop-start,
+            maximum_clip_frames=limit,
             policy='Retain task phases and recovery; optional duration bound trims approach only, preserving at least 30 approach frames (regrasp: trims the tail of the final retreat, keeping at least 90 retreat frames).'))
         require_report(raw/'interval_selection.json','passed')
         stage('geometry',[py,'scripts/audit_omy_exported_geometry.py',raw,'--model',obj['model'],
@@ -119,7 +124,8 @@ def run_episode(repo, output, episode, capture_config, plan_hash, gpu_lock_fd=No
                          '--seed',episode['physics_seed'],'--parent-group',episode['parent_group_id'],'--split',episode['split'],*robot_args])
         stage('technical',[py,'scripts/validate_omy_sample.py',sample,'--model-audit',obj['model_audit'],
                            '--geometry-audit',geometry,'--gates','configs/omy_tracking/expansion_acceptance.json',
-                           *(['--object-motion-by-scenario'] if moving else [])])
+                           *(['--object-motion-by-scenario'] if moving else []),
+                           *(['--maximum-clip-duration-s',limit/30] if limit and limit>900 else [])])
         require_report(sample/'validation/acceptance.json','technical_pass')
         scenario_report=sample/'validation/expansion_acceptance.json'
         mechanism=['--mechanism',MECHANISM[episode['scenario']]] if episode['scenario'] in MECHANISM else []

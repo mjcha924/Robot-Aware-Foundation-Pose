@@ -8,13 +8,13 @@ Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUES
 | | relative_motion | full_occlusion | hidden_grasp |
 |---|---|---|---|
 | OMY | 25 / 24 done | 17 / 16 done | 8 / 8 done |
-| Franka | 7 / 12 | 4 / 8 | 2 / 4 |
+| Franka | 12 / 12 done | 7 / 8 | 4 / 4 done |
 
 | item | state |
 |---|---|
 | OMY training clips | done (batches `outputs/request_20261208_tuning_00x`, `_batch_011`–`_014`) |
-| Franka training clips | in progress: `request_20261208_franka_005` was cut off by a machine reboot after 4 of 21 clips (the unfinished twist clip moved to `outputs/_discarded`). The other 18 are rerunning as `request_20261208_franka_005b` |
-| `test2` (30 clips: OMY 20, Franka 10) | plans committed (`configs/generation/*_test2_20261208.json`); the OMY run `test2_omy_002` is queued behind `franka_005b` (it was lost in the same reboot). The first run captured every clip but failed at packaging on the split name (fixed in d34f900). The Franka selection follows once its recipes are settled. |
+| Franka training clips | one full-occlusion clip short. The short sweep misses the object since franka_005 (see the tuning log); the long sweep works. `franka_005` was cut off by a reboot; `franka_005b` lost 12 clips to a launch error (see below) and they were recaptured as `franka_005c` |
+| `test2` (30 clips: OMY 20, Franka 10) | OMY 17 / 20 (`test2_omy_002`). Rejected: two oblique views where the object is never occluded enough for the visibility gate (asymmetric grasp-transport, asymmetric partial occlusion), and a pause-reverse long full occlusion that stays hidden 2.6 s (3 s minimum). Franka not started. Some test2 episode names repeat training names; they are different clips (own seeds and parent groups), and the tally keys on split + name. Delivery must keep test2 in its own folder. |
 | Lighting variants (side, weak_diffuse) | not started; replay accepted clips with `scripts/run_lighting_cohort.py` after cohort delivery (`scripts/deliver_generation_cohort.py`) |
 | Delivery | not started; same release convention as [DATA.md](../DATA.md) |
 
@@ -47,3 +47,5 @@ Request: [TRACKING_DATA_REQUEST_20261208.md](../../requests/TRACKING_DATA_REQUES
 | franka_003 | regrasp closing floor; slip 1.5–2.5 N; own full-occlusion model | box slip, box long full occlusion ×2, banana twist |
 | franka_004 | base-side approach for hidden grasp; push cycle; regrasp clip | banana slip, box/marker twist, box short + long full occlusion, box hidden grasp |
 | franka_005 | move in before descending; push after the cover; full-occlusion hand yaw 0; regrasp 1,200 frames | interrupted by reboot after 4 clips (push box, slip box ×2, twist box); remainder in franka_005b |
+| franka_005b | same recipes, rerun after the reboot | 12 clips captured but rejected because the runner ran under a Python without numpy (moved to `outputs/_discarded/franka_005b_no_numpy`; launch `run_generation.py` with the Isaac venv Python). Real failures kept: box regrasp and marker slip (the two fingers touch: self-collision), marker hidden grasp ×2 (marker turns ~30° in the grip and drags on the table) |
+| franka_005c | recapture of the 12 + the interrupted push | asymmetric/marker push, box/marker long full occlusion ×3, box hidden grasp ×2, box twist. Rejected: short full occlusion ×3 (the hand never reaches the object: visible fraction 1.0 throughout the sweep) and regrasp ×2 (the runner and technical gate still used the 900-frame bound; fixed, regrasp now uses `regrasp_maximum_clip_frames`) |

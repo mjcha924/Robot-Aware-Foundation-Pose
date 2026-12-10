@@ -2,7 +2,8 @@
 
 Reads every outputs/request_20261208_*/<episode>/status.json; an episode counts when the runner accepted it
 (all stages passed, scenario report passed). A parent group is counted once even if captured in several
-batches (the first accepted capture is listed). Writes a Markdown table to stdout or --output.
+batches (the first accepted capture is listed). Clips in the held-out test2 split are counted in their own table,
+never toward the training targets. Writes a Markdown table to stdout or --output.
 """
 import argparse
 import collections
@@ -11,6 +12,7 @@ from pathlib import Path
 
 TARGETS = {('omy', 'relative_motion'): 24, ('omy', 'full_occlusion'): 16, ('omy', 'hidden_grasp'): 8,
            ('franka_panda', 'relative_motion'): 12, ('franka_panda', 'full_occlusion'): 8, ('franka_panda', 'hidden_grasp'): 4}
+TEST2_TARGETS = {'omy': 20, 'franka_panda': 10}
 
 
 def main():
@@ -27,9 +29,14 @@ def main():
         if not s.get('accepted'):
             continue
         episode = json.loads((status.parent/'episode.json').read_text())
-        accepted.setdefault(episode['episode_id'], (episode, status.parent))
-    counts = collections.Counter(); rows = []
-    for eid, (e, path) in sorted(accepted.items()):
+        # Keyed by split too: test2 reuses some training episode names (different seeds and parent groups).
+        accepted.setdefault((episode.get('split'), episode['episode_id']), (episode, status.parent))
+    counts = collections.Counter(); rows = []; test2 = collections.Counter(); test2_rows = []
+    for (_, eid), (e, path) in sorted(accepted.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
+        if e.get('split') == 'test2':
+            test2[e['robot']] += 1
+            test2_rows.append(f"| {eid} | {e['scenario']} | {e['object']} | {path.parent.name} |")
+            continue
         scenario = e['scenario']
         group = 'relative_motion' if scenario.startswith('relative_motion') else 'full_occlusion' if scenario.startswith('full_occlusion') else scenario
         counts[(e['robot'], group)] += 1
@@ -38,6 +45,9 @@ def main():
     lines = ['| robot | group | accepted | target |', '|---|---|---:|---:|']
     lines += [f'| {r} | {g} | {counts[(r, g)]} | {t} |' for (r, g), t in TARGETS.items()]
     lines += ['', '| episode | scenario | object | batch |', '|---|---|---|---|'] + rows
+    lines += ['', '## test2 (held-out evaluation)', '', '| robot | accepted | target |', '|---|---:|---:|']
+    lines += [f'| {r} | {test2[r]} | {t} |' for r, t in TEST2_TARGETS.items()]
+    lines += ['', '| episode | scenario | object | batch |', '|---|---|---|---|'] + test2_rows
     text = '\n'.join(lines)+'\n'
     if a.output:
         a.output.write_text(text)
