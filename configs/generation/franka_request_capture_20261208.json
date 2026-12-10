@@ -395,5 +395,8 @@
   "push_occlusion_cycle_frames": 160,
   "hidden_grasp_approach_offset_m": 0.15,
   "regrasp_maximum_clip_frames": 1200,
-  "full_occlusion_hand_yaw_deg": 0.0
+  "full_occlusion_hand_yaw_deg": 0.0,
+  "full_occlusion_hand_yaw_deg_by_kind": {
+    "short": null
+  }
 }

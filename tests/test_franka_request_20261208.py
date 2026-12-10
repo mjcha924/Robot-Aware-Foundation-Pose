@@ -34,6 +34,15 @@ class FrankaRequestTest(unittest.TestCase):
         self.assertNotIn('--target-usd', cmd)
         self.assertIn('--disturbance-force-world-n', cmd)
 
+    def test_full_occlusion_hand_yaw_by_kind(self):
+        def yaws(cmd):
+            return [cmd[i+1] for i, x in enumerate(cmd) if x == '--grasp-yaw']
+        # Long sweeps turn the hand to yaw 0; short sweeps keep the object's grasp yaw (90 for the box),
+        # because at yaw 0 the short sweep's hand never reached the camera ray (franka_005c).
+        self.assertEqual(yaws(self.command('franka_panda_box_full_occlusion_long_00_compact_workbench_view_overhead'))[-1], '0.0')
+        self.assertEqual(yaws(self.command('franka_panda_box_full_occlusion_short_00_compact_workbench_view_overhead')), [])  # script default 90
+        self.assertEqual(yaws(self.command('franka_panda_cylinder_full_occlusion_short_00_compact_workbench_view_overhead')), ['90'])
+
     def test_full_occlusion_sweep_and_interval(self):
         episode = self.episodes['franka_panda_box_full_occlusion_short_00_compact_workbench_view_overhead']
         cmd = self.command(episode['episode_id'])

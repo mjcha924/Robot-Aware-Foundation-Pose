@@ -293,7 +293,11 @@ class FrankaPandaAdapter(OmyAdapter):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray
             cmd[cmd.index('--occlusion-finger-opening')+1]='0.04'  # open fingers: wider silhouette
-            cmd+=['--grasp-yaw',c.get('full_occlusion_hand_yaw_deg',0.)]  # hand's long axis along the object's long axis
+            # Hand's long axis along the object's long axis. Per-kind override; null keeps the object's grasp yaw:
+            # at yaw 0 the short sweep's hand lagged its target and never reached the ray (franka_005c, 54 mm off).
+            kind=scenario.rsplit('_',1)[1]
+            yaw=c.get('full_occlusion_hand_yaw_deg_by_kind',{}).get(kind,c.get('full_occlusion_hand_yaw_deg',0.))
+            if yaw is not None:cmd+=['--grasp-yaw',yaw]
             cmd+=['--occlusion-cycle-override',cycle,'--occlusion-lead-frames',OCCLUSION_LEAD,
                   '--sweep-frames',self.sweep_frames(episode),'--occlusion-ray-fraction',c.get('full_occlusion_ray_fraction',.14)]
             # Overhead, the forearm hid the object at the clear end: sweep toward the base, well off the ray.
