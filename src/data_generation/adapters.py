@@ -295,8 +295,11 @@ class FrankaPandaAdapter(OmyAdapter):
             cmd[cmd.index('--occlusion-offset')+1]=str(c['partial_occlusion_offset_m'])
             # Centred (5 mm) the closed hand still left ~60% of the marker and banana visible (test2_franka_002):
             # open the fingers part way for a wider silhouette; full occlusion opens them to 0.04 m.
+            # Open fingers (20 mm) helped the box but let the thin marker show through the gap (0.69 visible,
+            # test2_franka_003); turning the hand along the object's long axis, as full occlusion does, is the next try.
             if 'partial_occlusion_finger_opening_m' in c:
                 cmd[cmd.index('--occlusion-finger-opening')+1]=str(c['partial_occlusion_finger_opening_m'])
+            if c.get('partial_occlusion_hand_yaw_deg') is not None:cmd+=['--grasp-yaw',c['partial_occlusion_hand_yaw_deg']]
         elif scenario in ('full_occlusion_short','full_occlusion_long'):
             cycle=self.occlusion_cycle(episode)
             cmd[cmd.index('--occlusion-offset')+1]='0'  # occluder centred on the camera ray

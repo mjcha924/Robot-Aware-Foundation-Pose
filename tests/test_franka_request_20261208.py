@@ -38,7 +38,7 @@ class FrankaRequestTest(unittest.TestCase):
         test2 = {e['episode_id']: e for e in load_plan(REPO/'configs/generation/franka_test2_20261208.json')['episodes']}
         cmd = self.adapter.capture_command(test2['franka_panda_box_partial_occlusion_00_compact_workbench_view_baseline'], Path('out/raw'), Path('light.json'))
         self.assertEqual(cmd[cmd.index('--occlusion-offset')+1], '0.005')
-        self.assertEqual(cmd[cmd.index('--occlusion-finger-opening')+1], '0.02')
+        self.assertEqual([cmd[i+1] for i, x in enumerate(cmd) if x == '--grasp-yaw'][-1], '0.0')
         cmd = self.command('franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline')
         self.assertNotEqual(cmd[cmd.index('--occlusion-offset')+1], '0.005')
 

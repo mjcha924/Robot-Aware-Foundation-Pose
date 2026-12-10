@@ -396,7 +396,7 @@
   "hidden_grasp_approach_offset_m": 0.15,
   "regrasp_maximum_clip_frames": 1200,
   "partial_occlusion_offset_m": 0.005,
-  "partial_occlusion_finger_opening_m": 0.02,
+  "partial_occlusion_hand_yaw_deg": 0.0,
   "full_occlusion_hand_yaw_deg": 0.0,
   "full_occlusion_hand_yaw_deg_by_kind": {
     "short": null
