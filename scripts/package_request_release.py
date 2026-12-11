@@ -14,6 +14,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import threading
 import time
 
@@ -25,6 +26,7 @@ SLUG = 'mjcha924/Robot-Aware-Foundation-Pose'
 SPLITS = ('train', 'test2')
 TEXT = ('.json', '.jsonl', '.log', '.txt', '.usda', '.csv', '.py')
 DOCS = REPO/'docs/generation/request-20261208'
+MIN_FREE = 4*1024**3
 
 
 def release_url(tag):
@@ -122,7 +124,8 @@ def draft_id(tag):
 
 def remote_assets(release):
     pages = gh('api', '--paginate', f'repos/{SLUG}/releases/{release}/assets?per_page=100', '--jq', '.[]|{name,size,digest,state}')
-    return {a['name']: a for a in map(json.loads, pages.split('\n')) if a} if pages.strip() else {}
+    assets = [json.loads(line) for line in pages.splitlines() if line.strip()]
+    return {a['name']: a for a in assets}
 
 
 def upload(tag, release, files):
@@ -157,11 +160,15 @@ def run(output, tag, push, workers=2):
     def one(name):
         for leftover in (output/f'{name}.tar.gz', output/f'{name}.files.json'):
             leftover.unlink(missing_ok=True)
+        if shutil.disk_usage(output).free < MIN_FREE:
+            raise RuntimeError('Under 4 GiB free; stopped before building '+name)
         result = archive_one(output, name, parts[name])
         result['url'] = f'https://github.com/{SLUG}/releases/download/{tag}/{result["name"]}'
         if push:
-            upload(tag, release, [output/result['name'], output/result['file_manifest']])
-            (output/result['name']).unlink()
+            try:
+                upload(tag, release, [output/result['name'], output/result['file_manifest']])
+            finally:  # never leave a built archive behind: the disk cannot hold the release
+                (output/result['name']).unlink(missing_ok=True)
             result['uploaded_and_verified'] = True
         with lock:
             ledger[name] = result; write(ledger_path, ledger)
@@ -169,9 +176,14 @@ def run(output, tag, push, workers=2):
 
     todo = [n for n in parts if n not in ledger]
     print(len(parts), 'archives planned;', len(todo), 'to build', flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+    try:
         for future in concurrent.futures.as_completed([pool.submit(one, n) for n in todo]):
             future.result()
+    except BaseException:
+        pool.shutdown(wait=True, cancel_futures=True)  # stop queued archives; finished ones stay in the ledger
+        raise
+    pool.shutdown()
     return index, parts, ledger
 
 
