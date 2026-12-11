@@ -145,7 +145,17 @@ Batches after 001 use revision 2 by default, and their acceptance is written aga
 
 ## Where the data is
 
-`outputs/sg2_asset_001/batch_realism_001/` (5.1 GB, local; not released). Per clip `<pose>_<scenario>/`:
+Released as the pre-release [`data-generation-sg2-realism-20261211`](https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-sg2-realism-20261211) (tag on 7b31593), 4.78 GB in six assets:
+
+| asset | contents | bytes |
+|---|---|---|
+| `sg2-realism-p1.tar.gz` … `p4.tar.gz` | the three clips of one pose (`pK_pass`, `pK_grasp`, `pK_grasp_head`), with licenses | 1,173,939,466–1,231,752,919 |
+| `sg2-realism-common.tar.gz` | `batch_report.json`, `recheck_rev2.json`, the batch log, the converted URDF, licenses | 6,634,397 |
+| `SHA256SUMS` | SHA-256 of the five archives | 444 |
+
+Each archive was downloaded back from GitHub after upload. Its SHA-256 matched, and every member was compared byte for byte with the local file: no mismatches, nothing missing, nothing extra. Sizes, hashes and the method are in [`sg2-realism-20261211/publication.json`](sg2-realism-20261211/publication.json).
+
+Locally the batch is `outputs/sg2_asset_001/batch_realism_001/` (5.1 GB). Per clip `<pose>_<scenario>/`:
 - `capture/` (raw, with right-camera frames);
 - `geometry/`;
 - `sample/` (tracker sample, ideal depth);

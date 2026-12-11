@@ -1,0 +1,88 @@
+{
+  "account": "mjcha924",
+  "branch": "feat/sg2-head-rgbd",
+  "artifact_commit": "7b31593a0aea31c4c8ebc5aef9d5d759cb3be2bc",
+  "release_tag": "data-generation-sg2-realism-20261211",
+  "release_name": "SG2 realism batch 001: 12 head-camera RGB-D clips with ZED-model depth",
+  "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-sg2-realism-20261211",
+  "prerelease": true,
+  "published_at": "2026-12-11T10:13:55Z",
+  "verified_at": "2026-12-11T10:13:13.293297+00:00",
+  "all_uploaded_assets_verified": true,
+  "source_directory": "outputs/sg2_asset_001/batch_realism_001",
+  "build": "tar --sort=name --format=gnu streamed through gzip -n -6; sizes and SHA-256 measured in a first pass, uploaded in a second, no local archive written",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 444,
+      "sha256": "513bba9b01d5981a8ebf17ae459e2f494b584cf903e4b002ba133fb3cb35df4e",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/SHA256SUMS",
+      "verification": "GitHub reported SHA-256; downloaded copy identical to the local SHA256SUMS"
+    },
+    {
+      "name": "sg2-realism-common.tar.gz",
+      "bytes": 6634397,
+      "sha256": "af31e4eb2330f558755edeb7ca69d8baf5b5741d821d02649adfd73b782ec9d8",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/sg2-realism-common.tar.gz",
+      "verification": "streamed back from GitHub; SHA-256 recomputed; every tar member compared byte for byte with the local files",
+      "tar_members": 25,
+      "regular_files": 19,
+      "hard_links": 0,
+      "content_mismatches": 0,
+      "missing_from_archive": 0,
+      "extra_in_archive": 0
+    },
+    {
+      "name": "sg2-realism-p1.tar.gz",
+      "bytes": 1193230030,
+      "sha256": "2b5f4661b9cd377c9d8607945f8984bb2a99b57d6226b9ffee57a438638fe4e3",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/sg2-realism-p1.tar.gz",
+      "verification": "streamed back from GitHub; SHA-256 recomputed; every tar member compared byte for byte with the local files",
+      "tar_members": 36484,
+      "regular_files": 19096,
+      "hard_links": 17265,
+      "content_mismatches": 0,
+      "missing_from_archive": 0,
+      "extra_in_archive": 0
+    },
+    {
+      "name": "sg2-realism-p2.tar.gz",
+      "bytes": 1231752919,
+      "sha256": "7a776e4dee96583b831ac153d9672f1e6e7fdf095b09f74564c8dc0c359292cc",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/sg2-realism-p2.tar.gz",
+      "verification": "streamed back from GitHub; SHA-256 recomputed; every tar member compared byte for byte with the local files",
+      "tar_members": 36934,
+      "regular_files": 19546,
+      "hard_links": 17265,
+      "content_mismatches": 0,
+      "missing_from_archive": 0,
+      "extra_in_archive": 0
+    },
+    {
+      "name": "sg2-realism-p3.tar.gz",
+      "bytes": 1178511718,
+      "sha256": "8703ae810993d2a0fbc2997597c863642af4de4ebc4269d3b18853e7a73ed1da",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/sg2-realism-p3.tar.gz",
+      "verification": "streamed back from GitHub; SHA-256 recomputed; every tar member compared byte for byte with the local files",
+      "tar_members": 36569,
+      "regular_files": 19181,
+      "hard_links": 17265,
+      "content_mismatches": 0,
+      "missing_from_archive": 0,
+      "extra_in_archive": 0
+    },
+    {
+      "name": "sg2-realism-p4.tar.gz",
+      "bytes": 1173939466,
+      "sha256": "4911374942b0c5db1f66c38966b5c599d92b9e311d708586aa80e7b029b60887",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-sg2-realism-20261211/sg2-realism-p4.tar.gz",
+      "verification": "streamed back from GitHub; SHA-256 recomputed; every tar member compared byte for byte with the local files",
+      "tar_members": 36617,
+      "regular_files": 19229,
+      "hard_links": 17265,
+      "content_mismatches": 0,
+      "missing_from_archive": 0,
+      "extra_in_archive": 0
+    }
+  ]
+}
