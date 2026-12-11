@@ -10,6 +10,14 @@ Checks (limits fixed here before any clip was inspected):
   silhouette. On frames where the box is unoccluded (visible/hull area >= 0.95), hull-vs-mask IoU >= 0.90
   (same limit as the existing geometry audit) and centroid offset <= 2 px; this catches flipped axes,
   transposed K, wrong T_world_camera direction and depth scaling. Corner overlays are written for review.
+
+Revision 2 (2026-12-11, written after batch sg2_realism_001; the batch's recorded results keep revision 1):
+an evaluable frame is one where the box's projected mesh lies inside the image and no right-arm mask pixel
+falls inside its projected hull (--evaluable no_arm_overlap, now the default). Revision 1 used visible/hull
+area >= 0.95, which depends on the box's size in the image: at 672x376 a small, completely unoccluded box
+sits at 0.94-0.97 from edge pixels alone. Under revision 2 an evaluable frame whose box mask is empty or
+misaligned fails the IoU / centroid limits instead of being dropped from the check. head_only_reprojection
+and first_frame_box_visible use the same definition. Revision 1 stays available as --evaluable visible_fraction.
 """
 import argparse
 import json
@@ -47,14 +55,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('sample', type=Path)
     p.add_argument('--overlay-every', type=int, default=30)
+    p.add_argument('--no-overlays', action='store_true', help='do not write corner overlays (for re-checks)')
+    p.add_argument('--evaluable', choices=['no_arm_overlap', 'visible_fraction'], default='no_arm_overlap',
+                   help='which frames the reprojection limits apply to (see the module docstring)')
+    p.add_argument('--report', type=Path, default=Path('validation/clip_check.json'), help='report path, relative to the sample')
     a = p.parse_args()
     root = a.sample
+    if a.evaluable == 'no_arm_overlap' and not (root/'validation/right_arm_masks').is_dir():
+        raise SystemExit('--evaluable no_arm_overlap needs validation/right_arm_masks/')
     m = json.loads((root/'manifest.json').read_text()); ext = m['robot_tracking']
     W, H = m['image']['width'], m['image']['height']; K = np.asarray(m['camera']['K'])
     obs = [json.loads(x) for x in (root/ext['robot_observations_file']).read_text().splitlines()]
     labels = [json.loads(x) for x in (root/m['frames_file']).read_text().splitlines()]
     segments = json.loads((root/ext['segments_file']).read_text())
-    checks, details = {}, {'limits': LIMITS}
+    checks, details = {}, {'limits': LIMITS, 'check_revision': 2 if a.evaluable == 'no_arm_overlap' else 1,
+                           'evaluable_definition': a.evaluable}
     # Files
     bad = []
     for o in obs:
@@ -98,7 +113,8 @@ def main():
     vertices = load_obj_vertices(root/m['mesh']['path'])
     T_om = np.asarray(m['mesh']['T_object_mesh'])
     rows, overlays = [], root/'validation/clip_check'
-    overlays.mkdir(exist_ok=True)
+    if not a.no_overlays:
+        overlays.mkdir(exist_ok=True)
     for i, (o, l) in enumerate(zip(obs, labels)):
         T = np.asarray(l['T_world_object_gt'])@T_om
         world = (T@np.c_[vertices, np.ones(len(vertices))].T).T[:, :3]
@@ -107,8 +123,14 @@ def main():
         mask = np.asarray(Image.open(root/'validation/masks'/(o['frame_id']+'.png'))) > 0
         depth = np.asarray(Image.open(root/'depth'/(o['frame_id']+'.png'))).astype(np.float64)*m['units']['depth_scale_to_m']
         area = int(silhouette.sum()); visible = float(mask.sum()/area) if area else 0.
-        row = {'frame_id': o['frame_id'], 'visible_fraction': visible, 'hull_pixels': area}
-        if mask.any():
+        row = {'frame_id': o['frame_id'], 'visible_fraction': visible, 'hull_pixels': area,
+               'box_in_image': bool(np.all(z > 0) and np.all((uv[:, 0] >= -.5) & (uv[:, 0] <= W-.5) & (uv[:, 1] >= -.5) & (uv[:, 1] <= H-.5)))}
+        arm_path = root/'validation/right_arm_masks'/(o['frame_id']+'.png')
+        if arm_path.exists():
+            row['arm_overlap_px'] = int(((np.asarray(Image.open(arm_path)) > 0) & silhouette).sum())
+        if not mask.any():
+            row.update(hull_mask_iou=0., centroid_offset_px=None, depth_in_box_range=False)
+        else:
             inter = (mask & silhouette).sum(); union = (mask | silhouette).sum()
             row['hull_mask_iou'] = float(inter/union)
             row['centroid_offset_px'] = float(np.linalg.norm(np.argwhere(mask).mean(0)-np.argwhere(silhouette).mean(0)))
@@ -117,7 +139,7 @@ def main():
             row['depth_in_box_range'] = bool(d.size and z.min()-.002 <= np.median(d) <= z.max()+.002)
             row['box_z_range_m'] = [float(z.min()), float(z.max())]
         rows.append(row)
-        if i % a.overlay_every == 0 or i == len(obs)-1:
+        if not a.no_overlays and (i % a.overlay_every == 0 or i == len(obs)-1):
             image = Image.open(root/'rgb'/(o['frame_id']+'.png')).convert('RGB'); draw = ImageDraw.Draw(image)
             lo, hi = vertices.min(0), vertices.max(0)
             corners = np.array([[x, y, zz] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for zz in (lo[2], hi[2])])
@@ -129,21 +151,27 @@ def main():
             phase = next(s['phase'] for s in segments if int(s['start_frame_id']) <= i < int(s['stop_frame_id_exclusive']))
             draw.text((6, 6), f"{o['frame_id']} {phase} t={o['timestamp_s']:.2f}s visible={visible:.2f}", fill=(255, 255, 0))
             image.save(overlays/f"corners_{o['frame_id']}.png")
-    clear = [r for r in rows if r['visible_fraction'] >= LIMITS['unoccluded_visible_fraction'] and 'hull_mask_iou' in r]
-    checks['reprojection_and_mask_alignment'] = bool(clear) and all(r['hull_mask_iou'] >= LIMITS['hull_mask_iou_min']
-                                                                   and r['centroid_offset_px'] <= LIMITS['centroid_offset_max_px'] for r in clear)
+    def evaluable(r):
+        if a.evaluable == 'visible_fraction':
+            return r['visible_fraction'] >= LIMITS['unoccluded_visible_fraction'] and r.get('centroid_offset_px') is not None
+        return r['box_in_image'] and r['arm_overlap_px'] == 0
+    clear = [r for r in rows if evaluable(r)]
+    checks['reprojection_and_mask_alignment'] = bool(clear) and all(
+        r['hull_mask_iou'] >= LIMITS['hull_mask_iou_min'] and r['centroid_offset_px'] is not None
+        and r['centroid_offset_px'] <= LIMITS['centroid_offset_max_px'] for r in clear)
     checks['depth_units'] = bool(clear) and all(r['depth_in_box_range'] for r in clear)
     if head:
         checks['head_only_reprojection'] = all(any(r['frame_id'] == f'{i:06d}' for r in clear) for i in head[::10])
     details['reprojection'] = {'unoccluded_frames': len(clear), 'min_iou': min((r['hull_mask_iou'] for r in clear), default=None),
-                               'max_centroid_offset_px': max((r['centroid_offset_px'] for r in clear), default=None),
+                               'max_centroid_offset_px': max((r['centroid_offset_px'] for r in clear if r['centroid_offset_px'] is not None), default=None),
+                               'min_visible_fraction_on_evaluable_frames': min((r['visible_fraction'] for r in clear), default=None),
                                'visible_fraction_range': [min(r['visible_fraction'] for r in rows), max(r['visible_fraction'] for r in rows)],
                                'first_frame_visible_fraction': rows[0]['visible_fraction']}
-    checks['first_frame_box_visible'] = rows[0]['visible_fraction'] >= LIMITS['unoccluded_visible_fraction']
+    checks['first_frame_box_visible'] = evaluable(rows[0])
     report = {'passed': all(checks.values()), 'checks': checks, 'details': details, 'frames': rows}
     report = json.loads(json.dumps(report, default=lambda v: v.item() if hasattr(v, 'item') else str(v)))  # numpy scalars
     checks = report['checks']
-    (root/'validation/clip_check.json').write_text(json.dumps(report, indent=1))
+    (a.report if a.report.is_absolute() else root/a.report).write_text(json.dumps(report, indent=1))
     print(json.dumps({'passed': report['passed'], 'checks': checks, 'reprojection': details['reprojection'],
                       'head_only': details.get('head_only'), 'box_fixed': details['box_fixed']}, indent=1))
     return 0 if report['passed'] else 1

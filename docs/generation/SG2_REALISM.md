@@ -74,6 +74,8 @@ The grasp point is defined in the hand frame, so it carries over to every box ya
 
 **10 of 12 clips pass every acceptance item.** `p3_pass` and `p4_pass` fail `check_sg2_clip` on a limit that depends on the image resolution, not on the clips (see below). They are kept and recorded as failures. Every clip has its ZED-depth variant.
 
+A labelled re-check with a revised, resolution-independent definition of an evaluable frame passes all 12 clips and all 12 depth variants. The definition was written after these results; see [the re-check](#re-check-with-the-revised-definition-labelled-written-after-the-results).
+
 | clip | pose (x, y, yaw) | result | box in hand (mm, °) | lift (mm) | place (mm, °) | head turn (°) | clip IoU min | FK replay IoU min | ZED σ ratio | box valid (ZED) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | p1_grasp | -0.22, -0.17, 20° | pass | 0.44, 0.19 | 119.7 | 0.71, 0.65 | — | 0.950 | 0.9993 | 1.14 | 0.997 |
@@ -115,6 +117,31 @@ At 672 × 376, the p3 and p4 poses show the box's narrow side: 2,605 and 2,748 p
 In both clips the right-arm mask overlaps the box hull by 0 px in every head-only frame and in the first frame. On evaluable frames the reprojection is fine: IoU ≥ 0.950 and centroid ≤ 0.47 px. The measurements are in each clip's `diagnosis.json`.
 
 The batch rule keeps the limits fixed after capture, so both stay failures. For later batches I propose counting a frame as evaluable when the right-arm mask and the projected box hull overlap by zero and the box is inside the image. That definition would be written down before capturing.
+
+### Re-check with the revised definition (labelled, written after the results)
+
+The user asked for the proposal above to be implemented. `check_sg2_clip.py` revision 2 (`--evaluable no_arm_overlap`, now the default) counts a frame as evaluable when two conditions hold:
+- the projected box mesh lies inside the image;
+- no right-arm mask pixel falls inside the projected box hull.
+
+The IoU ≥ 0.90 and centroid ≤ 2 px limits then apply to every evaluable frame. Under revision 1, a frame with an empty or misaligned box mask was dropped from the check; under revision 2 it fails. `head_only_reprojection` and `first_frame_box_visible` use the same definition. Revision 1 is still available as `--evaluable visible_fraction`. Rerun with it, the edited script reproduces all 24 recorded results (12 clips + 12 depth variants) exactly.
+
+The re-check wrote a separate report, `validation/clip_check_rev2.json`, in each sample, and a summary, `recheck_rev2.json`, in the batch directory. `batch_report.json` and every `clip_check.json` keep revision 1, so `p3_pass` and `p4_pass` remain failures of batch 001 as recorded.
+
+| clip (base and ZED variant agree) | rev 1 | rev 2 | evaluable frames rev 1 → rev 2 | rev 2 min IoU | rev 2 max centroid (px) |
+|---|---|---|---|---|---|
+| p1_pass | pass | pass | 347 → 342 | 0.953 | 0.36 |
+| p2_pass | pass | pass | 345 → 337 | 0.957 | 0.50 |
+| p3_pass | **FAIL** | pass | 309 → 322 | 0.944 | 0.43 |
+| p4_pass | **FAIL** | pass | 103 → 320 | 0.939 | 0.48 |
+| p1_grasp / _head | pass | pass | 220 / 218 → 193 / 192 | 0.964 | 0.13 / 0.29 |
+| p2_grasp / _head | pass | pass | 198 → 191 | 0.962 | 0.31 / 0.13 |
+| p3_grasp / _head | pass | pass | 154 → 236 | 0.949 | 0.30 |
+| p4_grasp / _head | pass | pass | 266 → 255 | 0.963 | 0.40 |
+
+All 24 pass revision 2. No frame was excluded for the box leaving the image. Every exclusion is a frame where the arm covers part of the box: 48–70 frames in the pass clips, and 267–331 in the grasp clips, where the hand holds the box. For the grasp clips the numbers of evaluable frames moved both ways. Revision 1 had counted some frames where the arm covers a few hull pixels (p1, p2, p4). It had also dropped some completely unoccluded frames of the small p3 box.
+
+Batches after 001 use revision 2 by default, and their acceptance is written against it before capture.
 
 ## Where the data is
 
