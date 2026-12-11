@@ -79,6 +79,7 @@ def main():
     g = p.add_argument_group('grasp mode (offline design: tree-FK reachability, joint margin >= 0.17 rad, arm >= 49 mm above the table)')
     g.add_argument('--grasp-tilt-deg', type=float, default=45., help='Approach axis tilt from straight down, away from the robot')
     g.add_argument('--grasp-height', type=float, default=.025, help='Control point (between the fingertips) above the box centre (m)')
+    g.add_argument('--grasp-depth', type=float, default=0., help='Control point back from the box centre along the approach axis (m); keeps the centre of mass in the finger plane')
     g.add_argument('--pregrasp-backoff', type=float, default=.10, help='Pre-grasp distance back along the approach axis (m)')
     g.add_argument('--ready-offset', type=float, nargs=3, default=[0., -.12, .06], help='Start pose from the pre-grasp, robot base frame (forward, left, up; m)')
     g.add_argument('--lift-height', type=float, default=.12)
@@ -329,7 +330,7 @@ def main():
             extent = vertices.max(0)-vertices.min(0)
             thin_index = min((i for i in range(3) if abs(T[2, i]) < .3), key=lambda i: extent[i])
             thin = T[:3, thin_index].copy(); thin[2] = 0.; thin /= np.linalg.norm(thin)
-            B = world(inventory['base_link']); grasp_point = centre+np.array([0, 0, a.grasp_height])
+            B = world(inventory['base_link'])
             candidates = []
             for sign in (1., -1.):
                 y = sign*thin; forward = np.cross(y, [0, 0, 1.]); forward /= np.linalg.norm(forward)
@@ -337,12 +338,14 @@ def main():
                     forward = -forward
                 tilt = np.deg2rad(a.grasp_tilt_deg); z = np.cos(tilt)*np.array([0, 0, -1.])+np.sin(tilt)*forward
                 Rg = np.stack([np.cross(y, z), y, z], axis=1)
-                qg, e, r = solve(q_meas, seed, grasp_point, Rg)
-                candidates.append({'finger_axis_sign': sign, 'R': Rg, 'q_grasp': qg, 'error_m': e, 'error_deg': r, 'margin_rad': joint_margin(qg)})
+                point = centre+np.array([0, 0, a.grasp_height])-z*a.grasp_depth
+                qg, e, r = solve(q_meas, seed, point, Rg)
+                candidates.append({'finger_axis_sign': sign, 'R': Rg, 'grasp_point': point, 'q_grasp': qg, 'error_m': e, 'error_deg': r, 'margin_rad': joint_margin(qg)})
             reachable = [c_ for c_ in candidates if c_['error_m'] < 1e-3 and c_['error_deg'] < .5]
             if not reachable:
                 raise RuntimeError('No reachable grasp: '+str([(c_['error_m'], c_['error_deg']) for c_ in candidates]))
             best = max(reachable, key=lambda c_: c_['margin_rad']); Rg = best['R']; z = Rg[:, 2]; Bt = B[:3, :3]
+            grasp_point = best['grasp_point']
             carry = Bt@np.array([*a.transport, 0.])
             way = {'grasp': grasp_point, 'pregrasp': grasp_point-z*a.pregrasp_backoff}
             way['ready'] = way['pregrasp']+Bt@np.array(a.ready_offset)
