@@ -70,6 +70,71 @@ Not modelled:
 
 The grasp point is defined in the hand frame, so it carries over to every box yaw. The RH-P12-RN fingers are symmetric under a 180° turn about the approach axis (the hull vertices match to 0.00 mm, the base to 0.14 mm). The planner may pick either hand orientation; the contact geometry is the same.
 
-## Results
+## Results (2026-12-11)
 
-Pending.
+**10 of 12 clips pass every acceptance item.** `p3_pass` and `p4_pass` fail `check_sg2_clip` on a limit that depends on the image resolution, not on the clips (see below). They are kept and recorded as failures. Every clip has its ZED-depth variant.
+
+| clip | pose (x, y, yaw) | result | box in hand (mm, °) | lift (mm) | place (mm, °) | head turn (°) | clip IoU min | FK replay IoU min | ZED σ ratio | box valid (ZED) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| p1_grasp | -0.22, -0.17, 20° | pass | 0.44, 0.19 | 119.7 | 0.71, 0.65 | — | 0.950 | 0.9993 | 1.14 | 0.997 |
+| p1_grasp_head | -0.22, -0.17, 20° | pass | 0.53, 0.40 | 119.6 | 0.42, 0.34 | 6.9 | 0.950 | 0.9993 | 1.10 | 0.997 |
+| p1_pass | -0.22, -0.17, 20° | pass | —, — | — | —, — | — | 0.950 | 0.9991 | 1.07 | 0.970 |
+| p2_grasp | -0.20, -0.20, 35° | pass | 0.42, 0.17 | 119.7 | 0.47, 0.23 | — | 0.955 | 0.9993 | 1.16 | 0.994 |
+| p2_grasp_head | -0.20, -0.20, 35° | pass | 0.63, 0.30 | 119.7 | 0.35, 0.09 | 6.9 | 0.952 | 0.9996 | 1.10 | 0.994 |
+| p2_pass | -0.20, -0.20, 35° | pass | —, — | — | —, — | — | 0.956 | 0.9986 | 1.07 | 0.971 |
+| p3_grasp | -0.24, -0.15, 5° | pass | 0.58, 0.47 | 119.7 | 0.39, 0.40 | — | 0.953 | 0.9984 | 1.15 | 0.993 |
+| p3_grasp_head | -0.24, -0.15, 5° | pass | 0.58, 0.47 | 119.7 | 0.39, 0.41 | 6.9 | 0.953 | 0.9984 | 1.11 | 0.992 |
+| p3_pass | -0.24, -0.15, 5° | FAIL: check_sg2_clip, zed_depth_check_sg2_clip | —, — | — | —, — | — | 0.950 | 0.9988 | 1.05 | 0.972 |
+| p4_grasp | -0.19, -0.15, 0° | pass | 0.61, 0.29 | 119.7 | 0.20, 0.03 | — | 0.951 | 0.9981 | 1.14 | 0.992 |
+| p4_grasp_head | -0.19, -0.15, 0° | pass | 0.61, 0.29 | 119.7 | 0.20, 0.02 | 6.9 | 0.951 | 0.9981 | 1.09 | 0.992 |
+| p4_pass | -0.19, -0.15, 0° | FAIL: check_sg2_clip, zed_depth_check_sg2_clip | —, — | — | —, — | — | 0.950 | 0.9980 | 1.06 | 0.973 |
+
+All 12 clips pass FK (`fk_sg2`) and FK replay. The depth-model consistency check passes on all 12 variants.
+
+- **Grasp under gravity.** In-hand motion is 0.42–0.63 mm and 0.17–0.47°, against 0.12 mm and 0.11° for attempt 004 with gravity off. It is still far inside the 5 mm / 5° limit. Lift is 119.6–119.7 of 120 mm. The box lands 0.20–0.71 mm from the commanded spot, tilted ≤ 0.65°. Only the distal pads touch it.
+- **Head turning during the carry** moves the camera 6.9° (limit ≥ 4°). The box stays fully in view. During transport it sits near the top of the image.
+  - For p3 and p4, `grasp` and `grasp_head` give the same in-hand and placement numbers to 0.01 mm. Head motion barely couples into the arm on a fixed base: the arm joints agree to ≤ 5e-5 rad and the box path to ≤ 0.07 mm.
+  - The clips themselves differ: head yaw differs by 0.12 rad and the images differ.
+  - In p1 the box paths diverge by 0.6 mm through contact differences.
+- **Servo integral.** In the smoke clip the integral correction held arm joint 1 at 6–9 mrad. Goal error was 0.1 mrad median, with transients up to 2.6 mrad when the load changes.
+- **ZED depth model.** On box pixels, the pooled residual spread is 1.05–1.16× the model's predicted σ. That includes the 0.29 mm σ of rounding to millimetres. The median residual is 0.
+  - 99.2–99.7% of box pixels stay valid in the grasp clips and about 97% in the pass clips; the losses are occlusion holes beside the hand.
+  - Across the whole image, about 5% of pixels fall outside the right view (the left border band) and about 3% are hidden from the right camera.
+
+![One frame per clip: RGB, ideal depth, ZED-model depth](sg2-realism-20261211/batch_sheet.png)
+
+### The two failures
+
+`check_sg2_clip` counts a frame as unoccluded, and so evaluable, if its visible fraction (target mask / projected box hull) is ≥ 0.95. `head_only_reprojection` needs every tenth head-only frame to be evaluable. `first_frame_box_visible` needs the first frame to be.
+
+At 672 × 376, the p3 and p4 poses show the box's narrow side: 2,605 and 2,748 px, against 3,510 and 4,377 for p1 and p2. Edge pixels alone then hold unoccluded frames at 0.939–0.972.
+
+- `p3_pass`: three sampled head-only frames score 0.946–0.948.
+- `p4_pass`: two sampled frames score 0.945 and 0.948, and the first frame scores 0.9498.
+
+In both clips the right-arm mask overlaps the box hull by 0 px in every head-only frame and in the first frame. On evaluable frames the reprojection is fine: IoU ≥ 0.950 and centroid ≤ 0.47 px. The measurements are in each clip's `diagnosis.json`.
+
+The batch rule keeps the limits fixed after capture, so both stay failures. For later batches I propose counting a frame as evaluable when the right-arm mask and the projected box hull overlap by zero and the box is inside the image. That definition would be written down before capturing.
+
+## Where the data is
+
+`outputs/sg2_asset_001/batch_realism_001/` (5.1 GB, local; not released). Per clip `<pose>_<scenario>/`:
+- `capture/` (raw, with right-camera frames);
+- `geometry/`;
+- `sample/` (tracker sample, ideal depth);
+- `sample_zeddepth/` (ZED-depth variant);
+- `result.json`;
+- step logs.
+
+`batch_report.json` collects every result. The smoke clip that preceded the batch is `sample_realism_smoke_002` (+ `_zeddepth`).
+
+## Reproduce
+
+```
+SG2_ISAAC_PYTHON=<Isaac Sim 6.2 python> $PY scripts/sg2/run_sg2_batch.py configs/sg2/batch_realism_001.json \
+    --output outputs/sg2_asset_001/batch_realism_001
+$PY scripts/sg2/summarize_sg2_batch.py outputs/sg2_asset_001/batch_realism_001 \
+    --sheet docs/generation/sg2-realism-20261211/batch_sheet.png --table docs/generation/sg2-realism-20261211/results_table.md
+```
+
+On the RTX 5080 a clip takes 4.4–6.2 minutes (capture about 4.3 minutes), including geometry export, packaging, checks, FK replay and the depth variant. The batch took 1.1 hours. The batch resumes past clips that have a `result.json`.
