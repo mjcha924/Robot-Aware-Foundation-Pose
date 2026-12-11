@@ -1,5 +1,7 @@
 # Synthetic data pipeline v1: OMY, lighting replay, and Franka
 
+[SG2 head RGB-D capture and right-hand FK handoff plan](SG2_HEAD_RGBD_PLAN.md) · Planned Isaac Sim development clip.
+
 **December 6 continuation:** [Collision-qualified expansion and reserved-family evaluation](completion-20261206/README.md). Nine of ten new physical captures are accepted; the last reserved Franka trial and subsequent lighting/evaluation stages are in progress. The OMY grasp approach now aligns above the target before descending.
 
 **December 5 qualification checkpoint:** [Stronger collision checks, reserved validation families, ten queued physical trials, and tracking analysis](completion-20261205/README.md). Franka A's second attempt passed self-collision but failed the visibility requirement. A smaller finger gap is queued for a fresh trial when GPU memory permits. Planned and rejected trials are excluded from accepted dataset counts.

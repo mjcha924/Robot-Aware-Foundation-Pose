@@ -1,0 +1,41 @@
+{
+  "batch_id": "sg2_realism_001",
+  "written": "2026-12-11, before any clip of this batch was captured",
+  "purpose": "First SG2 batch with realism on: rectified ZED Mini VGA camera, simulated ZED stereo depth (as a variant of every clip), gravity on the robot with datasheet torque limits and servo integral action. 4 box poses x 3 scenarios = 12 clips.",
+  "common_capture_args": ["--camera-preset", "zedm_vga", "--right-camera", "--robot-gravity", "--drive-limits", "dynamixel", "--servo-integral-gain", "0.25"],
+  "poses": {
+    "p1": {"box_xy": [-0.22, -0.17], "box_yaw_deg": 20.0, "note": "the delivered clips' pose"},
+    "p2": {"box_xy": [-0.20, -0.20], "box_yaw_deg": 35.0},
+    "p3": {"box_xy": [-0.24, -0.15], "box_yaw_deg": 5.0},
+    "p4": {"box_xy": [-0.19, -0.15], "box_yaw_deg": 0.0}
+  },
+  "scenarios": {
+    "pass": {"mode": "main", "args": [],
+             "description": "static, head turns out and back, right hand passes in front of the box without contact (partial occlusion), box visible again"},
+    "grasp": {"mode": "grasp", "args": ["--grasp-height", "0.0481", "--grasp-depth", "0.032"],
+              "description": "right hand picks the box up by its fingertip pads, carries it and puts it down; head still"},
+    "grasp_head": {"mode": "grasp", "args": ["--grasp-height", "0.0481", "--grasp-depth", "0.032", "--carry-head-yaw", "-0.12"],
+                   "description": "as grasp, while the head turns 0.12 rad out and back over lift, transport and place (camera moving while the box moves in the hand)"}
+  },
+  "acceptance": {
+    "every_clip": {
+      "check_sg2_clip": "pass (limits in scripts/sg2/check_sg2_clip.py, unchanged)",
+      "fk_sg2": "pass with configs/sg2/fk_acceptance.json (unchanged)",
+      "replay_sg2_fk": "pass with configs/sg2/fk_acceptance.json (unchanged)"
+    },
+    "grasp_clips": {
+      "check_sg2_grasp": "pass with configs/sg2/grasp_acceptance.json (unchanged since 174906d)"
+    },
+    "grasp_head_clips": {
+      "camera_rotation_during_carry_min_deg": 4.0,
+      "definition": "Largest rotation of T_world_camera over lift, transport and place relative to the last hold frame (0.12 rad = 6.9 deg commanded); the box stays fully in the image (check_sg2_grasp box_in_image)."
+    },
+    "zed_depth_variant": {
+      "check_sg2_clip": "pass on the variant (files, clocks, reprojection and mask alignment, depth units)",
+      "residual_std_over_predicted_sigma": [0.8, 1.25],
+      "residual_median_max_abs_mm": 0.5,
+      "definition": "Pooled over all frames, on box-mask pixels valid in both depths and not edge-fattened: the standard deviation of (model - ideal) depth against the model's own predicted sigma z^2*sigma_d/(fx*B) (median over the same pixels), and the median residual. These check that the model is applied as specified, not that it matches a real ZED."
+    },
+    "failures": "A clip that fails is kept with its reports and documented; a replacement pose may be added, but limits are not changed."
+  }
+}

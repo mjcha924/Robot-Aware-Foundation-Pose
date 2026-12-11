@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "written": "2026-12-11, before any SG2 grasp capture was run",
+  "scope": "SG2 right-hand grasp-and-transport clip (capture_sg2_head.py --mode grasp): contact and hand-object relative motion",
+  "pre_contact": {
+    "phases": ["static", "reach", "descend"],
+    "robot_box_contact_frames_max": 0,
+    "box_drift_max_mm": 0.5,
+    "box_drift_max_deg": 0.5,
+    "definition": "The open hand reaches and descends without touching the box; the resting box (dynamic, on the table) does not move."
+  },
+  "grip": {
+    "phases": ["hold", "lift", "transport", "place"],
+    "both_fingers_in_contact_min_fraction": 0.95,
+    "definition": "Fraction of frames in which at least one left finger link (gripper_r_rh_p12_rn_l1/l2) and one right finger link (r1/r2) report contact with the box during the frame's physics steps."
+  },
+  "hand_object_relative_motion": {
+    "phases": ["lift", "transport", "place"],
+    "reference": "relative pose T_hand^-1 T_box on the last frame of hold",
+    "max_translation_mm": 5.0,
+    "max_rotation_deg": 5.0,
+    "hand_link": "gripper_r_rh_p12_rn_base",
+    "definition": "Slip of the box in the hand while it is carried. Relative motion during close (the fingers centring the box) is reported, not limited."
+  },
+  "lift": {
+    "min_fraction_of_commanded": 0.9,
+    "definition": "Box centre rise at the end of lift, against the commanded hand rise."
+  },
+  "placement": {
+    "position_error_max_mm": 10.0,
+    "bottom_height_error_max_mm": 2.0,
+    "tilt_max_deg": 3.0,
+    "settle_drift_max_mm": 0.5,
+    "settle_drift_max_deg": 0.5,
+    "definition": "After release and retreat the box rests on the table: horizontal displacement from its start matches the commanded carry, its lowest point is at its starting height, it is upright as at the start, and it does not move during settle."
+  },
+  "release": {
+    "phases": ["settle"],
+    "robot_box_contact_frames_max": 0
+  },
+  "table_clearance": {
+    "right_arm_hand_table_contact_frames_max": 0,
+    "definition": "No right arm or hand link touches the table in any clip frame."
+  },
+  "box_in_image": {
+    "definition": "Every projected box vertex lies inside the image in every frame."
+  },
+  "source": "Slip and placement limits are set for a stable, physically held grasp at 640x480 and ~0.6 m range (1 px ~ 1.5 mm); the resting-drift limit allows PhysX contact jitter of a dynamic body, which the kinematic box of the first clip did not have."
+}
