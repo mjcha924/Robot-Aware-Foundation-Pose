@@ -71,7 +71,7 @@ def capture_evidence():
     """Per-attempt reports, logs and rejected previews from every request batch; samples are in the deliveries."""
     paths = []
     for batch in sorted((REPO/'outputs').glob('request_20261208_*')):
-        if not batch.is_dir() or any(k in batch.name for k in ('_delivery_', '_lighting_')):
+        if not batch.is_dir() or any(k in batch.name for k in ('_delivery_', '_lighting_', '_release')):  # capture batches only
             continue
         for p in sorted(batch.rglob('*')):
             rel = p.relative_to(batch).parts
