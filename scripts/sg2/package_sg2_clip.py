@@ -5,7 +5,8 @@ Tracker inputs (what the readers open for inference):
   robot/joint_inventory.json, robot/<link>.obj (right arm and hand), mesh/object.obj, masks/<first frame>.png
 Evaluation only (never tracker input):
   frames.jsonl (object GT pose, simulator link poses; same role as in earlier samples),
-  validation/ (per-frame target and right-arm masks, contacts, segment labels, capture records).
+  validation/ (per-frame target and right-arm masks, contacts, segment labels, capture records; with --right-camera
+  captures also validation/right_camera/{rgb,depth}/, the right ZED view used to derive the stereo depth model).
 """
 import argparse
 import hashlib
@@ -47,8 +48,10 @@ def main():
     if sorted(exported+frame_only) != sorted(right):
         raise ValueError(f'Exported links differ from the right arm/hand set: {sorted(set(exported+frame_only) ^ set(right))}')
     camera = diag['camera']
+    has_right_camera = (raw/'right_rgb').is_dir()
     out.mkdir(parents=True, exist_ok=False)
-    for folder in ['rgb', 'depth', 'masks', 'mesh', 'robot', 'validation', 'validation/masks', 'validation/right_arm_masks']:
+    for folder in ['rgb', 'depth', 'masks', 'mesh', 'robot', 'validation', 'validation/masks', 'validation/right_arm_masks'] + \
+            (['validation/right_camera', 'validation/right_camera/rgb', 'validation/right_camera/depth'] if has_right_camera else []):
         (out/folder).mkdir()
     t0 = clip[0]['physics_time_s']
 
@@ -65,6 +68,9 @@ def main():
                 link(raw/folder/stem, out/folder/(fid+'.png'))
             link(raw/'masks'/stem, out/'validation/masks'/(fid+'.png'))
             link(raw/'right_arm_masks'/stem, out/'validation/right_arm_masks'/(fid+'.png'))
+            if has_right_camera:
+                link(raw/'right_rgb'/stem, out/'validation/right_camera/rgb'/(fid+'.png'))
+                link(raw/'right_depth'/stem, out/'validation/right_camera/depth'/(fid+'.png'))
             if index == 0:
                 link(raw/'masks'/stem, out/'masks'/(fid+'.png'))
             obs.write(json.dumps(observation(r, fid))+'\n')

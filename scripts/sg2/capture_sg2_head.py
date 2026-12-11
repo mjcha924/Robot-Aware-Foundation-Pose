@@ -8,6 +8,15 @@ Modes
           transport -> place -> release -> retreat -> settle. The box is a dynamic rigid body with gravity and
           friction; it is held only by finger contact (no attachment, no pose or velocity setting). The head is still.
 
+Realism options (all off by default, so the delivered clips reproduce):
+  --camera-preset zedm_vga   672x376 rectified ZED Mini VGA image (the stock AI Worker grab resolution), nominal K.
+  --right-camera             also render the right ZED optical frame (RGB + depth) for the stereo depth model.
+  --robot-gravity            gravity on for the robot links (default off: stands in for gravity compensation).
+  --drive-limits dynamixel   joint torque limits from the actuator datasheets instead of the simulation values.
+  --servo-integral-gain K    integral action on the arm, head and lift goals, as the Dynamixel-Y velocity-loop I gain
+                             gives the real servos: removes steady-state sag under gravity (per-frame gain, 0 = off).
+  --carry-head-yaw RAD       grasp mode: the head turns out and back while the box is lifted, carried and placed.
+
 Joint drives only (no pose, velocity or attachment setting during recorded frames). The robot and
 box state are written as measured simulator values; joint drive targets are written separately as
 commands. Frames before `static` (phase `preroll`) bring the arm and head to their start pose and
@@ -33,6 +42,25 @@ SEGMENTS = {'main': [('static', 45), ('head_only', 120), ('arm_only', 150), ('re
                       ('transport', 90), ('place', 60), ('release', 36), ('retreat', 60), ('settle', 30)]}
 GRIP_PHASES = ('hold', 'lift', 'transport', 'place')
 # Friction as in the OMY grasp captures (scripts/render_omy_expansion.py); simulation assumptions, not measured.
+# Camera presets. sim_640 is the delivered clips' setting. zedm_vga follows the stock AI Worker config
+# (ffw_bringup/config/common/zedm.yaml: grab_resolution VGA = 672x376; the ZED SDK publishes rectified images, so
+# no distortion). fx = fy = 350 px: 87.6 x 56.5 deg, inside the ZED Mini datasheet's maximum 102 x 57 deg (a rectified
+# image cannot exceed the vertical maximum, which needs fx >= 346), and close to a published ZED VGA calibration
+# example (fx ~ 349.8). Not a per-unit calibration: a real unit's rectified K should replace it.
+CAMERA_PRESETS = {
+    'sim_640': {'resolution': [640, 480], 'fx': 400.,
+                'K_source': 'Isaac Sim camera settings (pinhole, square pixels, principal point at image centre); not a measured ZED Mini calibration'},
+    'zedm_vga': {'resolution': [672, 376], 'fx': 350.,
+                 'K_source': ('Nominal rectified ZED Mini VGA (672x376, stock AI Worker grab_resolution): pinhole, no distortion '
+                              '(the ZED SDK publishes rectified images), square pixels, principal point at image centre, fx = fy = 350 px '
+                              '(87.6 x 56.5 deg); not a per-unit calibration')}}
+RIGHT_OPTICAL_FRAME = 'zed_right_camera_optical_frame'
+# Torque limits for --drive-limits dynamixel (N m). FFW-SG2 spec sheet: arm joints 1-6 DYNAMIXEL-Y, joint 7
+# DYNAMIXEL-P. ROBOTIS e-manual peak torques: YM080-230-R099 61.4, YM070-210 geared 31.7. Which Y model sits on
+# which joint is not published: assumed YM080 on joints 1-3 and YM070 on 4-6. Joint 7 assumed PH42-020 class (5.1).
+# Head: assumed DYNAMIXEL-X class (10). Stiffness and damping stay as in the simulation setting (a stiff servo).
+DYNAMIXEL_TORQUE_LIMITS = {1: 61.4, 2: 61.4, 3: 61.4, 4: 31.7, 5: 31.7, 6: 31.7, 7: 5.1}
+HEAD_TORQUE_LIMIT = 10.
 MATERIALS = {'target': {'static_friction': .6, 'dynamic_friction': .5, 'restitution': 0.},
              'finger': {'static_friction': .9, 'dynamic_friction': .8, 'restitution': 0.},
              'table': {'static_friction': .5, 'dynamic_friction': .4, 'restitution': 0.}}
@@ -91,14 +119,24 @@ def main():
     g.add_argument('--target-mass', type=float, default=.10, help='Box mass (kg); simulation assumption')
     g.add_argument('--torsional-patch-radius', type=float, default=0., help='Finger and box contact patch radius for torsional friction (m); 0 = PhysX point contacts, which let a held box pivot about the grip axis')
     g.add_argument('--grasp-orientation-weight', type=float, default=.5)
-    p.add_argument('--fx', type=float, default=400., help='Simulation intrinsic; not a measured ZED Mini calibration')
-    p.add_argument('--resolution', type=int, nargs=2, default=[640, 480])
+    g.add_argument('--carry-head-yaw', type=float, default=0., help='Head yaw excursion (rad) out and back over lift, transport and place; negative turns right')
+    p.add_argument('--camera-preset', choices=sorted(CAMERA_PRESETS), default='sim_640')
+    p.add_argument('--fx', type=float, default=None, help='Override the preset focal length (px)')
+    p.add_argument('--resolution', type=int, nargs=2, default=None, help='Override the preset resolution')
+    p.add_argument('--right-camera', action='store_true', help='Also render the right ZED optical frame (RGB + depth); derivation data, not tracker input')
+    p.add_argument('--robot-gravity', action='store_true', help='Gravity on for the robot links')
+    p.add_argument('--drive-limits', choices=['sim', 'dynamixel'], default='sim')
+    p.add_argument('--servo-integral-gain', type=float, default=0., help='Per-frame integral gain on arm/head/lift goal error (0 = off; 0.25 settles in ~0.15 s)')
+    p.add_argument('--servo-integral-limit', type=float, default=.05, help='Integral correction clamp (rad, or m for the lift)')
     p.add_argument('--preroll-max', type=int, default=600)
     p.add_argument('--ik-iterations', type=int, default=20)
     p.add_argument('--orientation-weight', type=float, default=.05)
     p.add_argument('--max-slew', type=float, default=.03, help='Arm drive target change per frame (rad)')
     p.add_argument('--seed', type=int, default=20261208)
     a = p.parse_args()
+    preset = CAMERA_PRESETS[a.camera_preset]
+    a.fx = preset['fx'] if a.fx is None else a.fx
+    a.resolution = preset['resolution'] if a.resolution is None else a.resolution
     width, height = a.resolution
     gpu_lock = acquire_gpu_lock(REPO)
     a.output.mkdir(parents=True, exist_ok=False)
@@ -160,8 +198,8 @@ def main():
                 api = PhysxSchema.PhysxArticulationAPI.Apply(x)
                 api.CreateSolverPositionIterationCountAttr(32); api.CreateSolverVelocityIterationCountAttr(4)
                 api.CreateEnabledSelfCollisionsAttr(False)
-            if str(x.GetPath()) in rigid:  # stands in for the real robot's gravity compensation
-                PhysxSchema.PhysxRigidBodyAPI.Apply(x).CreateDisableGravityAttr(True)
+            if str(x.GetPath()) in rigid:
+                PhysxSchema.PhysxRigidBodyAPI.Apply(x).CreateDisableGravityAttr(not a.robot_gravity)  # off: stands in for gravity compensation
                 PhysxSchema.PhysxContactReportAPI.Apply(x).CreateThresholdAttr(0)
         joints = {x.GetName(): x for x in Usd.PrimRange(robot.GetPrim()) if x.IsA(UsdPhysics.Joint)}
         gains = {}
@@ -173,11 +211,13 @@ def main():
             api.CreateTargetPositionAttr(float(np.rad2deg(target)) if kind == 'angular' else float(target))
             gains[name] = {'stiffness': stiffness, 'damping': damping, 'max_force': max_force,
                            'units': 'N m/rad, N m s/rad, N m' if kind == 'angular' else 'N/m, N s/m, N'}
+        dxl = a.drive_limits == 'dynamixel'
         for i in range(1, 8):
             for side in 'lr':
-                drive(f'arm_{side}_joint{i}', 'angular', 4000. if i < 7 else 800., 80. if i < 7 else 16., 500., 0.)
+                drive(f'arm_{side}_joint{i}', 'angular', 4000. if i < 7 else 800., 80. if i < 7 else 16.,
+                      DYNAMIXEL_TORQUE_LIMITS[i] if dxl else 500., 0.)
         for name in sg2.HEAD_JOINTS:
-            drive(name, 'angular', 600., 12., 200., 0.)
+            drive(name, 'angular', 600., 12., HEAD_TORQUE_LIMIT if dxl else 200., 0.)
         drive(sg2.LIFT_JOINT, 'linear', 2e5, 4e3, 1e6, 0.)
         for side in 'lr':
             drive(f'gripper_{side}_joint1', 'angular', 100., 4., a.grip_max_torque if (a.mode == 'grasp' and side == 'r') else 30., 0.)
@@ -273,9 +313,23 @@ def main():
         camera.CreateFocalLengthAttr(focal); camera.CreateClippingRangeAttr(Gf.Vec2f(NEAR_CLIP_M, 20.))
         camera.CreateProjectionAttr('perspective')
         K = [[width*focal/aperture, 0, width/2], [0, width*focal/aperture, height/2], [0, 0, 1]]
+        right_record = None
+        if a.right_camera:
+            right_optical = next(str(x.GetPath()) for x in Usd.PrimRange(robot.GetPrim()) if x.GetName() == RIGHT_OPTICAL_FRAME)
+            right_path = right_optical+'/IsaacCamera'
+            rcam = UsdGeom.Camera.Define(stage, right_path)
+            rcam.AddTransformOp().Set(Gf.Matrix4d(sg2.T_USD_CAMERA_OPTICAL.T.tolist()))
+            rcam.CreateHorizontalApertureAttr(aperture); rcam.CreateVerticalApertureAttr(aperture*height/width)
+            rcam.CreateFocalLengthAttr(focal); rcam.CreateClippingRangeAttr(Gf.Vec2f(NEAR_CLIP_M, 20.)); rcam.CreateProjectionAttr('perspective')
+            T_left_right = np.linalg.inv(world(optical_path))@world(right_optical)
+            right_record = {'camera_prim': right_path, 'optical_frame_prim': right_optical, 'K': K,
+                            'T_left_optical_right_optical': T_left_right.tolist(), 'baseline_m': float(np.linalg.norm(T_left_right[:3, 3])),
+                            'use': 'derivation data for the stereo depth model (occlusion in the right view); not tracker input'}
         head2 = next(p for p in rigid if p.endswith('/head_link2'))
         static_optical = np.linalg.inv(world(head2))@world(optical_path)
-        camera_record = {'K': K, 'resolution': [width, height], 'K_source': 'Isaac Sim camera settings (pinhole, square pixels, principal point at image centre); not a measured ZED Mini calibration',
+        camera_record = {'K': K, 'resolution': [width, height], 'preset': a.camera_preset,
+                         'K_source': preset['K_source'] if a.fx == preset['fx'] and list(a.resolution) == preset['resolution']
+                         else 'Isaac Sim camera settings (pinhole, square pixels, principal point at image centre), overridden from preset '+a.camera_preset,
                          'horizontal_aperture_mm': aperture, 'focal_length_mm': focal, 'clipping_range_m': [NEAR_CLIP_M, 20.],
                          'camera_prim': camera_path, 'optical_frame_prim': optical_path,
                          'T_usd_camera_optical': sg2.T_USD_CAMERA_OPTICAL.tolist(),
@@ -284,7 +338,8 @@ def main():
                          'head_link2_to_optical_urdf': sg2.T_HEAD2_OPTICAL_URDF.tolist(),
                          'imported_vs_urdf_translation_m': float(np.linalg.norm(static_optical[:3, 3]-sg2.T_HEAD2_OPTICAL_URDF[:3, 3])),
                          'imported_vs_urdf_rotation_deg': float(np.rad2deg(Rotation.from_matrix(static_optical[:3, :3]@sg2.T_HEAD2_OPTICAL_URDF[:3, :3].T).magnitude())),
-                         'depth': 'distance_to_image_plane (optical-axis z), metres; packaged as uint16 millimetres, 0 = invalid'}
+                         'depth': 'distance_to_image_plane (optical-axis z), metres; packaged as uint16 millimetres, 0 = invalid',
+                         'right': right_record}
         (a.output/'camera.json').write_text(json.dumps(camera_record, indent=2))
         rep.modify.semantics([('class', 'target_object')], input_prims=['/World/Target'], mode='replace')
         right_root = next(p for p in rigid if p.endswith('/'+sg2.RIGHT_SUBTREE_ROOT))
@@ -293,7 +348,13 @@ def main():
         annotators = {n: rep.AnnotatorRegistry.get_annotator(n) for n in ['rgb', 'distance_to_image_plane', 'semantic_segmentation', 'ReferenceTime']}
         for ann in annotators.values():
             ann.attach(product)
-        for folder in ['rgb', 'depth', 'masks', 'right_arm_masks']:
+        right_annotators = {}
+        if a.right_camera:
+            right_product = rep.create.render_product(right_path, (width, height))
+            right_annotators = {n: rep.AnnotatorRegistry.get_annotator(n) for n in ['rgb', 'distance_to_image_plane']}
+            for ann in right_annotators.values():
+                ann.attach(right_product)
+        for folder in ['rgb', 'depth', 'masks', 'right_arm_masks']+(['right_rgb', 'right_depth'] if a.right_camera else []):
             (a.output/folder).mkdir()
         stream = (a.output/'frames.jsonl').open('x')
         stage.GetRootLayer().Export(str((a.output/'capture_scene.usda').resolve()))
@@ -308,6 +369,13 @@ def main():
         control_offset = np.array([0., 0., .10])  # between the fingertips, gripper base frame
         sweep = None; held_orientation = None; head_targets = [a.head_pitch, 0.]; arm_hold = None
         grasp_plan = None; seg_start = {}; seg_len = dict(segments)
+        servo_goal = {}; servo_correction = {}  # goal sent last frame; integral correction per joint
+
+        def set_goal(name, kind, goal):
+            """Send a joint goal; with --servo-integral-gain the drive target carries the servo's integral correction."""
+            servo_goal[name] = goal
+            target = goal+servo_correction.get(name, 0.)
+            UsdPhysics.DriveAPI(joints[name], kind).GetTargetPositionAttr().Set(float(np.rad2deg(target)) if kind == 'angular' else float(target))
 
         def solve(q_full, seed, desired, target_R, iterations=400):
             """Damped least squares on the measured-state tree FK; returns arm joints, position and angle error."""
@@ -383,6 +451,12 @@ def main():
         while True:
             if view is not None:
                 q = view.get_dof_positions().cpu().numpy()[0]
+                if a.servo_integral_gain > 0:
+                    for name, goal in servo_goal.items():
+                        e = goal-q[names.index(name)]
+                        if abs(e) < .02:  # integrate near the goal only (anti-windup during large moves)
+                            servo_correction[name] = float(np.clip(servo_correction.get(name, 0.)+a.servo_integral_gain*e,
+                                                                   -a.servo_integral_limit, a.servo_integral_limit))
                 point, R = control_pose(q)
                 eye = world(camera_path)[:3, 3]
                 if sweep is None:
@@ -447,17 +521,21 @@ def main():
                     arm_hold = arm_hold+np.clip(qs[arm_indices]-arm_hold, -a.max_slew, a.max_slew)
                 if arm_hold is not None:
                     for name, value in zip(sg2.RIGHT_ARM_JOINTS, arm_hold):
-                        UsdPhysics.DriveAPI(joints[name], 'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
+                        set_goal(name, 'angular', float(value))
                     commanded.update(zip(sg2.RIGHT_ARM_JOINTS, map(float, arm_hold)))
                 yaw = 0.
                 if phase == 'head_only':
                     u = (clip_index-head_start)/(segments[1][1]-1)
                     yaw = a.head_yaw_amplitude*(smooth(2*u) if u < .5 else 1-smooth(2*u-1))
+                elif grasp_mode and a.carry_head_yaw and phase in ('lift', 'transport', 'place'):
+                    span = seg_len['lift']+seg_len['transport']+seg_len['place']
+                    u = (clip_index-seg_start['lift'])/(span-1)
+                    yaw = a.carry_head_yaw*(smooth(2*u) if u < .5 else 1-smooth(2*u-1))
                 head_targets = [a.head_pitch, yaw]
                 for name, value in zip(sg2.HEAD_JOINTS, head_targets):
-                    UsdPhysics.DriveAPI(joints[name], 'angular').GetTargetPositionAttr().Set(float(np.rad2deg(value)))
+                    set_goal(name, 'angular', float(value))
                 commanded.update(zip(sg2.HEAD_JOINTS, map(float, head_targets)))
-                UsdPhysics.DriveAPI(joints[sg2.LIFT_JOINT], 'linear').GetTargetPositionAttr().Set(a.lift)
+                set_goal(sg2.LIFT_JOINT, 'linear', float(a.lift))
                 commanded[sg2.LIFT_JOINT] = a.lift
                 grip = 0.
                 if grasp_mode:
@@ -505,6 +583,7 @@ def main():
                    'physics_time_s': clock, 'render_time_s': sensor_time,
                    'measured_joint_positions': q.tolist(), 'measured_joint_velocities': dq.tolist(),
                    'commanded_joint_targets': commanded,
+                   'servo_integral_correction': dict(servo_correction),
                    'T_world_robot_base': base.tolist(), 'T_world_camera': T_world_camera.tolist(),
                    'T_world_optical_frame_xform': world(optical_path).tolist(),
                    'T_world_effector': (actual[sg2.RIGHT_HAND_LINK]@np.block([[np.eye(3), control_offset[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])).tolist(),
@@ -517,6 +596,12 @@ def main():
             depth = annotators['distance_to_image_plane'].get_data(do_array_copy=True).reshape(height, width)
             valid = np.isfinite(depth) & (depth > 0) & (depth < 65.535)
             mm = np.zeros(depth.shape, dtype=np.uint16); mm[valid] = np.rint(depth[valid]*1000).astype(np.uint16)
+            if right_annotators:
+                rdepth = right_annotators['distance_to_image_plane'].get_data(do_array_copy=True).reshape(height, width)
+                rvalid = np.isfinite(rdepth) & (rdepth > 0) & (rdepth < 65.535)
+                rmm = np.zeros(rdepth.shape, dtype=np.uint16); rmm[rvalid] = np.rint(rdepth[rvalid]*1000).astype(np.uint16)
+                Image.fromarray(right_annotators['rgb'].get_data(do_array_copy=True)[:, :, :3]).save(a.output/'right_rgb'/f'{frame:06d}.png', compress_level=1)
+                Image.fromarray(rmm).save(a.output/'right_depth'/f'{frame:06d}.png', compress_level=1)
             seg = annotators['semantic_segmentation'].get_data(do_array_copy=True)
             labels = seg['data'].reshape(height, width)
             masks = {c: np.isin(labels, [int(k) for k, v in seg['info']['idToLabels'].items() if v.get('class') == c]).astype(np.uint8)*255
@@ -558,7 +643,12 @@ def main():
         diagnostics = {'arguments': {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()},
                        'joint_names': names, 'clip_start_frame': start, 'segments': boundaries,
                        'right_arm_hand_links': right_links, 'drive_gains': gains, 'mimic': mimic_contract,
-                       'physics': {'physics_hz': 120, 'capture_hz': 30, 'robot_gravity_disabled': True,
+                       'physics': {'physics_hz': 120, 'capture_hz': 30, 'robot_gravity_disabled': not a.robot_gravity,
+                                   'drive_limits': ('datasheet peak torques (assumed joint-to-model mapping, see DYNAMIXEL_TORQUE_LIMITS)'
+                                                    if a.drive_limits == 'dynamixel' else 'simulation values'),
+                                   'servo_integral': ({'gain_per_frame': a.servo_integral_gain, 'limit': a.servo_integral_limit,
+                                                       'joints': 'right arm, head, lift', 'stands_in_for': 'Dynamixel-Y velocity-loop integral (Velocity I Gain)'}
+                                                      if a.servo_integral_gain > 0 else None),
                                    'robot_self_collisions': False,
                                    'box': (f'dynamic rigid body, {a.target_mass} kg (simulation assumption), gravity on, convex hull collider; '
                                            'held only by finger contact') if grasp_mode else 'kinematic rigid body (fixed)',
