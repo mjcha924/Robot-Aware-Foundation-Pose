@@ -1,0 +1,2360 @@
+{
+  "account": "mjcha924",
+  "branch": "feat/data-generation-pipeline-v1",
+  "artifact_commit": "019603f811efe6cb387938f55aabb61a599afba3",
+  "release_tag": "data-generation-request-20261208",
+  "release_url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/tag/data-generation-request-20261208",
+  "published_at": "2026-12-11T01:00:47Z",
+  "verified_at": "2026-12-11T01:01:06.434974+00:00",
+  "all_uploaded_assets_verified": true,
+  "asset_count": 335,
+  "archive_count": 166,
+  "compressed_archive_bytes": 44358052283,
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 43257,
+      "sha256": "f9e7fb73a47f7ca44d02d449b422c36288c216f907912cb661d823747aa463fb",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/SHA256SUMS"
+    },
+    {
+      "name": "capture-evidence-part-01.files.json",
+      "bytes": 1192960,
+      "sha256": "d9afdaa93ed47dae25e24ae33e3f66aacae52d4e40f94846aeb197f47bbdb1cb",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/capture-evidence-part-01.files.json"
+    },
+    {
+      "name": "capture-evidence-part-01.tar.gz",
+      "bytes": 344257557,
+      "sha256": "ef764797a6417df3a40523c5e3010e6e1970d755880bfd6a2b00deec287ed441",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/capture-evidence-part-01.tar.gz"
+    },
+    {
+      "name": "capture-evidence-part-02.files.json",
+      "bytes": 906846,
+      "sha256": "0b5ee96154cc66619d4f76f952eedff5c6768e8853220d77a94d536f1e44a9b6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/capture-evidence-part-02.files.json"
+    },
+    {
+      "name": "capture-evidence-part-02.tar.gz",
+      "bytes": 217776362,
+      "sha256": "6f2824621b3545a616ef09925248ce32f3d90472299bb2dc33fced052f536299",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/capture-evidence-part-02.tar.gz"
+    },
+    {
+      "name": "cohort-index.files.json",
+      "bytes": 2898,
+      "sha256": "32328356048ddd2b8b351fb6b92e22c547e8b72839864bba177e9398278ac781",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/cohort-index.files.json"
+    },
+    {
+      "name": "cohort-index.tar.gz",
+      "bytes": 6189142,
+      "sha256": "450448c208004f4c7c33aba663822eafbbba86b754fa9ca451618ee94ecaee2a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/cohort-index.tar.gz"
+    },
+    {
+      "name": "collection_index.json",
+      "bytes": 411284,
+      "sha256": "800c3c63cc7f9c3b90b41d2a0d21046be738d3051892b47322fd8240f9f9a394",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/collection_index.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-grasp_transport-side.files.json",
+      "bytes": 716463,
+      "sha256": "9b7f4c3e5bb3323bdd56e419946b432a657857bd5f7bec9d14132c1dea5d6896",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-grasp_transport-side.tar.gz",
+      "bytes": 210953541,
+      "sha256": "615f8fefa96ead3cad68d0b57689c8ea21dc5100f8c9d4a19c0eea24c6293493",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-grasp_transport-weak_diffuse.files.json",
+      "bytes": 737271,
+      "sha256": "34da610d6eb81b820b7aeda02103f3344651285abecf19a37125d5707ae66d62",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 201187339,
+      "sha256": "bbf64a2d656c3f4eda9f4207d1e74218137a9b5253356c92f41f94df305804a7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-partial_occlusion-side.files.json",
+      "bytes": 324680,
+      "sha256": "493881d513e7d90b77ae2e57192f5d47fcc7cfe581d7ffcdbd094fa3c8045cf8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-partial_occlusion-side.tar.gz",
+      "bytes": 107035770,
+      "sha256": "4072edf3c1a4f5708cfab65086fc45fd9f546627fde2a18b510c317f79d5bfc2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 333680,
+      "sha256": "761c3814e7279942472245931a675ffe08c01d8059db19418c2cc0f4907aa1e2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 105922771,
+      "sha256": "08bb9c8f011be01b521138a1c66d047b64da02b7b962783e55b2a666b271d80a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-relative_motion_push-side.files.json",
+      "bytes": 315691,
+      "sha256": "5447115359169056b37d7e56e0b7757c982094c4c6381a8b9675b9dca24c6d66",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-relative_motion_push-side.tar.gz",
+      "bytes": 98076601,
+      "sha256": "e6d360bdf945ee483dc8d61af86af61ffcb0260c4ff45453e530143369b3bd42",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 324691,
+      "sha256": "b18a34724d9d461caaf96ef46ce0481e1e4cbbf7ae948d0136eb4376c7c87535",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-asymmetric-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 94107180,
+      "sha256": "877ae35c37bfe92dc48a26521b3ca2c60882c7e3b622e8fe946ff68be457c6c8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-asymmetric-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-full_occlusion_long-side.files.json",
+      "bytes": 369771,
+      "sha256": "2b0bc5bbeea0b40acbfc5d401d47b13c4d173a619df27d14d496ca553eb689c6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-full_occlusion_long-side.tar.gz",
+      "bytes": 113869966,
+      "sha256": "ee608098bdcc659a91f61b3033b84e36dada48e9928009775d41eb77e2c6e93b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 380827,
+      "sha256": "91659fc2d50c69c1100bee63a6eeabe00c96a10efc6064fe55eea8227104a43a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 111975355,
+      "sha256": "fd0fe569d505554d84c08efdab6d491df8e7f180214807b6f24c0d3a13c2b3d9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-grasp_transport-side.files.json",
+      "bytes": 691543,
+      "sha256": "d4cb9a9412cbb10905a9b0af793a412ed0f01475ce8722369b9575de7fc28246",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-grasp_transport-side.tar.gz",
+      "bytes": 214173953,
+      "sha256": "ead8449734c0867b5d45d2f1ffae1ca68edca2ba9ca9557e101f37c1b8da574d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-grasp_transport-weak_diffuse.files.json",
+      "bytes": 712151,
+      "sha256": "0665ead2269c27f3925f717607ec5f102e64e8a1d719cb5bbde99f91f988173e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 205083565,
+      "sha256": "f496ecfbc02a98eb43e78d9d96422a7a41d513e63362b94edf1f90cd45d22912",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-partial_occlusion-side.files.json",
+      "bytes": 304166,
+      "sha256": "89254917e30ae0f253610441fac0f3948da8ed55333077ea9dcd840128231827",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-partial_occlusion-side.tar.gz",
+      "bytes": 103265281,
+      "sha256": "9fc06e9436b0ce0fd75f1e700d18127bb80eb45b5af3f9b40de1fdbbe984d09a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 313158,
+      "sha256": "91dd000fa148a98cd2a228c06c7ebec39e6b7e66a104e34f62c867067a00d46f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 99472796,
+      "sha256": "fdf4b8e99ddf20661dd688fbe038b20c3e8facab21f7b96a2c73d3394630f77c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-relative_motion_twist-side.files.json",
+      "bytes": 687145,
+      "sha256": "36a477c83ec374ae0ed090902f82aa3aeafbaed65c2288a9f716f0656c00015b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-relative_motion_twist-side.tar.gz",
+      "bytes": 215438235,
+      "sha256": "49dec3dc22a2bf1e35fe348b9930520b28ce0121e2f9f4c478fb8bcd66f07b1a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 707545,
+      "sha256": "8c8fcbb921dac2804131054d7cf9a9c8a179fa85afa3cf59fca0c82525be115e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 210499039,
+      "sha256": "d49e40b412ab8a79768a36e024e29ce39ef835ba78eff75b70c12e7d6e88d25d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-release_retreat-side.files.json",
+      "bytes": 402955,
+      "sha256": "66590564d2abbea8134b01f809790a915d781603a3ef0ec6f734e1363e8cd4c3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-release_retreat-side.tar.gz",
+      "bytes": 133568054,
+      "sha256": "fc71f40bec348779d4587c4dca041677e39e83df30669dccd983aa63ca02dea9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-release_retreat-weak_diffuse.files.json",
+      "bytes": 415187,
+      "sha256": "9eba7e4f25976756a1442b6e5bdd89f6d43d7be45824f4eaa2a22a4241a1b036",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-box-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 130641282,
+      "sha256": "216cdc3780d1ae1fde825f1133f2c5a7333ac95d3e422078a93ccecdbb3917d9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-box-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-full_occlusion_long-side.files.json",
+      "bytes": 390491,
+      "sha256": "11d534f708c5eb96c8480a9741a22695690f57fea74162cf95da4070354c4826",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-full_occlusion_long-side.tar.gz",
+      "bytes": 111397749,
+      "sha256": "00b76a12af55f146ddc9285e6f3c3af3a40fd552926f5ab39fa17b519fe0bd80",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 401547,
+      "sha256": "cbacd727a1c3c5e984a8b8d8030b73575ba85ce286d3745165b955695a65f4fe",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 112295148,
+      "sha256": "9846b61c1c85a3605b437e90d80d92c17839a5aadd49b036780558a2243e6331",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-release_retreat-side.files.json",
+      "bytes": 419882,
+      "sha256": "eac2ef80f0063a1dfb7dfc8e22b7614e095a53ddf3b87eede1661af4733afd77",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-release_retreat-side.tar.gz",
+      "bytes": 124978495,
+      "sha256": "930e987bd95ae64d4a22845c5c4ec2a366ab3b6b33b098ec4a869b4beef8fc97",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-release_retreat-weak_diffuse.files.json",
+      "bytes": 432162,
+      "sha256": "b9d30c22634da951ffac7187c8f3f0c6ac3a8f3c2dfc0603bab379acc0e1f8f4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-franka_panda-cylinder-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 119387418,
+      "sha256": "668476c37584eb933946c7c60f2a4a867056f4c2fb324b8b8328aa2cea2ca18c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-franka_panda-cylinder-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-grasp_transport-side.files.json",
+      "bytes": 548096,
+      "sha256": "a62eca3d866231be59a570f8b316f85564478894642e45e262ff956c99ba74f1",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-grasp_transport-side.tar.gz",
+      "bytes": 180864952,
+      "sha256": "c41f4ee1a1205e7f66c716c5809c2d4d7870df0f29c49e74dea5cd4915084227",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-grasp_transport-weak_diffuse.files.json",
+      "bytes": 564248,
+      "sha256": "8fbf8b2899c538cdb2d0c6d7df1b1e7b40210e7844c6e39ee4ec5d0e173b30f1",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 178740663,
+      "sha256": "0fe1a20bc074d834e9f6adb08cd3d9e804503a1cacc2d24f63a3e74c1dcd50f4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-partial_occlusion-side.files.json",
+      "bytes": 411764,
+      "sha256": "691cd234474fc471b6428f8ee3a62d32532ab8ada68a46058c7d6fe3c752885f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-partial_occlusion-side.tar.gz",
+      "bytes": 121531756,
+      "sha256": "b9baf31954605f15bcf31bfdfebf0ba40bb748e61b210997877296628374fa83",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 423996,
+      "sha256": "5f198b2d05d5084fff7ab5fbea99356f364a563ec39889806a4b839574d662dd",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 115407381,
+      "sha256": "fd73f10c8173d2465c8d955e627159c6d1af07b1f29fde2ee66e5df42691cf95",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-relative_motion_regrasp-side.files.json",
+      "bytes": 739898,
+      "sha256": "714fa03438b36d0019d2406518f96ab9dd878b8ffc76e5b01ff25283900a689e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-relative_motion_regrasp-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-relative_motion_regrasp-side.tar.gz",
+      "bytes": 213855192,
+      "sha256": "6ef85213b77d685fa2f8b7cc559c9c2fa888b1d38ce91de407c8afd55b60742f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-relative_motion_regrasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-relative_motion_regrasp-weak_diffuse.files.json",
+      "bytes": 761866,
+      "sha256": "6dc698593c467266a0247dfb82e7879073a7378cc33a4e7ab6f96764b97c1b21",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-relative_motion_regrasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-relative_motion_regrasp-weak_diffuse.tar.gz",
+      "bytes": 205116729,
+      "sha256": "05a48855b183e7e35231b3ee9b84b3651e65820ae583ad76a4d3c7a015df3bc3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-relative_motion_regrasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-release_retreat-side.files.json",
+      "bytes": 520568,
+      "sha256": "4f48af1ff5113d16effac9bea92eeb4470b733f7aee1365c66e2ef5729354330",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-release_retreat-side.tar.gz",
+      "bytes": 151770895,
+      "sha256": "7426cbfbb0838de837bcf3a6086ff746249305fe527b323ccdb2c1be9fc9a2a2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-release_retreat-weak_diffuse.files.json",
+      "bytes": 536064,
+      "sha256": "705acc766db7679e6d7d1d721a067d3ceaf41cc76b8c1387ec7c49b7e35b04f7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-asymmetric-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 143285249,
+      "sha256": "c9e80193a22ca99ded2e2f7c891531c8bcdd16f739612ef860f353226b977031",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-asymmetric-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_long-side.files.json",
+      "bytes": 290209,
+      "sha256": "527768bd6b303a0451269e670c05907b953a3f0da8e7e1d30046f8f72447666e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_long-side.tar.gz",
+      "bytes": 97177178,
+      "sha256": "c05065f84362de05fa0a8a63a3731006f8535612e08ab9f300575425f6ce31a2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 299153,
+      "sha256": "6376e9e4478704a034a91abbb8187bec2e65e1fb2e17dd1546ee0a92d3dab3fa",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 93988469,
+      "sha256": "ca94eeb804342f3e723bfb5fd7be7f892c998528d39f9f6cc44d07cd776331fb",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_short-side.files.json",
+      "bytes": 230274,
+      "sha256": "a9d3c4fc10ea99ac3577680dc335f92ca64c8ae4d5ab3135e476565fbff06051",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_short-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_short-side.tar.gz",
+      "bytes": 84039625,
+      "sha256": "a10c4858479cc23147516f8292983cc16943279b58458d1edc3c7beeea973989",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_short-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_short-weak_diffuse.files.json",
+      "bytes": 237106,
+      "sha256": "b55c4885221d425ecb87dcf3239ce615991d822dfea3055fd61cb2d1d62c4dba",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_short-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-full_occlusion_short-weak_diffuse.tar.gz",
+      "bytes": 83377158,
+      "sha256": "89731ae22714b836ba96c7c95ac7f308766a277b988e778aeb26ae3728493be6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-full_occlusion_short-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-grasp_transport-side.files.json",
+      "bytes": 516577,
+      "sha256": "d95885daa890f952bcce1324cff8f44377949fbcd6241a8f43ecf6debf702eda",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-grasp_transport-side.tar.gz",
+      "bytes": 167909691,
+      "sha256": "c05654b4dd521431c2d66f17f763909efd325c3c96223fc27ca6f8a572c042a5",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-grasp_transport-weak_diffuse.files.json",
+      "bytes": 532817,
+      "sha256": "77507a6c412758f757621659d9fc95f18f2fff823a348d7e82e4cb7576ae2001",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 161787177,
+      "sha256": "caf498ed31d9a9de65422831e716ac74962ec976b2143adea460702331952ee9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-partial_occlusion-side.files.json",
+      "bytes": 204505,
+      "sha256": "1382c0785942d3b719d605f1fa760012f72b20657188620117ef39bbf8c9353c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-partial_occlusion-side.tar.gz",
+      "bytes": 81725241,
+      "sha256": "0274712725db090768661e0e9a4f48186ef6bcace9d30e94703a6998a3622cbd",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 210617,
+      "sha256": "bc63ca86eb370403a238872765d5003292af0e6f6ace05630ba4c2e4da45d8f7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 81234013,
+      "sha256": "9fed755ecccca46f2c94c85954acbd2e8f4cd275956d29dfdbca6889f75a009e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_slip-side.files.json",
+      "bytes": 534781,
+      "sha256": "0571698f28d406a71a093feaf7903e660705ef086c37250b69817043e71d7626",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_slip-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_slip-side.tar.gz",
+      "bytes": 165078225,
+      "sha256": "22358387c1039844857f5a6d9c3af499b119a4d1ae8d49496102c310dc2aa1c5",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_slip-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_slip-weak_diffuse.files.json",
+      "bytes": 550957,
+      "sha256": "32a08dfd016ce2e1d64b61c17d0d3860d5a2c37c3a087c5645261a71f1a0a756",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_slip-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_slip-weak_diffuse.tar.gz",
+      "bytes": 154873211,
+      "sha256": "1b254c46f0483e61051d205797eb2e88c175d7e680805ce9aaaf1d7d37196648",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_slip-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_twist-side.files.json",
+      "bytes": 604281,
+      "sha256": "e3c3e7e39c6ad1cba6bc4c06794e56cd5145728eae0aeff74020ddb3f8fc04bc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_twist-side.tar.gz",
+      "bytes": 178491027,
+      "sha256": "31c1c610d60f3f907bc2b97c4867075511d36b2980abc157fad8df0ae675822d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 622089,
+      "sha256": "bbd42c910d1d7417f1fff3774dbce3c83d63aae02778f998d0759498a24d6f24",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 167165390,
+      "sha256": "419167c19cff92423dd11530cac0f379dfac1c215fde4d4143581fdb56d1e696",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-release_retreat-side.files.json",
+      "bytes": 271184,
+      "sha256": "6e602ee662f1234c7af2e5991ff0f6fcb45edd70965dc6ef68796822d534bc8c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-release_retreat-side.tar.gz",
+      "bytes": 98749631,
+      "sha256": "fd7cd25aa28aebc778f85b08575d168fa1433dd332ead0219c94585c37960c6a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-box-release_retreat-weak_diffuse.files.json",
+      "bytes": 279672,
+      "sha256": "2936174c3be36f835db28e3cc42f5f3c47a64b0d5134aac13692d57ddd39b499",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-box-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 95221802,
+      "sha256": "2cd0ddad49be442176e62a2dce72a817a6cb27364e4fce9670e3caa445eb3b8e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-box-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_long-side.files.json",
+      "bytes": 297046,
+      "sha256": "5fe0e389350817e7031adc6319f0947a96626b7773982f2fbc4e5094a060e6da",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_long-side.tar.gz",
+      "bytes": 89478927,
+      "sha256": "a7e0452f968f73217657cc8d95d5f5dd7d6f74253fc625ff93bbc92d1c97913d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 305894,
+      "sha256": "2d5a9582269a8e49e57048b963eec523da7bb8f215b18d2dd8409aefc814e98b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 83258139,
+      "sha256": "4068f5068c63f6687e5c4927cdc3954d32b5a50e0b0664b74a004d3398c24928",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_short-side.files.json",
+      "bytes": 226867,
+      "sha256": "a4da9ab20bc384c651f5f43680dce4e8925239893c3d63d15efcdfddc53fdf18",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_short-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_short-side.tar.gz",
+      "bytes": 74105811,
+      "sha256": "074211e1f48678f0cf47f0c5ea12699e5c64053757e5889645cd8588392e99e1",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_short-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_short-weak_diffuse.files.json",
+      "bytes": 233699,
+      "sha256": "088f79a8f12f333c6b8346a1f1a47f876fb5f7be73d9a0029d603e7a3352060e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_short-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-full_occlusion_short-weak_diffuse.tar.gz",
+      "bytes": 71389032,
+      "sha256": "6979ee6291088430de6e7cb1af0e3ff8fb1aa99365203f364318772cec5fb9f6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-full_occlusion_short-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-grasp_transport-side.files.json",
+      "bytes": 1195509,
+      "sha256": "95227100632962119c300988adfa61082fad03831efb3de2412428fb7601a9de",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-grasp_transport-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-grasp_transport-side.tar.gz",
+      "bytes": 319039557,
+      "sha256": "26381311d55edf0427f690fa263b8378155af96c024f04d3d5db931a893b522f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-grasp_transport-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-grasp_transport-weak_diffuse.files.json",
+      "bytes": 1231197,
+      "sha256": "7ee97ea096c47bca281552b2836cacb8f72edec93cd7a579f1198e7da42c8161",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-grasp_transport-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-grasp_transport-weak_diffuse.tar.gz",
+      "bytes": 299311863,
+      "sha256": "4d89ec39370cb259d21e245f25cf9ec6ebd2a6e37f6e2cfd376e878d76097d2a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-grasp_transport-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-partial_occlusion-side.files.json",
+      "bytes": 199932,
+      "sha256": "d588085f76d34dca69a581d5eb83f6f888e19949ae98623a446f38e4c3a5fc7c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-partial_occlusion-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-partial_occlusion-side.tar.gz",
+      "bytes": 65854558,
+      "sha256": "3cd4769710a8c3a141983bb24cbe07c9dd253af931652759f7606b06b451710d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-partial_occlusion-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-partial_occlusion-weak_diffuse.files.json",
+      "bytes": 206044,
+      "sha256": "1677c24616e2ab5d06cb65a3993f2058f8bb6a9fb8e530366432a87a663ab867",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-partial_occlusion-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-partial_occlusion-weak_diffuse.tar.gz",
+      "bytes": 63729713,
+      "sha256": "2562b5d7b1518d404ea254290fcc9b2399bc43614e55857e96f2f703ab3bff53",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-partial_occlusion-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-relative_motion_push-side.files.json",
+      "bytes": 202225,
+      "sha256": "538bfb9fbc78a0e0bbde7d85763a3cfeb23efff4fb5224761b4e94edc5f2a530",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-relative_motion_push-side.tar.gz",
+      "bytes": 66676990,
+      "sha256": "92c2b31f188558d8c8881b57f89547023b82bd72cd43bc03511978a29429461e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 208337,
+      "sha256": "95746c58412d5ea632ce3e6ab25c9caff4930e0594ae1da846ad5cc5bceb9110",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 64350338,
+      "sha256": "30a3018a185e6f11f4a945ee16a547bbfe6babf4c00092c8fa2b6661dd05d836",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-release_retreat-side.files.json",
+      "bytes": 257749,
+      "sha256": "e07b48bd2d982210fd9904c67d14a47e0fc8832ed28e7690661218e71a8f22dd",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-release_retreat-side.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-release_retreat-side.tar.gz",
+      "bytes": 90853474,
+      "sha256": "476b7f4ea19bfa04f9d1a7c2a901ad8482509df736ec11ad9c4a5c07a3b1d2bf",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-release_retreat-side.tar.gz"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-release_retreat-weak_diffuse.files.json",
+      "bytes": 265397,
+      "sha256": "a083826345603f72f745cd097b0bc0569ede87b0dd973604eb3d6fa32ae3e65f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-release_retreat-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-test2-omy-cylinder-release_retreat-weak_diffuse.tar.gz",
+      "bytes": 89965029,
+      "sha256": "d5be265be2c1975f147975f7a28da7f70ac357912dceb1e42aa381ec9b462d2c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-test2-omy-cylinder-release_retreat-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_push-side.files.json",
+      "bytes": 315691,
+      "sha256": "15900976e152692ace26f4cdfba107f03ea40aab6cf823eaf5812acda001a4d8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_push-side.tar.gz",
+      "bytes": 98072931,
+      "sha256": "fb166fa1c3069fb1966047732b808585cccebe50736d47a0774dc72565f71048",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 324691,
+      "sha256": "e65bab2f2cabf71b5f9a1d5cce5584223b360984087a471790796c9424403bfb",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 94108329,
+      "sha256": "fcba31eb74fe837597cc2b8bfc54e2ac320c178b1252b666e462ba2654041399",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_slip-side.files.json",
+      "bytes": 732295,
+      "sha256": "9b5613d96708aec86c4213e8c2e59efedf1c3108703055a0e1f2f3e6944ba911",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_slip-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_slip-side.tar.gz",
+      "bytes": 211594787,
+      "sha256": "f6f6cc86893fe2c1b2f257513cd03022d237cb45bb6c6d2326847e484529bd89",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_slip-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_slip-weak_diffuse.files.json",
+      "bytes": 753183,
+      "sha256": "5a57e84cf74bed0ce7b46f60095cdce075df68e7399b93e1d277dacdf09bf349",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_slip-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_slip-weak_diffuse.tar.gz",
+      "bytes": 202286525,
+      "sha256": "49553a43ac28c657c9ba007c93a2cf969c59f2e493b42a46993c04d097067149",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_slip-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_twist-side.files.json",
+      "bytes": 686797,
+      "sha256": "24d21c5a94525f66c8b260f21a8a8ea9c7003663b7ec2ce9f9f62df74c4ebc51",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_twist-side.tar.gz",
+      "bytes": 198030309,
+      "sha256": "893257bf07c7b1a44021348a28746af2700f9842dfbee61cde9bc73df0e94e35",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 706317,
+      "sha256": "36563ee2da4ee1a3aa7afe8074b5caae53eb234da5aeb9fc778cea90fd705641",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-asymmetric-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 189109780,
+      "sha256": "30a716fe550a8855044dc4cc54b229f22d86409fbd46a163114be0ff16e4b451",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-asymmetric-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_long-side.files.json",
+      "bytes": 1621033,
+      "sha256": "6e50f5a333de2b4a63a575db10f61f4344fc98e9df8bf7715fee8128db662f69",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_long-side.tar.gz",
+      "bytes": 453166375,
+      "sha256": "f31ec2e5c46528f895bbc70453cc924e6ed8a0838d75b13cd8846743b9773fa0",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 1668617,
+      "sha256": "7a240c9824ce82a2b1b4e7bcaa209e8ba7f34bea23b9d926a2a3fc4844f908e9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 442435775,
+      "sha256": "697c5f2ad76da380d6880da98c315f462256e2a1aa42e6ec962cdd8d313dd7d9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_short-side.files.json",
+      "bytes": 229471,
+      "sha256": "b44302de40ec435c95e3ef320932a3c3a1185732edcb6b4b0f673a6e6bd06b83",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_short-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_short-side.tar.gz",
+      "bytes": 74085526,
+      "sha256": "68a3f94c7bfb43b7af74e6d53a36dde883d4e5b144e387f91cc0cf299354dfa2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_short-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_short-weak_diffuse.files.json",
+      "bytes": 236303,
+      "sha256": "b7864757210b6576fa1b66c820e6e642b85c1244542848f346e26037634c22fc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_short-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-full_occlusion_short-weak_diffuse.tar.gz",
+      "bytes": 72803912,
+      "sha256": "a4c8b461c3421ab1d01650e3383c1c9e7aa87c3c27eb7ac29da6a75e38466d7e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-full_occlusion_short-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-hidden_grasp-side.files.json",
+      "bytes": 2863032,
+      "sha256": "da67dc3f285e11a20f272131de88064b3e3955113e2cd73785658d4966fa19e6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-hidden_grasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-hidden_grasp-side.tar.gz",
+      "bytes": 822651585,
+      "sha256": "5ac6d12efba5fe834818481c3a02d49eeb191b6a7bb12067fafe06d32ca44f57",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-hidden_grasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-hidden_grasp-weak_diffuse.files.json",
+      "bytes": 2949304,
+      "sha256": "5ab130ebadac92f3abb264c5e9915be2720b1de658ddb1a722f454527d72e63b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-hidden_grasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-hidden_grasp-weak_diffuse.tar.gz",
+      "bytes": 803725766,
+      "sha256": "34e0b3631508f867bd60ea6a65b3e1b6eec4f9f6340c38fdaf0bfe09d915ccfe",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-hidden_grasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_push-side.files.json",
+      "bytes": 307538,
+      "sha256": "76557504dd58a0c9f5ba0054dacf440a8fb4f0168f127e656f97cde2bf3e53a1",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_push-side.tar.gz",
+      "bytes": 103465163,
+      "sha256": "f342fa4456e6bfc3b1a89914f9bc697821be41f823ef6ec09829e89d4e98daff",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 316530,
+      "sha256": "2190a6cae75b8554385e9b68dd51630236db20c1b3bc69249fcb9a2d6ad76e34",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 99367203,
+      "sha256": "aabb08c91648d1d51841705ea7d607720a4b5f7ea9283917793634652fd3a031",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_regrasp-side.files.json",
+      "bytes": 880280,
+      "sha256": "13864404a86c0153eae6b91075301c6bba54ee7f9c25fc2c8a19d8103304a322",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_regrasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_regrasp-side.tar.gz",
+      "bytes": 271550917,
+      "sha256": "9e304b1060fd7a6efb77d54fc085347f50e5c0adfec09371a9aae2a3f72c6b9f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_regrasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_regrasp-weak_diffuse.files.json",
+      "bytes": 906224,
+      "sha256": "a64557ba1c133154547c86237826823eb59b9b2191c69e2e8c0669ee5b27dfb2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_regrasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_regrasp-weak_diffuse.tar.gz",
+      "bytes": 265200311,
+      "sha256": "dce906453180f11b286f26d480f890fc8feaf778ad727053a821c3c293236275",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_regrasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_slip-side.files.json",
+      "bytes": 1387574,
+      "sha256": "708327cbe5b08998b410cd2add7c1ab0bc4478ca6c8cf3a388a614102c6e53af",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_slip-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_slip-side.tar.gz",
+      "bytes": 415026555,
+      "sha256": "31b16aad5fbe68247de4c7102fbd203bfb91ddd026059698312e71ae83422397",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_slip-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_slip-weak_diffuse.files.json",
+      "bytes": 1428534,
+      "sha256": "81f0f34739cca533ab263435380ce448a8581f8750f3901230ec01b4174fc368",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_slip-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_slip-weak_diffuse.tar.gz",
+      "bytes": 400900378,
+      "sha256": "b235295b9d10adfae508debd7fc7a90a35051058fd720904a17986a0b5db2070",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_slip-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_twist-side.files.json",
+      "bytes": 2778657,
+      "sha256": "3e055bea8256c592edc3366afef06edf3b9b9d1870c69b62969f1071290a8c7a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_twist-side.tar.gz",
+      "bytes": 813631221,
+      "sha256": "30f6f5dd390edd47adb6ffd8540d9d11dfc036f0961ace5d347342d65e414339",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 2860377,
+      "sha256": "1d8837d3bdbe4e558ace744126d4d4b6f066af0ffa93f1ae976d7f2e885e3a54",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-box-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 785428969,
+      "sha256": "3f16601f646d80c8235978c414d2119a8a4cc2831d93c7f916ce9f60ffc76948",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-box-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-full_occlusion_long-side.files.json",
+      "bytes": 1215840,
+      "sha256": "1ac7704bd79567f3400c574051d11a19cadf3ab3a9883e4293c2d4b97caed338",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-full_occlusion_long-side.tar.gz",
+      "bytes": 330710694,
+      "sha256": "91ebfd888501f77151aa6ef53d152f5031bfbbde3aae71dc1f0e4fbc9cc43324",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 1250864,
+      "sha256": "fec060c4091c50c8eda08e993f94da509933ea32aaaad36895cc6e0afea93726",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 325186095,
+      "sha256": "1b9c8898e7fa199df8f5a693a1600e94f1b6d864b43a7f267e7d5aa4d55714b0",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_push-side.files.json",
+      "bytes": 313158,
+      "sha256": "e24a5b328c7949ec393746e18baa98edcbcbe3150673a7224b47e9a66df0c6f5",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_push-side.tar.gz",
+      "bytes": 96059015,
+      "sha256": "58e093d2261c067077d449a32952bc3511ac506c962ba54ddf6b5fe27647d68c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 322150,
+      "sha256": "24cb4f548080b7fdb03d523bbea1f6b4b7580313ec77f94bb4dbefbfb142ed89",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 92068896,
+      "sha256": "3bfcd81b38455d218274a2bc30e63b5193542863f0fc4073ee901186341e5a1e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_regrasp-side.files.json",
+      "bytes": 928741,
+      "sha256": "520ad44134a1c345a80a69cfd8391c4b321e599f86cc2b3f801e44de5713c5be",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_regrasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_regrasp-side.tar.gz",
+      "bytes": 263037429,
+      "sha256": "e7053b156a18ba51d63b7585c64ee3a780898d0bf79a4c8f91561030b8f5f434",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_regrasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_regrasp-weak_diffuse.files.json",
+      "bytes": 955141,
+      "sha256": "50124fd360d1909f36ffe6b7561e8cc7fd0d7997480e694cf0459f7b46ab25ef",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_regrasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_regrasp-weak_diffuse.tar.gz",
+      "bytes": 250763079,
+      "sha256": "e642298a948d6517653a6468780e72a70db1e34b43ca0b62366574f53a70ec49",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_regrasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_twist-side.files.json",
+      "bytes": 710963,
+      "sha256": "77bdccbaecac51ad2e0fd2a2980c485b19a073b061a79f2803eb0983215a64d0",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_twist-side.tar.gz",
+      "bytes": 204068763,
+      "sha256": "f20866eb69ef5ceca3c0d8ce25f617fb0d9b32ead9c4ff52cf6d49bfe4340cd4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 731315,
+      "sha256": "e2ac4d32cb5ec8c74547c14e51940af61a21fb4b0257eb0dfa49e2cc57d00482",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-franka_panda-cylinder-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 194828987,
+      "sha256": "b29692166a7d9e40bdd4d73064860c3803f6ac8ff1291c817adacc21230856f0",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-franka_panda-cylinder-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_push-side.files.json",
+      "bytes": 207843,
+      "sha256": "6be93ea7da25ffdbe964f0e4d56220d56f821dc9b0eb74000ec7c0b50e3c6342",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_push-side.tar.gz",
+      "bytes": 68130799,
+      "sha256": "4cccd890dcaef92344c5e243d9c1986d08764c711b6dee7a49e561c0c555102e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 213963,
+      "sha256": "02bfc7788140cff743fadb8a73ae7f4e381827d209dd608598e4929ed5645e60",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 64683615,
+      "sha256": "8650fa9c7cea08c00e1fb1d0468d8ca4d178c027c964a0af80c484a6431865c8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_regrasp-side.files.json",
+      "bytes": 2260665,
+      "sha256": "7bc6bd13d8e397bf57e74ecf154e7b2adfd51477432f342abf377582955aefae",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_regrasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_regrasp-side.tar.gz",
+      "bytes": 628668021,
+      "sha256": "c096883bd3192b4ebe0b178010247fe4a4f9fda5a6810905bcb97a7e7b86aced",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_regrasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_regrasp-weak_diffuse.files.json",
+      "bytes": 2326553,
+      "sha256": "be976be8702f3c2145ea606c448cd77666fb844ceaa3b8ffeb75eb6fdb486484",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_regrasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-asymmetric-relative_motion_regrasp-weak_diffuse.tar.gz",
+      "bytes": 604200431,
+      "sha256": "2e2252601a04a2f67998c8e2d99c554e9993cd1f389526c70dbd5b296d1eec78",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-asymmetric-relative_motion_regrasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_long-side.files.json",
+      "bytes": 1225349,
+      "sha256": "6c8861b2207ede3acca1886ba7a4279901d7d5bb950425817671684fa5dfa18e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_long-side.tar.gz",
+      "bytes": 338398533,
+      "sha256": "61ce87aab25f14106a2f8bb31521e2a97cd0f54f1acacdd490785a7cd663a317",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 1262493,
+      "sha256": "9a1e50a06d0ceba4979a623e22dd327c988688863451816b96b1eeecc424d345",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 320548280,
+      "sha256": "8a53b33925406c808ee4108430188da4e7571695f71a1cde73e0fae74dfb9092",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_short-side.files.json",
+      "bytes": 1122000,
+      "sha256": "3717acb052bf2283f22e6878e5c7741ee033b4aa66a26e757cfe1a9f840631ab",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_short-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_short-side.tar.gz",
+      "bytes": 302216782,
+      "sha256": "097952392113ea1bca2868886547a682f8a29cec01bc24570103b1fcb35ada6a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_short-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_short-weak_diffuse.files.json",
+      "bytes": 1156128,
+      "sha256": "66dea9757557fa94d35665a5a0efd71c4d2cda74a5943785429037bab3f87650",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_short-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-full_occlusion_short-weak_diffuse.tar.gz",
+      "bytes": 282671213,
+      "sha256": "a5492948a27924613736149bcabefcebe8a724f198df6e71472034e8561e46bc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-full_occlusion_short-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-hidden_grasp-side.files.json",
+      "bytes": 1573456,
+      "sha256": "5489f15faec5a46e38f14cca57e07a0f45846ea4a9af7b0e1c50c232c8ff2406",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-hidden_grasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-hidden_grasp-side.tar.gz",
+      "bytes": 459280887,
+      "sha256": "4a3d3eaf2724e81bda543cd5e3ca721eaccfea99cce7a5cd988229fd91177b61",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-hidden_grasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-hidden_grasp-weak_diffuse.files.json",
+      "bytes": 1622208,
+      "sha256": "6fc7d63b7cdccc777192f8f545af273fa7d0968aef17c389a1cec9a46ac93960",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-hidden_grasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-hidden_grasp-weak_diffuse.tar.gz",
+      "bytes": 431631355,
+      "sha256": "6ec5c218db2d3bcc6c9de4ff32e6c402bafd30de6a5eff5b7004ca45a4aa24d6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-hidden_grasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_push-side.files.json",
+      "bytes": 1019122,
+      "sha256": "ceb1bbe18d60c2f4267286f1e21026c7d0a823777f0d7e1f1ee5daa83b6ed492",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_push-side.tar.gz",
+      "bytes": 281329133,
+      "sha256": "90bb4955a56051e30c77fbdd5a18428efd814454ec04f4e3400cf14e79f5824d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 1049650,
+      "sha256": "b55e57c6023c33ae8f9116de5f8fecdd86adb4b98909f9239ebff173794c2fe4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 268048054,
+      "sha256": "650689b60714f6e87706137ad245e3c11773492b62074d9a4c8331c86746e4f7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_regrasp-side.files.json",
+      "bytes": 2949951,
+      "sha256": "d0ca82d34c3eae415be5fb7779b7a4f885fe9f0942423923ab3f961e9e71caee",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_regrasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_regrasp-side.tar.gz",
+      "bytes": 825211855,
+      "sha256": "d237660d78a3047d47ddfd434ed561b204eb06f1bb8f0eca404d2d05f3d182c2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_regrasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_regrasp-weak_diffuse.files.json",
+      "bytes": 3037767,
+      "sha256": "f1a467d5eb9ac2cf00df94c4c99449a1fd4840a2ea1546d02fe8015f352c616c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_regrasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_regrasp-weak_diffuse.tar.gz",
+      "bytes": 779290202,
+      "sha256": "f92087ca13e28a35b38c6711e625023ac3b2a2ec04a3adf32e4673dfcac0969f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_regrasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_slip-side.files.json",
+      "bytes": 2135427,
+      "sha256": "bd14c074b9baa6147a0dc400f1779d219394a63985681c1f58823cdbd83525ac",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_slip-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_slip-side.tar.gz",
+      "bytes": 609617344,
+      "sha256": "3b0c10e722ba6c703e5a132e985c1c1c1df3792b197eaa979e323686b7a7ef6d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_slip-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_slip-weak_diffuse.files.json",
+      "bytes": 2199699,
+      "sha256": "06b460995b647fed1bdd351101dae4a899a7eb59da554480fe1df0636b63607a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_slip-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_slip-weak_diffuse.tar.gz",
+      "bytes": 575689732,
+      "sha256": "f94a6faa5bc71d1d87c7081a8d9b4b1955c82bee1faaf25d36c30797bba389a2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_slip-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_twist-side.files.json",
+      "bytes": 2174597,
+      "sha256": "eb5bcbd7b9a1da14213a82559990f4146b8630bc87b0580e39af6a69cbe4e7ac",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_twist-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_twist-side.tar.gz",
+      "bytes": 599441698,
+      "sha256": "078b2eb574f777fa416aa67b821389406e86f29c86f7f02bef6870c00911e7ba",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_twist-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_twist-weak_diffuse.files.json",
+      "bytes": 2240045,
+      "sha256": "c5236703ed6ba216983fd1c70a3e5da60cf6a00854de6903154aba33a5eb74da",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_twist-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-box-relative_motion_twist-weak_diffuse.tar.gz",
+      "bytes": 561941195,
+      "sha256": "a4909b683f84d662fe7ac599baaea0bad98c9b4bcca7bb14261167fe474b0ee4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-box-relative_motion_twist-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_long-side.files.json",
+      "bytes": 1257437,
+      "sha256": "1d2ebc93f58da47d9df4e907c46bc9726d8e77c90d0cf8dc930f8b522a12d974",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_long-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_long-side.tar.gz",
+      "bytes": 335933019,
+      "sha256": "5160ec32888fd7725b222a9867fdfd0ff1b99c053a5141d018a2b9aa45ac0a9e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_long-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_long-weak_diffuse.files.json",
+      "bytes": 1295013,
+      "sha256": "48f461e553c374c700f689f04549e906cb0fe9ddd79bd47139715b89ff63b71d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_long-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_long-weak_diffuse.tar.gz",
+      "bytes": 321925581,
+      "sha256": "d8fe21f101e2852d06d9c415515bdadc7a8fcd48902701fa27ce5532938208f7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_long-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_short-side.files.json",
+      "bytes": 925943,
+      "sha256": "ba904697bff349e23add165b456655f4c44889caf413b711b4cf81c2510d0b98",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_short-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_short-side.tar.gz",
+      "bytes": 240078613,
+      "sha256": "3f173e32e23af04447b445f9cf81fb0267b4476a56c37df9824c413712f731da",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_short-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_short-weak_diffuse.files.json",
+      "bytes": 953247,
+      "sha256": "cc1357b3a4b6c3c68059e293967f73682be73a0a616d4e7f96d4756eb6308891",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_short-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-full_occlusion_short-weak_diffuse.tar.gz",
+      "bytes": 227767137,
+      "sha256": "18598ac2608f9b9d84d8222fa2611ff70da612e0247a8e6eb0972e7f83e1f9bc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-full_occlusion_short-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-hidden_grasp-side.files.json",
+      "bytes": 2687257,
+      "sha256": "ccd7e155ccd885f724400b3abc76a09be886a6324d1e42e22b38c8371a0e784d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-hidden_grasp-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-hidden_grasp-side.tar.gz",
+      "bytes": 743043377,
+      "sha256": "94227de5c28f4bdbcf8968ce16251dd16f742ab5ffe85cea1e14c5ec40785f54",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-hidden_grasp-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-hidden_grasp-weak_diffuse.files.json",
+      "bytes": 2769049,
+      "sha256": "d7f06f91802b9038b0fec614027b28304e8ae5a526f521b41b8e6109b4dcb97d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-hidden_grasp-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-hidden_grasp-weak_diffuse.tar.gz",
+      "bytes": 707941883,
+      "sha256": "af696b101424620ad8275994cf1cdf8550dc48b24cae79e8c66750b842f6d426",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-hidden_grasp-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-relative_motion_push-side.files.json",
+      "bytes": 831499,
+      "sha256": "d270a100a8fe6b5902084d8fb8dc0f73eaf39d1c915be6a4e93ebb6730dc9fb7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-relative_motion_push-side.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-relative_motion_push-side.tar.gz",
+      "bytes": 224882929,
+      "sha256": "fb0e618189484d94df204cfbfc86aa5f400809ec10d2206af5fb29218294f2cf",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-relative_motion_push-side.tar.gz"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-relative_motion_push-weak_diffuse.files.json",
+      "bytes": 855923,
+      "sha256": "12c636a7558a107a9a5c96820e7190bee2a128caeb1bb0cf1df6f89427d665a3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-relative_motion_push-weak_diffuse.files.json"
+    },
+    {
+      "name": "lighting-train-omy-cylinder-relative_motion_push-weak_diffuse.tar.gz",
+      "bytes": 214422391,
+      "sha256": "10e2699b69a14a85e188ff4f09309e94f23f87fb3b5f27f3f15d6677808842ba",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/lighting-train-omy-cylinder-relative_motion_push-weak_diffuse.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-grasp_transport.files.json",
+      "bytes": 656046,
+      "sha256": "f244b12d13172f018e344021693e1af03402528cb80b21c14502d6b8694c76c9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-grasp_transport.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-grasp_transport.tar.gz",
+      "bytes": 255881441,
+      "sha256": "f04e1d06dc717ab9d5417547d8436d285dda030fc4a0fefbc261e39ed656ba2e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-grasp_transport.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-partial_occlusion.files.json",
+      "bytes": 298186,
+      "sha256": "d28a943ba25e32759f4d21d9bf528478f956924def57f8e6ed665e8fcdc5dde6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-partial_occlusion.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-partial_occlusion.tar.gz",
+      "bytes": 122173834,
+      "sha256": "e62eca85daa46fcdeffc9a67a5b12758d9fdd0f8a5a1a315fb542d79bd42932a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-relative_motion_push.files.json",
+      "bytes": 289213,
+      "sha256": "bed2016412d362ce089d7590e74856f5d0f2e189d5dd4e887143991ddbaa1222",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-asymmetric-relative_motion_push.tar.gz",
+      "bytes": 116536187,
+      "sha256": "9ac3e47cd7fc3a3a726dbb2ca05d11a7e24ad6fc3be09819d9fa9868041ea456",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-asymmetric-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-full_occlusion_long.files.json",
+      "bytes": 337408,
+      "sha256": "ec048c616440d9756858224fbbaa45e9281f96276fcfa9bd5c6c732bfcb298b3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-full_occlusion_long.tar.gz",
+      "bytes": 140940220,
+      "sha256": "6b1f88f6b085ad3818ae3903c3218e326e77398a1ebd9ade006e44db24e3100b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-grasp_transport.files.json",
+      "bytes": 631715,
+      "sha256": "319237966fc364f7946730dc391339b8c7646c5214a7f1bcf65a71b7dbb1bf02",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-grasp_transport.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-grasp_transport.tar.gz",
+      "bytes": 258468087,
+      "sha256": "f4593cd1894429b47cb8fb230775cbe9e1e0a7e6f0a7c9b30f8459a22fec263d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-partial_occlusion.files.json",
+      "bytes": 277731,
+      "sha256": "6cfb263428323fa83a5c1a98ed1e6025cb585ce2d9fd20d1e0db68623644ab1b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-partial_occlusion.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-partial_occlusion.tar.gz",
+      "bytes": 121556788,
+      "sha256": "d71a040cf01eaca06f4265c6c3abc8f646180edcab5bf807f549eff775382047",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-relative_motion_twist.files.json",
+      "bytes": 627906,
+      "sha256": "6b2b426622705da6406c6b631ff16ff67d7acd309f1d51d8905a929570541cfb",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-relative_motion_twist.tar.gz",
+      "bytes": 269056600,
+      "sha256": "b7211c844caf326cf0bee8c386d738a8ee1387e7ce367131b43e2974a1e6aa83",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-release_retreat.files.json",
+      "bytes": 367219,
+      "sha256": "2cbce6bca35db565365c8db7a886551819e987af79a51b7030755b2ec2663012",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-release_retreat.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-box-release_retreat.tar.gz",
+      "bytes": 165033697,
+      "sha256": "ce87eb2b466146436f27b9b9cd302309869e86034f28c97edca590b78a32acbe",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-box-release_retreat.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-cylinder-full_occlusion_long.files.json",
+      "bytes": 358098,
+      "sha256": "6d24d2d8da8df3ccbf43376a0e967943fcd3f5034e82e1c3efea2141c060e960",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-cylinder-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-cylinder-full_occlusion_long.tar.gz",
+      "bytes": 128717548,
+      "sha256": "ac708a762b2542ce6d6e853155f003fbb42c8318bbd280a6c51fca1aa47bbac8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-cylinder-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-test2-franka_panda-cylinder-release_retreat.files.json",
+      "bytes": 383987,
+      "sha256": "1af40f32b2a2bc5cf7df1d9a04f42f9e029ad6c14040973669b8d59ffc42f1a1",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-cylinder-release_retreat.files.json"
+    },
+    {
+      "name": "physical-test2-franka_panda-cylinder-release_retreat.tar.gz",
+      "bytes": 150857606,
+      "sha256": "a3b0a21d53f3a67446ccb12779733eae3a3a7e9ca7fbcdadce48a9884389d337",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-franka_panda-cylinder-release_retreat.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-grasp_transport.files.json",
+      "bytes": 501073,
+      "sha256": "c7ab4f5cec0ab3851ed0747e68e49cf17eac25d7e860f243249b1f717df50255",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-grasp_transport.files.json"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-grasp_transport.tar.gz",
+      "bytes": 215300471,
+      "sha256": "cc29812073655da7feda18757389c3b1145b6f9709aa9f43c181d7c606f0d644",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-grasp_transport.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-partial_occlusion.files.json",
+      "bytes": 375423,
+      "sha256": "a77d62abdc389fc5a75c67ea8ad0d5a566e52e12a517cbb0274cab5614cfc41f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-partial_occlusion.files.json"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-partial_occlusion.tar.gz",
+      "bytes": 154164482,
+      "sha256": "7e900242e25db1c3d04a77fedde13cd960efb3980641c7a44754fb4f501e5046",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-relative_motion_regrasp.files.json",
+      "bytes": 676151,
+      "sha256": "ee876dc409b2fdb9a5a6c3c841f68d13c7bda032ed69607101976bf7b0efd14c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-relative_motion_regrasp.files.json"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-relative_motion_regrasp.tar.gz",
+      "bytes": 285029930,
+      "sha256": "5a576bb2d8f9ffad8523848c9d95c4b10029d370f414488a053094ba7ad435bc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-relative_motion_regrasp.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-release_retreat.files.json",
+      "bytes": 474843,
+      "sha256": "647412f93b768aece7cc859f84e28eb7a90e6c7ec383d3692b1f86814a6b6c23",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-release_retreat.files.json"
+    },
+    {
+      "name": "physical-test2-omy-asymmetric-release_retreat.tar.gz",
+      "bytes": 193100371,
+      "sha256": "46ea0aa7ce29cb31c10b6f57a2faebfe3ee4f491a298901d57b6707881cd73fa",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-asymmetric-release_retreat.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-full_occlusion_long.files.json",
+      "bytes": 263934,
+      "sha256": "538f2c97afc3810b0d3581f355d58617f7f5f5f72efbaebaeda967ae7fe266b3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-full_occlusion_long.tar.gz",
+      "bytes": 124727720,
+      "sha256": "fb78a0e9e259b9071758c55857ca6704881263fec5cca8fc576e281435fcce45",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-full_occlusion_short.files.json",
+      "bytes": 210053,
+      "sha256": "eb0db8121e46a3c3579c67b60c30e126152caebaf0b227afb3ef8b9d4a8e18c2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-full_occlusion_short.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-full_occlusion_short.tar.gz",
+      "bytes": 95279494,
+      "sha256": "ec01e894ea9f31bf355e9b2fc9ff98c707c8c3ff645e5dba5b454a71fea5ed43",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-full_occlusion_short.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-grasp_transport.files.json",
+      "bytes": 469335,
+      "sha256": "1abac50e5b39e559b33e0d8bf8a208b145e09a9345140e38187518174700a4d7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-grasp_transport.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-grasp_transport.tar.gz",
+      "bytes": 221263135,
+      "sha256": "f557aa5e51fdd989c4480d5e3d632787058b000e646b252ce29d4e11fcb39598",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-grasp_transport.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-partial_occlusion.files.json",
+      "bytes": 186358,
+      "sha256": "003b9f7e78596070847741f7d4931993f2e44156f7ec062599538da634044bd4",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-partial_occlusion.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-partial_occlusion.tar.gz",
+      "bytes": 94279302,
+      "sha256": "b60943bc9b05b93716fdc60527ffd643304d9cba8549df30a0f10f3800fecb29",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-relative_motion_slip.files.json",
+      "bytes": 487696,
+      "sha256": "56fe8b817277c92a1018eb2f93b3428debc8de947bd6e6b19ec64887748780bd",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-relative_motion_slip.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-relative_motion_slip.tar.gz",
+      "bytes": 202864599,
+      "sha256": "a7c017baa5941682142ab9a19b1813ce0a691e7ff039d79c16d4342969ae7d71",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-relative_motion_slip.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-relative_motion_twist.files.json",
+      "bytes": 552490,
+      "sha256": "e50baca5ab59fbb01be64fed0a83b8c9eae9595327c44fce78a4bc8aecbc3ad9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-relative_motion_twist.tar.gz",
+      "bytes": 218122676,
+      "sha256": "64f626a97be116313c6daae7e4cc483e5342dbd1417baed34ae8257689753510",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-box-release_retreat.files.json",
+      "bytes": 246229,
+      "sha256": "75a4dc9439433e05acf7b5f238a024f27b47715ad90981f4903ac7b85f1cf5e6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-release_retreat.files.json"
+    },
+    {
+      "name": "physical-test2-omy-box-release_retreat.tar.gz",
+      "bytes": 126518095,
+      "sha256": "ecbac8ac014ef92d67f4bce9a1af31a351b45d8d8c98d62ba77180c6bb2e9260",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-box-release_retreat.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-full_occlusion_long.files.json",
+      "bytes": 271030,
+      "sha256": "44c1f709e6bfc70b414075e4f354cbc32379909a181d907790eb8e1d1f2a1600",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-full_occlusion_long.tar.gz",
+      "bytes": 109227510,
+      "sha256": "52d9b5ce52d3300282f9732e64c5ff71b668a666d72da4c5ca2b3dc734da23ff",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-full_occlusion_short.files.json",
+      "bytes": 206654,
+      "sha256": "81b53658e3b5427bbb4787d1ed3ef78e444a2f594727051e8356d932dfe98e4a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-full_occlusion_short.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-full_occlusion_short.tar.gz",
+      "bytes": 94702741,
+      "sha256": "fa56b6f8209db4de85f7b76481cf3fd52a1b7fb9db5a7c2d7602bcfd56ff6f9f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-full_occlusion_short.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-grasp_transport.files.json",
+      "bytes": 1091730,
+      "sha256": "5baf024461cb48290ea0b441ca8cdc5273057929dbb9e0ddd9f4444b2fbfaca7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-grasp_transport.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-grasp_transport.tar.gz",
+      "bytes": 414274962,
+      "sha256": "5f4327ae545cb0055505e87e8b4c23d5508af9accc4028d13c8e2d2d5a5707f3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-grasp_transport.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-partial_occlusion.files.json",
+      "bytes": 181797,
+      "sha256": "a8b6fbac37493aa45a9b3f3a69fe43d7c5f6cbacf54f9e5b5681422736171eff",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-partial_occlusion.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-partial_occlusion.tar.gz",
+      "bytes": 85286863,
+      "sha256": "295e960dc7997772fec1090a3c6a1878f041d9b027cb568b102014dd5b411039",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-partial_occlusion.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-relative_motion_push.files.json",
+      "bytes": 184084,
+      "sha256": "df80d6a97cc202016d608ea02099a81f05a67a114136635f9d588b5ed823f58b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-relative_motion_push.tar.gz",
+      "bytes": 85488456,
+      "sha256": "a9df65957660dfcba7d3a3abad27877dbe7abd85711245956101033a41595e4a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-release_retreat.files.json",
+      "bytes": 235181,
+      "sha256": "6faa040169ef47d48e1aa5187b6e3f5e822e8a760a1604a7152109032569239d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-release_retreat.files.json"
+    },
+    {
+      "name": "physical-test2-omy-cylinder-release_retreat.tar.gz",
+      "bytes": 106826575,
+      "sha256": "ea0e86eb17391745c7f62c628bc955e2b9d528c18dd6b65ee5d198138c050e20",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-test2-omy-cylinder-release_retreat.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_push.files.json",
+      "bytes": 289213,
+      "sha256": "34426e57c0fb405dca90d5824743dbb90eaa24b5b32f34b9523a363afa22e520",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_push.tar.gz",
+      "bytes": 116538317,
+      "sha256": "5e58bcd1f7fc25265f430bb77006d5ed609491ea922eeb201a7d7ed332c2130f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_slip.files.json",
+      "bytes": 671631,
+      "sha256": "bcd870c9a9be6fa252059cd998d2754396309866283c959614a0ece9c39daa4a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_slip.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_slip.tar.gz",
+      "bytes": 257050484,
+      "sha256": "c4171231d4eff28485d61481b53880d2395778a4d35974ccdef4ed9111aa6c28",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_slip.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_twist.files.json",
+      "bytes": 630064,
+      "sha256": "b7edafbe7c90544db1ad9f654a5af33ca1cce1164246aac70a5df411bb9566a9",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-asymmetric-relative_motion_twist.tar.gz",
+      "bytes": 240276227,
+      "sha256": "a5f832f76fc37b2aeba6a0e827d1bc35f00d5724203888326eb450786a6a5884",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-asymmetric-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-full_occlusion_long.files.json",
+      "bytes": 1481826,
+      "sha256": "8cbd876372a4fe22cdeb34a3e76fdf288aa9a8b8908b56aa47ebfa38f5bedb8f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-full_occlusion_long.tar.gz",
+      "bytes": 544842263,
+      "sha256": "3f9ae622ba12bd781ff5e7451d5da10a6e9dbe4c7cfd480e1deb99a7d71fa370",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-full_occlusion_short.files.json",
+      "bytes": 209252,
+      "sha256": "53fbf5431e8dbd6d9f0dd696b5ee8a5c91d0ce81df5e796b3298a5f4cf0d7278",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-full_occlusion_short.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-full_occlusion_short.tar.gz",
+      "bytes": 89840580,
+      "sha256": "307d379e4df05ea28e4f0fcabd59ad1dcb1f804e23b31dc1819368091cfcfab6",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-full_occlusion_short.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-hidden_grasp.files.json",
+      "bytes": 2612650,
+      "sha256": "ee67c4667069c2da0fec10660e4e869f2e2e1b70bd3b82d3034c8c6fc354b2cd",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-hidden_grasp.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-hidden_grasp.tar.gz",
+      "bytes": 1000054936,
+      "sha256": "5ffbae4d1f326d8d85d92a779ce38afa573a717b11667a5d7806544d03354969",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-hidden_grasp.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_push.files.json",
+      "bytes": 281097,
+      "sha256": "f00977b87063cfdf6366a8d01a6f9132be482a5a67b673c1344aaae47f214cbe",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_push.tar.gz",
+      "bytes": 121591954,
+      "sha256": "520be7986a3aa58ed4cc525d87104c8e27c75ec9049ff2f3af4770169a0d62c0",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_regrasp.files.json",
+      "bytes": 805098,
+      "sha256": "e8bb2a5d253734c0183392e4efbcf57b27f494c177932f5f14bc42685a19f03b",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_regrasp.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_regrasp.tar.gz",
+      "bytes": 340071880,
+      "sha256": "853ea02b92b39f54dae4f1f39b63d0dbae2d8bb4e5a59df758855475c3cb1fe8",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_regrasp.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_slip.files.json",
+      "bytes": 1268612,
+      "sha256": "9f0ff4fb99698c09c957fa43e9b8c9435124bb86ad6e8896b3136908e79bb646",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_slip.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_slip.tar.gz",
+      "bytes": 512956089,
+      "sha256": "3bcba2ef723461b30c98957a27f5abaf71fc6bb730194fdcfb3182819a9e1faa",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_slip.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_twist.files.json",
+      "bytes": 2541282,
+      "sha256": "e77c1aab97f92e43acd9e374064e56e4c165d04a55679d3cfcf4ef4adf07876f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-box-relative_motion_twist.tar.gz",
+      "bytes": 1009188047,
+      "sha256": "cdd6049fc91ac3418509785d90827c301516bbc23c829f429bb395c3af3d7681",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-box-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-full_occlusion_long.files.json",
+      "bytes": 1113316,
+      "sha256": "7f198a01bcaad4bbfa2604a075eb8141dbc423c0cb19baabe91bac1859556542",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-full_occlusion_long.tar.gz",
+      "bytes": 399018964,
+      "sha256": "628ff5cbc74bd27d3a32700ead8f09ee3bd9df535344340138c066d91d3809d7",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_push.files.json",
+      "bytes": 286707,
+      "sha256": "008957bc63a0e9166847d8ee764d50faa95efa3aedb3d9a7d096a9ebbc0e8378",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_push.tar.gz",
+      "bytes": 114269440,
+      "sha256": "ce64a13668a0fe05e276a051a6edbea0764ed62f3fdd4475bf0f70f337f908dc",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_regrasp.files.json",
+      "bytes": 852228,
+      "sha256": "1cd4c4a5a953305c2945c205e3cb1ccb27532c3c82ab9f1b3671572956bf8499",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_regrasp.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_regrasp.tar.gz",
+      "bytes": 320002749,
+      "sha256": "d1a905f06e7f5d6507599dfd11459707fe78ec916a6ec5e1c026eaf4771ae67c",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_regrasp.tar.gz"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_twist.files.json",
+      "bytes": 651842,
+      "sha256": "7368b7a5c054540d56a1d1c7d9366c2b282ee34b8a6ee9e5f492ffa4546650e3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-train-franka_panda-cylinder-relative_motion_twist.tar.gz",
+      "bytes": 247790901,
+      "sha256": "4851bcf18cb7af0b3acd67425ed7d98f8be9dd4791d5415f1d9ae29a9a22f32f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-franka_panda-cylinder-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-asymmetric-relative_motion_push.files.json",
+      "bytes": 189665,
+      "sha256": "cb9bfadcc1ad944ad17888d01efa64b64c7e15ec144580617071f70f6df108a3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-asymmetric-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-omy-asymmetric-relative_motion_push.tar.gz",
+      "bytes": 81955520,
+      "sha256": "d6a99f4abb908628ac5ea4730e7dedf0e1e6dcd2b1bab0b8368f8579c202bd6d",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-asymmetric-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-asymmetric-relative_motion_regrasp.files.json",
+      "bytes": 2069404,
+      "sha256": "bbba57e0e8dbf47ac6d3ac3c497c16742182f7bc3d8cfb81a75ee0bd65a2f6c2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-asymmetric-relative_motion_regrasp.files.json"
+    },
+    {
+      "name": "physical-train-omy-asymmetric-relative_motion_regrasp.tar.gz",
+      "bytes": 800144946,
+      "sha256": "827e54e95f7534e3bf9ea32254a6ab3858639932e8ae95b38d2709b27f4b8f02",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-asymmetric-relative_motion_regrasp.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-full_occlusion_long.files.json",
+      "bytes": 1116229,
+      "sha256": "0a21eefd935b766d17045f538f3b3fa313f6844f921b85aac391b038f80ffa4a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-full_occlusion_long.tar.gz",
+      "bytes": 425827425,
+      "sha256": "a2a522d8d2668472258d2c497f43a4ce7009ecc13a83ec00620162eb009c6f23",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-full_occlusion_short.files.json",
+      "bytes": 1020983,
+      "sha256": "49a3a4a74fe6fcf07959c4841e02a07116f3614c1fc26706fda4a03fca827b2f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-full_occlusion_short.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-full_occlusion_short.tar.gz",
+      "bytes": 388434558,
+      "sha256": "6e7de85bbfaf282b0f734ab30200b47ea0d65ac585dd923dd0bae97f49073b02",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-full_occlusion_short.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-hidden_grasp.files.json",
+      "bytes": 1431580,
+      "sha256": "1653f8ea8347a8efcdf59e4212d0465d52de108168dd7e665e8e10b35ea07019",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-hidden_grasp.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-hidden_grasp.tar.gz",
+      "bytes": 560956384,
+      "sha256": "216868bd9ceb3fae1a4100ce43f4b146981b1da0e116a2fa7e865a01916fe2e2",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-hidden_grasp.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_push.files.json",
+      "bytes": 928415,
+      "sha256": "ca67f5272797d94726c39ae83bb589bd13edce988087d488350f499466ed7f30",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_push.tar.gz",
+      "bytes": 354014416,
+      "sha256": "1a3937cebc8f16889a88bccebe596af372371931bf40383fcb16436b005ca69e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_regrasp.files.json",
+      "bytes": 2695076,
+      "sha256": "7cd86b5eb86a8f5fe3b69a7b5af36a4d58ac94ea24a9cede79810be8dec00705",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_regrasp.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_regrasp.tar.gz",
+      "bytes": 1025598148,
+      "sha256": "7cd4716f2523429c9b7c67c4c6b0099652641f6af79520319023f2e04c087a3e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_regrasp.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_slip.files.json",
+      "bytes": 1948265,
+      "sha256": "eb855390471eefe16a12dd6d5733eea1175df5a5a0a7ce9fbb7a26d07bccfc0f",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_slip.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_slip.tar.gz",
+      "bytes": 755910115,
+      "sha256": "de0f19f183fdf3c499f14043f60e9428644ab06067a7743807afde409bcbae41",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_slip.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_twist.files.json",
+      "bytes": 1984054,
+      "sha256": "656485aff4a20531fc06a68544885ec320109c32c33bd8ba4440a7d2b92c2b9a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_twist.files.json"
+    },
+    {
+      "name": "physical-train-omy-box-relative_motion_twist.tar.gz",
+      "bytes": 768175338,
+      "sha256": "3c5a3254c16b8cc0050cfda06f9ed6adcffc06c2431d1c8e42eaba7c392d7714",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-box-relative_motion_twist.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-cylinder-full_occlusion_long.files.json",
+      "bytes": 1147045,
+      "sha256": "2cfc8032ebbac3ca8fa3da34a5b2d31574e4bafd0c1f49a1aeda9c5cb5e57f1a",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-full_occlusion_long.files.json"
+    },
+    {
+      "name": "physical-train-omy-cylinder-full_occlusion_long.tar.gz",
+      "bytes": 432477405,
+      "sha256": "558b6e61f4b3b071c3f5a240be0112b4b16a5624fd0c22535a96b251a4d88b8e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-full_occlusion_long.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-cylinder-full_occlusion_short.files.json",
+      "bytes": 845062,
+      "sha256": "94fff6af3c13ba5f0384310cbcd21377d7dfec0d49107f4736477f3599f9f693",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-full_occlusion_short.files.json"
+    },
+    {
+      "name": "physical-train-omy-cylinder-full_occlusion_short.tar.gz",
+      "bytes": 301983520,
+      "sha256": "2b933d194d71f72e39ee5662c5657e713c3bdf1388899e6a94c03472da8d391e",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-full_occlusion_short.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-cylinder-hidden_grasp.files.json",
+      "bytes": 2449191,
+      "sha256": "8ac3a6ea6e96146034a0e5196e823fecc40155074ee886afceea0ea531fe4e15",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-hidden_grasp.files.json"
+    },
+    {
+      "name": "physical-train-omy-cylinder-hidden_grasp.tar.gz",
+      "bytes": 925197817,
+      "sha256": "4059483dbfcc77f2db2c0628d5302dbe2a2a7e8eb8708f304191638329f71d25",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-hidden_grasp.tar.gz"
+    },
+    {
+      "name": "physical-train-omy-cylinder-relative_motion_push.files.json",
+      "bytes": 758890,
+      "sha256": "e3362ee5b4f4819e1dd2aba1506479cecbac80ac719510d5423a3371d26ce1b5",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-relative_motion_push.files.json"
+    },
+    {
+      "name": "physical-train-omy-cylinder-relative_motion_push.tar.gz",
+      "bytes": 282523103,
+      "sha256": "65a3c71c6f2500316a5d8b871328ccb892e1135262abc75930188a4fae6bfd81",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/physical-train-omy-cylinder-relative_motion_push.tar.gz"
+    },
+    {
+      "name": "release_catalog.json",
+      "bytes": 102977,
+      "sha256": "f02c6ba015898fc29035d0602830c4cb0667262c862948945f9aa19d4cca2307",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/release_catalog.json"
+    },
+    {
+      "name": "replay-evidence.files.json",
+      "bytes": 354810,
+      "sha256": "9f523561bbad1432d955d24342f93f3ef58d855c662eeeb9e5baa7224e455258",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/replay-evidence.files.json"
+    },
+    {
+      "name": "replay-evidence.tar.gz",
+      "bytes": 4365348,
+      "sha256": "f61c23ae561ffc14d6cdbd63219ce1bf0dda15de95c4cc3d985ff3c24702f0b3",
+      "verification": "GitHub reported SHA-256 matches SHA256SUMS",
+      "url": "https://github.com/mjcha924/Robot-Aware-Foundation-Pose/releases/download/data-generation-request-20261208/replay-evidence.tar.gz"
+    }
+  ]
+}

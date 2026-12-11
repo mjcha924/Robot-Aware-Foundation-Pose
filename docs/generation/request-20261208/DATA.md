@@ -14,6 +14,12 @@
 - A lighting variant re-renders its parent clip under new light: same motion, depth, masks and poses, same split and parent group. It is not a new physical episode.
 - Deviations from the request (Franka short full occlusion, Franka test2 marker partial occlusion, and others) are listed in the [README](README.md#deviations-from-the-request).
 
+## Verified publication
+
+Published on 2026-12-11 as a pre-release by **mjcha924**. All **335 assets** match GitHub's reported SHA-256: **166 archives** (44.4 GB compressed, 41.3 GiB), their 166 `.files.json` manifests, `collection_index.json`, `release_catalog.json` and `SHA256SUMS`. The asset hashes are in the [publication receipt](publication.json). The release's [`collection_index.json`](collection_index.json), [`release_catalog.json`](release_catalog.json) and [`SHA256SUMS`](release_SHA256SUMS) are also copied here.
+
+The tag points at commit `019603f811efe6cb387938f55aabb61a599afba3`, which contains the packager that built the archives (`scripts/package_request_release.py`). This receipt and these doc updates were committed on the branch afterward. The release assets did not change.
+
 ## IDs: use `release_key`
 
 test2 reuses four training episode names for **different** clips (own seed and parent group). A `sequence_id` is unique only within its split:
