@@ -89,6 +89,7 @@ def main():
     g.add_argument('--grip-close', type=float, default=1.0, help='gripper_r_joint1 command when grasping (rad); pads meet a 30 mm box near 0.85')
     g.add_argument('--grip-max-torque', type=float, default=10., help='gripper_r_joint1 drive force limit in grasp mode (N m)')
     g.add_argument('--target-mass', type=float, default=.10, help='Box mass (kg); simulation assumption')
+    g.add_argument('--torsional-patch-radius', type=float, default=0., help='Finger and box contact patch radius for torsional friction (m); 0 = PhysX point contacts, which let a held box pivot about the grip axis')
     g.add_argument('--grasp-orientation-weight', type=float, default=.5)
     p.add_argument('--fx', type=float, default=400., help='Simulation intrinsic; not a measured ZED Mini calibration')
     p.add_argument('--resolution', type=int, nargs=2, default=[640, 480])
@@ -233,6 +234,8 @@ def main():
                 if kind:
                     UsdShade.MaterialBindingAPI.Apply(x).Bind(materials[kind], materialPurpose='physics')
                     col = PhysxSchema.PhysxCollisionAPI.Apply(x); col.CreateContactOffsetAttr(.001); col.CreateRestOffsetAttr(0.)
+                    if a.torsional_patch_radius > 0 and kind in ('finger', 'target'):
+                        col.CreateTorsionalPatchRadiusAttr(a.torsional_patch_radius); col.CreateMinTorsionalPatchRadiusAttr(a.torsional_patch_radius)
                     material_bindings.setdefault(kind, []).append(path)
             if not material_bindings.get('table') or not material_bindings.get('finger') or not material_bindings.get('target'):
                 raise RuntimeError(f'Missing colliders for grasp physics: { {k: len(v) for k, v in material_bindings.items()} }')
@@ -248,6 +251,7 @@ def main():
                 (contact_events if '/World/Target' in actors else environment_contacts).append(
                     {'actors': actors, 'type': str(h.type), 'point_count': h.num_contact_data,
                      'impulse_norm_sum_Ns': float(sum(np.linalg.norm(v.impulse) for v in points)),
+                     'position_mean_world_m': np.mean([list(v.position) for v in points], axis=0).tolist() if len(points) else None,
                      'minimum_separation_m': float(min((v.separation for v in points), default=0))})
         subscription = get_physx_simulation_interface().subscribe_contact_report_events(on_contact)
         # Inventory for the shared tree FK (adapter: world attachment removed, massless parents folded).
@@ -561,6 +565,7 @@ def main():
                                    'materials': MATERIALS if grasp_mode else None,
                                    'material_bindings': {k: len(v) for k, v in material_bindings.items()},
                                    'contact_offset_m': .001 if grasp_mode else None,
+                                   'torsional_patch_radius_m': a.torsional_patch_radius if grasp_mode else None,
                                    'base': 'fixed by imported root_joint at the authored base pose'},
                        'grasp_plan': grasp_plan['record'] if grasp_plan else None,
                        'camera': camera_record}
