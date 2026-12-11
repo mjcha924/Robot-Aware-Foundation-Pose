@@ -4,6 +4,9 @@ Modes
   main:   static -> head_only (yaw out and back) -> arm_only (right hand sweeps in front of the box,
           no contact) -> reappear (hand holds clear of the box). Gripper stays open.
   finger: static -> finger_close -> finger_open with the hand in view; head and arm held still.
+  grasp:  the right hand picks the box up and carries it: static -> reach -> descend -> close -> hold -> lift ->
+          transport -> place -> release -> retreat -> settle. The box is a dynamic rigid body with gravity and
+          friction; it is held only by finger contact (no attachment, no pose or velocity setting). The head is still.
 
 Joint drives only (no pose, velocity or attachment setting during recorded frames). The robot and
 box state are written as measured simulator values; joint drive targets are written separately as
@@ -25,7 +28,14 @@ from data_generation.capture import SYNC_APP_ARGS, step_and_check
 from data_generation import sg2
 
 SEGMENTS = {'main': [('static', 45), ('head_only', 120), ('arm_only', 150), ('reappear', 75)],
-            'finger': [('static', 30), ('finger_close', 60), ('finger_hold', 30), ('finger_open', 60)]}
+            'finger': [('static', 30), ('finger_close', 60), ('finger_hold', 30), ('finger_open', 60)],
+            'grasp': [('static', 30), ('reach', 60), ('descend', 45), ('close', 36), ('hold', 15), ('lift', 60),
+                      ('transport', 90), ('place', 60), ('release', 36), ('retreat', 60), ('settle', 30)]}
+GRIP_PHASES = ('hold', 'lift', 'transport', 'place')
+# Friction as in the OMY grasp captures (scripts/render_omy_expansion.py); simulation assumptions, not measured.
+MATERIALS = {'target': {'static_friction': .6, 'dynamic_friction': .5, 'restitution': 0.},
+             'finger': {'static_friction': .9, 'dynamic_friction': .8, 'restitution': 0.},
+             'table': {'static_friction': .5, 'dynamic_friction': .4, 'restitution': 0.}}
 
 
 def smooth(t):
@@ -66,6 +76,19 @@ def main():
     p.add_argument('--sweep-standoff', type=float, default=.13, help='hand distance in front of the box along the view ray (m)')
     p.add_argument('--sweep-height', type=float, default=.04, help='hand height above the box centre (m)')
     p.add_argument('--finger-close', type=float, default=.9, help='gripper_r_joint1 target when closed (rad)')
+    g = p.add_argument_group('grasp mode (offline design: tree-FK reachability, joint margin >= 0.17 rad, arm >= 49 mm above the table)')
+    g.add_argument('--grasp-tilt-deg', type=float, default=45., help='Approach axis tilt from straight down, away from the robot')
+    g.add_argument('--grasp-height', type=float, default=.025, help='Control point (between the fingertips) above the box centre (m)')
+    g.add_argument('--pregrasp-backoff', type=float, default=.10, help='Pre-grasp distance back along the approach axis (m)')
+    g.add_argument('--ready-offset', type=float, nargs=3, default=[0., -.12, .06], help='Start pose from the pre-grasp, robot base frame (forward, left, up; m)')
+    g.add_argument('--lift-height', type=float, default=.12)
+    g.add_argument('--transport', type=float, nargs=2, default=[-.08, .06], help='Carry displacement, robot base frame (forward, left; m)')
+    g.add_argument('--place-clearance', type=float, default=.004, help='Hand stops this far above the grasp height when placing (m)')
+    g.add_argument('--retreat-backoff', type=float, default=.10); g.add_argument('--retreat-rise', type=float, default=.08)
+    g.add_argument('--grip-close', type=float, default=1.0, help='gripper_r_joint1 command when grasping (rad); pads meet a 30 mm box near 0.85')
+    g.add_argument('--grip-max-torque', type=float, default=10., help='gripper_r_joint1 drive force limit in grasp mode (N m)')
+    g.add_argument('--target-mass', type=float, default=.10, help='Box mass (kg); simulation assumption')
+    g.add_argument('--grasp-orientation-weight', type=float, default=.5)
     p.add_argument('--fx', type=float, default=400., help='Simulation intrinsic; not a measured ZED Mini calibration')
     p.add_argument('--resolution', type=int, nargs=2, default=[640, 480])
     p.add_argument('--preroll-max', type=int, default=600)
@@ -155,7 +178,7 @@ def main():
             drive(name, 'angular', 600., 12., 200., 0.)
         drive(sg2.LIFT_JOINT, 'linear', 2e5, 4e3, 1e6, 0.)
         for side in 'lr':
-            drive(f'gripper_{side}_joint1', 'angular', 100., 4., 30., 0.)
+            drive(f'gripper_{side}_joint1', 'angular', 100., 4., a.grip_max_torque if (a.mode == 'grasp' and side == 'r') else 30., 0.)
         for name in ('left_wheel_steer', 'right_wheel_steer', 'rear_wheel_steer'):
             drive(name, 'angular', 1e4, 100., 1e5, 0.)
         for name in ('left_wheel_drive', 'right_wheel_drive', 'rear_wheel_drive'):
@@ -183,22 +206,48 @@ def main():
         def bottom(t):
             return float((vertices@t[:3, :3].T+t[:3, 3])[:, 2].min())
         translate.Set(Gf.Vec3d(*a.box_xy, 1.10+table+.0005-bottom(world('/World/Target'))))
-        body = UsdPhysics.RigidBodyAPI.Apply(target); body.CreateRigidBodyEnabledAttr(True); body.CreateKinematicEnabledAttr(True)
+        grasp_mode = a.mode == 'grasp'
+        body = UsdPhysics.RigidBodyAPI.Apply(target); body.CreateRigidBodyEnabledAttr(True); body.CreateKinematicEnabledAttr(not grasp_mode)
         PhysxSchema.PhysxContactReportAPI.Apply(target).CreateThresholdAttr(0)
         for x in Usd.PrimRange(target):
             if x.IsA(UsdGeom.Mesh):
                 UsdPhysics.CollisionAPI.Apply(x).CreateCollisionEnabledAttr(True)
                 UsdPhysics.MeshCollisionAPI.Apply(x).CreateApproximationAttr('convexHull')
-        contact_events = []
+        material_bindings = {}
+        if grasp_mode:  # gravity stays on for the box (only robot links have gravity disabled)
+            UsdPhysics.MassAPI.Apply(target).CreateMassAttr(a.target_mass)
+            from pxr import UsdShade
+            materials = {}
+            for name, values in MATERIALS.items():
+                m = UsdShade.Material.Define(stage, '/World/PhysicsMaterials/'+name); api = UsdPhysics.MaterialAPI.Apply(m.GetPrim())
+                api.CreateStaticFrictionAttr(values['static_friction']); api.CreateDynamicFrictionAttr(values['dynamic_friction'])
+                api.CreateRestitutionAttr(values['restitution']); materials[name] = m
+            finger_roots = tuple('/'+n+'/' for n in sg2.FINGER_LINKS)
+            for x in stage.Traverse():
+                if not x.HasAPI(UsdPhysics.CollisionAPI):
+                    continue
+                path = str(x.GetPath())
+                kind = ('target' if path.startswith('/World/Target') else 'table' if path.startswith('/World/PackingTable')
+                        else 'finger' if any(r in path+'/' for r in finger_roots) else None)
+                if kind:
+                    UsdShade.MaterialBindingAPI.Apply(x).Bind(materials[kind], materialPurpose='physics')
+                    col = PhysxSchema.PhysxCollisionAPI.Apply(x); col.CreateContactOffsetAttr(.001); col.CreateRestOffsetAttr(0.)
+                    material_bindings.setdefault(kind, []).append(path)
+            if not material_bindings.get('table') or not material_bindings.get('finger') or not material_bindings.get('target'):
+                raise RuntimeError(f'Missing colliders for grasp physics: { {k: len(v) for k, v in material_bindings.items()} }')
+        contact_events = []; environment_contacts = []
 
         def on_contact(headers, data):
             for h in headers:
                 actors = [str(PhysicsSchemaTools.intToSdfPath(v)) for v in (h.actor0, h.actor1)]
-                if '/World/Target' not in actors:
+                own = [x.startswith(robot_path+'/') for x in actors]
+                if '/World/Target' not in actors and not (any(own) and not all(own)):
                     continue
                 points = data[h.contact_data_offset:h.contact_data_offset+h.num_contact_data]
-                contact_events.append({'actors': actors, 'type': str(h.type), 'point_count': h.num_contact_data,
-                                       'minimum_separation_m': float(min((v.separation for v in points), default=0))})
+                (contact_events if '/World/Target' in actors else environment_contacts).append(
+                    {'actors': actors, 'type': str(h.type), 'point_count': h.num_contact_data,
+                     'impulse_norm_sum_Ns': float(sum(np.linalg.norm(v.impulse) for v in points)),
+                     'minimum_separation_m': float(min((v.separation for v in points), default=0))})
         subscription = get_physx_simulation_interface().subscribe_contact_report_events(on_contact)
         # Inventory for the shared tree FK (adapter: world attachment removed, massless parents folded).
         raw_inventory = inventory_from_stage(stage, robot_path, geometry+'/'+sg2.BASE_LINK)  # keeps root_joint (parent = robot Xform)
@@ -253,6 +302,76 @@ def main():
         phase = 'preroll'; preroll_frames = 0; converged = 0; clip_index = -1
         control_offset = np.array([0., 0., .10])  # between the fingertips, gripper base frame
         sweep = None; held_orientation = None; head_targets = [a.head_pitch, 0.]; arm_hold = None
+        grasp_plan = None; seg_start = {}; seg_len = dict(segments)
+
+        def solve(q_full, seed, desired, target_R, iterations=400):
+            """Damped least squares on the measured-state tree FK; returns arm joints, position and angle error."""
+            qs = q_full.copy(); qs[arm_indices] = seed; w = a.grasp_orientation_weight
+            for _ in range(iterations):
+                ps, Rs = control_pose(qs)
+                error = np.r_[desired-ps, w*Rotation.from_matrix(target_R@Rs.T).as_rotvec()]
+                jac = np.zeros((6, len(arm_indices)))
+                for c_, k in enumerate(arm_indices):
+                    dq_ = qs.copy(); dq_[k] += 1e-5; p2, R2 = control_pose(dq_)
+                    jac[:3, c_] = (p2-ps)/1e-5; jac[3:, c_] = w*Rotation.from_matrix(R2@Rs.T).as_rotvec()/1e-5
+                step = jac.T@np.linalg.solve(jac@jac.T+.001*np.eye(6), error)
+                qs[arm_indices] = np.clip(qs[arm_indices]+np.clip(step, -.05, .05), limits[arm_indices, 0], limits[arm_indices, 1])
+            ps, Rs = control_pose(qs)
+            return (qs[arm_indices].copy(), float(np.linalg.norm(desired-ps)),
+                    float(np.rad2deg(Rotation.from_matrix(target_R@Rs.T).magnitude())))
+
+        def joint_margin(arm_q):
+            return float(np.min(np.minimum(arm_q-limits[arm_indices, 0], limits[arm_indices, 1]-arm_q)))
+
+        def plan_grasp(q_meas, seed):
+            """Grasp across the box's thinnest horizontal side; every waypoint solved on the grasp's IK branch."""
+            T = world('/World/Target'); centre = T[:3, 3]
+            extent = vertices.max(0)-vertices.min(0)
+            thin_index = min((i for i in range(3) if abs(T[2, i]) < .3), key=lambda i: extent[i])
+            thin = T[:3, thin_index].copy(); thin[2] = 0.; thin /= np.linalg.norm(thin)
+            B = world(inventory['base_link']); grasp_point = centre+np.array([0, 0, a.grasp_height])
+            candidates = []
+            for sign in (1., -1.):
+                y = sign*thin; forward = np.cross(y, [0, 0, 1.]); forward /= np.linalg.norm(forward)
+                if forward@(centre-B[:3, 3]) < 0:
+                    forward = -forward
+                tilt = np.deg2rad(a.grasp_tilt_deg); z = np.cos(tilt)*np.array([0, 0, -1.])+np.sin(tilt)*forward
+                Rg = np.stack([np.cross(y, z), y, z], axis=1)
+                qg, e, r = solve(q_meas, seed, grasp_point, Rg)
+                candidates.append({'finger_axis_sign': sign, 'R': Rg, 'q_grasp': qg, 'error_m': e, 'error_deg': r, 'margin_rad': joint_margin(qg)})
+            reachable = [c_ for c_ in candidates if c_['error_m'] < 1e-3 and c_['error_deg'] < .5]
+            if not reachable:
+                raise RuntimeError('No reachable grasp: '+str([(c_['error_m'], c_['error_deg']) for c_ in candidates]))
+            best = max(reachable, key=lambda c_: c_['margin_rad']); Rg = best['R']; z = Rg[:, 2]; Bt = B[:3, :3]
+            carry = Bt@np.array([*a.transport, 0.])
+            way = {'grasp': grasp_point, 'pregrasp': grasp_point-z*a.pregrasp_backoff}
+            way['ready'] = way['pregrasp']+Bt@np.array(a.ready_offset)
+            way['lifted'] = grasp_point+np.array([0, 0, a.lift_height]); way['carried'] = way['lifted']+carry
+            way['placed'] = grasp_point+carry+np.array([0, 0, a.place_clearance])
+            way['retreated'] = way['placed']-z*a.retreat_backoff+np.array([0, 0, a.retreat_rise])
+            chain = {'grasp': best['q_grasp']}; checks = {}
+            for name, previous in [('pregrasp', 'grasp'), ('ready', 'pregrasp'), ('lifted', 'grasp'), ('carried', 'lifted'),
+                                   ('placed', 'carried'), ('retreated', 'placed')]:
+                chain[name], e, r = solve(q_meas, chain[previous], way[name], Rg, 200)
+                checks[name] = {'error_m': e, 'error_deg': r, 'margin_rad': joint_margin(chain[name])}
+                if e > 1e-3 or r > .5:
+                    raise RuntimeError(f'Grasp waypoint {name} unreachable on the grasp IK branch: {e*1000:.1f} mm, {r:.2f} deg')
+            frames = int(max(60, np.ceil(1.5*np.abs(chain['ready']-seed).max()/.025)))
+            return {'R': Rg, 'waypoints': way, 'q_ready': chain['ready'], 'ready_frames': frames,
+                    'record': {'box_centre_world': centre.tolist(), 'thin_axis_object_index': int(thin_index), 'thin_axis_world': thin.tolist(),
+                               'box_extent_object_m': extent.tolist(), 'R_world_hand_target': Rg.tolist(),
+                               'candidates': [{k: (v.tolist() if hasattr(v, 'tolist') else v) for k, v in c_.items()} for c_ in candidates],
+                               'waypoints_world': {k: v.tolist() for k, v in way.items()},
+                               'ik_chain_arm_joints': {k: v.tolist() for k, v in chain.items()}, 'waypoint_checks': checks,
+                               'ready_joint_move_frames': frames}}
+
+        def grasp_target(phase, u):
+            way = grasp_plan['waypoints']
+            start, end = {'static': ('ready', 'ready'), 'reach': ('ready', 'pregrasp'), 'descend': ('pregrasp', 'grasp'),
+                          'close': ('grasp', 'grasp'), 'hold': ('grasp', 'grasp'), 'lift': ('grasp', 'lifted'),
+                          'transport': ('lifted', 'carried'), 'place': ('carried', 'placed'), 'release': ('placed', 'placed'),
+                          'retreat': ('placed', 'retreated'), 'settle': ('retreated', 'retreated')}[phase]
+            return way[start]+(way[end]-way[start])*smooth(u)
         frame = 0
         while True:
             if view is not None:
@@ -271,12 +390,24 @@ def main():
                     return sweep['box']+a.sweep_standoff*(eye-sweep['box'])/np.linalg.norm(eye-sweep['box']) \
                         + lateral*sweep['side']+np.array([0, 0, a.sweep_height])  # side = world direction of the robot's right
                 commanded = {}
+                u = (clip_index-seg_start[phase])/max(seg_len[phase]-1, 1) if phase != 'preroll' else 0.
                 unfolding = phase == 'preroll' and preroll_frames < len(UNFOLD_WAYPOINTS)*UNFOLD_FRAMES
                 if unfolding:
                     k, s = divmod(preroll_frames, UNFOLD_FRAMES)
                     start = waypoint_from if k == 0 else np.array(UNFOLD_WAYPOINTS[k-1])
                     arm_hold = start+(np.array(UNFOLD_WAYPOINTS[k])-start)*smooth((s+1)/UNFOLD_FRAMES)
                     desired = None
+                elif grasp_mode and phase == 'preroll':
+                    if grasp_plan is None:
+                        grasp_plan = plan_grasp(q, arm_hold); ready_from = arm_hold.copy(); ready_start = preroll_frames
+                        print('GRASP_PLAN', json.dumps({k: v for k, v in grasp_plan['record'].items() if k in ('waypoint_checks', 'ready_joint_move_frames')}), flush=True)
+                    k = preroll_frames-ready_start
+                    if k < grasp_plan['ready_frames']:  # joint-space move onto the grasp's IK branch
+                        arm_hold = ready_from+(grasp_plan['q_ready']-ready_from)*smooth((k+1)/grasp_plan['ready_frames']); desired = None
+                    else:
+                        desired = grasp_plan['waypoints']['ready']
+                elif grasp_mode:
+                    desired = grasp_target(phase, u)
                 elif phase == 'preroll':
                     desired = hand_target(a.sweep_lateral[0] if a.mode == 'main' else 0.)
                     if a.mode == 'finger':
@@ -291,13 +422,15 @@ def main():
                 else:
                     desired = None
                 if desired is not None:
-                    converged = converged+1 if np.linalg.norm(desired-point) < .004 else 0
+                    target_R = grasp_plan['R'] if grasp_mode else sweep['orientation']
+                    aligned = not grasp_mode or Rotation.from_matrix(target_R@R.T).magnitude() < np.deg2rad(1.)
+                    converged = converged+1 if np.linalg.norm(desired-point) < .004 and aligned else 0
                     # Kinematic solve on the measured-state tree FK (other joints at their measured values),
                     # from the previous command; the drives then follow a slew-limited target.
-                    w = a.orientation_weight; qs = q.copy(); qs[arm_indices] = arm_hold
+                    w = a.grasp_orientation_weight if grasp_mode else a.orientation_weight; qs = q.copy(); qs[arm_indices] = arm_hold
                     for _ in range(a.ik_iterations):
                         ps, Rs = control_pose(qs)
-                        error = np.r_[desired-ps, w*Rotation.from_matrix(sweep['orientation']@Rs.T).as_rotvec()]
+                        error = np.r_[desired-ps, w*Rotation.from_matrix(target_R@Rs.T).as_rotvec()]
                         jac = np.zeros((6, len(arm_indices)))
                         for c, k in enumerate(arm_indices):
                             dq = qs.copy(); dq[k] += 1e-5; p2, R2 = control_pose(dq)
@@ -320,7 +453,10 @@ def main():
                 UsdPhysics.DriveAPI(joints[sg2.LIFT_JOINT], 'linear').GetTargetPositionAttr().Set(a.lift)
                 commanded[sg2.LIFT_JOINT] = a.lift
                 grip = 0.
-                if phase == 'finger_close':
+                if grasp_mode:
+                    grip = (a.grip_close*smooth(u) if phase == 'close' else a.grip_close if phase in GRIP_PHASES
+                            else a.grip_close*(1-smooth(u)) if phase == 'release' else 0.)
+                elif phase == 'finger_close':
                     grip = a.finger_close*smooth((clip_index-finger_start)/(segments[1][1]-1))
                 elif phase == 'finger_hold':
                     grip = a.finger_close
@@ -328,7 +464,7 @@ def main():
                     grip = a.finger_close*(1-smooth((clip_index-finger_open_start)/(segments[3][1]-1)))
                 UsdPhysics.DriveAPI(joints['gripper_r_joint1'], 'angular').GetTargetPositionAttr().Set(float(np.rad2deg(grip)))
                 commanded['gripper_r_joint1'] = grip
-            contact_events.clear()
+            contact_events.clear(); environment_contacts.clear()
             sensor_time, clock = step_and_check(rep, annotators['ReferenceTime'], SimulationManager, clock)
             if view is None:
                 sim = tensors.create_simulation_view('torch', stage_id=context.get_stage_id()); sim.set_subspace_roots('/')
@@ -367,7 +503,8 @@ def main():
                    'T_world_effector': (actual[sg2.RIGHT_HAND_LINK]@np.block([[np.eye(3), control_offset[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])).tolist(),
                    'validation_T_world_object_gt': world('/World/Target').tolist(),
                    'validation_T_world_robot_links': {n: v.tolist() for n, v in actual.items()},
-                   'validation_contact_events': list(contact_events)}
+                   'validation_contact_events': list(contact_events),
+                   'validation_robot_environment_contacts': list(environment_contacts)}
             records.append(row); stream.write(json.dumps(row)+'\n')
             rgb = annotators['rgb'].get_data(do_array_copy=True)[:, :, :3]
             depth = annotators['distance_to_image_plane'].get_data(do_array_copy=True).reshape(height, width)
@@ -385,11 +522,16 @@ def main():
             # Phase transitions
             if phase == 'preroll':
                 preroll_frames += 1
-                if (converged >= 30 and preroll_frames >= len(UNFOLD_WAYPOINTS)*UNFOLD_FRAMES+60) or preroll_frames >= a.preroll_max:
+                preroll_min = len(UNFOLD_WAYPOINTS)*UNFOLD_FRAMES+60+(grasp_plan['ready_frames'] if grasp_plan else 0)
+                if (converged >= 30 and preroll_frames >= preroll_min) or preroll_frames >= a.preroll_max:
                     if converged < 30:
                         raise RuntimeError('Hand did not reach its start pose during preroll')
                     phase = plan[0]; clip_index = 0
-                    sweep['orientation'] = control_pose(q)[1]  # hold the reached hand orientation from here on
+                    n = 0
+                    for name, length in segments:
+                        seg_start[name] = n; n += length
+                    if not grasp_mode:
+                        sweep['orientation'] = control_pose(q)[1]  # hold the reached hand orientation from here on
                     head_start = segments[0][1]; arm_start = head_start+segments[1][1]
                     finger_start = segments[0][1]; finger_open_start = finger_start+segments[1][1]+segments[2][1]
                     print('CLIP_START', frame+1, flush=True)
@@ -410,8 +552,14 @@ def main():
                        'joint_names': names, 'clip_start_frame': start, 'segments': boundaries,
                        'right_arm_hand_links': right_links, 'drive_gains': gains, 'mimic': mimic_contract,
                        'physics': {'physics_hz': 120, 'capture_hz': 30, 'robot_gravity_disabled': True,
-                                   'robot_self_collisions': False, 'box': 'kinematic rigid body (fixed)',
+                                   'robot_self_collisions': False,
+                                   'box': (f'dynamic rigid body, {a.target_mass} kg (simulation assumption), gravity on, convex hull collider; '
+                                           'held only by finger contact') if grasp_mode else 'kinematic rigid body (fixed)',
+                                   'materials': MATERIALS if grasp_mode else None,
+                                   'material_bindings': {k: len(v) for k, v in material_bindings.items()},
+                                   'contact_offset_m': .001 if grasp_mode else None,
                                    'base': 'fixed by imported root_joint at the authored base pose'},
+                       'grasp_plan': grasp_plan['record'] if grasp_plan else None,
                        'camera': camera_record}
         (a.output/'diagnostics.json').write_text(json.dumps(diagnostics, indent=2))
         record = json.loads(a.asset_record.read_text())

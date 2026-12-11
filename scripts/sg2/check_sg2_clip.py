@@ -79,9 +79,12 @@ def main():
         return list(range(int(s['start_frame_id']), int(s['stop_frame_id_exclusive'])))
     head = seg('head_only') if any(s['phase'] == 'head_only' for s in segments) else []
     box = [np.asarray(l['T_world_object_gt']) for l in labels]; cams = [np.asarray(o['T_world_camera']) for o in obs]
-    box_t = max(float(np.linalg.norm(b[:3, 3]-box[0][:3, 3])) for b in box); box_r = max(rot_deg(box[0], b) for b in box)
-    checks['box_fixed'] = box_t <= LIMITS['box_fixed_max_m'] and box_r <= LIMITS['box_fixed_max_deg']
-    details['box_fixed'] = {'max_translation_m': box_t, 'max_rotation_deg': box_r}
+    if any(s['phase'] == 'close' for s in segments):  # grasp clip: the box is meant to move; see check_sg2_grasp.py
+        details['box_fixed'] = 'not applicable: grasp clip (validation/grasp_check.json covers box motion)'
+    else:
+        box_t = max(float(np.linalg.norm(b[:3, 3]-box[0][:3, 3])) for b in box); box_r = max(rot_deg(box[0], b) for b in box)
+        checks['box_fixed'] = box_t <= LIMITS['box_fixed_max_m'] and box_r <= LIMITS['box_fixed_max_deg']
+        details['box_fixed'] = {'max_translation_m': box_t, 'max_rotation_deg': box_r}
     if head:
         cam_t = max(float(np.linalg.norm(cams[i][:3, 3]-cams[head[0]][:3, 3])) for i in head)
         cam_r = max(rot_deg(cams[head[0]], cams[i]) for i in head)

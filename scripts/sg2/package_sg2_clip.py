@@ -72,7 +72,8 @@ def main():
                                      'T_world_camera': r['T_world_camera'], 'T_world_effector': r['T_world_effector'],
                                      'T_world_object_gt': r['validation_T_world_object_gt'],
                                      'T_world_robot_links': {n: r['validation_T_world_robot_links'][n] for n in exported}})+'\n')
-            contacts.write(json.dumps({'frame_id': fid, 'events': r['validation_contact_events']})+'\n')
+            contacts.write(json.dumps({'frame_id': fid, 'events': r['validation_contact_events'],
+                                       'robot_environment_events': r.get('validation_robot_environment_contacts', [])})+'\n')
     prev = observation(previous, 'previous')
     (out/'previous_robot_state.json').write_text(json.dumps(prev))
     for name in ('object.obj', 'object.mtl', 'texture.png'):
@@ -94,7 +95,7 @@ def main():
                          'stop_frame_id_exclusive': f"{s['stop_frame']-clip[0]['frame']:06d}",
                          'start_s': (s['start_frame']-clip[0]['frame'])/30, 'stop_s': (s['stop_frame']-clip[0]['frame'])/30})
     (out/'validation/segments.json').write_text(json.dumps(segments, indent=2))
-    for name in ('capture_provenance.json', 'generator_snapshot.py', 'camera.json', 'articulation.json'):
+    for name in ('capture_provenance.json', 'generator_snapshot.py', 'camera.json', 'articulation.json', 'diagnostics.json'):
         shutil.copy2(raw/name, out/'validation'/name)
     width, height = camera['resolution']
     manifest = {
