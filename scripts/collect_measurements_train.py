@@ -42,6 +42,7 @@ def probe_stats(probe, pose, depth, K, tau, diameter):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--refiner', required=True, help="'foundationpose' or a checkpoint name under omy_frame_gate_002/training")
+    p.add_argument('--checkpoint', type=Path, help='best.pt path; --refiner is then only the output label (default: omy_frame_gate_002/training/<refiner>/best.pt)')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--iterations', type=int, default=2)
     p.add_argument('--seed', type=int, default=0)
@@ -64,7 +65,7 @@ def main():
         ckpt, saved = None, None
         model = RobotConditionedRefiner(predictor.model, mode='visual', fusion_gate='none').cuda().eval()
     else:
-        ckpt = ROOT/'outputs/omy_frame_gate_002/training'/a.refiner/'best.pt'
+        ckpt = a.checkpoint if a.checkpoint else ROOT/'outputs/omy_frame_gate_002/training'/a.refiner/'best.pt'
         saved = torch.load(ckpt, map_location='cuda', weights_only=True)
         arch = checkpoint_architecture(saved)
         model = RobotConditionedRefiner(predictor.model, mode=saved['mode'] if arch['fusion_gate'] != 'none' else 'visual',

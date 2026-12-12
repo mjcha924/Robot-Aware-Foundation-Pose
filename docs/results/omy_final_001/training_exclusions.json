@@ -1,0 +1,235 @@
+{
+ "rule": "test2 twin = same robot, effector world path max |\u0394| < 20 mm over common length, length within 10%; exclusion by whole parent group (lighting derivatives included)",
+ "twin_pairs": [
+  {
+   "test2": "omy_asymmetric_relative_motion_regrasp_00_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "omy_asymmetric_relative_motion_regrasp_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "omy_box_grasp_transport_00_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "omy_box_hidden_grasp_00_compact_workbench_view_overhead",
+   "eff_max_mm": 14.3,
+   "obj_max_mm": 3.4
+  },
+  {
+   "test2": "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+   "src": "req-train",
+   "name": "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "omy_cylinder_relative_motion_push_00_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "omy_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_side",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_weak_diffuse",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+   "src": "C-pool-train",
+   "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+   "eff_max_mm": 1.3,
+   "obj_max_mm": 4.3
+  },
+  {
+   "test2": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 59.8
+  },
+  {
+   "test2": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 85.5
+  },
+  {
+   "test2": "franka_panda_box_full_occlusion_long_00_compact_desk_view_overhead",
+   "src": "req-train",
+   "name": "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 35.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.1
+  },
+  {
+   "test2": "franka_panda_box_release_retreat_01_compact_desk_view_baseline",
+   "src": "C-pool-train",
+   "name": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_cylinder_full_occlusion_long_00_compact_shelf_backdrop_view_overhead",
+   "src": "req-train",
+   "name": "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+   "eff_max_mm": 0.0,
+   "obj_max_mm": 0.0
+  },
+  {
+   "test2": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+   "src": "req-train",
+   "name": "franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline",
+   "eff_max_mm": 0.3,
+   "obj_max_mm": 22.9
+  }
+ ],
+ "excluded_parent_groups_req": [
+  "0ca86c65_omy_box_relative_motion_slip_00_compact",
+  "2fb67aef_franka_panda_cylinder_relative_motion_push_00_compact",
+  "3843dbf3_franka_panda_box_hidden_grasp_00_compact",
+  "46f847e8_omy_asymmetric_relative_motion_regrasp_00_compact",
+  "494be3f7_franka_panda_asymmetric_relative_motion_push_00_compact",
+  "62b8407f_franka_panda_box_relative_motion_slip_01_compact",
+  "b5037a29_franka_panda_box_relative_motion_push_00_compact",
+  "ba617766_franka_panda_box_relative_motion_twist_01_compact",
+  "e6677f32_omy_cylinder_relative_motion_push_00_compact",
+  "ea88b2ac_franka_panda_cylinder_full_occlusion_long_00_compact",
+  "f4b591a2_omy_box_hidden_grasp_00_compact"
+ ],
+ "excluded_parent_groups_pool": [
+  "4f8d94e2_franka_panda_box_release_retreat_01_compact",
+  "6f508b32_omy_cylinder_release_retreat_00_compact",
+  "cd87cc88_franka_panda_box_grasp_transport_00_compact"
+ ],
+ "excluded_req": [
+  "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+  "franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead",
+  "franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline",
+  "franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline",
+  "franka_panda_box_relative_motion_slip_01_compact_workbench_view_baseline",
+  "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+  "franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline",
+  "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+  "franka_panda_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+  "omy_asymmetric_relative_motion_regrasp_00_compact_workbench_view_baseline",
+  "omy_box_hidden_grasp_00_compact_workbench_view_overhead",
+  "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+  "omy_cylinder_relative_motion_push_00_compact_workbench_view_baseline"
+ ],
+ "excluded_pool_train": [
+  "franka_panda_box_grasp_transport_00_compact_desk",
+  "franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
+  "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+  "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+  "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+  "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+  "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+  "omy_cylinder_release_retreat_00_compact_desk",
+  "omy_cylinder_release_retreat_00_compact_desk__lighting_side",
+  "omy_cylinder_release_retreat_00_compact_desk__lighting_weak_diffuse",
+  "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+  "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+  "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse"
+ ]
+}

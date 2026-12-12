@@ -67,9 +67,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--refiner', required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--old', type=Path, help='measurement dir of the 86 old TRAIN sequences (default: omy_learned_r_001/measurements/<refiner>)')
+    p.add_argument('--new', type=Path, help='measurement dir of the 31 extra TRAIN sequences (default: omy_bias_filter_001/measurements_extra/<refiner>)')
     a = p.parse_args()
-    old = [ROOT/'outputs/omy_learned_r_001/measurements'/a.refiner]
-    new = [ROOT/'outputs/omy_bias_filter_001/measurements_extra'/a.refiner]
+    old = [a.old or ROOT/'outputs/omy_learned_r_001/measurements'/a.refiner]
+    new = [a.new or ROOT/'outputs/omy_bias_filter_001/measurements_extra'/a.refiner]
     fo, fn, fa = fit(load(old)), fit(load(new)), fit(load(old+new))
     base = json.loads((ROOT/'docs/results/omy_filter_001/params/imm.json').read_text())
     params = dict(base, bias=dict(bins=BINS, a_rot=fa['rot']['a'], a_trans=fa['trans']['a'], s_b_rot_deg=fa['rot']['s_b'],

@@ -1,0 +1,389 @@
+[
+ {
+  "test2": "omy_asymmetric_partial_occlusion_00_pause_reverse_workbench_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": []
+ },
+ {
+  "test2": "omy_asymmetric_relative_motion_regrasp_00_compact_desk_view_baseline",
+  "scenario": "relative_motion_regrasp",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "omy_asymmetric_relative_motion_regrasp_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "omy_asymmetric_release_retreat_00_compact_workbench_view_baseline",
+  "scenario": "release_retreat",
+  "twins": []
+ },
+ {
+  "test2": "omy_asymmetric_release_retreat_01_pause_reverse_desk_view_oblique_mid",
+  "scenario": "release_retreat",
+  "twins": []
+ },
+ {
+  "test2": "omy_box_full_occlusion_short_00_compact_shelf_backdrop_view_overhead",
+  "scenario": "full_occlusion_short",
+  "twins": []
+ },
+ {
+  "test2": "omy_box_grasp_transport_00_compact_desk_view_baseline",
+  "scenario": "grasp_transport",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "omy_box_hidden_grasp_00_compact_workbench_view_overhead",
+    "eff_max_mm": 14.3,
+    "obj_max_mm": 3.4,
+    "cam_mm": 491
+   }
+  ]
+ },
+ {
+  "test2": "omy_box_partial_occlusion_00_wide_arc_shelf_backdrop_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": [
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_box_partial_occlusion_00_wide_arc_desk",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_box_partial_occlusion_00_wide_arc_desk__lighting_side",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_box_partial_occlusion_00_wide_arc_desk__lighting_weak_diffuse",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+  "scenario": "relative_motion_slip",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "omy_box_relative_motion_slip_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "omy_box_relative_motion_twist_00_pause_reverse_workbench_view_baseline",
+  "scenario": "relative_motion_twist",
+  "twins": []
+ },
+ {
+  "test2": "omy_box_release_retreat_00_wide_arc_desk_view_baseline",
+  "scenario": "release_retreat",
+  "twins": []
+ },
+ {
+  "test2": "omy_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+  "scenario": "full_occlusion_long",
+  "twins": []
+ },
+ {
+  "test2": "omy_cylinder_full_occlusion_short_00_wide_arc_desk_view_overhead",
+  "scenario": "full_occlusion_short",
+  "twins": []
+ },
+ {
+  "test2": "omy_cylinder_grasp_transport_00_wide_arc_workbench_view_baseline",
+  "scenario": "grasp_transport",
+  "twins": []
+ },
+ {
+  "test2": "omy_cylinder_grasp_transport_01_pause_reverse_desk_view_oblique_right",
+  "scenario": "grasp_transport",
+  "twins": []
+ },
+ {
+  "test2": "omy_cylinder_partial_occlusion_00_compact_desk_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": [
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_cylinder_partial_occlusion_00_compact_workbench",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_cylinder_partial_occlusion_00_compact_workbench__lighting_side",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-heldout",
+    "name": "omy_cylinder_partial_occlusion_00_compact_workbench__lighting_weak_diffuse",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "omy_cylinder_relative_motion_push_00_compact_desk_view_baseline",
+  "scenario": "relative_motion_push",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "omy_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "omy_cylinder_release_retreat_00_compact_shelf_backdrop_view_baseline",
+  "scenario": "release_retreat",
+  "twins": [
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_side",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk__lighting_weak_diffuse",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 256
+   },
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_side",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 256
+   },
+   {
+    "src": "C-pool-train",
+    "name": "omy_cylinder_release_retreat_00_compact_desk_view_oblique_mid__lighting_weak_diffuse",
+    "eff_max_mm": 1.3,
+    "obj_max_mm": 4.3,
+    "cam_mm": 256
+   }
+  ]
+ },
+ {
+  "test2": "omy_asymmetric_grasp_transport_00_compact_shelf_backdrop_view_baseline",
+  "scenario": "grasp_transport",
+  "twins": []
+ },
+ {
+  "test2": "omy_asymmetric_partial_occlusion_01_compact_desk_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": []
+ },
+ {
+  "test2": "omy_box_full_occlusion_long_00_wide_arc_desk_view_overhead",
+  "scenario": "full_occlusion_long",
+  "twins": []
+ },
+ {
+  "test2": "franka_panda_asymmetric_grasp_transport_01_compact_workbench_view_baseline",
+  "scenario": "grasp_transport",
+  "twins": []
+ },
+ {
+  "test2": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+  "scenario": "relative_motion_push",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "franka_panda_box_relative_motion_push_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 59.8,
+    "cam_mm": 0
+   },
+   {
+    "src": "req-train",
+    "name": "franka_panda_asymmetric_relative_motion_push_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "req-train",
+    "name": "franka_panda_cylinder_relative_motion_push_00_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 85.5,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_box_full_occlusion_long_00_compact_desk_view_overhead",
+  "scenario": "full_occlusion_long",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 35.1,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_box_grasp_transport_00_compact_workbench_view_baseline",
+  "scenario": "grasp_transport",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "franka_panda_box_hidden_grasp_00_compact_workbench_view_overhead",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 888
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_side",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk__lighting_weak_diffuse",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 0
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 725
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_side",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 725
+   },
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_grasp_transport_00_compact_desk_view_oblique_right__lighting_weak_diffuse",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.1,
+    "cam_mm": 725
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_box_release_retreat_01_compact_desk_view_baseline",
+  "scenario": "release_retreat",
+  "twins": [
+   {
+    "src": "C-pool-train",
+    "name": "franka_panda_box_release_retreat_01_compact_desk_view_oblique_mid",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 447
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_cylinder_full_occlusion_long_00_compact_shelf_backdrop_view_overhead",
+  "scenario": "full_occlusion_long",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "franka_panda_cylinder_full_occlusion_long_00_compact_workbench_view_overhead",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_cylinder_release_retreat_00_compact_workbench_view_baseline",
+  "scenario": "release_retreat",
+  "twins": []
+ },
+ {
+  "test2": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+  "scenario": "relative_motion_twist",
+  "twins": [
+   {
+    "src": "req-train",
+    "name": "franka_panda_box_relative_motion_twist_01_compact_workbench_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "req-train",
+    "name": "franka_panda_box_relative_motion_twist_01_compact_desk_view_baseline",
+    "eff_max_mm": 0.0,
+    "obj_max_mm": 0.0,
+    "cam_mm": 0
+   },
+   {
+    "src": "req-train",
+    "name": "franka_panda_box_relative_motion_slip_01_compact_desk_view_baseline",
+    "eff_max_mm": 0.3,
+    "obj_max_mm": 22.9,
+    "cam_mm": 0
+   }
+  ]
+ },
+ {
+  "test2": "franka_panda_box_partial_occlusion_00_compact_workbench_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": []
+ },
+ {
+  "test2": "franka_panda_asymmetric_partial_occlusion_00_pause_reverse_shelf_backdrop_view_baseline",
+  "scenario": "partial_occlusion",
+  "twins": []
+ }
+]
