@@ -1,0 +1,17 @@
+[사후] Q3 E − E-cad, test2 oracle, 묶음별
+cylinder 제외        n=21 static           mean_mm   +0.08 [+0.02,+0.17] seeds-neg 0/3
+cylinder 제외        n=21 static           rot_deg   -0.11 [-0.43,+0.13] seeds-neg 3/3
+cylinder 제외        n=21 imm-bias-sf-own  mean_mm   +0.03 [-0.04,+0.10] seeds-neg 1/3
+cylinder 제외        n=21 imm-bias-sf-own  rot_deg   +0.00 [-0.12,+0.11] seeds-neg 2/3
+cylinder만          n= 9 static           mean_mm   -4.08 [-10.47,-0.32] seeds-neg 3/3
+cylinder만          n= 9 static           rot_deg  -13.86 [-26.68,-2.99] seeds-neg 3/3
+cylinder만          n= 9 imm-bias-sf-own  mean_mm   -0.30 [-0.54,-0.07] seeds-neg 3/3
+cylinder만          n= 9 imm-bias-sf-own  rot_deg   -2.74 [-5.18,-0.67] seeds-neg 3/3
+full_occlusion 제외  n=24 static           mean_mm   -0.11 [-0.46,+0.12] seeds-neg 1/3
+full_occlusion 제외  n=24 static           rot_deg   -2.14 [-6.26,+0.15] seeds-neg 3/3
+full_occlusion 제외  n=24 imm-bias-sf-own  mean_mm   -0.03 [-0.15,+0.07] seeds-neg 1/3
+full_occlusion 제외  n=24 imm-bias-sf-own  rot_deg   -0.59 [-1.64,+0.11] seeds-neg 3/3
+full_occlusion만    n= 6 static           mean_mm   -5.39 [-14.97,+0.04] seeds-neg 3/3
+full_occlusion만    n= 6 static           rot_deg  -12.63 [-24.69,-0.83] seeds-neg 3/3
+full_occlusion만    n= 6 imm-bias-sf-own  mean_mm   -0.23 [-0.45,-0.02] seeds-neg 3/3
+full_occlusion만    n= 6 imm-bias-sf-own  rot_deg   -1.74 [-3.49,-0.17] seeds-neg 3/3
