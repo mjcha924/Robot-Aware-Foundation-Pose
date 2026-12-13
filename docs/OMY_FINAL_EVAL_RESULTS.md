@@ -77,4 +77,15 @@ seed 쌍의 부호는 모든 비교에서 3/3이 같은 방향이었다.
 
 ## 6. AI Worker (SG2) 데모
 
-`outputs/omy_final_001/sg2/` (E-s43, validation16 중앙값 규칙으로 선택). 결과는 실행이 끝나면 이 절에 추가한다. 성능 주장에는 쓰지 않는다.
+`outputs/omy_final_001/sg2/` (E-s43, validation16 중앙값 규칙으로 선택). 성능 주장에는 쓰지 않는다. 96 run 모두 정상.
+
+| | 이상적 depth mm (최대) | ZED depth mm (최대) |
+|---|---:|---:|
+| FoundationPose static | 0.55 (0.77) | 0.55 (0.76) |
+| FoundationPose + imm-bias-sf | 0.43 (0.60) | 0.43 (0.56) |
+| E-s43 static | 1.14 (1.30) | 1.25 (1.39) |
+| E-s43 + imm-bias-sf | 1.08 (1.21) | 1.19 (1.28) |
+
+- 실행 경로(SG2 FK, 그리퍼, 로봇 점, 필터의 held 모드)는 작동한다.
+- 이 clip들은 쉬워서 가림 이득이 드러나지 않는다. 대신 E가 모든 clip에서 FoundationPose보다 약 0.7 mm 나쁘다.
+  학습된 리파이너는 새 로봇에 zero-shot으로 전이되지 않았다. 원인은 확인하지 않았다.
