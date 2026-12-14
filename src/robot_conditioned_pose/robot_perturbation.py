@@ -9,19 +9,20 @@ import json
 from pathlib import Path
 import numpy as np
 
-KINDS = ('none', 'delay', 'zero-velocity', 'freeze-first', 'swap-sequence', 'joint-noise')
+KINDS = ('none', 'delay', 'zero-velocity', 'freeze-first', 'swap-sequence', 'joint-noise', 'joint-bias', 'base-offset', 'base-rot')
 NOISE_SEED = 2026
 
 
 def parse(spec):
-    """'none', 'delay-3', 'zero-velocity', 'freeze-first', 'swap-sequence', 'joint-noise-0.02'."""
-    for kind in ('delay', 'joint-noise'):
+    """'none', 'delay-3', 'zero-velocity', 'freeze-first', 'swap-sequence', 'joint-noise-0.02',
+    'joint-bias-0.01' (rad, fixed per sequence), 'base-offset-5' (mm), 'base-rot-1' (deg)."""
+    for kind in ('delay', 'joint-noise', 'joint-bias', 'base-offset', 'base-rot'):
         if spec.startswith(kind+'-'):
             value = float(spec[len(kind)+1:])
             if kind == 'delay' and (value != int(value) or value < 1):
                 raise ValueError('delay needs a positive integer frame count')
-            if kind == 'joint-noise' and not value > 0:
-                raise ValueError('joint-noise needs a positive std in radians')
+            if kind != 'delay' and not value > 0:
+                raise ValueError(kind+' needs a positive magnitude')
             return kind, (int(value) if kind == 'delay' else value)
     if spec in ('none', 'zero-velocity', 'freeze-first', 'swap-sequence'):
         return spec, None
@@ -72,6 +73,21 @@ class RobotPerturbation:
         if self.kind == 'swap-sequence':
             return self.donor_previous if i < 0 else self.donor_frames[min(i, len(self.donor_frames)-1)]
         state = measured(i)
+        if self.kind == 'joint-bias':   # calibration-like: one offset per joint, constant over the sequence
+            rng = np.random.default_rng([NOISE_SEED, self._seed, 0])
+            joints = np.asarray(state['joint_positions'], dtype=np.float64)
+            return dict(joint_positions=(joints+rng.normal(0., self.value, joints.shape)).tolist(),
+                        T_world_robot_base=state['T_world_robot_base'])
+        if self.kind in ('base-offset', 'base-rot'):   # camera-robot extrinsic error, constant over the sequence
+            rng = np.random.default_rng([NOISE_SEED, self._seed, 0])
+            axis = rng.normal(size=3); axis /= np.linalg.norm(axis)
+            base = np.asarray(state['T_world_robot_base'], dtype=np.float64).copy()
+            if self.kind == 'base-offset':
+                base[:3, 3] += axis*self.value*1e-3
+            else:
+                ang = np.deg2rad(self.value); k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+                base[:3, :3] = (np.eye(3)+np.sin(ang)*k+(1-np.cos(ang))*k@k)@base[:3, :3]
+            return dict(joint_positions=state['joint_positions'], T_world_robot_base=base.tolist())
         rng = np.random.default_rng([NOISE_SEED, self._seed, i+1])
         joints = np.asarray(state['joint_positions'], dtype=np.float64)
         return dict(joint_positions=(joints+rng.normal(0., self.value, joints.shape)).tolist(),
@@ -79,5 +95,5 @@ class RobotPerturbation:
 
     def describe(self):
         return dict(spec=self.spec, kind=self.kind, value=self.value, donor_sequence=self.donor_name,
-                    noise_seed=NOISE_SEED if self.kind == 'joint-noise' else None,
-                    scope='refiner robot input only (joint positions, robot base); camera, images, timestamps, GT unchanged')
+                    noise_seed=NOISE_SEED if self.kind in ('joint-noise', 'joint-bias', 'base-offset', 'base-rot') else None,
+                    scope='every robot-state read (joint positions, robot base): refiner robot points, filter hand FK and gripper test; camera, images, timestamps, GT unchanged')
