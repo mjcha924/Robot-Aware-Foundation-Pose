@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot-Aware FoundationPose: Final Summary</title>
+<meta name="claude:search" content="Final report of a research project that uses robot information to build an occlusion-robust 6D object pose tracker. Architecture, development history, preregistered final evaluation, comparison videos, error plots, AI Worker demo, limitations and future work on one newspaper-graphic page. Research summary for presentation preparation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#6b5f5a,#bfb1ab);--card:light-dark(#fff3ef,#271d19);--line:light-dark(#e8bfb4,#4a3a33);--teal:light-dark(#0d7680,#3fb6c0);--claret:light-dark(#990f3d,#ff6b93);--grey:light-dark(#8b807b,#9b908b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:800;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 0;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--claret);outline:none}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+video,img{max-width:100%;display:block;border-radius:4px;background:#000}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:22px}
+.figs div{padding:14px 14px 4px 0}
+.figs b{display:block;font-size:clamp(28px,3.6vw,42px);line-height:1;font-weight:800}
+.figs span{font-size:14px;color:var(--soft)}
+.alt{background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.bars .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .track{position:relative;height:24px}
+.bars .bar{height:100%;border-radius:2px}
+.bars .val{position:absolute;top:2px;font-weight:600;font-size:13px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:6px 0 4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{font-weight:800}
+.ok{color:var(--teal)}.no{color:var(--claret)}
+.ci{position:relative;height:22px;min-width:140px}
+.ci .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+.ci .r{position:absolute;top:8px;height:6px;border-radius:3px}
+.ci .m{position:absolute;top:4px;width:3px;height:14px;background:var(--ink);border-radius:1px}
+svg text{fill:var(--soft);font-size:12px;font-family:inherit}
+.steps{display:grid;gap:0;border-left:2px solid var(--ink);margin-left:6px}
+.step{position:relative;padding:0 0 18px 22px}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.step.hi::before{background:var(--claret);border-color:var(--claret)}
+.step small{display:block;color:var(--soft);font-weight:600;font-size:13px}
+.arch{width:100%;height:auto;background:none}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0;max-width:70ch}
+.note{font-size:14px;color:var(--soft)}
+.future div{border-top:1px solid var(--line);padding:12px 0}
+.future b{font-size:17px}
+footer{font-size:14px;color:var(--soft)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.bars .row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="scroll">
+<a href="#conclusion">Conclusion</a><a href="#glossary">How to read</a><a href="#arch">Architecture</a><a href="#data">Data</a><a href="#results">Final results</a><a href="#failures">Failure gallery</a><a href="#robot-points">Role of robot points</a><a href="#history">Development</a><a href="#aiworker">AI Worker</a><a href="#limits">Limitations</a><a href="#future">Future work</a>
+</div></nav>
+
+<section class="band" id="conclusion"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Robot information solves occlusion: failures 6 → 0, error 11.9 → 1.1 mm</h1>
+<p class="lede">6D pose tracking of objects that a robot grasps and carries. Most of the gain comes from a filter driven by robot kinematics; the robot points fed to the refiner play a supporting role, preventing pose collapse under occlusion and on symmetric objects.</p>
+<p class="note">Held-out test set never touched during development (30 simulated clips; OMY and Franka Panda arms). Each number is the mean of 3 independently trained models (random seeds). The evaluation plan was fixed and committed before any result was seen. Isaac Sim simulation, Dec 2026.</p>
+</div>
+<figure>
+<video src="media/fo_cyl.mp4" poster="media/fo_cyl.jpg" autoplay muted loop playsinline controls></video>
+<figcaption>A test clip in which the cylinder is fully hidden behind the gripper. Left: FoundationPose, the baseline tracker, loses the object (up to 177 mm off). Right: our tracker (robot-aware refiner + robot filter) keeps it (1.1 mm on average). White outline = ground truth.</figcaption>
+</figure>
+</div>
+<div class="figs" id="heroFigs"></div>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="wrap">
+<h2>How to read this page</h2>
+<p>We start from <b>FoundationPose</b>, a state-of-the-art tracker that follows an object's 6D pose (position + orientation) from RGB-D video. It only looks at the camera image, so when the robot's hand covers the object it loses track. Our idea: the robot always knows where its own hand is, so give that information to the tracker.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Name on this page</th><th>What it is</th></tr></thead><tbody>
+<tr><td><b>FoundationPose (baseline)</b></td><td>The original tracker, unchanged.</td></tr>
+<tr><td><b>Robot filter</b></td><td>A training-free add-on. It reads the robot's joint angles and gripper state, detects when the object is hidden, and while hidden moves the object along with the hand (if grasped) or keeps it still (if not). Can be attached to any tracker.</td></tr>
+<tr><td><b>Ours</b> (robot-aware refiner)</td><td>FoundationPose's pose-correction network, fine-tuned on our simulated data with an extra input: 3D points on the robot's surface. Our final model.</td></tr>
+<tr><td><b>Ours w/o robot points</b></td><td>Same network and same training data, but the robot points are removed. Isolates the effect of robot information from the effect of extra training.</td></tr>
+<tr><td><b>Ours w/o scenario data</b></td><td>Our network trained before adding the last batch of hard scenarios (full occlusion, slip, twist, regrasp). Shows what that data contributed.</td></tr>
+<tr><td><b>Error (mm)</b></td><td>Average distance between the predicted and true object surface. A track counts as <b>failed</b> if this exceeds 10 mm on average or 50 mm at the end.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="arch"><div class="wrap">
+<h2>Architecture: FoundationPose refiner + robot-point branch + kinematic filter</h2>
+<p>The image encoder of the original FoundationPose refiner stays frozen; robot surface points and object CAD points are added through cross-attention. The output pose then passes through the robot filter, which knows the robot state at every frame.</p>
+<div class="scroll">
+<svg class="arch" viewBox="0 0 1200 330" role="img" aria-label="Architecture diagram">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="10" y="30" width="190" height="64" rx="6" fill="var(--bg)"/>
+<rect x="10" y="130" width="190" height="64" rx="6" fill="var(--bg)"/>
+<rect x="260" y="30" width="250" height="64" rx="6" fill="var(--bg)"/>
+<rect x="260" y="130" width="250" height="64" rx="6" fill="var(--bg)"/>
+<rect x="570" y="70" width="230" height="84" rx="6" fill="var(--teal)" stroke="none" opacity=".16"/>
+<rect x="570" y="70" width="230" height="84" rx="6"/>
+<rect x="860" y="70" width="150" height="84" rx="6" fill="var(--bg)"/>
+<rect x="260" y="245" width="550" height="64" rx="6" fill="var(--claret)" stroke="none" opacity=".14"/>
+<rect x="260" y="245" width="550" height="64" rx="6"/>
+<rect x="1050" y="245" width="140" height="64" rx="6" fill="var(--bg)"/>
+<path d="M200 62H258" marker-end="url(#ar)"/><path d="M200 162H258" marker-end="url(#ar)"/>
+<path d="M510 62H540V100H568" marker-end="url(#ar)"/><path d="M510 162H540V124H568" marker-end="url(#ar)"/>
+<path d="M800 112H858" marker-end="url(#ar)"/>
+<path d="M935 154V277H812" marker-end="url(#ar)"/>
+<path d="M810 277H1048" marker-end="url(#ar)"/>
+<path d="M105 194V277H258" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+</g>
+<g font-size="15" style="fill:var(--ink)">
+<text x="24" y="57" style="fill:var(--ink);font-weight:800;font-size:15px">RGB-D + prev. pose</text><text x="24" y="79">camera frames</text>
+<text x="24" y="157" style="fill:var(--ink);font-weight:800;font-size:15px">Robot joints + CAD</text><text x="24" y="179">FK 512 · CAD 256 points</text>
+<text x="274" y="57" style="fill:var(--ink);font-weight:800;font-size:15px">FoundationPose encoder</text><text x="274" y="79">frozen (pretrained)</text>
+<text x="274" y="157" style="fill:var(--ink);font-weight:800;font-size:15px">2-layer PointNet++</text><text x="274" y="179">xyz · normal · velocity · is_robot</text>
+<text x="584" y="102" style="fill:var(--ink);font-weight:800;font-size:15px">Residual cross-attention</text><text x="584" y="124">image queries · robot keys/values</text><text x="584" y="144">α initialized to 0.01</text>
+<text x="874" y="102" style="fill:var(--ink);font-weight:800;font-size:15px">Original heads</text><text x="874" y="124">translation · rotation</text><text x="874" y="144">measured pose</text>
+<text x="274" y="272" style="fill:var(--ink);font-weight:800;font-size:15px">Robot filter (IMM, training-free)</text><text x="274" y="294">depth occlusion check · gripper · hand FK → static / held; skip hidden frames</text>
+<text x="1064" y="272" style="fill:var(--ink);font-weight:800;font-size:15px">Output pose</text><text x="1064" y="294">every frame</text>
+</g>
+</svg>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div><h3>Refiner (learned)</h3><p>Robot surface points placed by forward kinematics and object CAD points are tokenized with PointNet++, and image tokens attend to them via cross-attention. With α = 0.01 at initialization, the model starts almost identical to the original output. Runs at 0.06 s per frame.</p></div>
+<div><h3>Robot filter (no training)</h3><p>Occlusion is detected by comparing the predicted object surface with the depth image (no ground-truth mask needed). An interacting multiple-model (IMM) filter switches between two hypotheses, “object resting” and “object held by the hand”, using the gripper state. While the object is hidden, a held object follows the hand’s position computed from joint angles (forward kinematics); otherwise it stays in place.</p></div>
+</div>
+
+<h3 style="margin-top:30px">What the tracker sees, frame by frame</h3>
+<p class="note">Top: camera image and depth image. Bottom left: the robot's surface points, computed from its joint angles (orange), and the object model at the current estimate (green): this is the extra input to our refiner. Bottom right: the occlusion check. Model points that the depth image shows something in front of turn red; when most are red, the filter stops trusting the camera. Strip: the filter's hidden fraction and its belief that the object is in the hand.</p>
+<div class="grid2">
+<figure><video src="media/pipe_cyl.mp4" poster="media/pipe_cyl.jpg" muted loop playsinline controls preload="auto"></video><figcaption>Full-occlusion clip: the gripper passes over the cylinder. The hidden fraction jumps to 1.0, so the filter holds the object in place (it is not in the hand, P(held) ≈ 0).</figcaption></figure>
+<figure><img src="media/pipe_still_hidden.jpg" alt="Four panels: camera, depth, robot and object points, occlusion check with all object points red"><figcaption>Still frame while hidden: every camera-facing model point is behind the gripper (all red).</figcaption></figure>
+</div>
+</div></section>
+
+
+<section class="band" id="data"><div class="wrap">
+<h2>Data: three robots, many scenes, generated in simulation</h2>
+<p>All clips are generated in Isaac Sim with ground-truth poses. Each scenario (grasp &amp; carry, partial and full occlusion, release, slip/twist/push) is rendered on several tables and backdrops, camera viewpoints (side, oblique, overhead) and lighting conditions, for the OMY and Franka Panda arms, plus the AI Worker humanoid.</p>
+<img src="media/scene_montage.jpg" alt="Grid of 12 simulated scenes across robots, cameras and lighting" style="width:100%;background:none">
+</div></section>
+<section class="band" id="results"><div class="wrap">
+<h2>Final experiment: even with the same filter, our model is more accurate</h2>
+<p>Four trackers, each with and without the robot filter, on the 30 held-out test clips. All start from the true pose in the first frame. Before the run we found that 11 test clips replayed the same robot motion as some training clips (only the background differed), so we removed those from training and retrained every model.</p>
+<div class="grid2">
+<div>
+<h3>Surface error (mm, lower is better)</h3>
+<div class="key"><span><i style="background:var(--grey)"></i>No filter</span><span><i style="background:var(--teal)"></i>Robot filter</span></div>
+<div class="bars" id="mainBars"></div>
+<p class="note">“Ours w/o scenario data” without filter varies a lot between the 3 seeds (7.0 / 22.5 / 7.1 mm). Starting from an estimated first-frame pose instead of the true one gives the same ranking (ours + filter 1.11 mm, FoundationPose + filter 2.47 mm).</p>
+</div>
+<div>
+<h3>Full occlusion, 6 clips (mm)</h3>
+<div class="key"><span><i style="background:var(--grey)"></i>No filter</span><span><i style="background:var(--teal)"></i>Robot filter</span></div>
+<div class="bars" id="foBars"></div>
+<p class="note">Failed clips without the filter: FoundationPose 6, ours w/o scenario data 3–5, ours w/o robot points 0–2, ours 0. With the filter: 0 for every tracker.</p>
+</div>
+</div>
+<h3 style="margin-top:26px">Four questions, answered with rules fixed in advance</h3>
+<p class="note">Each row compares two trackers on the same clips. Difference = first − second, so negative means the first is better. The bar is the 95% confidence interval (paired bootstrap). “Confirmed” requires the interval to stay below 0 and all 3 seeds to agree.</p>
+<div class="scroll"><table class="stack" id="qTable"><thead><tr><th>Question</th><th>Comparison</th><th>Error diff. mm</th><th>95% CI (black line = 0)</th><th>Rotation diff. °</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:26px">Surface error by scenario (descriptive, 6 clips each)</h3>
+<div class="key"><span><i style="background:var(--claret)"></i>FoundationPose</span><span><i style="background:var(--grey)"></i>FoundationPose + robot filter</span><span><i style="background:var(--teal)"></i>Ours + robot filter</span></div>
+<div class="grid3" id="scenes"></div>
+<p class="note">This test set turned out easier than our earlier one (FoundationPose + filter 2.27 vs 5.54 mm). “Slip / twist / push” (the object moving relative to the hand) is 1.5–3 mm for every tracker, so we do not claim to have solved it.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>When the object disappears, FoundationPose drifts away; the filter follows the hand</h2>
+<p>Per-frame error for the cylinder clip above (log scale). Shading marks frames where less than 15% of the object is visible.</p>
+<svg id="tl" style="width:100%;height:300px;display:block" role="img" aria-label="Per-frame error plot"></svg>
+<div class="key"><span><i style="background:var(--claret)"></i>FoundationPose</span><span><i style="background:var(--grey)"></i>FoundationPose + robot filter</span><span><i style="background:var(--teal)"></i>Ours + robot filter</span></div>
+<div class="grid2" style="margin-top:20px">
+<figure><video src="media/fo_box.mp4" poster="media/fo_box.jpg" muted loop playsinline controls preload="none"></video><figcaption>A box briefly fully hidden. FoundationPose ends up 105.5 mm off (lost); ours + robot filter averages 0.9 mm.</figcaption></figure>
+<figure><img src="media/fo_cyl.jpg" alt="During occlusion FoundationPose is dragged toward the gripper while our model stays on the ground truth"><figcaption>At 8.5 s: FoundationPose (blue) has latched onto the gripper and is 156.7 mm off; ours (green) is 0.8 mm off.</figcaption></figure>
+</div>
+</div></section>
+
+
+<section class="band" id="failures"><div class="wrap">
+<h2>Failure gallery: where each method breaks, ours included</h2>
+<p>All clips are from the held-out test set unless marked. The number in each panel header is the error at that frame. Click a video to play.</p>
+<h3>1. FoundationPose loses the object when it is covered</h3>
+<div class="grid2">
+<figure style="grid-column:1/-1"><video src="media/fail_franka_box.mp4" poster="media/fail_franka_box.jpg" muted loop playsinline controls preload="none"></video><figcaption>Franka, box fully covered for a long time (overhead camera). FoundationPose drifts (29 mm on average, 53 mm at the end); with the robot filter 2.7 mm; ours + filter 1.2 mm.</figcaption></figure><figure><video src="media/fail_omy_box_long.mp4" poster="media/fail_omy_box_long.jpg" muted loop playsinline controls preload="none"></video><figcaption>OMY, box covered by the gripper. FoundationPose slides onto the gripper (40 mm average); ours + filter 1.2 mm.</figcaption></figure><figure><video src="media/fail_release.mp4" poster="media/fail_release.jpg" muted loop playsinline controls preload="none"></video><figcaption>After the robot releases the cylinder and retreats, FoundationPose follows the gripper away (15 mm average); ours + filter 1.6 mm.</figcaption></figure>
+</div>
+<h3 style="margin-top:22px">2. Without the hard-scenario training data, our network also breaks</h3>
+<div class="grid2">
+<figure><video src="media/data_cyl.mp4" poster="media/data_cyl.jpg" muted loop playsinline controls preload="none"></video><figcaption>No filter. Trained without the scenario data, the network loses the covered cylinder completely (350 mm average; it flies out of view). After adding the data: 4.3 mm.</figcaption></figure><figure><video src="media/data_twist.mp4" poster="media/data_twist.jpg" muted loop playsinline controls preload="none"></video><figcaption>No filter. Box twisted in the hand: the model without scenario data jumps away (61 mm average); with the data, 1.6 mm.</figcaption></figure>
+</div>
+<h3 style="margin-top:22px">3. Our limitations</h3>
+<div class="grid2">
+<figure><video src="media/limit_push.mp4" poster="media/limit_push.jpg" muted loop playsinline controls preload="none"></video><figcaption>The filter can hurt. Here the cylinder is pushed while the gripper hides it; the filter assumes it stays still and lags behind (2.2 → 4.9 mm on average, up to ~20 mm).</figcaption></figure><figure><video src="media/limit_val16.mp4" poster="media/limit_val16.jpg" muted loop playsinline controls preload="none"></video><figcaption>Validation set, one of our 3 trained models. With the filter on, the box is lost after reappearing (68.5 mm); the same model without the filter tracks it (0.5 mm). Motivates re-detection on reappearance.</figcaption></figure>
+</div>
+</div></section>
+<section class="band" id="robot-points"><div class="wrap">
+<h2>Robot points help only locally: on cylinders and under full occlusion</h2>
+<p>To check whether the robot points themselves matter, we trained the same network on the same data without them (Q3). Across all clips, the position difference was not confirmed; only orientation improved. Splitting the clips after seeing the results (an exploratory, post-hoc analysis), the gain sits in the 9 cylinder clips and the 6 full-occlusion clips, and is zero on the other 21.</p>
+<div class="grid2">
+<div>
+<h3>Ours − ours w/o robot points, no filter (mm; negative = robot points help)</h3>
+<div class="bars" id="q3Bars"></div>
+<p class="note">A cylinder looks the same when spun about its axis; the error metric accounts for that and still drops, so the gain is real. With the robot filter on, the gap shrinks to −0.30 mm (cylinders) and +0.03 mm (rest).</p>
+</div>
+<figure><video src="media/q3_cyl.mp4" poster="media/q3_cyl.jpg" muted loop playsinline controls preload="none"></video><figcaption>No filter; two models trained on identical data, differing only in the robot points (one of the 3 seeds shown). Without robot points the cylinder is lost once hidden (83 mm on average); with robot points it is kept (2.6 mm).</figcaption></figure>
+</div>
+<p style="margin-top:16px"><b>Takeaway:</b> “Robot points improve accuracy in general” is not supported. What is supported: “they prevent pose collapse under occlusion and on symmetric objects, and survive full occlusion even without a filter.” When combined with the filter, the filter takes most of that share.</p>
+</div></section>
+
+<section class="band alt" id="history"><div class="wrap">
+<h2>Development: every architecture change stayed within seed noise; occlusion handling was the answer</h2>
+<div class="grid2">
+<div class="steps" id="steps"></div>
+<div>
+<h3>Architecture variants we tried (validation set, 8 seeds each)</h3>
+<p class="note">Error difference vs. our default design (mm). Near 0 means no difference. None was a reliable improvement.</p>
+<div class="bars" id="archBars"></div>
+<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Ways of giving robot information</th><th>Result</th></tr></thead><tbody>
+<tr><td>Remove robot points</td><td>Rotation 3.7° → 15.6°, spin 9/64 <b class="no">clearly worse</b></td></tr>
+<tr><td>Remove object-model points</td><td>−0.03 mm / −0.18°, no difference</td></tr>
+<tr><td>One token per robot link</td><td>Rotation +0.86°, worse in all 4 seeds</td></tr>
+<tr><td>One summary vector for the robot</td><td>No difference</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="aiworker"><div class="wrap">
+<h2>AI Worker: the pipeline runs on a new robot, but the learned refiner does not transfer as-is</h2>
+<p>We moved the tracker to a different robot, the ROBOTIS AI Worker (FFW-SG2, a humanoid with a head camera), without retraining. 12 simulated clips, each with perfect depth and with realistic ZED Mini stereo-camera noise. Joint reading, gripper state, robot points and the filter's “object is held” detection all worked (96 runs, no crashes).</p>
+<div class="grid2">
+<figure><video src="media/sg2_grasp.mp4" poster="media/sg2_grasp.jpg" muted loop playsinline controls preload="none"></video><figcaption>Grasp-and-carry clip. The status bar shows the task phase, gripper state and P(held), the filter's belief that the object is in the hand. Right panel: the noisy depth image the tracker receives.</figcaption></figure>
+<figure style="grid-column:1/-1"><img src="media/sg2_still_zed.jpg" alt="AI Worker head-camera view: camera, noisy ZED depth, robot and object points, occlusion check"><figcaption>AI Worker head camera with realistic ZED Mini depth: speckle on far surfaces and black holes where stereo matching fails. Robot points come from the humanoid's own joint readings; the same filter runs without changes.</figcaption></figure>
+<div>
+<h3>Mean surface error (mm)</h3>
+<div class="key"><span><i style="background:var(--grey)"></i>Perfect depth</span><span><i style="background:var(--teal)"></i>Realistic camera noise</span></div>
+<div class="bars" id="sgBars"></div>
+<p>The scenes are easy (the box is almost always visible), so there is no room for an occlusion gain. Our refiner was about 0.7 mm worse than FoundationPose on every clip; we have not yet found why. <b>The filter carries over to a new robot unchanged; the refiner needs robot-specific data.</b> For a real-robot demo, FoundationPose + robot filter is the safer starting point.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="limits"><div class="wrap">
+<div class="grid2">
+<div>
+<h2>What we showed</h2>
+<ul class="list">
+<li><b>The robot filter solves occlusion.</b> Failures 6 → 0, 11.9 → 2.3 mm. It plugs into any refiner.</li>
+<li><b>With the same filter, our refiner is better.</b> −1.18 mm, −1.7° vs. FoundationPose + the same filter.</li>
+<li><b>Robot points prevent pose collapse under occlusion and on symmetric objects.</b> Zero full-occlusion failures even without the filter (vs. 0–2 without robot points).</li>
+<li><b>Hard-scenario training data works.</b> Without filter, 12.2 → 1.65 mm.</li>
+<li><b>Honest evaluation:</b> plan fixed in advance, failed attempts recorded, train/test overlap found and fixed before the run.</li>
+</ul>
+</div>
+<div>
+<h2>What we did not show, and limitations</h2>
+<ul class="list">
+<li>An accuracy gain from robot points when the object is visible (zero on 21 clips).</li>
+<li>A gain from architecture changes (Point Transformer, fusion, representation).</li>
+<li>Solving slip and twist — test2 was easy for every method.</li>
+<li>Transfer of the learned refiner to a new robot without retraining (0.7 mm worse on AI Worker).</li>
+<li>Simulation only, with perfect joint readings. Three object shapes. The first-frame pose is given. The test set has 30 clips, 6 per scenario.</li>
+<li>On the validation set, one of our 3 models + filter lost one hidden-box clip (68.5 mm).</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="future"><div class="wrap">
+<h2>Future work: reproduce the filter on a real robot first</h2>
+<div class="grid2 future" id="future-list"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<footer>
+<p>Documents: <code>rafp-frame-gate/docs/PROJECT_FINAL_SUMMARY.md</code>, <code>OMY_FINAL_EVAL_PLAN.md</code> (committed before results, adfff88), <code>OMY_FINAL_EVAL_RESULTS.md</code>. Architecture search: branches <code>feat/omy-point-transformer</code>, <code>feat/omy-fusion-ablation</code>.</p>
+<p>Model codes in the repository: ours = E, ours w/o robot points = E-cad, ours w/o scenario data = C′, robot filter = imm-bias-sf; test set = test2, validation set = val16. Metrics: per-clip mean surface error (symmetry-aware, 4096 model points), rotation error (not symmetry-aware); failure = mean &gt; 10 mm or final &gt; 50 mm. All numbers are from Isaac Sim simulation.</p>
+</footer>
+</div></section>
+
+<script id="tlData" type="application/json">{"fp":[0.0,1.3,1.1,1.1,1.4,1.1,1.0,1.0,1.2,1.0,1.2,1.1,1.1,1.0,1.0,1.0,1.0,1.1,1.0,1.1,1.1,1.0,1.0,1.2,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.0,1.1,1.1,1.1,1.1,1.1,1.1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.1,1.1,1.1,1.1,1.2,1.3,1.3,1.2,1.2,1.2,1.2,1.1,1.2,1.1,1.1,1.0,1.1,1.2,1.2,1.3,1.2,1.3,1.3,1.6,1.6,1.2,1.0,1.0,1.1,1.3,1.3,1.4,1.1,1.1,1.8,1.5,0.8,1.5,3.0,4.8,4.5,5.9,7.7,8.9,10.8,17.7,19.1,20.7,22.2,23.7,25.9,27.9,31.8,34.0,34.2,35.8,38.0,40.0,41.9,46.2,48.1,52.9,56.8,66.0,71.5,71.9,71.1,70.1,69.8,72.1,72.4,73.0,74.3,79.2,94.8,114.4,117.5,119.3,121.3,123.2,125.4,127.8,129.1,130.3,131.0,132.5,134.2,136.3,140.1,144.5,149.5,153.9,156.7,153.0,155.1,156.8,156.1,156.7,155.9,155.7,156.1,156.5,155.8,155.4,156.1,155.2,154.8,154.5,154.8,156.0,157.4,158.7,157.8,156.8,155.3,156.6,155.9,152.3,155.4,154.7,156.4,155.8,156.3,158.4,159.6,158.4,157.3,158.3,161.3,160.6,160.7,161.7,161.3,161.2,161.1,165.0,168.6,172.0,173.2,173.1,173.2,174.3,174.4,174.6,173.4,175.1,177.2,176.8,173.6,169.7,166.5,167.4,165.2,164.6,149.6,153.2,153.9,150.9,155.2,156.7,151.8,152.1,150.0,151.4,150.8,153.5,153.4,152.1,154.3,149.7,149.2,152.7,156.1,156.2,152.2,151.2,155.4,153.3,150.2,152.2,158.5,153.1,157.0,154.4,155.1,157.1,158.7,156.9,157.7,156.7,158.6,158.5,161.1,158.0,160.9,160.4,159.9,161.6,162.3,160.1,160.9,161.0,162.3,161.6,161.1,161.7,161.4,161.0,161.8,160.5,160.3,160.0,159.8,159.3,161.0,161.8,159.6,157.2,159.0,159.4,159.1,161.1,159.5,159.6,160.3,161.1,160.6,160.7,159.6,159.6,158.8,158.5,159.1,158.2,158.8,157.2,157.0,157.6,157.9,162.2,162.9,159.5,159.9,159.4,158.7,157.0,157.2,159.2,159.0,158.7,161.2,158.5,160.1,158.5,159.4,161.5,157.4,158.7,158.1,158.3,158.8,156.9,158.4,159.1,158.9,157.8,158.9,157.9,159.2,158.7,161.6,162.7,163.1,162.3,163.0,161.9,161.9,162.8,159.5,162.4,163.4,159.5,162.1,162.0,160.8,158.6,161.2,161.1],"fpf":[0.0,0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.5,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.8,0.7,0.7,0.7,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.8,0.7,0.7,0.8,0.8,0.9,1.0,1.0,1.1,0.9,0.8,0.9,1.0,1.1,1.1,0.7,0.7,0.8,1.0,1.2,0.9,0.7,0.8,0.8,0.9,1.0,1.0,1.0,1.0,1.1,1.2,1.2,1.2,1.1,1.1,1.1,1.1,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.3,1.4,1.4,1.4,1.4,1.4,1.5,1.5,1.5,1.5,1.6,1.5,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,2.0,2.0,2.0,2.0,2.0,2.1,2.1,2.1,2.1,2.2,2.2,2.2,2.2,2.3,2.3,2.3,2.3,2.4,2.4,2.4,2.4,2.5,2.5,2.5,2.5,2.6,2.7,2.7,2.8,2.9,3.0,3.3,3.5,3.8,3.7,3.6,4.2,4.2,3.4,2.9,3.3,4.0,5.0,5.8,7.1,7.7,7.8,7.9,7.7,7.4,7.1,7.5,8.0,8.2,8.6,8.5,8.3,8.6,8.7,8.8,8.7,8.1,8.0,7.6,7.3,6.5,6.3,6.1,5.1,4.2,3.2,2.9,2.7,2.6,2.5,2.4,2.4,2.4,2.4,2.4,2.3,2.3,2.1,2.1,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,1.9,1.8,1.8,1.8,1.7,1.7,1.7,1.7,1.7,1.6,1.6,1.6,1.7,1.7,1.7,1.7,1.6,1.7,1.7,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.6,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.6,1.6,1.6,1.6],"e":[0.0,0.4,0.4,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.4,0.4,0.4,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.4,0.5,0.4,0.4,0.4,0.4,0.4,0.5,0.5,0.4,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.7,0.7,0.8,0.9,0.8,0.9,0.9,0.8,0.8,1.0,0.8,1.2,0.9,1.0,1.1,1.1,1.2,0.9,1.3,1.6,2.3,2.2,2.2,2.2,2.3,2.5,2.7,2.7,2.6,2.5,2.5,2.4,2.3,2.2,2.1,2.0,2.0,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,2.0,2.0,2.0,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.7,1.8,1.8,1.8,1.8,1.8,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.6,1.6,1.6,1.6,1.7,1.7,1.7,1.8,1.8,1.8,1.8,1.7,1.7,1.6,1.6,1.5,1.5,1.6,1.7,1.6,1.6,1.6,1.7,1.7,1.8,1.7,1.9,2.5,2.3,2.1,2.5,2.8,3.0,3.4,2.6,2.3,2.1,1.9,1.5,1.6,1.3,1.2,1.3,1.4,1.2,1.1,0.8,0.9,1.0,0.7,0.6,0.6,0.7,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.7,0.6,0.8,0.7,0.8,0.7,0.7,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.7,0.6,0.7,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.6,0.6],"vis":[0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.83,0.82,0.81,0.81,0.78,0.78,0.75,0.74,0.72,0.71,0.7,0.69,0.69,0.68,0.68,0.68,0.69,0.68,0.69,0.68,0.69,0.68,0.68,0.69,0.68,0.69,0.66,0.62,0.6,0.55,0.51,0.48,0.44,0.41,0.39,0.39,0.38,0.35,0.3,0.24,0.2,0.14,0.09,0.06,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.06,0.1,0.15,0.2,0.24,0.3,0.35,0.38,0.4,0.39,0.4,0.45,0.48,0.52,0.56,0.59,0.63,0.65,0.69,0.69,0.68,0.68,0.68,0.68,0.69,0.68,0.69,0.68,0.68,0.68,0.69,0.69,0.7,0.71,0.71,0.72,0.75,0.75,0.78,0.79,0.81,0.82,0.82,0.83,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84,0.84]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('heroFigs').innerHTML=[['6 → 0','Failed clips (FoundationPose → ours)'],['11.88 → 1.09 mm','Mean surface error'],['16.9° → 1.75°','Mean rotation error'],['−1.18 mm','Our refiner vs. FoundationPose, same filter']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const pair=(el,rows,max)=>{el.innerHTML=rows.map(([n,a,b])=>`<div class="row"><span>${esc(n)}</span><div>${[[a,'var(--grey)'],[b,'var(--teal)']].filter(x=>x[0]!=null).map(([v,c])=>`<div class="track" style="margin:2px 0"><div class="bar" style="width:${Math.max(.6,Math.min(100,v/max*100))}%;background:${c}"></div><span class="val" style="left:calc(${Math.min(88,v/max*100)}% + 6px)">${v.toFixed(2)}</span></div>`).join('')}</div></div>`).join('')};
+pair($('mainBars'),[['FoundationPose',11.88,2.27],['Ours w/o scenario data',12.19,1.57],['Ours w/o robot points',2.82,1.16],['Ours',1.65,1.09]],13.5);
+pair($('foBars'),[['FoundationPose',48.21,2.48],['Ours w/o scenario data',48.74,2.54],['Ours w/o robot points',8.59,1.15],['Ours',3.20,0.92]],52);
+pair($('sgBars'),[['FoundationPose',0.55,0.55],['FoundationPose + filter',0.43,0.43],['Ours',1.14,1.25],['Ours + filter',1.08,1.19]],1.5);
+
+const Q=[['Q1','FoundationPose: with − without filter','Does the robot filter alone help?',-9.61,-20.03,-1.87,-13.48,'Confirmed',1],
+['Q2','Ours − FoundationPose (both with filter)','Is our refiner better, beyond the filter?',-1.18,-1.55,-0.87,-1.68,'Confirmed',1],
+['Q3','Ours − ours w/o robot points (no filter)','Is it the robot information?',-1.16,-3.27,0.03,-4.23,'Position not confirmed · rotation improved',0],
+['Q3','Ours − ours w/o robot points (with filter)','Is it the robot information?',-0.07,-0.18,0.03,-0.82,'Position not confirmed · rotation improved',0],
+['Q4','Ours − ours w/o scenario data (with filter)','Did the hard-scenario data help?',-0.48,-0.87,-0.20,-0.49,'Confirmed',1],
+['Q4','Ours − ours w/o scenario data (no filter)','Did the hard-scenario data help?',-10.53,-21.46,-2.44,-4.73,'Confirmed',1]];
+$('qTable').tBodies[0].innerHTML=Q.map(([q,c,d,m,lo,hi,r,v,ok])=>{const s=Math.max(Math.abs(lo),Math.abs(hi))*1.15,x=t=>50+t/s*50;
+return `<tr><td><b>${q}</b> ${esc(d)}</td><td>${esc(c)}</td><td class="n">${m.toFixed(2)}</td><td><div class="ci"><div class="z" style="left:50%"></div><div class="r" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%;background:${ok?'var(--teal)':'var(--claret)'}"></div><div class="m" style="left:calc(${x(m)}% - 1px)"></div></div><span class="note">[${lo.toFixed(2)}, ${hi>0?'+':''}${hi.toFixed(2)}]</span></td><td class="n">${r.toFixed(2)}</td><td class="verdict ${ok?'ok':'no'}">${esc(v)}</td></tr>`}).join('');
+
+const SC=[['Full occlusion',48.21,2.48,0.92],['Partial occlusion',1.91,1.41,0.64],['Grasp & transport',2.33,1.97,1.15],['Release & retreat',4.56,2.39,1.16],['Slip / twist / push',2.40,3.09,1.57]];
+$('scenes').innerHTML=SC.map(([n,...v])=>{const mx=Math.max(...v),lg=mx>10;return `<div><h3>${n}</h3><div class="bars">${v.map((x,i)=>`<div class="track" style="margin:4px 0"><div class="bar" style="width:${Math.max(.8,(lg?Math.log10(1+x)/Math.log10(1+mx):x/mx)*80)}%;background:${['var(--claret)','var(--grey)','var(--teal)'][i]}"></div><span class="val" style="left:calc(${(lg?Math.log10(1+x)/Math.log10(1+mx):x/mx)*80}% + 6px)">${x.toFixed(2)}</span></div>`).join('')}</div>${lg?'<p class="note">Bar length on log scale</p>':''}</div>`}).join('');
+
+const q3=[['Cylinder, 9 clips',-4.08],['Full occlusion, 6 clips',-5.39],['Non-cylinder, 21 clips',0.08],['Non-full-occlusion, 24 clips',-0.11],['All 30 clips',-1.16]];
+$('q3Bars').innerHTML=q3.map(([n,v])=>{const w=Math.abs(v)/6*48;return `<div class="row"><span>${n}</span><div class="track"><div class="z" style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink)"></div><div class="bar" style="position:absolute;${v<0?`right:50%`:`left:50%`};width:${Math.max(.6,w)}%;background:${v<0?'var(--teal)':'var(--claret)'}"></div><span class="val" style="${v<0?`right:calc(50% + ${w}% + 6px)`:`left:calc(50% + ${w}% + 6px)`}">${v>0?'+':''}${v.toFixed(2)}</span></div></div>`}).join('');
+
+const arch=[['Point Transformer vs PointNet++',1.60],['Fusion: concat',0.58],['Fusion: FiLM',-0.12],['Fusion: bi-cross',0.05]];
+$('archBars').innerHTML=arch.map(([n,v])=>{const w=Math.abs(v)/2*45;return `<div class="row"><span>${n}</span><div class="track"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink)"></div><div class="bar" style="position:absolute;${v<0?'right:50%':'left:50%'};width:${Math.max(.6,w)}%;background:var(--grey)"></div><span class="val" style="${v<0?`right:calc(50% + ${w}% + 6px)`:`left:calc(50% + ${w}% + 6px)`}">${v>0?'+':''}${v.toFixed(2)}</span></div></div>`}).join('')+'<p class="note">Point Transformer: ±5.97 mm, p = 0.48, +34% parameters. Fusion variants p ≥ 0.24. Late and joint attention were clearly worse.</p>';
+
+const ST=[['Late Nov','First robot-aware refiner','Robot points helped on a partially hidden cylinder (all 3 seeds). On clearly visible clips the difference was ±0.04 mm.',0],
+['Dec 1','Point Transformer encoder','No gain over 8 seeds. Differences came only from 3 full-occlusion clips → the bottleneck is occlusion handling, not the encoder.',0],
+['Dec 1','Training-free occlusion policy','Simply holding the pose while hidden cut error by 57%; lost tracks 17 → 6.',1],
+['Dec 2','Fusion & robot-representation ablations','No improvement. But removing robot points raised rotation error 3.7° → 15.6°: robot points are needed.',0],
+['Dec 3','Symmetry-aware rescoring','Much of the rotation error was spin about the cylinder axis, which is unobservable.',0],
+['Dec 3–5','Robot filter','Hold-when-hidden → two-mode IMM filter that follows the hand → bias correction. Occlusion failures eliminated; works on FoundationPose too.',1],
+['Dec 5–7','More training data','Best model + filter 4.97 mm on the earlier test set. Adding even more data made it worse.',0],
+['Dec 8–11','Hard-scenario data · AI Worker','Slip, twist, regrasp, full occlusion. Three robots: OMY, Franka Panda, AI Worker.',0],
+['Dec 12–13','Final experiment','First use of the held-out test set, rules fixed in advance. Ours + filter 1.09 mm.',1]];
+$('steps').innerHTML=ST.map(([d,t,s,k])=>`<div class="step${k?' hi':''}"><small>${d}</small><b>${t}</b><div>${s}</div></div>`).join('');
+
+const FU=[['1. Real-robot integration (AI Worker + ZED Mini)','Joint states and RGB-D over ROS 2. Hand–camera extrinsic calibration, joint–image time sync, first-frame segmentation (e.g. SAM). Demo the training-free FoundationPose + robot filter first; the refiner comes next.'],
+['2. Real ground truth','Object pose ground truth from AprilTags or motion capture. First goal: reproduce the reduction in occlusion failures in the real world.'],
+['3. Robustness to robot-side errors','Evaluate with FK noise, extrinsic error and time delay, and add them to training.'],
+['4. Cross-robot transfer','Normalize the robot-point representation (e.g. only points around the gripper); brief fine-tuning on AI Worker data to remove the 0.7 mm gap.'],
+['5. A harder new test set','Long occlusions, symmetric objects, real slip and twist. Re-test the robot-point effect (Q3) on a larger sample. Trajectory-level overlap checks at generation time.'],
+['6. More objects and symmetry handling','More object types; declare symmetries in the training loss and metrics.'],
+['7. Stability of filter + refiner','Re-detect the object when it reappears; cap how long the filter may hold (the one lost validation clip).'],
+['8. Slip detection','Detect slipping from the gap between image measurements and hand FK, and switch modes.']];
+$('future-list').innerHTML=FU.map(([t,s])=>`<div><b>${t}</b><p>${s}</p></div>`).join('');
+
+const D=JSON.parse($('tlData').textContent);
+const svg=$('tl');
+const draw=()=>{const W=svg.clientWidth,H=300,L=62,R=12,T=12,B=30,n=D.fp.length;
+const x=i=>L+(W-L-R)*i/(n-1),lo=Math.log10(.3),hi=Math.log10(300),y=v=>T+(H-T-B)*(1-(Math.log10(Math.max(.3,v))-lo)/(hi-lo));
+let s='';let st=-1;for(let i=0;i<=n;i++){const h=i<n&&D.vis[i]<.15;if(h&&st<0)st=i;if(!h&&st>=0){s+=`<rect x="${x(st)}" y="${T}" width="${x(i-1)-x(st)}" height="${H-T-B}" fill="var(--line)" opacity=".7"/>`;st=-1}}
+for(const v of [1,10,100]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v} mm</text>`}
+for(let t=0;t<=n/30;t+=2){s+=`<text x="${x(t*30)}" y="${H-8}" text-anchor="middle">${t}s</text>`}
+const path=(a,c,w)=>`<path d="${a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+s+=path(D.fpf.slice(1),'var(--grey)',1.6)+path(D.fp.slice(1),'var(--claret)',2)+path(D.e.slice(1),'var(--teal)',2.2);
+const pk=D.fp.indexOf(Math.max(...D.fp));s+=`<text x="${Math.min(x(pk)+6,W-170)}" y="${y(D.fp[pk])+22}" style="fill:var(--claret);font-weight:600">FoundationPose peak ${D.fp[pk]} mm</text>`;
+s+=`<text x="${x(160)}" y="${T+16}" text-anchor="middle">object hidden</text>`;
+svg.innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
